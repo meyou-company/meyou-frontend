@@ -1,5 +1,5 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, waitFor } from '@testing-library/react';
+import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
+import { render, waitFor, act } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 vi.mock('../services/giftsPagination', () => ({
@@ -40,13 +40,16 @@ describe('GiftInboxProvider', () => {
     vi.clearAllMocks();
     fetchPendingReceivedGifts.mockResolvedValue([
       { id: 'g1', status: 'PENDING' },
-      { id: 'old-pending', status: 'PENDING' },
     ]);
   });
 
-  it('hydrates pending gifts via pending-only API (not general history)', async () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('hydrates pending gifts immediately on /my-gifts', async () => {
     render(
-      <MemoryRouter initialEntries={['/home']}>
+      <MemoryRouter initialEntries={['/my-gifts']}>
         <GiftInboxProvider />
       </MemoryRouter>,
     );
@@ -54,9 +57,32 @@ describe('GiftInboxProvider', () => {
     await waitFor(() => {
       expect(fetchPendingReceivedGifts).toHaveBeenCalledTimes(1);
     });
-    expect(hydratePending).toHaveBeenCalledWith([
-      { id: 'g1', status: 'PENDING' },
-      { id: 'old-pending', status: 'PENDING' },
-    ]);
+    expect(hydratePending).toHaveBeenCalledWith([{ id: 'g1', status: 'PENDING' }]);
+  });
+
+  it('defers pending hydrate off the critical path on other routes', async () => {
+    vi.useFakeTimers();
+    const originalRic = window.requestIdleCallback;
+    const originalCancel = window.cancelIdleCallback;
+    window.requestIdleCallback = (cb) => window.setTimeout(cb, 100);
+    window.cancelIdleCallback = (id) => window.clearTimeout(id);
+
+    render(
+      <MemoryRouter initialEntries={['/first-page']}>
+        <GiftInboxProvider />
+      </MemoryRouter>,
+    );
+
+    expect(fetchPendingReceivedGifts).not.toHaveBeenCalled();
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(100);
+    });
+
+    expect(fetchPendingReceivedGifts).toHaveBeenCalledTimes(1);
+
+    window.requestIdleCallback = originalRic;
+    window.cancelIdleCallback = originalCancel;
+    vi.useRealTimers();
   });
 });
