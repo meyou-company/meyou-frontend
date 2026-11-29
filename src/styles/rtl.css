@@ -62,6 +62,20 @@ html.locale-ar .friends-content__empty {
 html.locale-ar .messagesPage__input,
 html.locale-ar .profile-menu input,
 html.locale-ar .profile-menu textarea,
+html.locale-ar .auth .authField__input {
+  padding: 0 48px 0 56px;
+}
+
+html.locale-ar .auth .authField__iconLeft {
+  left: auto;
+  right: 16px;
+}
+
+html.locale-ar .auth .authField__iconRight {
+  right: auto;
+  left: 16px;
+}
+
 html.locale-ar .auth input,
 html.locale-ar .auth textarea,
 html.locale-ar .verify input,
