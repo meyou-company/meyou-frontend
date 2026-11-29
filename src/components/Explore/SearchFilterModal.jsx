@@ -62,7 +62,9 @@ export default function SearchFilterModal({
   const [f, setF] = useState(defaultFilter);
 
   // CUSTOM HOOKS
-  const { countries, cities, citiesLoading } = useLocationSystem(f.country?.value || '');
+  const { countries, cities, citiesLoading } = useLocationSystem(f.country?.value || '', {
+    loadCountries: isOpen,
+  });
 
   // REACT-SELECT PORTAL
   const selectCommonProps = useMemo(
