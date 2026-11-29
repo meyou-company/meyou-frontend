@@ -1,4 +1,8 @@
-import { isPublicPath } from '../constants/publicRoutes';
+import {
+  isPublicPath,
+  normalizePathname,
+  OAUTH_CALLBACK_PATHS,
+} from '../constants/publicRoutes';
 import { hasAcceptedTerms } from '../utils/authTerms';
 
 /** Public auth screens stay mountable during bootstrap and when a session exists (pre–nav-guard behavior). */
@@ -33,9 +37,12 @@ export function resolveProfileGuardState({
   const isPublicPage = isPublicPath(pathname);
 
   if (isAuthLoading) {
+    const path = normalizePathname(pathname);
     const allowDuringBootstrap =
       isPublicPath(pathname) &&
-      (pathname === '/' || PUBLIC_AUTH_FORM_PATHS.has(pathname));
+      (path === '/' ||
+        PUBLIC_AUTH_FORM_PATHS.has(path) ||
+        OAUTH_CALLBACK_PATHS.has(path));
     if (allowDuringBootstrap) {
       return { phase: 'loading-public', renderChildren: true, redirect: null };
     }

@@ -26,6 +26,19 @@ describe('resolveProfileGuardState', () => {
     }
   });
 
+  it('keeps OAuth callback routes mounted while auth is loading', () => {
+    for (const pathname of ['/auth/google/success', '/auth/callback']) {
+      const result = resolveProfileGuardState({
+        pathname,
+        isAuthLoading: true,
+        isAuthed: false,
+        user: null,
+      });
+      expect(result.renderChildren).toBe(true);
+      expect(result.phase).toBe('loading-public');
+    }
+  });
+
   it('blocks protected routes for guests and redirects to login with deep link', () => {
     const result = resolveProfileGuardState({
       pathname: '/messages',
