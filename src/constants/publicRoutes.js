@@ -40,7 +40,8 @@ export function isPublicPath(pathname) {
   return path.startsWith('/auth/');
 }
 
-const OAUTH_CALLBACK_PATHS = new Set(['/auth/google/success', '/auth/callback']);
+/** OAuth callback pages must stay mounted while session restore sets global isAuthLoading. */
+export const OAUTH_CALLBACK_PATHS = new Set(['/auth/google/success', '/auth/callback']);
 
 /** Login/register restore session via login() — not init(). */
 const AUTH_FORM_PATHS = new Set(['/auth/login', '/auth/register']);
