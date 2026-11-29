@@ -81,14 +81,6 @@
     overflow: visible;
   }
 
-  .pmg--single.pmg--reserve {
-    --pmg-h: min(56.25vw, 420px);
-    min-height: var(--pmg-h);
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    display: grid;
-  }
-
   .pmg--single .pmg__tile--single {
     display: block;
     width: 100%;
@@ -100,12 +92,6 @@
     background: transparent;
   }
 
-  .pmg--single.pmg--reserve .pmg__tile--single {
-    height: 100%;
-    overflow: hidden;
-    background: rgba(0, 0, 0, 0.08);
-  }
-
   .pmg--single .pmg__img {
     display: block;
     width: 100%;
@@ -115,13 +101,6 @@
     object-position: center;
   }
 
-  .pmg--single.pmg--reserve .pmg__img {
-    width: 100%;
-    height: 100%;
-    max-height: var(--pmg-h);
-    object-fit: contain;
-  }
-  
   .pmg__tile { border-radius: 8px; }
 
   .pmg--three,

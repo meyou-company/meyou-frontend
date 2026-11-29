@@ -90,9 +90,8 @@ useEffect(() => {
   );
 
   if (total === 1) {
-    const reserveClass = prioritizeMainImage ? " pmg--reserve" : "";
     return (
-      <div className={`pmg pmg--single${reserveClass}`}>
+      <div className="pmg pmg--single">
         <button type="button" className="pmg__tile pmg__tile--single" onClick={() => openAt(0)}>
           {renderImg(images[0], 0, 0)}
         </button>

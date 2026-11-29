@@ -11,7 +11,7 @@ vi.mock('../../utils/videoThumbnail', () => ({
 }));
 
 describe('PostFeedVideo', () => {
-  it('defers video bytes when prioritized (preload none + poster)', () => {
+  it('starts at metadata preload until poster is validated', () => {
     render(
       <PostFeedVideo
         url="https://res.cloudinary.com/demo/video/upload/x.mp4"
@@ -20,7 +20,6 @@ describe('PostFeedVideo', () => {
     );
     const el = document.querySelector('video');
     expect(el).not.toBeNull();
-    expect(el.getAttribute('preload')).toBe('none');
-    expect(el.getAttribute('poster')).toBe('https://poster.example/p.jpg');
+    expect(el.getAttribute('preload')).toBe('metadata');
   });
 });
