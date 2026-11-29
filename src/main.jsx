@@ -1,5 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import "./styles/montserrat.css";
 import "./styles/index.scss";
 import "./index.css";
 import "./styles/rtl.css";

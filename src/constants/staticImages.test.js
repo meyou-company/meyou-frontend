@@ -24,6 +24,8 @@ describe('staticImages', () => {
     for (const file of [
       'foon.webp',
       'foon.png',
+      'foonDen.webp',
+      'foonDen.png',
       'luna/moon/avatar-widget.webp',
       'luna/moon/avatar.png',
       'luna/robot/avatar-widget.webp',

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Select from 'react-select';
 import { toast } from 'sonner';
@@ -13,7 +13,7 @@ import {
 import { useLocationSystem } from '../../../../hooks/useLocationSystem';
 import { profileApi } from '../../../../services/profileApi';
 import { getApiErrorMessage } from '../../../../utils/getApiErrorMessage';
-import MultiSelect from '../EditProfileForm/MultiSelect';
+const MultiSelect = lazy(() => import('../EditProfileForm/MultiSelect'));
 import ProfileInfoSection from './ProfileInfoSection';
 import {
   buildSocialProfileUrl,
@@ -324,13 +324,15 @@ export default function ProfileInfoPanel({
           }
           editContent={
             <>
-              <MultiSelect
-                value={draft.interests || []}
-                onChange={(val) => setDraft((d) => ({ ...d, interests: val }))}
-                options={interestOptions}
-                placeholder={t('profile.editForm.fields.interests')}
-                maxItemsNote={t('profile.editForm.maxItemsNote', { max: 10 })}
-              />
+              <Suspense fallback={null}>
+                <MultiSelect
+                  value={draft.interests || []}
+                  onChange={(val) => setDraft((d) => ({ ...d, interests: val }))}
+                  options={interestOptions}
+                  placeholder={t('profile.editForm.fields.interests')}
+                  maxItemsNote={t('profile.editForm.maxItemsNote', { max: 10 })}
+                />
+              </Suspense>
               <VisibilityTable
                 rows={[
                   {
@@ -379,13 +381,15 @@ export default function ProfileInfoPanel({
           }
           editContent={
             <>
-              <MultiSelect
-                value={draft.hobbies || []}
-                onChange={(val) => setDraft((d) => ({ ...d, hobbies: val }))}
-                options={hobbyOptions}
-                placeholder={t('profile.editForm.fields.hobbies')}
-                maxItemsNote={t('profile.editForm.maxItemsNote', { max: 10 })}
-              />
+              <Suspense fallback={null}>
+                <MultiSelect
+                  value={draft.hobbies || []}
+                  onChange={(val) => setDraft((d) => ({ ...d, hobbies: val }))}
+                  options={hobbyOptions}
+                  placeholder={t('profile.editForm.fields.hobbies')}
+                  maxItemsNote={t('profile.editForm.maxItemsNote', { max: 10 })}
+                />
+              </Suspense>
               <VisibilityTable
                 rows={[
                   {

@@ -147,7 +147,7 @@ export default function ProfilePostsFeed({
         {!feedLoading && !feedError && feedPosts.length === 0 && (
           <p className="feedEmptyHint">{t('posts.empty')}</p>
         )}
-        {feedPosts.map((post) => {
+        {feedPosts.map((post, feedIndex) => {
           const repost = isRepostCard(post);
           const headerName = repost
             ? postAuthorDisplayName(post.author)
@@ -192,6 +192,7 @@ export default function ProfilePostsFeed({
             <PostFeedBody
               post={post}
               postId={post.id}
+              prioritizeFeedMedia={feedIndex === 0}
               onOpenLightbox={(images, index) =>
                 openPostImageViewer(images, index, post, !repost && menuPerms.canEdit)
               }

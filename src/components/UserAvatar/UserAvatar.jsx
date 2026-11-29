@@ -24,6 +24,7 @@ export default function UserAvatar({
   size,
   style,
   displayProfile,
+  fetchPriority,
   ...imgProps
 }) {
   const mergedStyle = sizeStyle(size, style);
@@ -36,11 +37,13 @@ export default function UserAvatar({
   const displayImgProps = {
     ...imgProps,
     src: displaySrc,
+    fetchPriority: fetchPriority ?? imgProps.fetchPriority,
     onError: (event) => {
       onDisplayError();
       imgProps.onError?.(event);
     },
-    decoding: imgProps.decoding ?? 'async',
+    decoding: imgProps.decoding ?? (fetchPriority ? undefined : 'async'),
+    loading: fetchPriority ? undefined : imgProps.loading,
   };
   const vip = typeof vipVisual === 'boolean' ? vipVisual : shouldShowProfileVipVisual(user);
   const introPlayedRef = useRef(false);

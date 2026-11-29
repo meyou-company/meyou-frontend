@@ -560,6 +560,7 @@ export default function ProfileHome({
                       introFlip
                       vipVisual={profileVipVisual}
                       displayProfile={CLOUDINARY_DISPLAY_PROFILE.AVATAR_PROFILE}
+                      fetchPriority="high"
                     />
                   </div>
                 </div>

@@ -125,4 +125,43 @@ export function cloudinaryDisplayUrl(url, profile) {
   return applyWidthTransform(canonical, width);
 }
 
+/**
+ * @param {string} url
+ * @param {number} width
+ */
+export function cloudinaryDisplayUrlForWidth(url, width) {
+  if (!url || typeof url !== 'string') return url || '';
+  const canonical = url.trim();
+  if (!isOptimizablePublicCloudinaryImageUrl(canonical)) return canonical;
+  if (!Number.isFinite(width) || width <= 0) return canonical;
+  return applyWidthTransform(canonical, Math.round(width));
+}
+
+/**
+ * @param {string} url
+ * @param {number[]} widths
+ * @returns {string | undefined}
+ */
+export function cloudinaryDisplaySrcSet(url, widths = []) {
+  if (!url || !widths.length) return undefined;
+  const canonical = url.trim();
+  if (!isOptimizablePublicCloudinaryImageUrl(canonical)) return undefined;
+
+  const unique = [...new Set(widths.map((w) => Math.round(w)).filter((w) => w > 0))].sort(
+    (a, b) => a - b,
+  );
+  if (!unique.length) return undefined;
+
+  return unique
+    .map((w) => `${cloudinaryDisplayUrlForWidth(canonical, w)} ${w}w`)
+    .join(', ');
+}
+
+/** Feed gallery: layout caps ~420px logical width on mobile. */
+export const CLOUDINARY_FEED_MAIN_SIZES =
+  '(max-width: 767px) min(92vw, 420px), (max-width: 1199px) min(88vw, 680px), 840px';
+
+export const CLOUDINARY_FEED_TILE_SIZES =
+  '(max-width: 767px) 44vw, (max-width: 1199px) 30vw, 280px';
+
 export { CLOUDINARY_DISPLAY_WIDTH };

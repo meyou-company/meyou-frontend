@@ -1,6 +1,10 @@
 import { useState, useEffect } from "react";
 import { useCloudinaryImageSrc } from "../../hooks/useCloudinaryImageSrc";
 import { CLOUDINARY_DISPLAY_PROFILE } from "../../utils/cloudinaryDisplayProfiles";
+import {
+  CLOUDINARY_FEED_MAIN_SIZES,
+  CLOUDINARY_FEED_TILE_SIZES,
+} from "../../utils/cloudinaryDisplayUrl";
 import "./PostMediaGallery.scss";
 
 function normalizeImages(mediaItems = []) {
@@ -16,18 +20,27 @@ function GalleryImage({
   prioritizeTile,
   tileIndex,
 }) {
-  const { src, onError } = useCloudinaryImageSrc(url, profile);
   const isMainTile = tileIndex === 0;
-  const loading =
-    isMainTile && prioritizeTile ? undefined : "lazy";
-  const fetchPriority =
-    isMainTile && prioritizeTile ? "high" : undefined;
-  const decoding =
-    isMainTile && prioritizeTile ? undefined : "async";
+  const isLcpTile = isMainTile && prioritizeTile;
+  const srcSetWidths = isLcpTile
+    ? [420, 640, 840, 1200]
+    : isMainTile
+      ? [360, 480, 640, 840]
+      : [280, 360, 480];
+  const sizes = isMainTile ? CLOUDINARY_FEED_MAIN_SIZES : CLOUDINARY_FEED_TILE_SIZES;
+  const { src, srcSet, onError } = useCloudinaryImageSrc(url, profile, {
+    srcSetWidths,
+    sizes,
+  });
+  const loading = isLcpTile ? undefined : "lazy";
+  const fetchPriority = isLcpTile ? "high" : undefined;
+  const decoding = isLcpTile ? undefined : "async";
 
   return (
     <img
       src={src}
+      srcSet={srcSet}
+      sizes={srcSet ? sizes : undefined}
       alt=""
       className={className}
       loading={loading}
