@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 
 import profileIcons from '../../../../constants/profileIcons';
 import { DEFAULT_AVATAR } from '../../../../constants/brand';
+import ProfileVipFriendAvatar from '../ProfileVipFriendAvatar';
 import { getFriendsCountNumber } from '../../../../utils/profileFriends';
 import {
   normalizeFriendListItem,
@@ -588,7 +589,7 @@ export default function ProfileVisitorSubscribed({
                             : t('profile.friends.profileUnavailable')
                         }
                       >
-                        <img src={f.avatar || '/icon1/image0.png'} className="vipAvatar" alt="" />
+                        <ProfileVipFriendAvatar src={f.avatar} />
                         <OnlineStatus
                           userId={f.id}
                           user={f}

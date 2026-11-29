@@ -42,6 +42,7 @@ import { detectCurrentLocationLabel } from "../../../../utils/postGeolocation";
 import StoryViewerModal from "../../../Stories/StoryViewerModal";
 import StoryUploadModal from "../../../Stories/StoryUploadModal";
 import { CLOUDINARY_DISPLAY_PROFILE } from "../../../../utils/cloudinaryDisplayProfiles";
+import ProfileVipFriendAvatar from "../ProfileVipFriendAvatar";
 import ProfileInfoPanel from "../ProfileInfoPanel/ProfileInfoPanel";
 import OnlineStatus from "../../../Presence/OnlineStatus";
 import UserAvatar from "../../../UserAvatar/UserAvatar";
@@ -845,11 +846,7 @@ export default function ProfileHome({
                             : t('profile.friends.profileUnavailable')
                         }
                       >
-                        <img
-                          src={v.avatar || "/icon1/image0.png"}
-                          className="vipAvatar"
-                          alt=""
-                        />
+                        <ProfileVipFriendAvatar src={v.avatar} />
                         <OnlineStatus
                           userId={v.id}
                           user={v}

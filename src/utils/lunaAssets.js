@@ -78,6 +78,14 @@ export function lunaAvatarSrc(appearance) {
   return `/luna/${lunaFolder(appearance)}/avatar.png`;
 }
 
+/** Optimized asset for the floating Luna FAB (~44–84px display). */
+export function lunaFabAvatarSrc(appearance) {
+  const look = normalizeLunaAppearance(appearance);
+  if (look === LUNA_APPEARANCE.ROBOT) return "/luna/robot/avatar-widget.webp";
+  if (look === LUNA_APPEARANCE.MOON) return "/luna/moon/avatar-widget.webp";
+  return `/luna/${lunaFolder(appearance)}/avatar-widget.webp`;
+}
+
 export function lunaStickerSrc(appearance, stickerId) {
   const look = normalizeLunaAppearance(appearance);
   const id = typeof stickerId === "string" ? stickerId.trim().toLowerCase() : "";
