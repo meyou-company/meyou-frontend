@@ -110,7 +110,8 @@
       "errors": {
         "emailRequired": "Enter your email",
         "passwordRequired": "Enter your password",
-        "loginFailed": "Sign-in failed"
+        "loginFailed": "Sign-in failed",
+        "emailInvalid": "Saisissez une adresse e-mail valide"
       }
     },
     "register": {
@@ -186,7 +187,8 @@
         "incomplete": "Enter the full code",
         "verifyFailed": "Verification failed",
         "resendFailed": "Failed to send code"
-      }
+      },
+      "subtitleAfterLogin": "Votre compte n’est pas encore vérifié. Appuyez sur « Renvoyer le code » pour recevoir un code de vérification par e-mail. Vous pouvez aussi recevoir une alerte de nouvelle connexion — ce n’est pas le code de vérification."
     },
     "verifyResetCode": {
       "title": "Reset password",
@@ -366,7 +368,9 @@
       "visibleTo": "Visible par",
       "onlyMe": "Seulement moi",
       "everyone": "Tout le monde",
-      "languagesPlaceholder": "Anglais, espagnol, ukrainien"
+      "languagesPlaceholder": "Anglais, espagnol, ukrainien",
+      "hobbies": "Loisirs",
+      "noHobbies": "Aucun loisir"
     },
     "vip": {
       "vipFriends": "VIP",
@@ -1375,7 +1379,8 @@
     "ACCOUNT_SUSPENDED_SUPPORT": "Contacter le support",
     "ACCOUNT_SUSPENDED_GUIDELINES": "Règles de la communauté",
     "ACCOUNT_SUSPENDED_SUPPORT_PAGE": "Aide et support",
-    "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — accès au compte"
+    "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — accès au compte",
+    "VALIDATION_EMAIL_INVALID": "Saisissez une adresse e-mail valide"
   },
   "gifts": {
     "loadMore": "Afficher plus",

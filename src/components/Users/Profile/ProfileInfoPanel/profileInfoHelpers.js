@@ -126,6 +126,17 @@ export function getUserInterests(user) {
   return [];
 }
 
+export function getUserHobbies(user) {
+  if (Array.isArray(user?.hobbies)) return user.hobbies;
+  if (typeof user?.hobbies === 'string' && user.hobbies.trim()) {
+    return user.hobbies
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean);
+  }
+  return [];
+}
+
 export function getAboutText(user) {
   return user?.about?.trim() || user?.bio?.trim() || '';
 }

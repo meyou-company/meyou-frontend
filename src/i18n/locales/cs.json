@@ -110,7 +110,8 @@
       "errors": {
         "emailRequired": "Enter your email",
         "passwordRequired": "Enter your password",
-        "loginFailed": "Sign-in failed"
+        "loginFailed": "Sign-in failed",
+        "emailInvalid": "Zadejte platný e-mail"
       }
     },
     "register": {
@@ -186,7 +187,8 @@
         "incomplete": "Enter the full code",
         "verifyFailed": "Verification failed",
         "resendFailed": "Failed to send code"
-      }
+      },
+      "subtitleAfterLogin": "Váš účet ještě není ověřen. Klepněte na „Znovu odeslat kód“ pro doručení ověřovacího kódu e-mailem. Můžete také dostat samostatné upozornění na nové přihlášení — to není ověřovací kód."
     },
     "verifyResetCode": {
       "title": "Reset password",
@@ -366,7 +368,9 @@
       "visibleTo": "Viditelné pro",
       "onlyMe": "Jen já",
       "everyone": "Všichni",
-      "languagesPlaceholder": "Angličtina, španělština, ukrajinština"
+      "languagesPlaceholder": "Angličtina, španělština, ukrajinština",
+      "hobbies": "Koníčky",
+      "noHobbies": "Žádné koníčky"
     },
     "vip": {
       "vipFriends": "VIP",
@@ -1375,7 +1379,8 @@
     "ACCOUNT_SUSPENDED_SUPPORT": "Kontaktovat podporu",
     "ACCOUNT_SUSPENDED_GUIDELINES": "Pravidla komunity",
     "ACCOUNT_SUSPENDED_SUPPORT_PAGE": "Nápověda a podpora",
-    "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — přístup k účtu"
+    "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — přístup k účtu",
+    "VALIDATION_EMAIL_INVALID": "Zadejte platnou e-mailovou adresu"
   },
   "gifts": {
     "loadMore": "Načíst další",

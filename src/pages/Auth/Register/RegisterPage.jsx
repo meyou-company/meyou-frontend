@@ -9,7 +9,10 @@ export default function RegisterPage() {
       onBack={() => navigate(-1)}
       onGoLogin={() => navigate("/auth/login")}
       onSuccess={(email) =>
-        navigate("/auth/verify-email", { replace: true, state: { email } })
+        navigate("/auth/verify-email", {
+          replace: true,
+          state: { email, verificationCodeSent: true },
+        })
       }
     />
   );

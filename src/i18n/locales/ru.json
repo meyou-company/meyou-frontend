@@ -334,7 +334,8 @@
       "errors": {
         "emailRequired": "Введите E-mail",
         "passwordRequired": "Введите пароль",
-        "loginFailed": "Ошибка входа"
+        "loginFailed": "Ошибка входа",
+        "emailInvalid": "Введите корректный E-mail"
       }
     },
     "register": {
@@ -406,7 +407,8 @@
         "incomplete": "Введите код полностью",
         "verifyFailed": "Ошибка верификации",
         "resendFailed": "Ошибка отправки кода"
-      }
+      },
+      "subtitleAfterLogin": "Ваш аккаунт ещё не подтверждён. Нажмите «Отправить код повторно», чтобы получить код подтверждения на email. Вы можете получить отдельное уведомление о новом входе — это не код подтверждения."
     },
     "verifyResetCode": {
       "title": "Смена пароля",
@@ -563,6 +565,8 @@
       "title": "Информация",
       "interests": "Интересы",
       "noInterests": "Нет интересов",
+      "hobbies": "Хобби",
+      "noHobbies": "Нет хобби",
       "personalInfo": "Личная информация",
       "gender": "Пол",
       "maritalStatus": "Семейное положение",
@@ -1561,7 +1565,8 @@
     "ACCOUNT_SUSPENDED_SUPPORT": "Связаться с поддержкой",
     "ACCOUNT_SUSPENDED_GUIDELINES": "Правила сообщества",
     "ACCOUNT_SUSPENDED_SUPPORT_PAGE": "Помощь и поддержка",
-    "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — доступ к аккаунту"
+    "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — доступ к аккаунту",
+    "VALIDATION_EMAIL_INVALID": "Введите корректный адрес электронной почты"
   },
   "gifts": {
     "title": "Подарки",

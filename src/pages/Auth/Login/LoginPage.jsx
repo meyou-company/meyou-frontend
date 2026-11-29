@@ -31,7 +31,7 @@ export default function LoginPage() {
         if (!isVerified) {
           navigate("/auth/verify-email", {
             replace: true,
-            state: { email: u?.email },
+            state: { email: u?.email, verificationCodeSent: false },
           });
           return;
         }

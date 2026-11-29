@@ -110,7 +110,8 @@
       "errors": {
         "emailRequired": "Enter your email",
         "passwordRequired": "Enter your password",
-        "loginFailed": "Sign-in failed"
+        "loginFailed": "Sign-in failed",
+        "emailInvalid": "Introduce un correo electrónico válido"
       }
     },
     "register": {
@@ -186,7 +187,8 @@
         "incomplete": "Enter the full code",
         "verifyFailed": "Verification failed",
         "resendFailed": "Failed to send code"
-      }
+      },
+      "subtitleAfterLogin": "Tu cuenta aún no está verificada. Pulsa «Reenviar código» para recibir un código de verificación por correo. También puedes recibir una alerta de nuevo inicio de sesión; ese correo no es el código de verificación."
     },
     "verifyResetCode": {
       "title": "Reset password",
@@ -366,7 +368,9 @@
       "visibleTo": "Visible para",
       "onlyMe": "Solo yo",
       "everyone": "Todos",
-      "languagesPlaceholder": "Inglés, español, ucraniano"
+      "languagesPlaceholder": "Inglés, español, ucraniano",
+      "hobbies": "Aficiones",
+      "noHobbies": "Sin aficiones"
     },
     "vip": {
       "vipFriends": "VIP",
@@ -1375,7 +1379,8 @@
     "ACCOUNT_SUSPENDED_SUPPORT": "Contactar con soporte",
     "ACCOUNT_SUSPENDED_GUIDELINES": "Normas de la comunidad",
     "ACCOUNT_SUSPENDED_SUPPORT_PAGE": "Ayuda y soporte",
-    "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — acceso a la cuenta"
+    "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — acceso a la cuenta",
+    "VALIDATION_EMAIL_INVALID": "Introduce una dirección de correo válida"
   },
   "gifts": {
     "loadMore": "Cargar más",

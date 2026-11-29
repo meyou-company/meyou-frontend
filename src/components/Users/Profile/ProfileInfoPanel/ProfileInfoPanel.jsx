@@ -4,8 +4,12 @@ import Select from 'react-select';
 import { toast } from 'sonner';
 
 import profileIcons from '../../../../constants/profileIcons';
-import { interestOptions } from '../../../../constants/interests';
-import { useGenderOptions, useMaritalStatusOptions } from '../../../../hooks/useProfileFormOptions';
+import {
+  useGenderOptions,
+  useHobbyOptions,
+  useInterestOptions,
+  useMaritalStatusOptions,
+} from '../../../../hooks/useProfileFormOptions';
 import { useLocationSystem } from '../../../../hooks/useLocationSystem';
 import { profileApi } from '../../../../services/profileApi';
 import { getApiErrorMessage } from '../../../../utils/getApiErrorMessage';
@@ -16,6 +20,7 @@ import {
   formatLanguages,
   getAboutText,
   getProfileVisibility,
+  getUserHobbies,
   getUserInterests,
   parseLanguagesInput,
 } from './profileInfoHelpers';
@@ -104,6 +109,8 @@ export default function ProfileInfoPanel({
   const { t } = useTranslation();
   const genderOptions = useGenderOptions();
   const maritalStatusOptions = useMaritalStatusOptions();
+  const interestOptions = useInterestOptions();
+  const hobbyOptions = useHobbyOptions();
 
   const [editingSection, setEditingSection] = useState(null);
   const [draft, setDraft] = useState({});
@@ -111,15 +118,17 @@ export default function ProfileInfoPanel({
 
   const visibility = useMemo(() => getProfileVisibility(user), [user]);
   const interests = useMemo(() => getUserInterests(user), [user]);
+  const hobbies = useMemo(() => getUserHobbies(user), [user]);
   const aboutText = getAboutText(user);
 
   const interestLabels = useMemo(
-    () =>
-      interests.map((value) => {
-        const option = interestOptions.find((o) => o.value === value);
-        return option?.label || value;
-      }),
-    [interests]
+    () => interests.map((value) => t(`interests.${value}`, { defaultValue: value })),
+    [interests, t],
+  );
+
+  const hobbyLabels = useMemo(
+    () => hobbies.map((value) => t(`hobbies.${value}`, { defaultValue: value })),
+    [hobbies, t],
   );
 
   const genderLabel =
@@ -157,6 +166,14 @@ export default function ProfileInfoPanel({
       setDraft({
         interests: interestOptions.filter((o) => interests.includes(o.value)),
         visibilityInterests: visibility.interests,
+      });
+      return;
+    }
+
+    if (section === 'hobbies') {
+      setDraft({
+        hobbies: hobbyOptions.filter((o) => hobbies.includes(o.value)),
+        visibilityHobbies: visibility.hobbies,
       });
       return;
     }
@@ -332,8 +349,8 @@ export default function ProfileInfoPanel({
         >
           <div className="infoSection__body chips">
             {interestLabels.length ? (
-              interestLabels.map((item) => (
-                <span key={item} className="chip">
+              interestLabels.map((item, index) => (
+                <span key={`${interests[index]}-${item}`} className="chip">
                   {item}
                 </span>
               ))
@@ -342,6 +359,61 @@ export default function ProfileInfoPanel({
             )}
             {interestLabels.length > 4 ? (
               <span className="chip">+{interestLabels.length - 4}</span>
+            ) : null}
+          </div>
+        </ProfileInfoSection>
+      )}
+
+      {(editable || visibility.hobbies !== false) && (
+        <ProfileInfoSection
+          title={t('profile.info.hobbies')}
+          icon={profileIcons.profileInfoStar}
+          {...sectionProps('hobbies')}
+          onSave={() =>
+            saveSection(() => ({
+              hobbies: (draft.hobbies || []).map((item) => item.value),
+              profileVisibility: {
+                hobbies: draft.visibilityHobbies !== false,
+              },
+            }))
+          }
+          editContent={
+            <>
+              <MultiSelect
+                value={draft.hobbies || []}
+                onChange={(val) => setDraft((d) => ({ ...d, hobbies: val }))}
+                options={hobbyOptions}
+                placeholder={t('profile.editForm.fields.hobbies')}
+                maxItemsNote={t('profile.editForm.maxItemsNote', { max: 10 })}
+              />
+              <VisibilityTable
+                rows={[
+                  {
+                    key: 'hobbies',
+                    label: t('profile.info.hobbies'),
+                    value:
+                      (draft.hobbies || []).map((item) => item.label).join(', ') ||
+                      t('profile.info.noHobbies'),
+                  },
+                ]}
+                visibility={{ hobbies: draft.visibilityHobbies !== false }}
+                onChange={(_, value) => setDraft((d) => ({ ...d, visibilityHobbies: value }))}
+              />
+            </>
+          }
+        >
+          <div className="infoSection__body chips">
+            {hobbyLabels.length ? (
+              hobbyLabels.map((item) => (
+                <span key={item} className="chip">
+                  {item}
+                </span>
+              ))
+            ) : (
+              <span className="chip">{t('profile.info.noHobbies')}</span>
+            )}
+            {hobbyLabels.length > 4 ? (
+              <span className="chip">+{hobbyLabels.length - 4}</span>
             ) : null}
           </div>
         </ProfileInfoSection>

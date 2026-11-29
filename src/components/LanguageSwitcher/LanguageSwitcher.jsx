@@ -4,7 +4,7 @@ import { normalizeLocale } from '../../i18n/config';
 import { useLocaleStore } from '../../zustand/useLocaleStore';
 import './LanguageSwitcher.scss';
 
-const PUBLIC_LANGUAGE_OPTIONS = ['uk', 'en', 'ru', 'cs', 'fr', 'es', 'tr'];
+const PUBLIC_LANGUAGE_OPTIONS = ['uk', 'en', 'ru', 'cs', 'fr', 'es', 'tr', 'ar'];
 const LANGUAGE_FLAGS = {
   uk: '🇺🇦',
   en: '🇬🇧',
@@ -13,6 +13,7 @@ const LANGUAGE_FLAGS = {
   fr: '🇫🇷',
   es: '🇪🇸',
   tr: '🇹🇷',
+  ar: '🇸🇦',
 };
 
 export default function LanguageSwitcher({ className = '' }) {

@@ -344,7 +344,8 @@
       "errors": {
         "emailRequired": "Введіть E-mail",
         "passwordRequired": "Введіть пароль",
-        "loginFailed": "Помилка входу"
+        "loginFailed": "Помилка входу",
+        "emailInvalid": "Введіть коректний E-mail"
       }
     },
     "register": {
@@ -420,7 +421,8 @@
         "incomplete": "Введіть код повністю",
         "verifyFailed": "Помилка верифікації",
         "resendFailed": "Помилка надсилання коду"
-      }
+      },
+      "subtitleAfterLogin": "Ваш обліковий запис ще не підтверджено. Натисніть «Надіслати код повторно», щоб отримати код підтвердження на email. Можливо, ви отримаєте окреме сповіщення про новий вхід — це не код підтвердження."
     },
     "verifyResetCode": {
       "title": "Зміна пароля",
@@ -577,6 +579,8 @@
       "title": "Інформація",
       "interests": "Інтереси",
       "noInterests": "Немає інтересів",
+      "hobbies": "Хобі",
+      "noHobbies": "Немає хобі",
       "personalInfo": "Особиста інформація",
       "gender": "Стать",
       "maritalStatus": "Сімейний стан",
@@ -1609,7 +1613,8 @@
     "ACCOUNT_SUSPENDED_SUPPORT": "Звернутися до підтримки",
     "ACCOUNT_SUSPENDED_GUIDELINES": "Правила спільноти",
     "ACCOUNT_SUSPENDED_SUPPORT_PAGE": "Про LunMeYo",
-    "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "Оскарження обмеження акаунта"
+    "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "Оскарження обмеження акаунта",
+    "VALIDATION_EMAIL_INVALID": "Введіть коректну електронну адресу"
   },
   "gifts": {
     "title": "Подарунки",
