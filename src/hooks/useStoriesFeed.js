@@ -49,20 +49,23 @@ export function useStoriesFeed() {
       setStoriesLoading(true);
       setStoriesError(null);
 
-      const response = await storiesApi.getFeed();
+      const feedPromise = storiesApi.getFeed();
+      const followingPromise = loadFollowingFlags();
+
+      const response = await feedPromise;
       const normalized = sortStoriesInGroups(normalizeStoriesFeedResponse(response));
       setStoriesGroups(normalized);
+
+      const followingResponse = await followingPromise;
+      if (followingResponse !== null) {
+        setStoriesGroups((prev) => mergeFollowingIntoStoryGroups(prev, followingResponse));
+      }
     } catch (e) {
       console.error('[stories feed error]', e?.response?.data || e);
       console.error('Stories feed failed', e);
       setStoriesError(e);
     } finally {
       setStoriesLoading(false);
-    }
-
-    const followingResponse = await loadFollowingFlags();
-    if (followingResponse !== null) {
-      setStoriesGroups((prev) => mergeFollowingIntoStoryGroups(prev, followingResponse));
     }
   }, []);
 
