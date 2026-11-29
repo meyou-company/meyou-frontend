@@ -8,7 +8,36 @@ import {
 } from '../constants/storyEvents';
 import { storiesApi } from '../services/storiesApi';
 import { subscriptionsApi } from '../services/subscriptionsApi';
-import { extractFollowingFromResponse } from '../utils/shareRecipients';
+import { mergeFollowingIntoStoryGroups } from '../utils/storyFollowingState';
+
+function normalizeStoriesFeedResponse(response) {
+  if (Array.isArray(response)) return response;
+  if (Array.isArray(response?.authors)) return response.authors;
+  if (Array.isArray(response?.items)) return response.items;
+  if (Array.isArray(response?.groups)) return response.groups;
+  if (Array.isArray(response?.data?.authors)) return response.data.authors;
+  if (Array.isArray(response?.data?.items)) return response.data.items;
+  if (Array.isArray(response?.data?.groups)) return response.data.groups;
+  return [];
+}
+
+function sortStoriesInGroups(normalized) {
+  return normalized.map((group) => ({
+    ...group,
+    stories: [...(group?.stories || [])].sort(
+      (a, b) => new Date(a?.createdAt || 0).getTime() - new Date(b?.createdAt || 0).getTime(),
+    ),
+  }));
+}
+
+async function loadFollowingFlags() {
+  try {
+    return await subscriptionsApi.getFollowing({ take: 200 });
+  } catch (error) {
+    console.error('[stories following state error]', error?.response?.data || error);
+    return null;
+  }
+}
 
 export function useStoriesFeed() {
   const [storiesGroups, setStoriesGroups] = useState([]);
@@ -20,70 +49,20 @@ export function useStoriesFeed() {
       setStoriesLoading(true);
       setStoriesError(null);
 
-      const [response, followingResponse] = await Promise.all([
-        storiesApi.getFeed(),
-        subscriptionsApi.getFollowing({ take: 200 }).catch((error) => {
-          console.error('[stories following state error]', error?.response?.data || error);
-          return null;
-        }),
-      ]);
-
-      const normalized = Array.isArray(response)
-        ? response
-        : Array.isArray(response?.authors)
-          ? response.authors
-          : Array.isArray(response?.items)
-            ? response.items
-            : Array.isArray(response?.groups)
-              ? response.groups
-              : Array.isArray(response?.data?.authors)
-                ? response.data.authors
-                : Array.isArray(response?.data?.items)
-                  ? response.data.items
-                  : Array.isArray(response?.data?.groups)
-                    ? response.data.groups
-                    : [];
-
-      const followingIds = followingResponse
-        ? new Set(
-            extractFollowingFromResponse(followingResponse)
-              .map((user) => user?.id)
-              .filter(Boolean)
-              .map(String),
-          )
-        : null;
-
-      const normalizedWithSortedStories = normalized.map((group) => {
-        const author = group?.author || {};
-        const authorId = author?.id || author?._id || group?.authorId;
-        const isFollowingAuthor = followingIds && authorId
-          ? followingIds.has(String(authorId))
-          : undefined;
-
-        return {
-          ...group,
-          ...(typeof isFollowingAuthor === 'boolean' ? { isFollowingAuthor } : {}),
-          author: {
-            ...author,
-            ...(typeof isFollowingAuthor === 'boolean'
-              ? { amIFollowing: isFollowingAuthor }
-              : {}),
-          },
-          stories: [...(group?.stories || [])].sort(
-            (a, b) => new Date(a?.createdAt || 0).getTime() - new Date(b?.createdAt || 0).getTime()
-          ),
-        };
-      });
-      setStoriesGroups(normalizedWithSortedStories);
+      const response = await storiesApi.getFeed();
+      const normalized = sortStoriesInGroups(normalizeStoriesFeedResponse(response));
+      setStoriesGroups(normalized);
     } catch (e) {
       console.error('[stories feed error]', e?.response?.data || e);
       console.error('Stories feed failed', e);
-
-      // ВАЖНО:
-      // не ломаем FirstPage если stories упали
       setStoriesError(e);
     } finally {
       setStoriesLoading(false);
+    }
+
+    const followingResponse = await loadFollowingFlags();
+    if (followingResponse !== null) {
+      setStoriesGroups((prev) => mergeFollowingIntoStoryGroups(prev, followingResponse));
     }
   }, []);
 

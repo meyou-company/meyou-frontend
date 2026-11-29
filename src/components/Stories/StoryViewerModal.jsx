@@ -145,7 +145,7 @@ function getInitialFollowingState(author, story, group) {
     group?.isAuthorFollowedByMe ??
     group?.isSubscribedToAuthor;
 
-  return value === undefined || value === null ? false : Boolean(value);
+  return value === undefined || value === null ? undefined : Boolean(value);
 }
 
 function getAuthorName(author) {
@@ -2130,14 +2130,14 @@ export default function StoryViewerModal({
             </div>
           </button>
 
-          {!readOnly && !isOwnStory && !isFollowingAuthor && (
+          {!readOnly && !isOwnStory && isFollowingAuthor === false && (
             <button
               type="button"
               className="storyViewer__followBtn"
               onClick={handleToggleFollowAuthor}
               disabled={!authorId || followLoading}
             >
-              {isFollowingAuthor ? i18n.t("storyViewerUi.unfollow") : i18n.t("storyViewerUi.follow")}
+              {i18n.t("storyViewerUi.follow")}
             </button>
           )}
 
