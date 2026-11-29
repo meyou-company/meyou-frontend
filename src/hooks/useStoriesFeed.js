@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   STORY_CREATED_EVENT,
   STORY_DELETED_EVENT,
@@ -8,88 +8,104 @@ import {
 } from '../constants/storyEvents';
 import { storiesApi } from '../services/storiesApi';
 import { subscriptionsApi } from '../services/subscriptionsApi';
-import { extractFollowingFromResponse } from '../utils/shareRecipients';
+import { mergeFollowingIntoStoryGroups } from '../utils/storyFollowingState';
+import { useAuthStore } from '../zustand/useAuthStore';
+
+function normalizeStoriesFeedResponse(response) {
+  if (Array.isArray(response)) return response;
+  if (Array.isArray(response?.authors)) return response.authors;
+  if (Array.isArray(response?.items)) return response.items;
+  if (Array.isArray(response?.groups)) return response.groups;
+  if (Array.isArray(response?.data?.authors)) return response.data.authors;
+  if (Array.isArray(response?.data?.items)) return response.data.items;
+  if (Array.isArray(response?.data?.groups)) return response.data.groups;
+  return [];
+}
+
+function sortStoriesInGroups(normalized) {
+  return normalized.map((group) => ({
+    ...group,
+    stories: [...(group?.stories || [])].sort(
+      (a, b) => new Date(a?.createdAt || 0).getTime() - new Date(b?.createdAt || 0).getTime(),
+    ),
+  }));
+}
+
+async function loadFollowingFlags() {
+  try {
+    return await subscriptionsApi.getFollowing({ take: 200 });
+  } catch (error) {
+    console.error('[stories following state error]', error?.response?.data || error);
+    return null;
+  }
+}
 
 export function useStoriesFeed() {
-  const [storiesGroups, setStoriesGroups] = useState([]);
+  const userId = useAuthStore((s) => s.user?.id);
+  const isAuthed = useAuthStore((s) => s.isAuthed);
+  const [storiesGroups, setStoriesGroupsState] = useState([]);
   const [storiesLoading, setStoriesLoading] = useState(true);
   const [storiesError, setStoriesError] = useState(null);
+  const loadRunIdRef = useRef(0);
+  const followingLocalTouchRef = useRef(0);
+
+  const setStoriesGroups = useCallback((updater) => {
+    followingLocalTouchRef.current += 1;
+    setStoriesGroupsState(updater);
+  }, []);
 
   const loadStories = useCallback(async () => {
+    const runId = ++loadRunIdRef.current;
+    const followingTouchAtLoadStart = followingLocalTouchRef.current;
+    const ownerUserId = useAuthStore.getState().user?.id;
+
     try {
       setStoriesLoading(true);
       setStoriesError(null);
 
-      const [response, followingResponse] = await Promise.all([
-        storiesApi.getFeed(),
-        subscriptionsApi.getFollowing({ take: 200 }).catch((error) => {
-          console.error('[stories following state error]', error?.response?.data || error);
-          return null;
-        }),
-      ]);
+      const feedPromise = storiesApi.getFeed();
+      const followingPromise = loadFollowingFlags();
 
-      const normalized = Array.isArray(response)
-        ? response
-        : Array.isArray(response?.authors)
-          ? response.authors
-          : Array.isArray(response?.items)
-            ? response.items
-            : Array.isArray(response?.groups)
-              ? response.groups
-              : Array.isArray(response?.data?.authors)
-                ? response.data.authors
-                : Array.isArray(response?.data?.items)
-                  ? response.data.items
-                  : Array.isArray(response?.data?.groups)
-                    ? response.data.groups
-                    : [];
+      const response = await feedPromise;
+      if (runId !== loadRunIdRef.current) return;
+      if (useAuthStore.getState().user?.id !== ownerUserId) return;
+      const normalized = sortStoriesInGroups(normalizeStoriesFeedResponse(response));
+      setStoriesGroupsState(normalized);
+      setStoriesLoading(false);
 
-      const followingIds = followingResponse
-        ? new Set(
-            extractFollowingFromResponse(followingResponse)
-              .map((user) => user?.id)
-              .filter(Boolean)
-              .map(String),
-          )
-        : null;
-
-      const normalizedWithSortedStories = normalized.map((group) => {
-        const author = group?.author || {};
-        const authorId = author?.id || author?._id || group?.authorId;
-        const isFollowingAuthor = followingIds && authorId
-          ? followingIds.has(String(authorId))
-          : undefined;
-
-        return {
-          ...group,
-          ...(typeof isFollowingAuthor === 'boolean' ? { isFollowingAuthor } : {}),
-          author: {
-            ...author,
-            ...(typeof isFollowingAuthor === 'boolean'
-              ? { amIFollowing: isFollowingAuthor }
-              : {}),
-          },
-          stories: [...(group?.stories || [])].sort(
-            (a, b) => new Date(a?.createdAt || 0).getTime() - new Date(b?.createdAt || 0).getTime()
-          ),
-        };
-      });
-      setStoriesGroups(normalizedWithSortedStories);
+      const followingResponse = await followingPromise;
+      if (runId !== loadRunIdRef.current) return;
+      if (useAuthStore.getState().user?.id !== ownerUserId) return;
+      if (followingTouchAtLoadStart !== followingLocalTouchRef.current) return;
+      if (followingResponse !== null) {
+        setStoriesGroupsState((prev) =>
+          mergeFollowingIntoStoryGroups(prev, followingResponse),
+        );
+      }
     } catch (e) {
+      if (runId !== loadRunIdRef.current) return;
+      if (useAuthStore.getState().user?.id !== ownerUserId) return;
       console.error('[stories feed error]', e?.response?.data || e);
       console.error('Stories feed failed', e);
-
-      // ВАЖНО:
-      // не ломаем FirstPage если stories упали
       setStoriesError(e);
     } finally {
-      setStoriesLoading(false);
+      if (runId === loadRunIdRef.current) {
+        setStoriesLoading(false);
+      }
     }
   }, []);
 
   useEffect(() => {
-    loadStories();
-  }, [loadStories]);
+    loadRunIdRef.current += 1;
+    if (!isAuthed || !userId) {
+      setStoriesGroupsState([]);
+      setStoriesLoading(false);
+      setStoriesError(null);
+      return undefined;
+    }
+    void loadStories();
+    return undefined;
+  }, [userId, isAuthed, loadStories]);
 
   useEffect(() => {
     const reload = () => loadStories();
@@ -98,7 +114,7 @@ export function useStoriesFeed() {
       const storyId = envelope.storyId || envelope.id || envelope.story?.id;
       if (!storyId) return;
 
-      setStoriesGroups((prev) =>
+      setStoriesGroupsState((prev) =>
         prev.map((group) => ({
           ...group,
           stories: Array.isArray(group?.stories)

@@ -1,9 +1,23 @@
-import { useEffect, useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { fetchPendingReceivedGifts } from '../services/giftsPagination';
+import { dedupeAsync } from '../utils/dedupeAsync';
+import { scheduleIdleWork } from '../utils/scheduleIdleWork';
 import { useAuthStore } from '../zustand/useAuthStore';
 import { useGiftInboxStore } from '../zustand/useGiftInboxStore';
 import GiftBoxOverlay from '../components/Gifts/GiftBoxOverlay';
+
+function hydratePendingGifts(userId, hydratePending) {
+  return dedupeAsync(`gifts:pending:${userId}`, async () => {
+    try {
+      const items = await fetchPendingReceivedGifts();
+      if (useAuthStore.getState().user?.id !== userId) return;
+      hydratePending(items ?? []);
+    } catch {
+      /* ignore */
+    }
+  });
+}
 
 export function GiftInboxProvider() {
   const location = useLocation();
@@ -16,30 +30,52 @@ export function GiftInboxProvider() {
   const clear = useGiftInboxStore((s) => s.clear);
   const thankMode = searchParams.get('thank') === '1';
   const showOverlay = location.pathname.startsWith('/my-gifts') && !thankMode;
+  const cancelIdleRef = useRef(null);
+  const sessionCancelledRef = useRef(false);
 
   useLayoutEffect(() => {
     if (showOverlay) pruneOpened();
   }, [showOverlay, pruneOpened]);
 
   useEffect(() => {
-    if (isAuthLoading) return;
+    sessionCancelledRef.current = false;
+    return () => {
+      sessionCancelledRef.current = true;
+      cancelIdleRef.current?.();
+      cancelIdleRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isAuthLoading) return undefined;
     if (!isAuthed || !userId) {
       clear();
-      return;
+      cancelIdleRef.current?.();
+      cancelIdleRef.current = null;
+      return undefined;
     }
 
-    let cancelled = false;
-    fetchPendingReceivedGifts()
-      .then((items) => {
-        if (cancelled) return;
-        hydratePending(items ?? []);
-      })
-      .catch(() => {});
+    const runHydrate = () => {
+      if (sessionCancelledRef.current) return;
+      void hydratePendingGifts(userId, hydratePending);
+    };
+
+    const onMyGiftsRoute = location.pathname.startsWith('/my-gifts');
+    if (onMyGiftsRoute) {
+      cancelIdleRef.current?.();
+      cancelIdleRef.current = null;
+      runHydrate();
+      return undefined;
+    }
+
+    cancelIdleRef.current?.();
+    cancelIdleRef.current = scheduleIdleWork(runHydrate, { timeout: 3000 });
 
     return () => {
-      cancelled = true;
+      cancelIdleRef.current?.();
+      cancelIdleRef.current = null;
     };
-  }, [isAuthLoading, isAuthed, userId, hydratePending, clear]);
+  }, [isAuthLoading, isAuthed, userId, location.pathname, hydratePending, clear]);
 
   if (!showOverlay) return null;
   return <GiftBoxOverlay />;
