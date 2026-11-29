@@ -6,6 +6,7 @@ import RouterLoaderSync from '../components/RouterLoaderSync';
 import RouteChunkFallback from './RouteChunkFallback';
 import { useAuthStore } from '../zustand/useAuthStore';
 import ProfileGuard from './ProfileGuard';
+import DocumentHeadSync from '../seo/DocumentHeadSync';
 import * as LazyPages from './lazyPages';
 
 import { UserProfileNavProvider } from '../context/UserProfileNavContext';
@@ -192,6 +193,7 @@ function AppLayout() {
 export default function AppRouter() {
   return (
     <BrowserRouter>
+      <DocumentHeadSync />
       <NotificationsSocketProvider />
       <GiftInboxProvider />
       <MessagesSocketProvider />
