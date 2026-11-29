@@ -402,6 +402,7 @@
       "toastSuccess": "Signed in successfully",
       "errors": {
         "emailRequired": "Enter your email",
+        "emailInvalid": "Enter a valid email address",
         "passwordRequired": "Enter your password",
         "loginFailed": "Sign-in failed"
       }
@@ -469,6 +470,7 @@
     "verifyEmail": {
       "title": "Verification",
       "subtitle": "We sent a confirmation code to your email. If it has not arrived, check Spam or use resend.",
+      "subtitleAfterLogin": "Your account is not verified yet. Tap “Resend code” to receive a verification code by email. You may also get a separate new-login alert — that email is not the verification code.",
       "submit": "Confirm",
       "submitting": "Verifying…",
       "resend": "Resend code",
@@ -636,6 +638,8 @@
       "title": "Information",
       "interests": "Interests",
       "noInterests": "No interests",
+      "hobbies": "Hobbies",
+      "noHobbies": "No hobbies",
       "personalInfo": "Personal information",
       "gender": "Gender",
       "maritalStatus": "Relationship status",
@@ -1583,6 +1587,7 @@
   "errors": {
     "generic": "Something went wrong. Please try again.",
     "VALIDATION_ERROR": "Please check the entered data.",
+    "VALIDATION_EMAIL_INVALID": "Enter a valid email address",
     "CITY_NAME_INVALID": "Enter a valid city name",
     "CITY_NAME_TOO_LONG": "City name is too long",
     "PERSON_NAME_INVALID": "Enter a valid name",

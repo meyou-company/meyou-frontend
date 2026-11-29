@@ -12,7 +12,12 @@ import "../VerifyRegisterEmailForm/VerifyRegisterEmailForm.scss";
 
 const CODE_LEN = 4;
 
-export default function VerifyRegisterEmailForm({ onBack, onSuccess, email }) {
+export default function VerifyRegisterEmailForm({
+  onBack,
+  onSuccess,
+  email,
+  verificationCodeSent = true,
+}) {
   useForceDarkTheme();
   const { t } = useTranslation();
   const verifyEmailCode = useAuthStore((s) => s.verifyEmailCode);
@@ -165,7 +170,9 @@ export default function VerifyRegisterEmailForm({ onBack, onSuccess, email }) {
 
       <h1 className="verify__title">{t("auth.verifyEmail.title")}</h1>
       <p className="verify__subtitle">
-        {t("auth.verifyEmail.subtitle")}
+        {verificationCodeSent
+          ? t("auth.verifyEmail.subtitle")
+          : t("auth.verifyEmail.subtitleAfterLogin")}
       </p>
       {showIcloudHint && (
         <p className="verify__icloudHint">{t("auth.icloudDeliveryHint")}</p>

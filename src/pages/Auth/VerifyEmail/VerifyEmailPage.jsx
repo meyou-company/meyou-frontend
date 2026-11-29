@@ -8,6 +8,7 @@ export default function VerifyEmailPage() {
   return (
     <VerifyRegisterEmailForm
       email={state?.email}
+      verificationCodeSent={state?.verificationCodeSent !== false}
       onBack={() => navigate(-1)}
       onSuccess={() =>
         navigate("/users/profile/complete", { replace: true })

@@ -17,6 +17,11 @@ const MESSAGE_CODE_HINTS = [
   { pattern: /(already|exists|taken|busy|conflict).*phone/i, code: 'PHONE_ALREADY_EXISTS' },
   { pattern: /email.*(already|exists|існує|занят|exist)/i, code: 'EMAIL_ALREADY_EXISTS' },
   {
+    pattern: /^(email must be an email|email must be a valid email)$/i,
+    code: 'VALIDATION_EMAIL_INVALID',
+  },
+  { pattern: /must be an email/i, code: 'VALIDATION_EMAIL_INVALID' },
+  {
     pattern: /(invalid|неверн|невірн|wrong).*(email|password|пароль|e-mail)/i,
     code: 'INVALID_CREDENTIALS',
   },

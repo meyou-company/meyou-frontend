@@ -12,6 +12,7 @@ import {
   supportMailtoHref,
 } from "../../../constants/supportContact";
 import BrandLogo from "../../BrandLogo/BrandLogo";
+import { EMAIL_REGEX } from "../../../utils/validationRegister";
 import "./LoginForm.scss";
 
 function getLoginErrorMessage(error, t) {
@@ -43,7 +44,9 @@ export default function LoginForm({ onBack, onForgot, onSuccess }) {
 
   const errors = useMemo(() => {
     const e = {};
-    if (!form.email.trim()) e.email = t("auth.login.errors.emailRequired");
+    const email = form.email.trim();
+    if (!email) e.email = t("auth.login.errors.emailRequired");
+    else if (!EMAIL_REGEX.test(email)) e.email = t("auth.login.errors.emailInvalid");
     if (!form.password) e.password = t("auth.login.errors.passwordRequired");
     return e;
   }, [form, t]);
@@ -89,13 +92,11 @@ export default function LoginForm({ onBack, onForgot, onSuccess }) {
         onSuccess?.();
       } else {
         const msg = getLoginErrorMessage(res?.error, t);
-        toast.error(msg);
         setSubmitError(msg);
         setSuspendedNotice(getApiErrorCode(res?.error) === "ACCOUNT_SUSPENDED");
       }
     } catch (err) {
       const msg = getApiErrorMessage(err, "auth.login.errors.loginFailed");
-      toast.error(msg);
       setSubmitError(msg || t("auth.common.somethingWentWrong"));
       setSuspendedNotice(getApiErrorCode(err) === "ACCOUNT_SUSPENDED");
     } finally {

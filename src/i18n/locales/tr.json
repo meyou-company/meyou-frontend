@@ -110,7 +110,8 @@
       "errors": {
         "emailRequired": "Enter your email",
         "passwordRequired": "Enter your password",
-        "loginFailed": "Sign-in failed"
+        "loginFailed": "Sign-in failed",
+        "emailInvalid": "Geçerli bir e-posta girin"
       }
     },
     "register": {
@@ -186,7 +187,8 @@
         "incomplete": "Enter the full code",
         "verifyFailed": "Verification failed",
         "resendFailed": "Failed to send code"
-      }
+      },
+      "subtitleAfterLogin": "Hesabınız henüz doğrulanmadı. Doğrulama kodunu e-postayla almak için «Kodu yeniden gönder»e dokunun. Ayrı bir yeni giriş uyarısı da gelebilir — bu doğrulama kodu değildir."
     },
     "verifyResetCode": {
       "title": "Reset password",
@@ -366,7 +368,9 @@
       "visibleTo": "Şunlara görünür:",
       "onlyMe": "Yalnızca ben",
       "everyone": "Herkes",
-      "languagesPlaceholder": "İngilizce, İspanyolca, Ukraynaca"
+      "languagesPlaceholder": "İngilizce, İspanyolca, Ukraynaca",
+      "hobbies": "Hobiler",
+      "noHobbies": "Hobi yok"
     },
     "vip": {
       "vipFriends": "VIP",
@@ -1375,7 +1379,8 @@
     "ACCOUNT_SUSPENDED_SUPPORT": "Destekle iletişim",
     "ACCOUNT_SUSPENDED_GUIDELINES": "Topluluk kuralları",
     "ACCOUNT_SUSPENDED_SUPPORT_PAGE": "Yardım ve destek",
-    "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — hesap erişimi"
+    "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — hesap erişimi",
+    "VALIDATION_EMAIL_INVALID": "Geçerli bir e-posta adresi girin"
   },
   "gifts": {
     "loadMore": "Daha fazla yükle",

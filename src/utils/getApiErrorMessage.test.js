@@ -53,6 +53,21 @@ describe('getApiErrorMessage — upload / rate limit', () => {
     expect(message).toMatch(/Could not upload/i);
   });
 
+  it('maps class-validator email message to a localized validation key', () => {
+    const err = {
+      response: {
+        status: 400,
+        data: {
+          message: ['email must be an email'],
+        },
+      },
+    };
+    expect(getApiErrorCode(err)).toBe('VALIDATION_EMAIL_INVALID');
+    const message = getApiErrorMessage(err);
+    expect(message).toMatch(/valid email/i);
+    expect(message).not.toMatch(/must be an email/i);
+  });
+
   it('treats fetch network errors as NETWORK_ERROR', () => {
     const err = { code: 'ERR_NETWORK', message: 'Network Error' };
     expect(getApiErrorCode(err)).toBe('NETWORK_ERROR');
