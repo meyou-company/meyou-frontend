@@ -1119,15 +1119,10 @@ export default function LunaWidget() {
   const appearance = useChosenAppearance();
   const open = useLunaStore((s) => s.open);
   const close = useLunaStore((s) => s.close);
-  const load = useLunaStore((s) => s.load);
 
   const onOpen = useCallback(() => {
     open();
   }, [open]);
-
-  useEffect(() => {
-    if (showFab) void load();
-  }, [showFab, load]);
 
   useEffect(() => bindLunaTabSync(() => useLunaStore.getState()), []);
 

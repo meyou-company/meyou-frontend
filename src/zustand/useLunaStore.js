@@ -92,6 +92,7 @@ export const useLunaStore = create((set, get) => ({
   },
   async load(conversationId) {
     if (get().sending) return;
+    if (get().loading) return;
     set({ loading: true, error: null });
     const requested =
       conversationId || get().conversationId || readStoredConversationId();
