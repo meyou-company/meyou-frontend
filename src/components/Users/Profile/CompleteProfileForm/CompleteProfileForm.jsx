@@ -81,6 +81,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
 
   const [submitError, setSubmitError] = useState('');
   const [submitErrorCode, setSubmitErrorCode] = useState('');
+  const [showAllValidationErrors, setShowAllValidationErrors] = useState(false);
   const [usernameSuggestions, setUsernameSuggestions] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [usernameCheck, setUsernameCheck] = useState({
@@ -180,6 +181,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
     setValues((v) => ({ ...v, [key]: val }));
     setSubmitError('');
     setSubmitErrorCode('');
+    setShowAllValidationErrors(false);
     if (key === 'username') {
       setUsernameSuggestions([]);
     }
@@ -262,6 +264,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitError('');
+    setShowAllValidationErrors(false);
 
     setTouched({
       firstName: true,
@@ -287,6 +290,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length > 0) {
+      setShowAllValidationErrors(true);
       const firstKey = Object.keys(nextErrors)[0];
       toast.error(nextErrors[firstKey] || t('profile.completeForm.errors.saveError'));
       // Scroll to first invalid field so the button doesn't feel “dead”.
@@ -386,7 +390,8 @@ export default function CompleteProfileForm({ onBack, onSave }) {
   };
 
   // HELPERS
-  const showError = (key) => Boolean(touched[key] && errors[key]);
+  const showError = (key) =>
+    Boolean((touched[key] || showAllValidationErrors) && errors[key]);
   const showStar = (key) => {
     const requiredKeys = [
       'lastName',
@@ -549,7 +554,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
           {avatarError && <div className="auth__error">{avatarError}</div>}
         </div>
         {/* LAST NAME */}
-        <div className="field">
+        <div className="field field--lastName">
           <div className="field__wrap">
             {showStar('lastName') && <span className="field__star">*</span>}
             <input
@@ -564,7 +569,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
           {showError('lastName') && <div className="field__hint">{errors.lastName}</div>}
         </div>
         {/* NAME */}
-        <div className="field">
+        <div className="field field--firstName">
           <div className="field__wrap">
             {showStar('firstName') && <span className="field__star">*</span>}
             <input
@@ -579,7 +584,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
           {showError('firstName') && <div className="field__hint">{errors.firstName}</div>}
         </div>
         {/* NICKNAME */}
-        <div className="field">
+        <div className="field field--username">
           <div className="field__wrap">
             {showStar('username') && <span className="field__star">*</span>}
             <input
@@ -686,7 +691,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
             {showError('gender') && <div className="field__hint">{errors.gender}</div>}
           </div>
 
-          <div className="field">
+          <div className="field field--birthDate">
             <BirthDateField
               value={values.birthDate}
               onChange={(val) => setField('birthDate', val)}
@@ -701,7 +706,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
           </div>
         </div>
         {/* PHONE */}
-        <div className="field">
+        <div className="field field--phone">
           <div className="field__wrap phone-wrap">
             {showStar('phone') && <span className="field__star">*</span>}
             <PhoneInput
@@ -716,7 +721,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
           {showError('phone') && <div className="field__hint">{errors.phone}</div>}
         </div>
         {/* NATIONALITY */}
-        <div className="field">
+        <div className="field field--nationality">
           <div className="field__wrap">
             {showStar('nationality') && <span className="field__star">*</span>}
             <input
@@ -767,31 +772,33 @@ export default function CompleteProfileForm({ onBack, onSave }) {
         </div>
         {/* INTERESTS */}
         <MultiSelect
+          className="field--interests"
           value={values.interests}
           onChange={(val) => setField('interests', val)}
           options={interestOptions}
           placeholder={t('profile.editForm.fields.interests')}
           onBlur={() => onBlur('interests')}
-          error={showError('interests') && errors.interests}
+          error={showError('interests') ? errors.interests : ''}
           maxItemsNote={t('profile.editForm.maxItemsNote', { max: 10 })}
           selectProps={selectCommonProps}
           showStar={showStar('interests')}
         />
         {/* HOBBIES */}
         <MultiSelect
+          className="field--hobbies"
           value={values.hobbies}
           onChange={(val) => setField('hobbies', val)}
           options={hobbiesOptions}
           placeholder={t('profile.editForm.fields.hobbies')}
           showStar={showStar('hobbies')}
           onBlur={() => onBlur('hobbies')}
-          error={showError('hobbies') && errors.hobbies}
+          error={showError('hobbies') ? errors.hobbies : ''}
           maxItemsNote={t('profile.editForm.maxItemsNote', { max: 10 })}
           selectProps={selectCommonProps}
         />
         {/* COUNTRY + CITY */}
         <div className="grid-2">
-          <div className="field">
+          <div className="field field--country">
             <div className="field__wrap select-wrap">
               {showStar('country') && <span className="field__star">*</span>}
               <Select
@@ -813,7 +820,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
             {showError('country') && <div className="field__hint">{errors.country}</div>}
           </div>
 
-          <div className="field">
+          <div className="field field--city">
             <div className="field__wrap select-wrap">
               {showStar('city') && <span className="field__star">*</span>}
               <Select

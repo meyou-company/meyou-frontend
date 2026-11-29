@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import Select from 'react-select';
+import Select, { components } from 'react-select';
 import VisibilityToggle from './VisibilityToggle';
 import './MultiSelect.scss';
 
@@ -164,8 +164,8 @@ export default function MultiSelect({
   };
 
   return (
-    <div className="field">
-      <div className={`field__wrap select-wrap ${className}`}>
+    <div className={`field ${className}`.trim()}>
+      <div className="field__wrap select-wrap">
         {showStar && <span className="field__star">*</span>}
         <Select
           classNamePrefix="rs"
