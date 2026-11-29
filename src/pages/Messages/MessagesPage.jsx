@@ -33,6 +33,24 @@ import MessagesNavBadge from '../../components/Messages/MessagesNavBadge';
 import ReportMessageModal from '../../components/Messages/ReportMessageModal';
 import TypingIndicator from '../../components/Messages/TypingIndicator';
 import OnlineStatus from '../../components/Presence/OnlineStatus';
+import { useCloudinaryImageSrc } from '../../hooks/useCloudinaryImageSrc';
+import { CLOUDINARY_DISPLAY_PROFILE } from '../../utils/cloudinaryDisplayProfiles';
+
+function ConversationListAvatar({ src, alt = '' }) {
+  const { src: displaySrc, onError } = useCloudinaryImageSrc(
+    src,
+    CLOUDINARY_DISPLAY_PROFILE.AVATAR_SM,
+  );
+  return (
+    <img
+      src={displaySrc}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onError={onError}
+    />
+  );
+}
 import StoryViewerModal from '../../components/Stories/StoryViewerModal';
 import { conversationsApi } from '../../services/conversationsApi';
 import { storiesApi } from '../../services/storiesApi';
@@ -2284,7 +2302,7 @@ export default function MessagesPage() {
                           {isGroup ? (
                             <GroupAvatar src={chat.avatarUrl} name={name} />
                           ) : chat.participant?.avatarUrl ? (
-                            <img src={chat.participant.avatarUrl} alt="" />
+                            <ConversationListAvatar src={chat.participant.avatarUrl} />
                           ) : (
                             <span>{name.charAt(0).toUpperCase()}</span>
                           )}
@@ -2452,7 +2470,7 @@ export default function MessagesPage() {
                             name={chatTitle}
                           />
                         ) : activeConversation?.participant?.avatarUrl ? (
-                          <img src={activeConversation.participant.avatarUrl} alt="" />
+                          <ConversationListAvatar src={activeConversation.participant.avatarUrl} />
                         ) : (
                           <span>{chatTitle.charAt(0).toUpperCase()}</span>
                         )}

@@ -590,7 +590,7 @@ export default function FirstPageView({
               </div>
             )}
             {!feedError &&
-              postsToShow.map((post) => (
+              postsToShow.map((post, feedIndex) => (
                 <GlobalFeedPostCard
                   key={post.id}
                   post={post}
@@ -598,6 +598,7 @@ export default function FirstPageView({
                   currentUserId={currentUserId}
                   onOpenProfile={goProfileByUsername}
                   onOpenLightbox={openLightbox}
+                  prioritizeFeedMedia={feedIndex === 0}
                   t={t}
                 />
               ))}
@@ -769,6 +770,7 @@ function GlobalFeedPostCard({
   currentUserId,
   onOpenProfile,
   onOpenLightbox,
+  prioritizeFeedMedia = false,
   t,
 }) {
   const name = postAuthorDisplayName(post.author, t);
@@ -811,6 +813,7 @@ function GlobalFeedPostCard({
       <PostFeedBody
         post={post}
         postId={post.id}
+        prioritizeFeedMedia={prioritizeFeedMedia}
         onOpenLightbox={(images, index) =>
           onOpenLightbox(images, index, post, !repost && menuPerms.canEdit)
         }

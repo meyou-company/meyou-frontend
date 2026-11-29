@@ -1,6 +1,25 @@
 import { useTranslation } from "react-i18next";
 import profileIcons from "../../constants/profileIcons";
+import { useCloudinaryImageSrc } from "../../hooks/useCloudinaryImageSrc";
+import { CLOUDINARY_DISPLAY_PROFILE } from "../../utils/cloudinaryDisplayProfiles";
 import '../FirstPage/FirstPageView.scss';
+
+function StoryCircleAvatar({ src, className }) {
+  const { src: displaySrc, onError } = useCloudinaryImageSrc(
+    src,
+    CLOUDINARY_DISPLAY_PROFILE.AVATAR_MD,
+  );
+  return (
+    <img
+      src={displaySrc}
+      alt=""
+      className={className}
+      loading="lazy"
+      decoding="async"
+      onError={onError}
+    />
+  );
+}
 
 export default function StoryCircle({
   type,
@@ -18,9 +37,8 @@ export default function StoryCircle({
     return (
       <button className="flex flex-col items-center gap-1" onClick={onClick}>
         <div className="storyAddCircle">
-          <img
+          <StoryCircleAvatar
             src={avatar || profileIcons.userStory}
-            alt=""
             className="storyAddCircle__avatar"
           />
 
@@ -47,9 +65,8 @@ export default function StoryCircle({
           }`}
       >
         <div className="storyCircleBorder__inner">
-          <img
+          <StoryCircleAvatar
             src={avatar || profileIcons.userStory}
-            alt=""
             className="storyCircle__avatar"
           />
         </div>

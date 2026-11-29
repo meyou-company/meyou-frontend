@@ -19,7 +19,26 @@ import { downloadPhoto } from "../../../../utils/photoViewerActions";
 import profileIcons from '../../../../constants/profileIcons';
 import { getOwnerVipEnabled } from '../../../../utils/profileVipUi';
 import { DEFAULT_AVATAR } from "../../../../constants/brand";
+import { useCloudinaryImageSrc } from "../../../../hooks/useCloudinaryImageSrc";
+import { CLOUDINARY_DISPLAY_PROFILE } from "../../../../utils/cloudinaryDisplayProfiles";
 import "./ProfilePhotosView.scss";
+
+function ProfilePhotoThumb({ url }) {
+  const { src, onError } = useCloudinaryImageSrc(
+    url,
+    CLOUDINARY_DISPLAY_PROFILE.THUMB,
+  );
+  return (
+    <img
+      src={src}
+      alt=""
+      className="profilePhotos__image"
+      loading="lazy"
+      decoding="async"
+      onError={onError}
+    />
+  );
+}
 
 function getTimestamp(value) {
   const time = value ? new Date(value).getTime() : 0;
@@ -574,7 +593,7 @@ export default function ProfilePhotosView({
                 onClick={() => setViewerIndex(index)}
                 aria-label={t("profile.viewPhotoFull")}
               >
-                <img src={photo.url} alt="" className="profilePhotos__image" loading="lazy" />
+                <ProfilePhotoThumb url={photo.url} />
                 {ownerVipEnabled && photo.type !== "avatar" && photo.visibility === "VIP" ? (
                   <span className="profilePhotos__vipBadge">{t("uiText.vip")}</span>
                 ) : null}

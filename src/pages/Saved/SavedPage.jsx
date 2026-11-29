@@ -17,7 +17,26 @@ import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import { mapApiPostToFeedItem } from '../../utils/mapApiPostToFeedItem';
 import { formatVideoCount, mapApiVideosToCards } from '../../utils/mapApiVideoToCard';
 import { resolveProfileUsername } from '../../utils/profileUsername';
+import { useCloudinaryImageSrc } from '../../hooks/useCloudinaryImageSrc';
+import { CLOUDINARY_DISPLAY_PROFILE } from '../../utils/cloudinaryDisplayProfiles';
 import './SavedPage.scss';
+
+function SavedPostImage({ url, alt }) {
+  const { src, onError } = useCloudinaryImageSrc(
+    url,
+    CLOUDINARY_DISPLAY_PROFILE.THUMB,
+  );
+  return (
+    <img
+      className="savedCard__image"
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onError={onError}
+    />
+  );
+}
 
 const LEGACY_COLLECTIONS_STORAGE_KEY = 'lunmeyo.savedCollections.v1';
 
@@ -84,7 +103,7 @@ function SavedCard({ item, view, menuOpen, onMenu, onCloseMenu, onOpen, onRemove
         ) : isPostVideo ? (
           <video className="savedCard__image" src={media.url} muted playsInline preload="metadata" />
         ) : media?.url ? (
-          <img className="savedCard__image" src={media.url} alt={title || authorName} loading="lazy" />
+          <SavedPostImage url={media.url} alt={title || authorName} />
         ) : (
           <span className="savedCard__placeholder">{(title || authorName).slice(0, 1)}</span>
         )}
