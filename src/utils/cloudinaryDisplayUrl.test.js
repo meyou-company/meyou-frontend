@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  cloudinaryDisplaySrcSet,
   cloudinaryDisplayUrl,
+  cloudinaryDisplayUrlForWidth,
   isOptimizablePublicCloudinaryImageUrl,
 } from './cloudinaryDisplayUrl';
 import { CLOUDINARY_DISPLAY_PROFILE } from './cloudinaryDisplayProfiles';
@@ -111,6 +113,16 @@ describe('cloudinaryDisplayUrl', () => {
       CLOUDINARY_DISPLAY_PROFILE.AVATAR_MD,
     );
     expect(out.endsWith('?foo=bar')).toBe(true);
+  });
+
+  it('builds width-specific and srcset URLs', () => {
+    const at420 = cloudinaryDisplayUrlForWidth(BASE, 420);
+    expect(at420).toContain('w_420');
+    const set = cloudinaryDisplaySrcSet(BASE, [420, 840]);
+    expect(set).toContain('420w');
+    expect(set).toContain('840w');
+    expect(set).toContain('w_420');
+    expect(set).toContain('w_840');
   });
 
   it('handles unusual public_id segments', () => {

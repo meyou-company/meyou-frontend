@@ -200,8 +200,9 @@ export default function Profile() {
     if (!isOwnProfile || !user?.id) {
       setFollowingList([]);
       setClassifiedFriendsCount(null);
-      return;
+      return undefined;
     }
+    if (!secondaryReady) return undefined;
     let cancelled = false;
     setFriendsLoadState("loading");
     subscriptionsApi
@@ -220,7 +221,7 @@ export default function Profile() {
         setFriendsLoadState("error");
       });
     return () => { cancelled = true; };
-  }, [isOwnProfile, user?.id, friendsRetry]);
+  }, [isOwnProfile, user?.id, friendsRetry, secondaryReady]);
 
   useEffect(() => {
     if (!urlUsername) {

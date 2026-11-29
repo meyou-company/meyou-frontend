@@ -171,6 +171,15 @@
     );
   }
 
+  @supports (background-image: image-set(url("/foonDen.webp") type("image/webp"))) {
+    html[data-theme="light"] {
+      --app-bg-image: image-set(
+        url("/foonDen.webp") type("image/webp"),
+        url("/foonDen.png") type("image/png")
+      );
+    }
+  }
+
   html {
     /* Щоб вертикальний скролбар не зміщував контент вліво/вправо */
   
