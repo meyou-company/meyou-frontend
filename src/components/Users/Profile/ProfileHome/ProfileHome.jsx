@@ -39,7 +39,7 @@ import { useProfileAuthorFeed } from "../../../../hooks/useProfileAuthorFeed";
 import ProfilePostsFeed from "../ProfilePostsFeed/ProfilePostsFeed";
 import CreatePostModal from "../../../PostFeed/CreatePostModal";
 import { detectCurrentLocationLabel } from "../../../../utils/postGeolocation";
-import StoryViewerModal from "../../../Stories/StoryViewerModal";
+import StoryViewerModalGate from "../../../Stories/StoryViewerModalGate";
 import StoryUploadModal from "../../../Stories/StoryUploadModal";
 import { CLOUDINARY_DISPLAY_PROFILE } from "../../../../utils/cloudinaryDisplayProfiles";
 import ProfileVipFriendAvatar from "../ProfileVipFriendAvatar";
@@ -1009,7 +1009,7 @@ export default function ProfileHome({
         vipVisual={profileVipVisual}
         onClose={() => setViewImageUrl(null)}
       />
-      <StoryViewerModal
+      <StoryViewerModalGate
         isOpen={isStoryViewerOpen}
         groups={profileStoryGroups}
         initialGroupIndex={0}

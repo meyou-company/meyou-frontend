@@ -51,7 +51,7 @@ function ConversationListAvatar({ src, alt = '' }) {
     />
   );
 }
-import StoryViewerModal from '../../components/Stories/StoryViewerModal';
+import StoryViewerModalGate from '../../components/Stories/StoryViewerModalGate';
 import { conversationsApi } from '../../services/conversationsApi';
 import { storiesApi } from '../../services/storiesApi';
 import { mergeConversationPages } from '../../utils/conversationListPage';
@@ -2867,7 +2867,7 @@ export default function MessagesPage() {
         onSaved={appendOrUpdateMessage}
       />
 
-      <StoryViewerModal
+      <StoryViewerModalGate
         isOpen={Boolean(storyViewerGroup)}
         groups={storyViewerGroup ? [storyViewerGroup] : []}
         initialGroupIndex={0}

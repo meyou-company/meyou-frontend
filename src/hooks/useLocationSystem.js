@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react';
 import { locationApi } from '../services/locationApi.js';
 
-export function useLocationSystem(country) {
+/**
+ * @param {string} country Selected country name for city lookup.
+ * @param {{ loadCountries?: boolean }} [options] When false, skips countriesnow /countries/iso until needed (e.g. profile view).
+ */
+export function useLocationSystem(country, options = {}) {
+  const { loadCountries = true } = options;
   const [countries, setCountries] = useState([]);
 
   const [cities, setCities] = useState([]);
@@ -11,6 +16,13 @@ export function useLocationSystem(country) {
   // countries
   useEffect(() => {
     let alive = true;
+
+    if (!loadCountries) {
+      setCountries([]);
+      return () => {
+        alive = false;
+      };
+    }
 
     locationApi
       .getCountries()
@@ -28,7 +40,7 @@ export function useLocationSystem(country) {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [loadCountries]);
 
   // cities
   useEffect(() => {

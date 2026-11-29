@@ -145,7 +145,10 @@ export default function ProfileInfoPanel({
 
   const languagesText = formatLanguages(user?.languages) || t('profile.notSpecified');
 
-  const { countries, cities, citiesLoading } = useLocationSystem(draft.country?.value || '');
+  const locationEditingActive = editingSection === 'location';
+  const { countries, cities, citiesLoading } = useLocationSystem(draft.country?.value || '', {
+    loadCountries: locationEditingActive,
+  });
 
   useEffect(() => {
     if (!isOpen) setEditingSection(null);
