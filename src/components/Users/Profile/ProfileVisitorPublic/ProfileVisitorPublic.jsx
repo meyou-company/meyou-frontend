@@ -19,7 +19,7 @@ import ProfileInfoPanel from '../ProfileInfoPanel/ProfileInfoPanel';
 import ProfileVipMediaPanel from '../ProfileVipMediaPanel/ProfileVipMediaPanel';
 import VipAccessInfoModal from '../VipAccessInfoModal/VipAccessInfoModal';
 import { storiesApi } from '../../../../services/storiesApi';
-import StoryViewerModal from '../../../Stories/StoryViewerModal';
+import StoryViewerModalGate from '../../../Stories/StoryViewerModalGate';
 import OnlineStatus from '../../../Presence/OnlineStatus';
 import UserAvatar from '../../../UserAvatar/UserAvatar';
 import MobileVipPhotoLightbox from '../../../UserAvatar/MobileVipPhotoLightbox';
@@ -654,7 +654,7 @@ export default function ProfileVisitorPublic({
         onClose={() => setViewImageUrl(null)}
       />
 
-      <StoryViewerModal
+      <StoryViewerModalGate
         isOpen={isStoryViewerOpen}
         groups={profileStoryGroups}
         initialGroupIndex={0}

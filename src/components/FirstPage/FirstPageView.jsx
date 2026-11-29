@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, useMemo } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -36,15 +36,12 @@ import PostCommentsSection from '../PostFeed/PostCommentsSection';
 import { isRepostCard, postAuthorDisplayName } from '../../utils/postShareContext';
 import PostCardHeader from '../../components/PostFeed/PostCardHeader';
 import '../../components/PostFeed/PostCardHeader.scss';
-import SharePostModal from '../../components/PostFeed/SharePostModal';
-import EditPostModal from '../../components/PostFeed/EditPostModal';
 import DeletePostConfirmDialog from '../../components/PostFeed/DeletePostConfirmDialog';
-import ImageLightbox from '../../components/PostFeed/ImageLightbox';
-import StoryUploadModal from "../../components/Stories/StoryUploadModal";
-import StoryViewerModal from "../../components/Stories/StoryViewerModal";
+import StoryUploadModalGate from "../../components/Stories/StoryUploadModalGate";
+import StoryViewerModalGate from "../../components/Stories/StoryViewerModalGate";
+const FirstPageFeedModals = lazy(() => import("../../components/PostFeed/FirstPageFeedModals"));
 import '../../components/PostFeed/PostFeedBody.scss';
 import '../../components/PostFeed/RepostUi.scss';
-import '../Users/Profile/ProfileHome/ProfileHome.scss';
 import './FirstPageView.scss';
 
 const getReadableFeedError = (error, t) => {
@@ -99,6 +96,7 @@ export default function FirstPageView({
   const [storyViewerGroupIndex, setStoryViewerGroupIndex] = useState(0);
   const [storyViewerStoryIndex, setStoryViewerStoryIndex] = useState(0);
   const [storyViewerSessionKey, setStoryViewerSessionKey] = useState(0);
+  const [loadFeedModalsChunk, setLoadFeedModalsChunk] = useState(false);
 
   const findFirstUnviewedStoryIndex = (stories = []) => {
     const index = stories.findIndex(
@@ -443,6 +441,15 @@ export default function FirstPageView({
     }
   };
 
+  const needFeedModalsChunk =
+    isLightboxOpen ||
+    Boolean(feedActions.sharePost) ||
+    Boolean(feedActions.editingPost);
+
+  useEffect(() => {
+    if (needFeedModalsChunk) setLoadFeedModalsChunk(true);
+  }, [needFeedModalsChunk]);
+
   useEffect(() => {
     if (!currentUserId) return;
     let cancelled = false;
@@ -612,34 +619,67 @@ export default function FirstPageView({
             )}
           </div>
         </main>
-        <ImageLightbox
-          isOpen={isLightboxOpen}
-          images={lightboxImages}
-          index={lightboxIndex}
-          onClose={closeLightbox}
-          onPrev={() => moveLightbox(-1)}
-          onNext={() => moveLightbox(1)}
-          onEdit={lightboxCanManage && lightboxPost ? () => {
-            const post = lightboxPost;
-            closeLightbox();
-            feedActions.openEditPost(post);
-          } : undefined}
-          onDelete={lightboxCanManage && lightboxPost ? () => {
-            const post = lightboxPost;
-            closeLightbox();
-            feedActions.requestDeletePost(post);
-          } : undefined}
-          onSave={lightboxCanManage && currentLightboxUrl ? saveLightboxPhoto : undefined}
-          onMakeProfile={lightboxCanManage ? makeLightboxPhotoProfile : undefined}
-        />
+        {loadFeedModalsChunk ? (
+          <Suspense fallback={null}>
+            <FirstPageFeedModals
+              lightboxProps={{
+                isOpen: isLightboxOpen,
+                images: lightboxImages,
+                index: lightboxIndex,
+                onClose: closeLightbox,
+                onPrev: () => moveLightbox(-1),
+                onNext: () => moveLightbox(1),
+                onEdit:
+                  lightboxCanManage && lightboxPost
+                    ? () => {
+                        const post = lightboxPost;
+                        closeLightbox();
+                        feedActions.openEditPost(post);
+                      }
+                    : undefined,
+                onDelete:
+                  lightboxCanManage && lightboxPost
+                    ? () => {
+                        const post = lightboxPost;
+                        closeLightbox();
+                        feedActions.requestDeletePost(post);
+                      }
+                    : undefined,
+                onSave: lightboxCanManage && currentLightboxUrl ? saveLightboxPhoto : undefined,
+                onMakeProfile: lightboxCanManage ? makeLightboxPhotoProfile : undefined,
+              }}
+              shareProps={{
+                post: feedActions.sharePost,
+                isOpen: Boolean(feedActions.sharePost),
+                onClose: feedActions.closeSharePost,
+                onSendToUsers: feedActions.handleSendToUsers,
+                onRepostToFeed: feedActions.handleRepostToFeed,
+                isReposted: feedActions.sharePost?.viewerState?.isReposted === true,
+                onDownload: sharedPostImageUrl ? downloadSharedPostPhoto : undefined,
+                downloadLabel: t('profile.photos.download', {
+                  defaultValue: 'Сохранить на устройство',
+                }),
+              }}
+              editProps={{
+                post: feedActions.editingPost,
+                isOpen: Boolean(feedActions.editingPost),
+                onClose: feedActions.closeEditPost,
+                onSave: feedActions.saveEditPost,
+                saving: feedActions.isSavingEditPost,
+                displayAvatar:
+                  feedActions.editingPost?.author?.avatarUrl || profileIcons.userStory,
+              }}
+            />
+          </Suspense>
+        ) : null}
 
-        <StoryUploadModal
+        <StoryUploadModalGate
           isOpen={isStoryUploadOpen}
           onClose={() => setIsStoryUploadOpen(false)}
           onCreated={() => reloadStories()}
         />
 
-        <StoryViewerModal
+        <StoryViewerModalGate
           key={storyViewerSessionKey}
           isOpen={isStoryViewerOpen}
           groups={orderedStoriesGroups}
@@ -674,28 +714,6 @@ export default function FirstPageView({
               )
             );
           }}
-        />
-
-        <SharePostModal
-          post={feedActions.sharePost}
-          isOpen={Boolean(feedActions.sharePost)}
-          onClose={feedActions.closeSharePost}
-          onSendToUsers={feedActions.handleSendToUsers}
-          onRepostToFeed={feedActions.handleRepostToFeed}
-          isReposted={feedActions.sharePost?.viewerState?.isReposted === true}
-          onDownload={sharedPostImageUrl ? downloadSharedPostPhoto : undefined}
-          downloadLabel={t('profile.photos.download', { defaultValue: 'Сохранить на устройство' })}
-        />
-
-        <EditPostModal
-          post={feedActions.editingPost}
-          isOpen={Boolean(feedActions.editingPost)}
-          onClose={feedActions.closeEditPost}
-          onSave={feedActions.saveEditPost}
-          saving={feedActions.isSavingEditPost}
-          displayAvatar={
-            feedActions.editingPost?.author?.avatarUrl || profileIcons.userStory
-          }
         />
 
         <DeletePostConfirmDialog
