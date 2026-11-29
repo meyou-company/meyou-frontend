@@ -1,0 +1,37 @@
+/* Shared feed video container (first-page, profile posts, repost embeds) */
+.postMedia {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  max-height: min(70vh, 420px);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.14);
+  aspect-ratio: 16 / 9;
+}
+
+.postMediaImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+html[data-theme='dark'] .postMedia,
+body.dark .postMedia {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 767.98px) {
+  .postMedia {
+    height: auto;
+    min-height: min(56.25vw, 420px);
+  }
+}

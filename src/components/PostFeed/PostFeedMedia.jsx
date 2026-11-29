@@ -1,5 +1,7 @@
 import { hasPostMedia, splitPostMedia } from "../../utils/postMedia";
 import PostMediaGallery from "./PostMediaGallery";
+import PostFeedVideo from "./PostFeedVideo";
+import "./PostFeedMedia.scss";
 
 /**
  * Медіа поста в стрічці — рендериться лише якщо є валідний URL.
@@ -18,6 +20,8 @@ export default function PostFeedMedia({
   if (images.length === 0 && videos.length === 0) return null;
 
   const id = postId ?? post?.id ?? "post";
+  const prioritizeFirstVideo =
+    prioritizeMainImage && images.length === 0 && videos.length > 0;
 
   return (
     <>
@@ -28,18 +32,15 @@ export default function PostFeedMedia({
           prioritizeMainImage={prioritizeMainImage}
         />
       )}
-      {videos.map((mediaItem) => (
-        <div
-          className={videoWrapperClassName}
+      {videos.map((mediaItem, videoIndex) => (
+        <PostFeedVideo
           key={`${id}-${mediaItem.order}-${mediaItem.url}`}
-        >
-          <video
-            src={mediaItem.url}
-            className={videoClassName}
-            controls
-            preload="metadata"
-          />
-        </div>
+          url={mediaItem.url}
+          thumbnailUrl={mediaItem.thumbnailUrl}
+          prioritize={prioritizeFirstVideo && videoIndex === 0}
+          wrapperClassName={videoWrapperClassName}
+          videoClassName={videoClassName}
+        />
       ))}
     </>
   );
