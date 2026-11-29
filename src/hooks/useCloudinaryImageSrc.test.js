@@ -27,11 +27,12 @@ describe('useCloudinaryImageSrc', () => {
     expect(result.current.src).toBe(BASE);
   });
 
-  it('passes through non-optimizable URLs', () => {
+  it('sizes Google avatar URLs via display profile', () => {
     const google = 'https://lh3.googleusercontent.com/a/x';
     const { result } = renderHook(() =>
       useCloudinaryImageSrc(google, CLOUDINARY_DISPLAY_PROFILE.AVATAR_SM),
     );
-    expect(result.current.src).toBe(google);
+    expect(result.current.src).toBe(`${google}=s96-c`);
+    expect(result.current.canonical).toBe(google);
   });
 });

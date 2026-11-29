@@ -99,10 +99,10 @@ describe('cloudinaryDisplayUrl', () => {
     expect(out).toContain('meyou/posts/x.jpg');
   });
 
-  it('returns external URL unchanged', () => {
+  it('applies Google-supported size suffix for avatar profile', () => {
     const google = 'https://lh3.googleusercontent.com/a/photo';
     expect(cloudinaryDisplayUrl(google, CLOUDINARY_DISPLAY_PROFILE.AVATAR_SM)).toBe(
-      google,
+      `${google}=s96-c`,
     );
   });
 

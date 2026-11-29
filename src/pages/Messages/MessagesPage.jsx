@@ -36,7 +36,7 @@ import OnlineStatus from '../../components/Presence/OnlineStatus';
 import { useCloudinaryImageSrc } from '../../hooks/useCloudinaryImageSrc';
 import { CLOUDINARY_DISPLAY_PROFILE } from '../../utils/cloudinaryDisplayProfiles';
 
-function ConversationListAvatar({ src, alt = '' }) {
+function ConversationListAvatar({ src, alt = '', sizesPx = 64 }) {
   const { src: displaySrc, onError } = useCloudinaryImageSrc(
     src,
     CLOUDINARY_DISPLAY_PROFILE.AVATAR_SM,
@@ -45,6 +45,8 @@ function ConversationListAvatar({ src, alt = '' }) {
     <img
       src={displaySrc}
       alt={alt}
+      width={sizesPx}
+      height={sizesPx}
       loading="lazy"
       decoding="async"
       onError={onError}
