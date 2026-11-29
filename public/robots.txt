@@ -16,4 +16,12 @@ Allow: /legal/terms$
 Allow: /legal/community-guidelines$
 Allow: /legal/delete-account$
 
+# Static assets for rendering/indexing allowed public pages (query params e.g. utm do not affect path rules).
+Allow: /assets/
+Allow: /Logo/
+Allow: /og/
+Allow: /icon1/
+Allow: /avatars/
+Allow: /favicon.png
+
 Sitemap: https://lunmeyo.com/sitemap.xml
