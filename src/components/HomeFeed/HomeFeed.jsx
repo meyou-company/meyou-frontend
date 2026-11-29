@@ -29,7 +29,7 @@ export default function HomeFeed({ onRegister, onLogin }) {
       </div>
       <div className="home__logoSection">
         <div className="home__logoCard">
-          <BrandLogo className="home__logoImg" />
+          <BrandLogo className="home__logoImg" prioritize width={220} height={220} />
         </div>
       </div>
 
