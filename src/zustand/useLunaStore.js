@@ -9,6 +9,8 @@ import {
   writeStoredConversationId,
 } from "../utils/lunaConversations";
 import { getLunaErrorMeta } from "../utils/getApiErrorMessage";
+import { AUTH_SESSION_CLEARED_EVENT } from "../services/api";
+import { useAuthStore } from "./useAuthStore";
 
 function nonce() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
@@ -21,8 +23,8 @@ function isMissingConversation(error) {
 /** Latest load() wins; stale HTTP responses must not overwrite state. */
 let lunaLoadGeneration = 0;
 
-async function fetchLunaSession(requested) {
-  const key = `luna:session:${requested || "default"}`;
+async function fetchLunaSession(requested, ownerUserId) {
+  const key = `luna:session:${ownerUserId ?? "guest"}:${requested || "default"}`;
   return dedupeAsync(key, async () => {
     try {
       return await lunaApi.getSession(requested || undefined);
@@ -62,6 +64,38 @@ export const useLunaStore = create((set, get) => ({
   draftText: "",
   draftHasPhoto: false,
   draftEpoch: 0,
+
+  resetSession() {
+    lunaLoadGeneration += 1;
+    writeStoredConversationId(null);
+    set({
+      isOpen: false,
+      appearance: null,
+      demo: false,
+      messages: [],
+      conversations: [],
+      conversationId: null,
+      supportsConversations: false,
+      loading: false,
+      sending: false,
+      mutating: false,
+      error: null,
+      errorMeta: null,
+      lastNonce: null,
+      lastText: null,
+      lastImage: null,
+      greetingPlayed: false,
+      sheet: null,
+      confirm: null,
+      searchQuery: "",
+      searchResults: [],
+      searching: false,
+      highlightMessageId: null,
+      draftText: "",
+      draftHasPhoto: false,
+      draftEpoch: 0,
+    });
+  },
 
   setDraft(text, hasPhoto) {
     set({ draftText: String(text ?? ""), draftHasPhoto: Boolean(hasPhoto) });
@@ -111,13 +145,16 @@ export const useLunaStore = create((set, get) => ({
   },
   async load(conversationId) {
     if (get().sending) return;
+    const ownerUserId = useAuthStore.getState().user?.id ?? null;
+    if (!ownerUserId) return;
     const requested =
       conversationId || get().conversationId || readStoredConversationId();
     const generation = ++lunaLoadGeneration;
     set({ loading: true, error: null });
     try {
-      const session = await fetchLunaSession(requested);
+      const session = await fetchLunaSession(requested, ownerUserId);
       if (generation !== lunaLoadGeneration) return;
+      if (useAuthStore.getState().user?.id !== ownerUserId) return;
       if (get().sending) {
         set({ loading: false });
         return;
@@ -128,6 +165,7 @@ export const useLunaStore = create((set, get) => ({
       });
     } catch (error) {
       if (generation !== lunaLoadGeneration) return;
+      if (useAuthStore.getState().user?.id !== ownerUserId) return;
       set({ loading: false, error });
     }
   },
@@ -348,3 +386,9 @@ export const useLunaStore = create((set, get) => ({
     set({ greetingPlayed: true });
   },
 }));
+
+if (typeof window !== "undefined") {
+  window.addEventListener(AUTH_SESSION_CLEARED_EVENT, () => {
+    useLunaStore.getState().resetSession();
+  });
+}

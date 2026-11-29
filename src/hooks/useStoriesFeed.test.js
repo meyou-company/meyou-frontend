@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { renderHook, waitFor } from '@testing-library/react';
+import { renderHook, waitFor, act } from '@testing-library/react';
 import { useStoriesFeed } from './useStoriesFeed';
+import { useAuthStore } from '../zustand/useAuthStore';
 
 vi.mock('../services/storiesApi', () => ({
   storiesApi: {
@@ -20,6 +21,12 @@ import { subscriptionsApi } from '../services/subscriptionsApi';
 describe('useStoriesFeed', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    useAuthStore.setState({
+      user: { id: 'viewer-1' },
+      isAuthed: true,
+      isAuthLoading: false,
+      token: 't',
+    });
     storiesApi.getFeed.mockResolvedValue([
       { author: { id: 'u1' }, stories: [{ id: 's1', createdAt: '2020-01-02' }] },
     ]);
@@ -79,6 +86,38 @@ describe('useStoriesFeed', () => {
 
     await waitFor(() => {
       expect(result.current.storiesGroups[0]?.author?.amIFollowing).toBe(false);
+    });
+  });
+
+  it('does not overwrite a local follow change with stale following data', async () => {
+    let resolveFollowing;
+    const followingDeferred = new Promise((resolve) => {
+      resolveFollowing = () => resolve({ data: { items: [] } });
+    });
+
+    subscriptionsApi.getFollowing.mockReset();
+    subscriptionsApi.getFollowing.mockReturnValue(followingDeferred);
+
+    const { result } = renderHook(() => useStoriesFeed());
+
+    await waitFor(() => {
+      expect(result.current.storiesLoading).toBe(false);
+    });
+
+    act(() => {
+      result.current.setStoriesGroups((prev) =>
+        prev.map((group) => ({
+          ...group,
+          author: { ...group.author, amIFollowing: true },
+          isFollowingAuthor: true,
+        })),
+      );
+    });
+
+    resolveFollowing();
+
+    await waitFor(() => {
+      expect(result.current.storiesGroups[0]?.author?.amIFollowing).toBe(true);
     });
   });
 

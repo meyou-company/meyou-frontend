@@ -22,4 +22,8 @@ describe('useLunaStore.load', () => {
   it('dedupes parallel session fetches for the same conversation', () => {
     assert.match(source, /dedupeAsync\(key/);
   });
+
+  it('scopes session dedupe keys per authed user', () => {
+    assert.match(source, /luna:session:\$\{ownerUserId/);
+  });
 });

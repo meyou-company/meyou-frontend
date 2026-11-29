@@ -9,6 +9,7 @@ import {
 import { storiesApi } from '../services/storiesApi';
 import { subscriptionsApi } from '../services/subscriptionsApi';
 import { mergeFollowingIntoStoryGroups } from '../utils/storyFollowingState';
+import { useAuthStore } from '../zustand/useAuthStore';
 
 function normalizeStoriesFeedResponse(response) {
   if (Array.isArray(response)) return response;
@@ -40,13 +41,24 @@ async function loadFollowingFlags() {
 }
 
 export function useStoriesFeed() {
-  const [storiesGroups, setStoriesGroups] = useState([]);
+  const userId = useAuthStore((s) => s.user?.id);
+  const isAuthed = useAuthStore((s) => s.isAuthed);
+  const [storiesGroups, setStoriesGroupsState] = useState([]);
   const [storiesLoading, setStoriesLoading] = useState(true);
   const [storiesError, setStoriesError] = useState(null);
   const loadRunIdRef = useRef(0);
+  const followingLocalTouchRef = useRef(0);
+
+  const setStoriesGroups = useCallback((updater) => {
+    followingLocalTouchRef.current += 1;
+    setStoriesGroupsState(updater);
+  }, []);
 
   const loadStories = useCallback(async () => {
     const runId = ++loadRunIdRef.current;
+    const followingTouchAtLoadStart = followingLocalTouchRef.current;
+    const ownerUserId = useAuthStore.getState().user?.id;
+
     try {
       setStoriesLoading(true);
       setStoriesError(null);
@@ -56,17 +68,23 @@ export function useStoriesFeed() {
 
       const response = await feedPromise;
       if (runId !== loadRunIdRef.current) return;
+      if (useAuthStore.getState().user?.id !== ownerUserId) return;
       const normalized = sortStoriesInGroups(normalizeStoriesFeedResponse(response));
-      setStoriesGroups(normalized);
+      setStoriesGroupsState(normalized);
       setStoriesLoading(false);
 
       const followingResponse = await followingPromise;
       if (runId !== loadRunIdRef.current) return;
+      if (useAuthStore.getState().user?.id !== ownerUserId) return;
+      if (followingTouchAtLoadStart !== followingLocalTouchRef.current) return;
       if (followingResponse !== null) {
-        setStoriesGroups((prev) => mergeFollowingIntoStoryGroups(prev, followingResponse));
+        setStoriesGroupsState((prev) =>
+          mergeFollowingIntoStoryGroups(prev, followingResponse),
+        );
       }
     } catch (e) {
       if (runId !== loadRunIdRef.current) return;
+      if (useAuthStore.getState().user?.id !== ownerUserId) return;
       console.error('[stories feed error]', e?.response?.data || e);
       console.error('Stories feed failed', e);
       setStoriesError(e);
@@ -78,8 +96,16 @@ export function useStoriesFeed() {
   }, []);
 
   useEffect(() => {
-    loadStories();
-  }, [loadStories]);
+    loadRunIdRef.current += 1;
+    if (!isAuthed || !userId) {
+      setStoriesGroupsState([]);
+      setStoriesLoading(false);
+      setStoriesError(null);
+      return undefined;
+    }
+    void loadStories();
+    return undefined;
+  }, [userId, isAuthed, loadStories]);
 
   useEffect(() => {
     const reload = () => loadStories();
@@ -88,7 +114,7 @@ export function useStoriesFeed() {
       const storyId = envelope.storyId || envelope.id || envelope.story?.id;
       if (!storyId) return;
 
-      setStoriesGroups((prev) =>
+      setStoriesGroupsState((prev) =>
         prev.map((group) => ({
           ...group,
           stories: Array.isArray(group?.stories)

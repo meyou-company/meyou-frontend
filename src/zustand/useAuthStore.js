@@ -11,6 +11,7 @@ import { ensureAccessTokenInStore, pickAccessToken } from '../services/authSessi
 import { passwordApi } from '../services/passwordApi';
 import { disconnectSocket } from '../services/socket';
 import { useMessagesStore } from './useMessagesStore';
+import { useLunaStore } from './useLunaStore';
 import { useMessengerCacheStore } from './useMessengerCacheStore';
 import { useGuestPreviewStore } from './useGuestPreviewStore';
 import { shouldRunAuthBootstrap } from '../constants/publicRoutes';
@@ -60,6 +61,7 @@ function clearAuthSession(set) {
   }
   useMessagesStore.getState().reset();
   useMessengerCacheStore.getState().reset();
+  useLunaStore.getState().resetSession();
   useGuestPreviewStore.getState().setEnabled(false);
   resetInitState();
   set({ user: null, token: null, isAuthed: false });
