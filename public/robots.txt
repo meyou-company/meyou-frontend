@@ -1,0 +1,19 @@
+# LUNMEYO — allow only public marketing and legal pages (default deny).
+
+User-agent: *
+Disallow: /
+
+Allow: /$
+Allow: /about$
+Allow: /earn$
+Allow: /features/chat$
+Allow: /features/stories$
+Allow: /features/gifts$
+Allow: /features/profile$
+Allow: /features/security$
+Allow: /legal/privacy$
+Allow: /legal/terms$
+Allow: /legal/community-guidelines$
+Allow: /legal/delete-account$
+
+Sitemap: https://lunmeyo.com/sitemap.xml
