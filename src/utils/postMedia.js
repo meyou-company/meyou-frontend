@@ -20,10 +20,14 @@ export function getPostMediaItems(post) {
       const url = pickMediaUrl(m);
       if (!url) return null;
       const typeRaw = String(m?.type ?? "").toUpperCase();
+      const thumbnailUrl = pickMediaUrl(
+        m?.thumbnailUrl ?? m?.posterUrl ?? m?.thumbnail,
+      );
       return {
         url,
         type: typeRaw === "VIDEO" ? "VIDEO" : "IMAGE",
         order: Number.isFinite(m?.order) ? Number(m.order) : idx,
+        thumbnailUrl: thumbnailUrl || null,
       };
     })
     .filter(Boolean);

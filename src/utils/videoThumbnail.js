@@ -43,13 +43,29 @@ function parseCloudinaryAsset(videoUrl) {
 
 /**
  * Cloudinary delivery URL for a JPG frame extracted from a hosted video.
+ * @param {number} [width] display width (on-the-fly transform, not stored asset)
  */
-export function buildCloudinaryVideoThumbnail(videoUrl, seekSeconds = 1) {
+export function buildCloudinaryVideoThumbnail(videoUrl, seekSeconds = 1, width = 600) {
   const asset = parseCloudinaryAsset(videoUrl);
   if (!asset) return null;
 
-  const transforms = `so_${seekSeconds},w_600,h_400,c_fill,f_jpg`;
+  const w = Math.min(1200, Math.max(320, Math.round(width)));
+  const h = Math.round((w * 9) / 16);
+  const transforms = `so_${seekSeconds},w_${w},h_${h},c_fill,f_auto,q_auto`;
   return `${asset.origin}/${asset.cloudName}/video/upload/${transforms}/${asset.publicId}.jpg`;
+}
+
+/**
+ * Poster URL for in-feed video (LCP-friendly still frame, not the video file).
+ * @param {{ prioritized?: boolean }} [options]
+ */
+export function resolveFeedVideoPosterUrl(videoUrl, thumbnailUrl, options = {}) {
+  if (thumbnailUrl && !isDefaultVideoThumbnail(thumbnailUrl)) {
+    return thumbnailUrl;
+  }
+  if (!videoUrl) return null;
+  const width = options.prioritized ? 840 : 640;
+  return buildCloudinaryVideoThumbnail(videoUrl, 1, width);
 }
 
 export function getVideoThumbnailCandidates(thumbnailUrl, videoUrl) {

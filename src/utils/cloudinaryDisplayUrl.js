@@ -2,6 +2,7 @@ import {
   CLOUDINARY_DISPLAY_WIDTH,
   cloudinaryDisplayWidth,
 } from './cloudinaryDisplayProfiles';
+import { googleAvatarDisplayUrl, isGoogleAvatarUrl } from './googleAvatarDisplayUrl';
 
 const CLOUDINARY_DELIVERY_HOST = /(^|\.)res\.cloudinary\.com$/i;
 const GOOGLE_AVATAR_HOST =
@@ -115,6 +116,10 @@ function applyWidthTransform(url, width) {
 export function cloudinaryDisplayUrl(url, profile) {
   if (!url || typeof url !== 'string') return url || '';
   const canonical = url.trim();
+  if (isGoogleAvatarUrl(canonical)) {
+    const width = cloudinaryDisplayWidth(profile) || 96;
+    return googleAvatarDisplayUrl(canonical, width);
+  }
   if (!isOptimizablePublicCloudinaryImageUrl(canonical)) {
     return canonical;
   }
