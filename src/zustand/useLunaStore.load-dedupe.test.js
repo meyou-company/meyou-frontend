@@ -10,7 +10,16 @@ const source = readFileSync(
 );
 
 describe('useLunaStore.load', () => {
-  it('ignores overlapping load while a session fetch is in flight', () => {
-    assert.match(source, /if \(get\(\)\.loading\) return;/);
+  it('does not block overlapping load() with a loading flag early return', () => {
+    assert.doesNotMatch(source, /if \(get\(\)\.loading\) return;/);
+  });
+
+  it('applies only the latest in-flight load result', () => {
+    assert.match(source, /lunaLoadGeneration/);
+    assert.match(source, /generation !== lunaLoadGeneration/);
+  });
+
+  it('dedupes parallel session fetches for the same conversation', () => {
+    assert.match(source, /dedupeAsync\(key/);
   });
 });

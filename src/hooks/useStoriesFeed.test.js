@@ -44,4 +44,55 @@ describe('useStoriesFeed', () => {
     });
     expect(subscriptionsApi.getFollowing).toHaveBeenCalledWith({ take: 200 });
   });
+
+  it('ignores stale following merge after a newer reload', async () => {
+    let resolveFollowingSlow;
+    const followingSlow = new Promise((resolve) => {
+      resolveFollowingSlow = () => resolve({ data: { items: [{ id: 'u1' }] } });
+    });
+
+    storiesApi.getFeed
+      .mockResolvedValueOnce([
+        { author: { id: 'u1' }, stories: [{ id: 's1', createdAt: '2020-01-01' }] },
+      ])
+      .mockResolvedValueOnce([
+        { author: { id: 'u1' }, stories: [{ id: 's1', createdAt: '2020-01-01' }] },
+      ]);
+
+    subscriptionsApi.getFollowing
+      .mockImplementationOnce(() => followingSlow)
+      .mockResolvedValueOnce({ data: { items: [] } });
+
+    const { result } = renderHook(() => useStoriesFeed());
+
+    await waitFor(() => {
+      expect(result.current.storiesLoading).toBe(false);
+    });
+
+    await result.current.reloadStories();
+
+    await waitFor(() => {
+      expect(subscriptionsApi.getFollowing).toHaveBeenCalledTimes(2);
+    });
+
+    resolveFollowingSlow();
+
+    await waitFor(() => {
+      expect(result.current.storiesGroups[0]?.author?.amIFollowing).toBe(false);
+    });
+  });
+
+  it('keeps stories visible when following request fails', async () => {
+    subscriptionsApi.getFollowing.mockReset();
+    subscriptionsApi.getFollowing.mockRejectedValue(new Error('network'));
+
+    const { result } = renderHook(() => useStoriesFeed());
+
+    await waitFor(() => {
+      expect(result.current.storiesLoading).toBe(false);
+    });
+
+    expect(result.current.storiesGroups).toHaveLength(1);
+    expect(result.current.storiesGroups[0]?.author?.amIFollowing).toBeUndefined();
+  });
 });

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   STORY_CREATED_EVENT,
   STORY_DELETED_EVENT,
@@ -43,8 +43,10 @@ export function useStoriesFeed() {
   const [storiesGroups, setStoriesGroups] = useState([]);
   const [storiesLoading, setStoriesLoading] = useState(true);
   const [storiesError, setStoriesError] = useState(null);
+  const loadRunIdRef = useRef(0);
 
   const loadStories = useCallback(async () => {
+    const runId = ++loadRunIdRef.current;
     try {
       setStoriesLoading(true);
       setStoriesError(null);
@@ -53,19 +55,25 @@ export function useStoriesFeed() {
       const followingPromise = loadFollowingFlags();
 
       const response = await feedPromise;
+      if (runId !== loadRunIdRef.current) return;
       const normalized = sortStoriesInGroups(normalizeStoriesFeedResponse(response));
       setStoriesGroups(normalized);
+      setStoriesLoading(false);
 
       const followingResponse = await followingPromise;
+      if (runId !== loadRunIdRef.current) return;
       if (followingResponse !== null) {
         setStoriesGroups((prev) => mergeFollowingIntoStoryGroups(prev, followingResponse));
       }
     } catch (e) {
+      if (runId !== loadRunIdRef.current) return;
       console.error('[stories feed error]', e?.response?.data || e);
       console.error('Stories feed failed', e);
       setStoriesError(e);
     } finally {
-      setStoriesLoading(false);
+      if (runId === loadRunIdRef.current) {
+        setStoriesLoading(false);
+      }
     }
   }, []);
 

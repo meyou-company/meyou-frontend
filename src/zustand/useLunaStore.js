@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { dedupeAsync } from "../utils/dedupeAsync";
 import { lunaApi } from "../services/lunaApi";
 import {
   applyLunaSession,
@@ -15,6 +16,24 @@ function nonce() {
 
 function isMissingConversation(error) {
   return error?.response?.data?.code === "LUNA_CONVERSATION_NOT_FOUND";
+}
+
+/** Latest load() wins; stale HTTP responses must not overwrite state. */
+let lunaLoadGeneration = 0;
+
+async function fetchLunaSession(requested) {
+  const key = `luna:session:${requested || "default"}`;
+  return dedupeAsync(key, async () => {
+    try {
+      return await lunaApi.getSession(requested || undefined);
+    } catch (error) {
+      if (requested && isMissingConversation(error)) {
+        writeStoredConversationId(null);
+        return lunaApi.getSession();
+      }
+      throw error;
+    }
+  });
 }
 
 export const useLunaStore = create((set, get) => ({
@@ -92,22 +111,13 @@ export const useLunaStore = create((set, get) => ({
   },
   async load(conversationId) {
     if (get().sending) return;
-    if (get().loading) return;
-    set({ loading: true, error: null });
     const requested =
       conversationId || get().conversationId || readStoredConversationId();
+    const generation = ++lunaLoadGeneration;
+    set({ loading: true, error: null });
     try {
-      let session;
-      try {
-        session = await lunaApi.getSession(requested || undefined);
-      } catch (error) {
-        if (requested && isMissingConversation(error)) {
-          writeStoredConversationId(null);
-          session = await lunaApi.getSession();
-        } else {
-          throw error;
-        }
-      }
+      const session = await fetchLunaSession(requested);
+      if (generation !== lunaLoadGeneration) return;
       if (get().sending) {
         set({ loading: false });
         return;
@@ -117,6 +127,7 @@ export const useLunaStore = create((set, get) => ({
         loading: false,
       });
     } catch (error) {
+      if (generation !== lunaLoadGeneration) return;
       set({ loading: false, error });
     }
   },

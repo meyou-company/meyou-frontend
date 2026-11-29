@@ -8,13 +8,15 @@ import { useGiftInboxStore } from '../zustand/useGiftInboxStore';
 import GiftBoxOverlay from '../components/Gifts/GiftBoxOverlay';
 
 function hydratePendingGifts(userId, hydratePending) {
-  return dedupeAsync(`gifts:pending:${userId}`, () =>
-    fetchPendingReceivedGifts()
-      .then((items) => {
-        hydratePending(items ?? []);
-      })
-      .catch(() => {}),
-  );
+  return dedupeAsync(`gifts:pending:${userId}`, async () => {
+    try {
+      const items = await fetchPendingReceivedGifts();
+      if (useAuthStore.getState().user?.id !== userId) return;
+      hydratePending(items ?? []);
+    } catch {
+      /* ignore */
+    }
+  });
 }
 
 export function GiftInboxProvider() {

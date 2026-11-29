@@ -6,13 +6,17 @@ vi.mock('../services/giftsPagination', () => ({
   fetchPendingReceivedGifts: vi.fn(),
 }));
 
+const authState = {
+  isAuthed: true,
+  isAuthLoading: false,
+  user: { id: 'user-1' },
+};
+
 vi.mock('../zustand/useAuthStore', () => ({
-  useAuthStore: (selector) =>
-    selector({
-      isAuthed: true,
-      isAuthLoading: false,
-      user: { id: 'user-1' },
-    }),
+  useAuthStore: Object.assign(
+    (selector) => selector(authState),
+    { getState: () => authState },
+  ),
 }));
 
 const hydratePending = vi.fn();
@@ -84,5 +88,37 @@ describe('GiftInboxProvider', () => {
     window.requestIdleCallback = originalRic;
     window.cancelIdleCallback = originalCancel;
     vi.useRealTimers();
+  });
+
+  it('does not hydrate when the authed user changed before the response', async () => {
+    let resolveFetch;
+    fetchPendingReceivedGifts.mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          resolveFetch = () => resolve([{ id: 'stale', status: 'PENDING' }]);
+        }),
+    );
+
+    render(
+      <MemoryRouter initialEntries={['/my-gifts']}>
+        <GiftInboxProvider />
+      </MemoryRouter>,
+    );
+
+    await waitFor(() => {
+      expect(fetchPendingReceivedGifts).toHaveBeenCalled();
+    });
+
+    authState.user = { id: 'user-2' };
+    resolveFetch();
+
+    await waitFor(() => {
+      expect(fetchPendingReceivedGifts).toHaveBeenCalled();
+    });
+    await waitFor(() => {
+      expect(hydratePending).not.toHaveBeenCalled();
+    });
+
+    authState.user = { id: 'user-1' };
   });
 });
