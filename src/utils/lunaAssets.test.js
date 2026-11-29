@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   lunaAvatarSrc,
+  lunaFabAvatarSrc,
   lunaGreetingSrc,
   lunaStickerSrc,
   lunaThinkSrc,
@@ -12,6 +13,8 @@ describe("luna assets", () => {
   it("maps looks to avatar files", () => {
     assert.equal(lunaAvatarSrc("MOON"), "/luna/moon/avatar.png");
     assert.equal(lunaAvatarSrc("ROBOT"), "/luna/robot/avatar.png");
+    assert.equal(lunaFabAvatarSrc("MOON"), "/luna/moon/avatar-widget.webp");
+    assert.equal(lunaFabAvatarSrc("ROBOT"), "/luna/robot/avatar-widget.webp");
     assert.equal(normalizeLunaAppearance("FOX"), null);
   });
 

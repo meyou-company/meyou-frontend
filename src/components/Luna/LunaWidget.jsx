@@ -23,6 +23,7 @@ import { useLunaStore } from "../../zustand/useLunaStore";
 import {
   LUNA_APPEARANCE,
   lunaAvatarSrc,
+  lunaFabAvatarSrc,
   lunaGreetingSrc,
   lunaStickerSrc,
   lunaThinkSrc,
@@ -149,8 +150,9 @@ function LunaFab({ onOpen, appearance, hidden }) {
     >
       <img
         className={`lunaFab__avatar${hello ? " is-hello" : ""}`}
-        src={lunaAvatarSrc(appearance)}
+        src={lunaFabAvatarSrc(appearance)}
         alt=""
+        decoding="async"
       />
       {!mobile ? <span>{t("luna.fabLabel")}</span> : null}
     </button>

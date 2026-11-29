@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import profileIcons from '../../../../constants/profileIcons';
 import { DEFAULT_AVATAR } from '../../../../constants/brand';
+import ProfileVipFriendAvatar from '../ProfileVipFriendAvatar';
 import { getFriendsCountNumber } from '../../../../utils/profileFriends';
 import {
   normalizeFriendListItem,
@@ -570,7 +571,7 @@ export default function ProfileVisitorPublic({
                               : t('profile.friends.profileUnavailable')
                           }
                         >
-                          <img src={v.avatar || '/icon1/image0.png'} className="vipAvatar" alt="" />
+                          <ProfileVipFriendAvatar src={v.avatar} />
                           <OnlineStatus
                             userId={v.id}
                             user={v}

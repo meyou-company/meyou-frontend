@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import profileIcons from "../../../../constants/profileIcons";
 import { DEFAULT_AVATAR } from "../../../../constants/brand";
+import ProfileVipFriendAvatar from "../ProfileVipFriendAvatar";
 import {
   normalizeFriendListItem,
   getFriendRouteHandle,
@@ -303,7 +304,7 @@ export default function ProfileVisitorVip({
           onKeyDown={(e) => e.key === "Enter" && openFriendOrPhoto(friend)}
         >
           <div className="profile-visitor-vip__friendAvatar profile-visitor-vip__friendAvatar--vip">
-            <img src={friend.avatar || "/icon1/image0.png"} alt="" />
+            <ProfileVipFriendAvatar src={friend.avatar} className="" />
             <OnlineStatus
               userId={friend.id}
               user={friend}
@@ -331,7 +332,7 @@ export default function ProfileVisitorVip({
       onKeyDown={(e) => e.key === "Enter" && openFriendOrPhoto(friend)}
     >
       <div className="profile-visitor-vip__friendAvatar">
-         <img src={friend.avatar || "/icon1/image0.png"} alt="" />
+         <ProfileVipFriendAvatar src={friend.avatar} className="" />
         <OnlineStatus
           userId={friend.id}
           user={friend}
