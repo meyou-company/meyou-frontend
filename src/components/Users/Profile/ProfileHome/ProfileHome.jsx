@@ -41,6 +41,7 @@ import CreatePostModal from "../../../PostFeed/CreatePostModal";
 import { detectCurrentLocationLabel } from "../../../../utils/postGeolocation";
 import StoryViewerModal from "../../../Stories/StoryViewerModal";
 import StoryUploadModal from "../../../Stories/StoryUploadModal";
+import { CLOUDINARY_DISPLAY_PROFILE } from "../../../../utils/cloudinaryDisplayProfiles";
 import ProfileInfoPanel from "../ProfileInfoPanel/ProfileInfoPanel";
 import OnlineStatus from "../../../Presence/OnlineStatus";
 import UserAvatar from "../../../UserAvatar/UserAvatar";
@@ -557,6 +558,7 @@ export default function ProfileHome({
                       flip
                       introFlip
                       vipVisual={profileVipVisual}
+                      displayProfile={CLOUDINARY_DISPLAY_PROFILE.AVATAR_PROFILE}
                     />
                   </div>
                 </div>

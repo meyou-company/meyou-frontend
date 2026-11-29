@@ -47,7 +47,12 @@ export function PostExpandableText({ text, className = "postText" }) {
 /**
  * Текст + медіа поста. Репости (originalPostId + originalPost).
  */
-export default function PostFeedBody({ post, postId, onOpenLightbox }) {
+export default function PostFeedBody({
+  post,
+  postId,
+  onOpenLightbox,
+  prioritizeFeedMedia = false,
+}) {
   if (isRepostCard(post)) {
     const original = post.originalPost;
 
@@ -66,6 +71,7 @@ export default function PostFeedBody({ post, postId, onOpenLightbox }) {
             post={original}
             postId={original?.id ?? postId}
             onOpenLightbox={onOpenLightbox}
+            prioritizeMainImage={prioritizeFeedMedia}
           />
         </div>
       </div>
@@ -79,6 +85,7 @@ export default function PostFeedBody({ post, postId, onOpenLightbox }) {
         post={post}
         postId={postId ?? post?.id}
         onOpenLightbox={onOpenLightbox}
+        prioritizeMainImage={prioritizeFeedMedia}
       />
     </>
   );

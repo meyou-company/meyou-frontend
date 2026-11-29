@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { useCloudinaryImageSrc } from "../../hooks/useCloudinaryImageSrc";
+import { CLOUDINARY_DISPLAY_PROFILE } from "../../utils/cloudinaryDisplayProfiles";
 import "./PostMediaGallery.scss";
 
 function normalizeImages(mediaItems = []) {
@@ -7,7 +9,40 @@ function normalizeImages(mediaItems = []) {
     .map((m) => m.url);
 }
 
-export default function PostMediaGallery({ mediaItems = [], onOpenLightbox }) {
+function GalleryImage({
+  url,
+  className,
+  profile,
+  prioritizeTile,
+  tileIndex,
+}) {
+  const { src, onError } = useCloudinaryImageSrc(url, profile);
+  const isMainTile = tileIndex === 0;
+  const loading =
+    isMainTile && prioritizeTile ? undefined : "lazy";
+  const fetchPriority =
+    isMainTile && prioritizeTile ? "high" : undefined;
+  const decoding =
+    isMainTile && prioritizeTile ? undefined : "async";
+
+  return (
+    <img
+      src={src}
+      alt=""
+      className={className}
+      loading={loading}
+      fetchPriority={fetchPriority}
+      decoding={decoding}
+      onError={onError}
+    />
+  );
+}
+
+export default function PostMediaGallery({
+  mediaItems = [],
+  onOpenLightbox,
+  prioritizeMainImage = false,
+}) {
 
 const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
 
@@ -25,11 +60,27 @@ useEffect(() => {
     if (typeof onOpenLightbox === "function") onOpenLightbox(images, index);
   };
 
+  const mainProfile = prioritizeMainImage
+    ? CLOUDINARY_DISPLAY_PROFILE.FEED_MAIN
+    : CLOUDINARY_DISPLAY_PROFILE.FEED;
+  const sideProfile = CLOUDINARY_DISPLAY_PROFILE.FEED;
+
+  const renderImg = (url, idx, tileIndex) => (
+    <GalleryImage
+      key={`${url}-${idx}`}
+      url={url}
+      className="pmg__img"
+      profile={tileIndex === 0 ? mainProfile : sideProfile}
+      prioritizeTile={prioritizeMainImage && tileIndex === 0}
+      tileIndex={tileIndex}
+    />
+  );
+
   if (total === 1) {
     return (
       <div className="pmg pmg--single">
         <button type="button" className="pmg__tile pmg__tile--single" onClick={() => openAt(0)}>
-          <img src={images[0]} alt="" className="pmg__img" />
+          {renderImg(images[0], 0, 0)}
         </button>
       </div>
     );
@@ -40,7 +91,7 @@ useEffect(() => {
       <div className="pmg pmg--two">
         {images.slice(0, 2).map((url, idx) => (
           <button key={`${url}-${idx}`} type="button" className="pmg__tile" onClick={() => openAt(idx)}>
-            <img src={url} alt="" className="pmg__img" />
+            {renderImg(url, idx, idx)}
           </button>
         ))}
       </div>
@@ -51,12 +102,12 @@ useEffect(() => {
     return (
       <div className="pmg pmg--three">
         <button type="button" className="pmg__tile pmg__tile--main" onClick={() => openAt(0)}>
-          <img src={images[0]} alt="" className="pmg__img" />
+          {renderImg(images[0], 0, 0)}
         </button>
         <div className="pmg__side pmg__side--two">
           {images.slice(1, 3).map((url, idx) => (
             <button key={`${url}-${idx}`} type="button" className="pmg__tile" onClick={() => openAt(idx + 1)}>
-              <img src={url} alt="" className="pmg__img" />
+              {renderImg(url, idx, idx + 1)}
             </button>
           ))}
         </div>
@@ -69,12 +120,12 @@ useEffect(() => {
     return (
       <div className="pmg pmg--four">
         <button type="button" className="pmg__tile pmg__tile--main" onClick={() => openAt(0)}>
-          <img src={images[0]} alt="" className="pmg__img" />
+          {renderImg(images[0], 0, 0)}
         </button>
         <div className="pmg__side pmg__side--three">
           {images.slice(1, 4).map((url, idx) => (
             <button key={`${url}-${idx}`} type="button" className="pmg__tile" onClick={() => openAt(idx + 1)}>
-              <img src={url} alt="" className="pmg__img" />
+              {renderImg(url, idx, idx + 1)}
               {idx === 1 && mobileHidden > 0 && (
                 <span className="pmg__overlay pmg__overlay--mobile">+{mobileHidden}</span>
               )}
@@ -89,12 +140,12 @@ useEffect(() => {
   return (
     <div className="pmg pmg--five">
       <button type="button" className="pmg__tile pmg__tile--main" onClick={() => openAt(0)}>
-        <img src={images[0]} alt="" className="pmg__img" />
+        {renderImg(images[0], 0, 0)}
       </button>
       <div className="pmg__side pmg__side--grid4">
         {images.slice(1, 5).map((url, idx) => (
           <button key={`${url}-${idx}`} type="button" className="pmg__tile" onClick={() => openAt(idx + 1)}>
-            <img src={url} alt="" className="pmg__img" />
+            {renderImg(url, idx, idx + 1)}
           </button>
         ))}
       </div>
@@ -112,12 +163,12 @@ const visible = isMobile
   return (
     <div className="pmg pmg--fivePlus">
       <button type="button" className="pmg__tile pmg__tile--main" onClick={() => openAt(0)}>
-        <img src={images[0]} alt="" className="pmg__img" />
+        {renderImg(images[0], 0, 0)}
       </button>
       <div className="pmg__side pmg__side--grid4">
          {visible.map((url, idx) => (
           <button key={`${url}-${idx}`} type="button" className="pmg__tile" onClick={() => openAt(idx + 1)}>
-            <img src={url} alt="" className="pmg__img" />
+            {renderImg(url, idx, idx + 1)}
             {idx === visible.length - 1 && hiddenDesktop > 0 && (
               <span className="pmg__overlay pmg__overlay--desktop">+{hiddenDesktop}</span>
             )}

@@ -23,6 +23,9 @@ import { subscriptionsApi } from "../../services/subscriptionsApi";
 import { getApiErrorMessage } from "../../utils/getApiErrorMessage";
 import { storyReactions } from "../../constants/storyReactions";
 import profileIcons from "../../constants/profileIcons";
+import { useCloudinaryImageSrc } from "../../hooks/useCloudinaryImageSrc";
+import { CLOUDINARY_DISPLAY_PROFILE } from "../../utils/cloudinaryDisplayProfiles";
+import { isOptimizablePublicCloudinaryImageUrl } from "../../utils/cloudinaryDisplayUrl";
 import BrandWordmark from "../BrandLogo/BrandWordmark";
 import {
   extractFollowingFromResponse,
@@ -79,6 +82,24 @@ function getStoryId(story) {
 
 function getStoryMediaUrl(story) {
   return story?.mediaUrl || story?.media_url || story?.url || story?.media?.url || "";
+}
+
+function StoryViewerPhoto({ mediaUrl, className, onLoad }) {
+  const optimizable = isOptimizablePublicCloudinaryImageUrl(mediaUrl);
+  const { src, onError } = useCloudinaryImageSrc(
+    mediaUrl,
+    optimizable ? CLOUDINARY_DISPLAY_PROFILE.STORY : undefined,
+  );
+  return (
+    <img
+      src={src}
+      alt=""
+      className={className}
+      decoding="async"
+      onError={onError}
+      onLoad={onLoad}
+    />
+  );
 }
 
 function getStoryMediaType(story) {
@@ -2315,9 +2336,8 @@ export default function StoryViewerModal({
                 }}
               />
             ) : (
-              <img
-                src={mediaUrl}
-                alt=""
+              <StoryViewerPhoto
+                mediaUrl={mediaUrl}
                 className="storyViewer__media"
                 onLoad={(e) => {
                   const img = e.currentTarget;

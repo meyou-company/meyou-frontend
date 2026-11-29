@@ -7,6 +7,21 @@ import { getNotificationDate } from '../../utils/getNotificationDate';
 import { replaceLunmeyoTokensForPreview } from '../../utils/lunmeyoToken';
 import { useFollowingStore } from '../../zustand/useFollowingStore';
 import { useFeedbackStore } from '../../zustand/useFeedbackStore';
+import { useCloudinaryImageSrc } from '../../hooks/useCloudinaryImageSrc';
+import { CLOUDINARY_DISPLAY_PROFILE } from '../../utils/cloudinaryDisplayProfiles';
+
+function NotificationListImage({ url, profile, alt = '' }) {
+  const { src, onError } = useCloudinaryImageSrc(url, profile);
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onError={onError}
+    />
+  );
+}
 
 export default function NotificationItem({ item, onRead }) {
   const navigate = useNavigate();
@@ -87,7 +102,11 @@ export default function NotificationItem({ item, onRead }) {
   return (
     <div className={`notification ${!item.readAt ? 'unread' : ''}`}>
       <div className="notification__avatar" onClick={handleClick}>
-        <img src={item.actor.avatar} alt={item.actor.name} />
+        <NotificationListImage
+          url={item.actor.avatar}
+          profile={CLOUDINARY_DISPLAY_PROFILE.AVATAR_SM}
+          alt={item.actor.name}
+        />
         {!item.readAt && <span className="notification__dot" />}
       </div>
 
@@ -121,7 +140,10 @@ export default function NotificationItem({ item, onRead }) {
               className="notification__preview"
               onClick={item.type !== 'newFollower' ? handleClick : undefined}
             >
-              <img src={item.previewImage} alt="" />
+              <NotificationListImage
+                url={item.previewImage}
+                profile={CLOUDINARY_DISPLAY_PROFILE.THUMB}
+              />
               {renderOverlayIcon(item)}
             </div>
           )}

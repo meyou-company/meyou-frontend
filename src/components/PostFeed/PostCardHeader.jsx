@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import profileIcons from '../../constants/profileIcons';
 import { RepostHeaderIcon } from './RepostUi';
 import { formatRelativeTime } from '../../utils/formatPostTime';
+import { useCloudinaryImageSrc } from '../../hooks/useCloudinaryImageSrc';
+import { CLOUDINARY_DISPLAY_PROFILE } from '../../utils/cloudinaryDisplayProfiles';
 import './PostCardHeader.scss';
 
 function PostFeedActionMenu({
@@ -131,6 +133,10 @@ export default function PostCardHeader({
   variant = 'profile',
 }) {
   const { t } = useTranslation();
+  const { src: displayAvatarSrc, onError: onAvatarError } = useCloudinaryImageSrc(
+    avatarSrc,
+    CLOUDINARY_DISPLAY_PROFILE.AVATAR_SM,
+  );
   const timeLabel = formatRelativeTime(createdAt, t);
   const locationText = typeof location === 'string' ? location.trim() : '';
   const rootClass = [
@@ -150,7 +156,13 @@ export default function PostCardHeader({
           onClick={onAvatarClick}
           aria-label={avatarAriaLabel ?? t('posts.actions.authorAria')}
         >
-          <img src={avatarSrc} className="postCardHeader__avatar" alt="" />
+          <img
+            src={displayAvatarSrc}
+            className="postCardHeader__avatar"
+            alt=""
+            decoding="async"
+            onError={onAvatarError}
+          />
         </button>
         <div className="postCardHeader__author">
           <div className="postCardHeader__nameLine">

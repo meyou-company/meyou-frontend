@@ -8,6 +8,7 @@ export default function PostFeedMedia({
   post,
   postId,
   onOpenLightbox,
+  prioritizeMainImage = false,
   videoWrapperClassName = "postMedia",
   videoClassName = "postMediaImg",
 }) {
@@ -21,7 +22,11 @@ export default function PostFeedMedia({
   return (
     <>
       {images.length > 0 && (
-        <PostMediaGallery mediaItems={images} onOpenLightbox={onOpenLightbox} />
+        <PostMediaGallery
+          mediaItems={images}
+          onOpenLightbox={onOpenLightbox}
+          prioritizeMainImage={prioritizeMainImage}
+        />
       )}
       {videos.map((mediaItem) => (
         <div

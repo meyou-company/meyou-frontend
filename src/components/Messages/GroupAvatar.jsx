@@ -1,3 +1,6 @@
+import { useCloudinaryImageSrc } from '../../hooks/useCloudinaryImageSrc';
+import { CLOUDINARY_DISPLAY_PROFILE } from '../../utils/cloudinaryDisplayProfiles';
+import { isOptimizablePublicCloudinaryImageUrl } from '../../utils/cloudinaryDisplayUrl';
 import './GroupAvatar.scss';
 
 export default function GroupAvatar({
@@ -9,10 +12,22 @@ export default function GroupAvatar({
   const style = size ? { width: size, height: size } : undefined;
   const initial = (name || '').trim().charAt(0).toUpperCase();
 
+  const optimize =
+  typeof src === 'string' && isOptimizablePublicCloudinaryImageUrl(src);
+  const { src: displaySrc, onError } = useCloudinaryImageSrc(
+    src,
+    optimize ? CLOUDINARY_DISPLAY_PROFILE.AVATAR_MD : undefined,
+  );
+
   if (src) {
     return (
       <span className={`groupAvatar ${className}`.trim()} style={style} aria-hidden="true">
-        <img src={src} alt="" />
+        <img
+          src={displaySrc}
+          alt=""
+          decoding="async"
+          onError={onError}
+        />
       </span>
     );
   }

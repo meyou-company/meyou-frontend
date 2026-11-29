@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { useCloudinaryImageSrc } from '../../hooks/useCloudinaryImageSrc';
+import { cloudinaryProfileFromPixelSize } from '../../utils/cloudinaryDisplayProfiles';
 import { shouldShowProfileVipVisual } from '../../utils/shouldShowOwnProfileVipVisual';
 import './UserAvatar.scss';
 
@@ -21,9 +23,25 @@ export default function UserAvatar({
   vipVisual,
   size,
   style,
+  displayProfile,
   ...imgProps
 }) {
   const mergedStyle = sizeStyle(size, style);
+  const profile =
+    displayProfile || cloudinaryProfileFromPixelSize(size);
+  const { src: displaySrc, onError: onDisplayError } = useCloudinaryImageSrc(
+    src,
+    profile,
+  );
+  const displayImgProps = {
+    ...imgProps,
+    src: displaySrc,
+    onError: (event) => {
+      onDisplayError();
+      imgProps.onError?.(event);
+    },
+    decoding: imgProps.decoding ?? 'async',
+  };
   const vip = typeof vipVisual === 'boolean' ? vipVisual : shouldShowProfileVipVisual(user);
   const introPlayedRef = useRef(false);
   const [mobileIntro, setMobileIntro] = useState(false);
@@ -51,11 +69,10 @@ export default function UserAvatar({
   if (!vip) {
     return (
       <img
-        src={src}
         alt={alt}
         className={className}
         style={mergedStyle}
-        {...imgProps}
+        {...displayImgProps}
       />
     );
   }
@@ -74,9 +91,8 @@ export default function UserAvatar({
     <span className="userAvatar__ring">
       <img
         className="userAvatar__photo"
-        src={src}
         alt={alt}
-        {...imgProps}
+        {...displayImgProps}
       />
     </span>
   );
