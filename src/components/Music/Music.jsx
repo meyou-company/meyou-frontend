@@ -7,6 +7,7 @@ import MusicEmptyState from './MusicEmptyState';
 import MusicSectionBlock from './MusicSectionBlock';
 import MusicSidebar from './MusicSidebar';
 import MusicPlayerBar from './MusicPlayerBar';
+import MusicFullscreenPlayer from './MusicFullscreenPlayer';
 import MusicTrackContextMenu from './MusicTrackContextMenu';
 import {
   INITIAL_MOCK_TRACKS,
@@ -44,6 +45,8 @@ export default function Music() {
   const [shuffleOn, setShuffleOn] = useState(false);
   const [repeatOn, setRepeatOn] = useState(false);
   const [volume, setVolume] = useState(72);
+  const [playerFullscreen, setPlayerFullscreen] = useState(false);
+  const isPlayerMobile = !isDesktop;
 
   const tabs = useMemo(
     () => TAB_IDS.map((id) => ({ id, label: t(`musicUi.tabs.${id}`) })),
@@ -166,10 +169,13 @@ export default function Music() {
     onOpenMenu: handleOpenMenu,
     currentTrackId: playerTrack?.id,
     isPlaying,
+    compact: isPlayerMobile,
   };
 
   return (
-    <div className={`music${playerVisible ? ' music--hasPlayer' : ''}`}>
+    <div
+      className={`music${playerVisible ? ' music--hasPlayer' : ''}${playerVisible && isPlayerMobile ? ' music--hasPlayerMobile' : ''}${playerFullscreen ? ' music--playerFullscreen' : ''}`}
+    >
       <Header alwaysVisible />
 
       <header className="music__top">
@@ -264,7 +270,7 @@ export default function Music() {
         {isDesktop ? <MusicSidebar onUnavailable={notifyUnavailable} /> : null}
       </div>
 
-      {playerVisible && playerTrack ? (
+      {playerVisible && playerTrack && !playerFullscreen ? (
         <MusicPlayerBar
           track={playerTrack}
           isPlaying={isPlaying}
@@ -272,6 +278,8 @@ export default function Music() {
           shuffleOn={shuffleOn}
           repeatOn={repeatOn}
           volume={volume}
+          isLiked={playerTrack.isLiked}
+          layout={isPlayerMobile ? 'mobile' : 'desktop'}
           onTogglePlay={handleTogglePlay}
           onPrev={handlePrev}
           onNext={handleNext}
@@ -279,11 +287,32 @@ export default function Music() {
           onToggleRepeat={() => setRepeatOn((v) => !v)}
           onVolumeChange={setVolume}
           onSeek={setProgressSec}
+          onToggleLike={handleToggleLike}
           onClose={() => {
             setPlayerVisible(false);
             setIsPlaying(false);
           }}
-          showVolume={isDesktop}
+          onExpand={() => setPlayerFullscreen(true)}
+        />
+      ) : null}
+
+      {playerFullscreen && playerTrack ? (
+        <MusicFullscreenPlayer
+          track={playerTrack}
+          isPlaying={isPlaying}
+          progressSec={progressSec}
+          shuffleOn={shuffleOn}
+          repeatOn={repeatOn}
+          isLiked={playerTrack.isLiked}
+          onTogglePlay={handleTogglePlay}
+          onPrev={handlePrev}
+          onNext={handleNext}
+          onToggleShuffle={() => setShuffleOn((v) => !v)}
+          onToggleRepeat={() => setRepeatOn((v) => !v)}
+          onSeek={setProgressSec}
+          onToggleLike={handleToggleLike}
+          onOpenMenu={handleOpenMenu}
+          onCollapse={() => setPlayerFullscreen(false)}
         />
       ) : null}
 

@@ -10,6 +10,7 @@ export default function MusicSectionBlock({
   onOpenMenu,
   currentTrackId,
   isPlaying,
+  compact = false,
 }) {
   const { t } = useTranslation();
 
@@ -27,6 +28,7 @@ export default function MusicSectionBlock({
           <li key={`${sectionId}-${track.id}`}>
             <MusicTrackRow
               track={track}
+              compact={compact}
               onPlay={onPlay}
               onToggleLike={onToggleLike}
               onToggleLibrary={onToggleLibrary}

@@ -2403,8 +2403,10 @@
     "upload": {
       "title": "Subir música",
       "chooseAudio": "Elegir archivo de audio",
+      "replaceAudio": "Reemplazar audio",
       "audioFormats": "MP3, WAV, M4A · hasta 50 MB",
       "chooseCover": "Portada",
+      "replaceCover": "Reemplazar portada",
       "coverFormats": "JPG, PNG · hasta 10 MB",
       "songTitle": "Título de la canción *",
       "artistName": "Artista *",
@@ -2435,7 +2437,9 @@
       "repeat": "Repetir",
       "progress": "Progreso",
       "volume": "Volumen",
-      "close": "Cerrar reproductor"
+      "close": "Cerrar reproductor",
+      "fullscreen": "Reproductor a pantalla completa",
+      "collapse": "Minimizar reproductor"
     }
   },
   "storyUpload": {

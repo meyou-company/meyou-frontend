@@ -163,7 +163,7 @@
     },
     "sidebar": {
       "aria": "Бічна панель музики",
-      "playlists": "Мій плейлист",
+      "playlists": "Мої плейлисти",
       "artists": "Схожі виконавці"
     },
     "menu": {
@@ -188,8 +188,10 @@
     "upload": {
       "title": "Завантажити музику",
       "chooseAudio": "Вибрати аудіофайл",
+      "replaceAudio": "Замінити аудіофайл",
       "audioFormats": "MP3, WAV, M4A · до 50 МБ",
       "chooseCover": "Обкладинка пісні",
+      "replaceCover": "Замінити обкладинку",
       "coverFormats": "JPG, PNG · до 10 МБ",
       "songTitle": "Назва композиції *",
       "artistName": "Виконавець *",
@@ -220,7 +222,9 @@
       "repeat": "Повторення",
       "progress": "Перебіг відтворення",
       "volume": "Гучність",
-      "close": "Закрити плеєр"
+      "close": "Закрити плеєр",
+      "fullscreen": "Повноекранний плеєр",
+      "collapse": "Згорнути плеєр"
     }
   },
   "storyUpload": {

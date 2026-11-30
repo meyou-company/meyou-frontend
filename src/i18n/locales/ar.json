@@ -2317,8 +2317,10 @@
     "upload": {
       "title": "رفع موسيقى",
       "chooseAudio": "اختر ملف صوت",
+      "replaceAudio": "استبدال ملف الصوت",
       "audioFormats": "MP3, WAV, M4A · حتى 50 ميغابايت",
       "chooseCover": "غلاف الأغنية",
+      "replaceCover": "استبدال الغلاف",
       "coverFormats": "JPG, PNG · حتى 10 ميغابايت",
       "songTitle": "عنوان المقطع *",
       "artistName": "الفنان *",
@@ -2349,7 +2351,9 @@
       "repeat": "تكرار",
       "progress": "تقدم التشغيل",
       "volume": "الصوت",
-      "close": "إغلاق المشغّل"
+      "close": "إغلاق المشغّل",
+      "fullscreen": "مشغّل بملء الشاشة",
+      "collapse": "تصغير المشغّل"
     }
   },
   "storyUpload": {

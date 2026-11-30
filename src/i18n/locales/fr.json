@@ -2403,8 +2403,10 @@
     "upload": {
       "title": "Importer de la musique",
       "chooseAudio": "Choisir un fichier audio",
+      "replaceAudio": "Remplacer le fichier audio",
       "audioFormats": "MP3, WAV, M4A · jusqu’à 50 Mo",
       "chooseCover": "Pochette",
+      "replaceCover": "Remplacer la pochette",
       "coverFormats": "JPG, PNG · jusqu’à 10 Mo",
       "songTitle": "Titre du morceau *",
       "artistName": "Artiste *",
@@ -2435,7 +2437,9 @@
       "repeat": "Répéter",
       "progress": "Progression",
       "volume": "Volume",
-      "close": "Fermer le lecteur"
+      "close": "Fermer le lecteur",
+      "fullscreen": "Lecteur plein écran",
+      "collapse": "Réduire le lecteur"
     }
   },
   "storyUpload": {

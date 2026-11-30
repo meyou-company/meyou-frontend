@@ -2403,8 +2403,10 @@
     "upload": {
       "title": "Müzik yükle",
       "chooseAudio": "Ses dosyası seç",
+      "replaceAudio": "Ses dosyasını değiştir",
       "audioFormats": "MP3, WAV, M4A · en fazla 50 MB",
       "chooseCover": "Kapak görseli",
+      "replaceCover": "Kapağı değiştir",
       "coverFormats": "JPG, PNG · en fazla 10 MB",
       "songTitle": "Şarkı adı *",
       "artistName": "Sanatçı *",
@@ -2435,7 +2437,9 @@
       "repeat": "Tekrarla",
       "progress": "Oynatma ilerlemesi",
       "volume": "Ses",
-      "close": "Çaları kapat"
+      "close": "Çaları kapat",
+      "fullscreen": "Tam ekran çalar",
+      "collapse": "Çaları küçült"
     }
   },
   "storyUpload": {

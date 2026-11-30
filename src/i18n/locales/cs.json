@@ -2406,8 +2406,10 @@
     "upload": {
       "title": "Nahrát hudbu",
       "chooseAudio": "Vybrat audio soubor",
+      "replaceAudio": "Nahradit audio soubor",
       "audioFormats": "MP3, WAV, M4A · do 50 MB",
       "chooseCover": "Obal skladby",
+      "replaceCover": "Vyměnit obal",
       "coverFormats": "JPG, PNG · do 10 MB",
       "songTitle": "Název skladby *",
       "artistName": "Interpret *",
@@ -2438,7 +2440,9 @@
       "repeat": "Opakovat",
       "progress": "Průběh přehrávání",
       "volume": "Hlasitost",
-      "close": "Zavřít přehrávač"
+      "close": "Zavřít přehrávač",
+      "fullscreen": "Celá obrazovka",
+      "collapse": "Sbalit přehrávač"
     }
   },
   "storyUpload": {

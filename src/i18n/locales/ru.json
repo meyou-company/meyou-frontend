@@ -195,8 +195,10 @@
     "upload": {
       "title": "Загрузить музыку",
       "chooseAudio": "Выбрать аудиофайл",
+      "replaceAudio": "Заменить аудиофайл",
       "audioFormats": "MP3, WAV, M4A · до 50 МБ",
       "chooseCover": "Обложка",
+      "replaceCover": "Заменить обложку",
       "coverFormats": "JPG, PNG · до 10 МБ",
       "songTitle": "Название композиции *",
       "artistName": "Исполнитель *",
@@ -227,7 +229,9 @@
       "repeat": "Повтор",
       "progress": "Прогресс воспроизведения",
       "volume": "Громкость",
-      "close": "Закрыть плеер"
+      "close": "Закрыть плеер",
+      "fullscreen": "Полноэкранный плеер",
+      "collapse": "Свернуть плеер"
     }
   },
   "storyUpload": {
