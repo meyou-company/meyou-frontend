@@ -1058,6 +1058,9 @@
     "voiceEmptyRecording": "Recording was empty. Try again.",
     "voiceRecordingFailed": "Could not record voice message",
     "voicePermissionDenied": "Microphone access denied",
+    "voicePlayAria": "Play voice message",
+    "voicePauseAria": "Pause voice message",
+    "voiceSeekAria": "Voice message progress",
     "forward": {
       "title": "Forward to",
       "noChats": "No other chats available",

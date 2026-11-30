@@ -728,6 +728,9 @@
     "voiceEmptyRecording": "Enregistrement vide. Réessayez.",
     "voiceRecordingFailed": "Impossible d’enregistrer la voix",
     "voicePermissionDenied": "Microphone access denied",
+    "voicePlayAria": "Lire le message vocal",
+    "voicePauseAria": "Mettre en pause le message vocal",
+    "voiceSeekAria": "Progression du message vocal",
     "forward": {
       "title": "Forward to",
       "noChats": "No other chats available",

@@ -999,6 +999,9 @@
     "voiceEmptyRecording": "Запис порожній. Спробуйте ще раз.",
     "voiceRecordingFailed": "Не вдалося записати голос",
     "voicePermissionDenied": "Немає доступу до мікрофона",
+    "voicePlayAria": "Відтворити голосове повідомлення",
+    "voicePauseAria": "Призупинити голосове повідомлення",
+    "voiceSeekAria": "Прогрес голосового повідомлення",
     "forward": {
       "title": "Переслати",
       "noChats": "Немає інших чатів",

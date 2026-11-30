@@ -728,6 +728,9 @@
     "voiceEmptyRecording": "Kayıt boş. Tekrar deneyin.",
     "voiceRecordingFailed": "Ses kaydı başarısız",
     "voicePermissionDenied": "Microphone access denied",
+    "voicePlayAria": "Sesli mesajı oynat",
+    "voicePauseAria": "Sesli mesajı duraklat",
+    "voiceSeekAria": "Sesli mesaj ilerlemesi",
     "forward": {
       "title": "Forward to",
       "noChats": "No other chats available",

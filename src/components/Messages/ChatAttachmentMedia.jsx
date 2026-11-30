@@ -6,6 +6,7 @@ import {
   inferMediaKind,
   normalizeAttachment,
 } from '../../utils/messageAttachmentMedia';
+import VoiceMessagePlayer from './VoiceMessagePlayer';
 
 function resolveDisplayUrl(url, kind, useProtectedUrl) {
   if (!url) return url;
@@ -150,13 +151,11 @@ export default function ChatAttachmentMedia({
   if (kind === 'audio' && showUrl) {
     return (
       <div ref={rootRef}>
-        <audio
-          className="msgAttachments__audio"
+        <VoiceMessagePlayer
           src={showUrl}
-          controls
-          preload="metadata"
-          onClick={(e) => e.stopPropagation()}
-          onError={delivery.onMediaError}
+          isMine={isMine}
+          attachment={att}
+          onMediaError={delivery.onMediaError}
         />
       </div>
     );
