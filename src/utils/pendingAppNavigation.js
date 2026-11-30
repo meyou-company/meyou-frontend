@@ -35,3 +35,34 @@ export function consumePendingAppNavigation() {
 export function resolvePostAuthDestination(fallback = '/profile') {
   return consumePendingAppNavigation() || fallback;
 }
+
+export function clearPendingAppNavigation() {
+  if (typeof sessionStorage === 'undefined') return;
+  sessionStorage.removeItem(STORAGE_KEY);
+}
+
+/** Drop stale deep links when a different account signs in without an explicit logout. */
+export function clearPendingAppNavigationIfUserChanged(previousUserId, nextUserId) {
+  if (previousUserId == null || nextUserId == null) return;
+  if (String(previousUserId) === String(nextUserId)) return;
+  clearPendingAppNavigation();
+}
+
+function isUserEmailVerified(user) {
+  if (!user) return false;
+  return (
+    user.isVerified === true ||
+    user.emailVerified === true ||
+    user.email_verified === true ||
+    Boolean(user.emailVerifiedAt)
+  );
+}
+
+/**
+ * Next route after legal terms — keeps pending nav until verify/complete are done.
+ */
+export function resolveDestinationAfterTermsAccepted(user, fallback = '/profile') {
+  if (!isUserEmailVerified(user)) return '/auth/verify-email';
+  if (user.profileCompleted !== true) return '/users/profile/complete';
+  return resolvePostAuthDestination(fallback);
+}

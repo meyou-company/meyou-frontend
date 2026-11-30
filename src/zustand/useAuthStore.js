@@ -22,6 +22,10 @@ import {
   clearChatMediaDeliveryCache,
   setChatMediaDeliveryScope,
 } from '../utils/chatMediaDeliveryCache';
+import {
+  clearPendingAppNavigation,
+  clearPendingAppNavigationIfUserChanged,
+} from '../utils/pendingAppNavigation';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -64,6 +68,7 @@ function clearAuthSession(set) {
   useLunaStore.getState().resetSession();
   useGuestPreviewStore.getState().setEnabled(false);
   resetInitState();
+  clearPendingAppNavigation();
   set({ user: null, token: null, isAuthed: false });
 }
 
@@ -204,8 +209,10 @@ export const useAuthStore = create((set) => ({
     clearFirstPageFeedCache();
     set({ isAuthLoading: true });
     try {
+      const previousUserId = useAuthStore.getState().user?.id;
       const user =
         loginPayload.user ?? (await loadMeWithRetry(3, 250));
+      clearPendingAppNavigationIfUserChanged(previousUserId, user?.id);
       const accessToken = pickAccessToken(loginPayload);
       persistOAuthSessionTokens(accessToken);
       useGuestPreviewStore.getState().setEnabled(false);
@@ -232,7 +239,9 @@ export const useAuthStore = create((set) => ({
         });
         return { ok: true, mfaRequired: true };
       }
+      const previousUserId = useAuthStore.getState().user?.id;
       const user = await loadMeWithRetry(3, 250);
+      clearPendingAppNavigationIfUserChanged(previousUserId, user?.id);
       const accessToken = pickAccessToken(res);
       persistOAuthSessionTokens(accessToken);
       useGuestPreviewStore.getState().setEnabled(false);
