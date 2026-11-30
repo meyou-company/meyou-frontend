@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import Header from '../Navigation/Header';
@@ -52,12 +52,19 @@ export default function Music() {
     () => TAB_IDS.map((id) => ({ id, label: t(`musicUi.tabs.${id}`) })),
     [t],
   );
+  const tabBtnRefs = useRef({});
 
   useEffect(() => {
     const onResize = () => setIsDesktop(window.innerWidth >= 1024);
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
+
+  useEffect(() => {
+    const el = tabBtnRefs.current[activeTab];
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }, [activeTab]);
 
 
   const tabTracks = useMemo(() => tracksForTab(tracks, activeTab), [tracks, activeTab]);
@@ -164,6 +171,7 @@ export default function Music() {
 
   const sectionProps = {
     onPlay: handlePlay,
+    onTogglePlay: handleTogglePlay,
     onToggleLike: handleToggleLike,
     onToggleLibrary: handleToggleLibrary,
     onOpenMenu: handleOpenMenu,
@@ -203,6 +211,9 @@ export default function Music() {
           {tabs.map((tab) => (
             <li key={tab.id}>
               <button
+                ref={(node) => {
+                  if (node) tabBtnRefs.current[tab.id] = node;
+                }}
                 type="button"
                 className={`music__tab${activeTab === tab.id ? ' is-active' : ''}`}
                 onClick={() => setActiveTab(tab.id)}

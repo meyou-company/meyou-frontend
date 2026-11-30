@@ -5,6 +5,7 @@ export default function MusicSectionBlock({
   sectionId,
   tracks,
   onPlay,
+  onTogglePlay,
   onToggleLike,
   onToggleLibrary,
   onOpenMenu,
@@ -30,6 +31,7 @@ export default function MusicSectionBlock({
               track={track}
               compact={compact}
               onPlay={onPlay}
+              onTogglePlay={onTogglePlay}
               onToggleLike={onToggleLike}
               onToggleLibrary={onToggleLibrary}
               onOpenMenu={onOpenMenu}

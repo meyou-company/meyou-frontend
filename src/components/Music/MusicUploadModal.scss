@@ -31,7 +31,7 @@
   overflow: hidden;
   background: #fff;
   border-radius: 20px 20px 0 0;
-  padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  padding: 14px 14px env(safe-area-inset-bottom, 0px);
 }
 
 @media (min-width: 768px) {
@@ -39,7 +39,7 @@
     width: min(560px, 100%);
     max-height: calc(100vh - 32px);
     border-radius: 20px;
-    padding: 24px;
+    padding: 20px 20px 16px;
   }
 }
 
@@ -53,7 +53,8 @@ body.dark .musicUploadModal__panel {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
 }
 
 .musicUploadModal__title {
@@ -70,22 +71,62 @@ body.dark .musicUploadModal__panel {
   flex-shrink: 0;
 }
 
-.musicUploadModal__close img {
+.musicUploadModal__closeIcon {
   width: 24px;
   height: 24px;
   display: block;
+  color: rgba(74, 50, 106, 0.88);
+}
+
+html[data-theme='dark'] .musicUploadModal__closeIcon,
+body.dark .musicUploadModal__closeIcon {
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .musicUploadModal__form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  flex: 1;
+  min-height: 0;
+  gap: 0;
+}
+
+.musicUploadModal__scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   padding-inline-end: 2px;
+  padding-bottom: 8px;
+}
+
+.musicUploadModal__footer {
+  flex-shrink: 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 0 10px;
+  border-top: 1px solid rgba(121, 86, 175, 0.16);
+  background: inherit;
+}
+
+@media (max-width: 767px) {
+  .musicUploadModal__footer {
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .musicUploadModal__footer .musicUploadModal__cancel {
+    display: none;
+  }
+
+  .musicUploadModal__footer .musicUploadModal__submit {
+    width: 100%;
+  }
 }
 
 .musicUploadModal__dropIcon {
@@ -121,20 +162,21 @@ body.dark .musicUploadModal__dropIcon {
 
 .musicUploadModal__dropRow {
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
 
 @media (min-width: 520px) {
   .musicUploadModal__dropRow {
-    grid-template-columns: 1fr 140px;
+    grid-template-columns: minmax(0, 1fr) minmax(120px, 140px);
     align-items: stretch;
+    gap: 10px;
   }
 }
 
 .musicUploadModal__dropBtn,
 .musicUploadModal__coverBtn {
   width: 100%;
-  min-height: 120px;
+  min-height: 92px;
   border: 2px dashed rgba(141, 117, 255, 0.55);
   border-radius: 16px;
   background: rgba(141, 117, 255, 0.06);
@@ -151,9 +193,16 @@ body.dark .musicUploadModal__dropIcon {
 
 .musicUploadModal__coverBtn {
   flex: 1;
-  min-height: 120px;
+  min-height: 92px;
   overflow: hidden;
   position: relative;
+}
+
+@media (min-width: 520px) {
+  .musicUploadModal__dropBtn,
+  .musicUploadModal__coverBtn {
+    min-height: 110px;
+  }
 }
 
 .musicUploadModal__dropTitle {
@@ -226,6 +275,16 @@ body.dark .musicUploadModal__dropIcon {
   align-items: flex-start;
   font-size: 12px;
   line-height: 1.4;
+  cursor: pointer;
+}
+
+.musicUploadModal__check input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: #8d75ff;
+  cursor: pointer;
 }
 
 .musicUploadModal__rulesNote {
@@ -241,13 +300,6 @@ body.dark .musicUploadModal__dropIcon {
   text-decoration: underline;
   cursor: pointer;
   font: inherit;
-}
-
-.musicUploadModal__actions {
-  display: flex;
-  gap: 10px;
-  justify-content: flex-end;
-  flex-wrap: wrap;
 }
 
 .musicUploadModal__cancel,

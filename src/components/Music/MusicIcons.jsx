@@ -71,3 +71,19 @@ export function MusicIconCollapse({ className = '' }) {
     </svg>
   );
 }
+
+export function MusicIconPlay({ className = '' }) {
+  return (
+    <svg className={className} width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M8 5v14l11-7z" />
+    </svg>
+  );
+}
+
+export function MusicIconPause({ className = '' }) {
+  return (
+    <svg className={className} width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M7 6h4v12H7zm6 0h4v12h-4z" />
+    </svg>
+  );
+}

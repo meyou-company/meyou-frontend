@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import profileIcons from '../../constants/profileIcons';
 import { MUSIC_GENRE_IDS } from './musicMockData';
-import { MusicIconImage, MusicIconUpload } from './MusicIcons';
+import { MusicIconClose, MusicIconImage, MusicIconUpload } from './MusicIcons';
 import './MusicUploadModal.scss';
 
 const AUDIO_ACCEPT = 'audio/mpeg,audio/wav,audio/mp4,audio/x-m4a,.mp3,.wav,.m4a';
@@ -104,124 +103,130 @@ export default function MusicUploadModal({ isOpen, onClose }) {
             {t('musicUi.upload.title')}
           </h2>
           <button type="button" className="musicUploadModal__close" onClick={handleClose} aria-label={t('common.close')}>
-            <img src={profileIcons.close} alt="" />
+            <MusicIconClose className="musicUploadModal__closeIcon" />
           </button>
         </header>
 
         <form className="musicUploadModal__form" onSubmit={handleSubmit}>
-          <div className="musicUploadModal__dropRow">
-            <div className="musicUploadModal__drop">
-              <button type="button" className="musicUploadModal__dropBtn" onClick={() => audioRef.current?.click()}>
-                <MusicIconUpload className="musicUploadModal__dropIcon" />
-                <span className="musicUploadModal__dropTitle">
-                  {audioFile ? t('musicUi.upload.replaceAudio') : t('musicUi.upload.chooseAudio')}
-                </span>
-                <span className="musicUploadModal__dropHint">{t('musicUi.upload.audioFormats')}</span>
-                {audioFile ? <span className="musicUploadModal__fileName">{audioFile.name}</span> : null}
-              </button>
-              <input
-                ref={audioRef}
-                type="file"
-                accept={AUDIO_ACCEPT}
-                className="musicUploadModal__file"
-                onChange={handleAudioChange}
-              />
+          <div className="musicUploadModal__scroll">
+            <div className="musicUploadModal__dropRow">
+              <div className="musicUploadModal__drop">
+                <button type="button" className="musicUploadModal__dropBtn" onClick={() => audioRef.current?.click()}>
+                  <MusicIconUpload className="musicUploadModal__dropIcon" />
+                  <span className="musicUploadModal__dropTitle">
+                    {audioFile ? t('musicUi.upload.replaceAudio') : t('musicUi.upload.chooseAudio')}
+                  </span>
+                  <span className="musicUploadModal__dropHint">{t('musicUi.upload.audioFormats')}</span>
+                  {audioFile ? <span className="musicUploadModal__fileName">{audioFile.name}</span> : null}
+                </button>
+                <input
+                  ref={audioRef}
+                  type="file"
+                  accept={AUDIO_ACCEPT}
+                  className="musicUploadModal__file"
+                  onChange={handleAudioChange}
+                />
+              </div>
+
+              <div className="musicUploadModal__cover">
+                <button type="button" className="musicUploadModal__coverBtn" onClick={() => coverRef.current?.click()}>
+                  {coverPreview ? (
+                    <img src={coverPreview} alt="" className="musicUploadModal__coverImg" />
+                  ) : (
+                    <>
+                      <MusicIconImage className="musicUploadModal__dropIcon" />
+                      <span className="musicUploadModal__dropTitle">{t('musicUi.upload.chooseCover')}</span>
+                      <span className="musicUploadModal__dropHint">{t('musicUi.upload.coverFormats')}</span>
+                    </>
+                  )}
+                </button>
+                {coverPreview ? (
+                  <button type="button" className="musicUploadModal__replace" onClick={() => coverRef.current?.click()}>
+                    {t('musicUi.upload.replaceCover')}
+                  </button>
+                ) : null}
+                <input
+                  ref={coverRef}
+                  type="file"
+                  accept={COVER_ACCEPT}
+                  className="musicUploadModal__file"
+                  onChange={handleCoverChange}
+                />
+              </div>
             </div>
 
-            <div className="musicUploadModal__cover">
-              <button type="button" className="musicUploadModal__coverBtn" onClick={() => coverRef.current?.click()}>
-                {coverPreview ? (
-                  <img src={coverPreview} alt="" className="musicUploadModal__coverImg" />
-                ) : (
-                  <>
-                    <MusicIconImage className="musicUploadModal__dropIcon" />
-                    <span className="musicUploadModal__dropTitle">{t('musicUi.upload.chooseCover')}</span>
-                    <span className="musicUploadModal__dropHint">{t('musicUi.upload.coverFormats')}</span>
-                  </>
-                )}
-              </button>
-              {coverPreview ? (
-                <button type="button" className="musicUploadModal__replace" onClick={() => coverRef.current?.click()}>
-                  {t('musicUi.upload.replaceCover')}
-                </button>
-              ) : null}
+            <label className="musicUploadModal__field">
+              <span className="musicUploadModal__label">{t('musicUi.upload.songTitle')}</span>
               <input
-                ref={coverRef}
-                type="file"
-                accept={COVER_ACCEPT}
-                className="musicUploadModal__file"
-                onChange={handleCoverChange}
+                className="musicUploadModal__input"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                autoComplete="off"
               />
-            </div>
+            </label>
+
+            <label className="musicUploadModal__field">
+              <span className="musicUploadModal__label">{t('musicUi.upload.artistName')}</span>
+              <input
+                className="musicUploadModal__input"
+                value={artist}
+                onChange={(e) => setArtist(e.target.value)}
+                autoComplete="off"
+              />
+            </label>
+
+            <label className="musicUploadModal__field">
+              <span className="musicUploadModal__label">{t('musicUi.upload.album')}</span>
+              <input
+                className="musicUploadModal__input"
+                value={album}
+                onChange={(e) => setAlbum(e.target.value)}
+                autoComplete="off"
+              />
+            </label>
+
+            <label className="musicUploadModal__field">
+              <span className="musicUploadModal__label">{t('musicUi.upload.genre')}</span>
+              <select className="musicUploadModal__input" value={genre} onChange={(e) => setGenre(e.target.value)}>
+                {MUSIC_GENRE_IDS.map((id) => (
+                  <option key={id} value={id}>
+                    {t(`musicUi.genres.${id}`)}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <section className="musicUploadModal__legal">
+              <h3 className="musicUploadModal__legalTitle">{t('musicUi.upload.copyrightTitle')}</h3>
+              <p className="musicUploadModal__legalBody">{t('musicUi.upload.copyrightBody')}</p>
+              <label className="musicUploadModal__check">
+                <input
+                  type="checkbox"
+                  checked={rightsAccepted}
+                  onChange={(e) => setRightsAccepted(e.target.checked)}
+                />
+                <span>{t('musicUi.upload.rightsCheckbox')}</span>
+              </label>
+              <p className="musicUploadModal__rulesNote">
+                <button
+                  type="button"
+                  className="musicUploadModal__rulesLink"
+                  onClick={() => toast.message(t('musicUi.upload.rulesSoon'))}
+                >
+                  {t('musicUi.upload.rulesLink')}
+                </button>
+              </p>
+            </section>
           </div>
 
-          <label className="musicUploadModal__field">
-            <span className="musicUploadModal__label">{t('musicUi.upload.songTitle')}</span>
-            <input
-              className="musicUploadModal__input"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              autoComplete="off"
-            />
-          </label>
-
-          <label className="musicUploadModal__field">
-            <span className="musicUploadModal__label">{t('musicUi.upload.artistName')}</span>
-            <input
-              className="musicUploadModal__input"
-              value={artist}
-              onChange={(e) => setArtist(e.target.value)}
-              autoComplete="off"
-            />
-          </label>
-
-          <label className="musicUploadModal__field">
-            <span className="musicUploadModal__label">{t('musicUi.upload.album')}</span>
-            <input
-              className="musicUploadModal__input"
-              value={album}
-              onChange={(e) => setAlbum(e.target.value)}
-              autoComplete="off"
-            />
-          </label>
-
-          <label className="musicUploadModal__field">
-            <span className="musicUploadModal__label">{t('musicUi.upload.genre')}</span>
-            <select className="musicUploadModal__input" value={genre} onChange={(e) => setGenre(e.target.value)}>
-              {MUSIC_GENRE_IDS.map((id) => (
-                <option key={id} value={id}>
-                  {t(`musicUi.genres.${id}`)}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <section className="musicUploadModal__legal">
-            <h3 className="musicUploadModal__legalTitle">{t('musicUi.upload.copyrightTitle')}</h3>
-            <p className="musicUploadModal__legalBody">{t('musicUi.upload.copyrightBody')}</p>
-            <label className="musicUploadModal__check">
-              <input
-                type="checkbox"
-                checked={rightsAccepted}
-                onChange={(e) => setRightsAccepted(e.target.checked)}
-              />
-              <span>{t('musicUi.upload.rightsCheckbox')}</span>
-            </label>
-            <p className="musicUploadModal__rulesNote">
-              <button type="button" className="musicUploadModal__rulesLink" onClick={() => toast.message(t('musicUi.upload.rulesSoon'))}>
-                {t('musicUi.upload.rulesLink')}
-              </button>
-            </p>
-          </section>
-
-          <div className="musicUploadModal__actions">
+          <footer className="musicUploadModal__footer">
             <button type="button" className="musicUploadModal__cancel" onClick={handleClose}>
               {t('musicUi.upload.cancel')}
             </button>
             <button type="submit" className="musicUploadModal__submit">
               {t('musicUi.upload.submit')}
             </button>
-          </div>
+          </footer>
         </form>
       </div>
     </div>

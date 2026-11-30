@@ -1,11 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import { formatTrackDuration } from './musicUtils';
-import { MusicIconHeart, MusicIconPlus } from './MusicIcons';
+import { MusicIconHeart, MusicIconPause, MusicIconPlay, MusicIconPlus } from './MusicIcons';
 
 export default function MusicTrackRow({
   track,
   compact,
   onPlay,
+  onTogglePlay,
   onToggleLike,
   onToggleLibrary,
   onOpenMenu,
@@ -13,6 +14,16 @@ export default function MusicTrackRow({
   isPlaying,
 }) {
   const { t } = useTranslation();
+
+  const handleCoverClick = () => {
+    if (isActive) {
+      onTogglePlay?.();
+      return;
+    }
+    onPlay?.(track);
+  };
+
+  const showCoverPlay = compact;
 
   return (
     <article className={`musicTrack${isActive ? ' musicTrack--active' : ''}${compact ? ' musicTrack--compact' : ''}`}>
@@ -29,13 +40,26 @@ export default function MusicTrackRow({
         </button>
       ) : null}
 
-      <button
-        type="button"
-        className="musicTrack__coverBtn"
-        style={{ background: track.coverGradient }}
-        onClick={() => onPlay?.(track)}
-        aria-label={track.title}
-      />
+      <div className="musicTrack__coverWrap">
+        <button
+          type="button"
+          className="musicTrack__coverBtn"
+          style={{ background: track.coverGradient }}
+          onClick={handleCoverClick}
+          aria-label={
+            isActive
+              ? isPlaying
+                ? t('musicUi.player.pause')
+                : t('musicUi.player.play')
+              : track.title
+          }
+        />
+        {showCoverPlay ? (
+          <span className="musicTrack__coverPlay" aria-hidden="true">
+            {isActive && isPlaying ? <MusicIconPause /> : <MusicIconPlay />}
+          </span>
+        ) : null}
+      </div>
 
       <button type="button" className="musicTrack__main" onClick={() => onPlay?.(track)}>
         <span className="musicTrack__title">{track.title}</span>
