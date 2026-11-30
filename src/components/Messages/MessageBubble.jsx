@@ -12,6 +12,8 @@ import {
 } from '../../utils/lunmeyoToken';
 import LunmeyoMedia from '../Lunmeyo/LunmeyoMedia';
 import MessageAttachments from './MessageAttachments';
+import MessageMusicShare from './MessageMusicShare';
+import { getMusicShareFromMessage } from '../../utils/musicMessageShare';
 import MessageReactionBar from './MessageReactionBar';
 import {
   playLongPressClickSound,
@@ -246,6 +248,7 @@ export default function MessageBubble({
   const hideReactionsTimerRef = useRef(null);
   const replyTo = message.replyTo;
   const storyPreview = getStoryReplyPreview(message);
+  const musicShare = getMusicShareFromMessage(message);
   const displayText = getStoryMessageText(message);
   const deletedForEveryone = message.deletedForEveryone === true;
   const lunmeyoItem = !deletedForEveryone && !storyPreview
@@ -440,7 +443,8 @@ export default function MessageBubble({
                 onOpenStory={onOpenStory}
                 authorFallback={storyAuthorFallback}
               />
-              {!storyPreview ? (
+              {musicShare ? <MessageMusicShare message={message} /> : null}
+              {!storyPreview && !musicShare ? (
                 <MessageAttachments
                   attachments={message.attachments}
                   isMine={isMine}

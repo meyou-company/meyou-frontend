@@ -246,5 +246,13 @@ export function mapApiPostToFeedItem(p) {
       saves: p.counts?.saves ?? p.savedCount ?? p.savesCount ?? 0,
       replies: p.counts?.replies ?? p.repliesCount ?? countPostReplies(organizedComments),
     },
+    musicEmbed: p.musicEmbed
+      ? {
+          kind: p.musicEmbed.kind,
+          provider: p.musicEmbed.provider,
+          externalTrackId: p.musicEmbed.externalTrackId,
+          playlistId: p.musicEmbed.playlistId,
+        }
+      : null,
   };
 }

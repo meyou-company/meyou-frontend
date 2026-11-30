@@ -252,6 +252,15 @@
       "visibilityLabel": "Visibility",
       "visibilityHint": "Sharing and profile display arrive in a future release.",
       "titleRequired": "Enter a playlist name",
+      "coverModeLabel": "Cover",
+      "coverMode": {
+        "DEFAULT": "Default",
+        "AUTO": "From first track",
+        "CUSTOM": "Custom upload"
+      },
+      "reorderAria": "Reorder playlist tracks",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
       "visibility": {
         "PRIVATE": "Private",
         "FRIENDS": "Friends only",
@@ -262,6 +271,14 @@
       "aria": "Music sidebar",
       "playlists": "My playlists",
       "artists": "Similar artists"
+    },
+    "share": {
+      "openMusic": "Open in Music",
+      "backToMusic": "Back to Music",
+      "unavailable": "This music is no longer available.",
+      "messagePreview": "Shared music",
+      "playlistPreview": "Playlist: {{title}}",
+      "profileSection": "Music"
     },
     "menu": {
       "open": "Track menu",
@@ -1873,6 +1890,9 @@
     "MUSIC_UPLOAD_INVALID": "Invalid upload. Check the file and metadata.",
     "MUSIC_UPLOAD_STATE": "This upload cannot be changed in its current state.",
     "MUSIC_MODERATION_FORBIDDEN": "You do not have permission to moderate music.",
+    "MUSIC_SHARING_DISABLED": "Music sharing is not enabled yet.",
+    "MUSIC_SHARE_FORBIDDEN": "You cannot share this music.",
+    "MUSIC_SHARE_NOT_FOUND": "Music not found.",
     "LUNA_NETWORK_ERROR": "Could not reach Luna. Check your internet connection.",
     "LUNA_TIMEOUT": "Luna did not respond in time. Please try again later.",
     "LUNA_UPLOAD_FAILED": "Could not upload the image. Please try again.",
@@ -2482,7 +2502,17 @@
       "dashboard": "Dashboard",
       "feedback": "Feedback",
       "reports": "Reports",
-      "users": "Users"
+      "users": "Users",
+      "music": "Music"
+    },
+    "music": {
+      "title": "Music moderation",
+      "search": "Search title or artist",
+      "allStatuses": "All statuses",
+      "approve": "Approve",
+      "reject": "Reject",
+      "block": "Block",
+      "reasonPrompt": "Reason (optional)"
     },
     "feedback": {
       "title": "Suggestions / Feedback",

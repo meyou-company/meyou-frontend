@@ -18,6 +18,7 @@ import { useMusicUploads } from '../../hooks/useMusicUploads';
 import { musicUploadApi } from '../../services/musicUploadApi';
 import MusicPlaylistDetailModal from './MusicPlaylistDetailModal';
 import MusicAddToPlaylistModal from './MusicAddToPlaylistModal';
+import MusicShareModal from './MusicShareModal';
 import './Music.scss';
 
 const MusicUploadModal = lazy(() => import('./MusicUploadModal'));
@@ -32,6 +33,8 @@ export default function Music() {
   const [menuState, setMenuState] = useState({ open: false, track: null, rect: null });
   const [playlistDetail, setPlaylistDetail] = useState(null);
   const [addToPlaylistTrack, setAddToPlaylistTrack] = useState(null);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [shareTarget, setShareTarget] = useState(null);
   const tabBtnRefs = useRef({});
   const uploads = useMusicUploads({ enabled: music.userUploadsEnabled && music.catalogReady });
 
@@ -84,8 +87,29 @@ export default function Music() {
     setMenuState({ open: true, track, rect });
   }, []);
 
+  const openShareTrack = useCallback(
+    (track) => {
+      if (!music.sharingEnabled) {
+        notifyUnavailable();
+        return;
+      }
+      setShareTarget({
+        kind: 'track',
+        provider: track.provider,
+        externalTrackId: track.externalId,
+        title: track.title,
+      });
+      setShareOpen(true);
+    },
+    [music.sharingEnabled, notifyUnavailable],
+  );
+
   const handleMenuAction = useCallback(
     (actionId, track) => {
+      if (actionId === 'share') {
+        openShareTrack(track);
+        return;
+      }
       if (actionId === 'playlist') {
         setAddToPlaylistTrack(track);
         setMenuState({ open: false, track: null, rect: null });
@@ -101,7 +125,7 @@ export default function Music() {
       }
       notifyUnavailable();
     },
-    [notifyUnavailable, t],
+    [notifyUnavailable, openShareTrack, t],
   );
 
   const showForYouSections = music.showForYouSections;
@@ -344,6 +368,14 @@ export default function Music() {
           onPlayAll={music.handlePlayAll}
           onEnqueue={(pl) => void music.handleEnqueuePlaylist(pl)}
           onDeleted={() => void music.library.loadPlaylists()}
+          onSharePlaylist={(pl) => {
+            if (!music.sharingEnabled) {
+              notifyUnavailable();
+              return;
+            }
+            setShareTarget({ kind: 'playlist', playlistId: pl.id, title: pl.title });
+            setShareOpen(true);
+          }}
         />
       ) : null}
 
@@ -364,6 +396,15 @@ export default function Music() {
           />
         </Suspense>
       ) : null}
+
+      <MusicShareModal
+        target={shareTarget}
+        isOpen={shareOpen}
+        onClose={() => {
+          setShareOpen(false);
+          setShareTarget(null);
+        }}
+      />
     </div>
   );
 }

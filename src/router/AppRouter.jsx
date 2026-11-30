@@ -164,6 +164,8 @@ function AppLayout() {
 
                 <Route path="/video" element={<LazyPages.VideoPage />} />
                 <Route path="/music" element={<LazyPages.MusicPage />} />
+                <Route path="/music/track/:provider/:trackId" element={<LazyPages.MusicDeepLinkPage />} />
+                <Route path="/music/playlist/:playlistId" element={<LazyPages.MusicDeepLinkPage />} />
                 <Route path="/live/:liveId?" element={<LazyPages.LivePage />} />
                 <Route path="/saved" element={<LazyPages.SavedPage />} />
                 <Route path="/saved/collections/:collectionId" element={<LazyPages.SavedPage />} />
@@ -185,6 +187,7 @@ function AppLayout() {
                   <Route path="feedback" element={<LazyPages.AdminFeedbackPage />} />
                   <Route path="reports" element={<LazyPages.AdminReportsPage />} />
                   <Route path="users" element={<LazyPages.AdminUsersPage />} />
+                  <Route path="music" element={<LazyPages.AdminMusicModerationPage />} />
                 </Route>
 
                 <Route path="/legal/privacy" element={<LazyPages.LegalPrivacyPage />} />

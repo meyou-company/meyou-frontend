@@ -143,6 +143,19 @@ export const adminApi = {
     return data;
   },
 
+  async listMusicTracks(params) {
+    const { data } = await api.get(apiPath('/admin/music/tracks'), { params });
+    return data;
+  },
+
+  async moderateMusicTrack(trackId, action, reason) {
+    const { data } = await api.post(apiPath(`/admin/music/tracks/${encodeURIComponent(trackId)}/moderate`), {
+      action,
+      reason,
+    });
+    return data;
+  },
+
   async unbanUser(userId, body) {
     const { data } = await api.post(
       apiPath(`/admin/users/${encodeURIComponent(userId)}/unban`),

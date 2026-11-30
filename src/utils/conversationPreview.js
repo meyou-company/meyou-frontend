@@ -1,4 +1,5 @@
 import { getStoryMessageText, getStoryReplyPreview } from './storyMessagePreview';
+import { getMusicShareFromMessage, musicSharePreviewLabel } from './musicMessageShare';
 import { formatCallEventLabel } from './callEventMessage';
 import { formatDraftListPreview, getConversationDraft, isNonEmptyDraft } from './messageDrafts';
 import {
@@ -58,6 +59,11 @@ export function getConversationLastMessagePreview(lastMessage, t, viewerId) {
 
   if (lastMessage.type === 'CALL_EVENT') {
     return formatCallEventLabel(lastMessage, t, viewerId);
+  }
+
+  const musicShare = getMusicShareFromMessage(lastMessage);
+  if (musicShare) {
+    return musicSharePreviewLabel(musicShare, t);
   }
 
   const storyPreview = getStoryReplyPreview(lastMessage);

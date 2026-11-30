@@ -14,6 +14,7 @@ export default function MusicPlaylistDetailModal({
   onPlayAll,
   onEnqueue,
   onDeleted,
+  onSharePlaylist,
 }) {
   const { t } = useTranslation();
   const [detail, setDetail] = useState(null);
@@ -41,6 +42,24 @@ export default function MusicPlaylistDetailModal({
 
   const tracks = detail ? mapPlaylistTracksToUi(detail) : [];
   const meta = detail?.playlist ?? playlist;
+
+  const moveTrack = async (index, dir) => {
+    const next = index + dir;
+    if (next < 0 || next >= tracks.length) return;
+    const reordered = [...tracks];
+    const [row] = reordered.splice(index, 1);
+    reordered.splice(next, 0, row);
+    try {
+      await musicLibraryApi.reorderPlaylist(
+        playlist.id,
+        reordered.map((tr) => ({ provider: tr.provider, externalTrackId: tr.externalId })),
+      );
+      const data = await musicLibraryApi.getPlaylist(playlist.id);
+      setDetail(data);
+    } catch (err) {
+      toast.error(getApiErrorMessage(err));
+    }
+  };
 
   const confirmDelete = async () => {
     if (!window.confirm(t('musicUi.playlists.deleteConfirm'))) return;
@@ -76,7 +95,36 @@ export default function MusicPlaylistDetailModal({
             {t('musicUi.loading')}
           </div>
         ) : (
+          <>
+          <ul className="musicPlaylistReorder" aria-label={t('musicUi.playlists.reorderAria')}>
+            {tracks.map((tr, index) => (
+              <li key={tr.id} className="musicPlaylistReorder__row">
+                <span className="musicPlaylistReorder__label">
+                  {tr.title} — {tr.artist}
+                </span>
+                <div className="musicPlaylistReorder__btns">
+                  <button
+                    type="button"
+                    disabled={index === 0}
+                    onClick={() => void moveTrack(index, -1)}
+                    aria-label={t('musicUi.playlists.moveUp')}
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    disabled={index === tracks.length - 1}
+                    onClick={() => void moveTrack(index, 1)}
+                    aria-label={t('musicUi.playlists.moveDown')}
+                  >
+                    ↓
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
           <MusicSectionBlock sectionId="playlist" tracks={tracks} {...sectionProps} />
+          </>
         )}
         <footer className="musicModal__actionsRow">
           <button type="button" onClick={() => onPlayAll?.(tracks)} disabled={!tracks.length}>
@@ -85,6 +133,11 @@ export default function MusicPlaylistDetailModal({
           <button type="button" onClick={() => onEnqueue?.(playlist)}>
             {t('musicUi.playlists.addToQueue')}
           </button>
+          {onSharePlaylist ? (
+            <button type="button" onClick={() => onSharePlaylist(meta)}>
+              {t('musicUi.menu.share')}
+            </button>
+          ) : null}
           <button type="button" onClick={() => setEditOpen(true)}>
             {t('musicUi.playlists.edit')}
           </button>
