@@ -16,10 +16,15 @@ initClientMonitoring();
 async function bootstrap() {
   const stored = readStoredLocale();
   try {
-    await initI18n(stored ?? undefined);
+    await initI18n(stored ?? undefined, { allowStaleChunkReload: true });
   } catch (error) {
     console.error("[i18n] bootstrap failed", error);
-    await initI18n(DEFAULT_LOCALE);
+    try {
+      await initI18n(DEFAULT_LOCALE, { allowStaleChunkReload: true });
+    } catch (fallbackError) {
+      console.error("[i18n] fallback bootstrap failed", fallbackError);
+      await initI18n(stored ?? DEFAULT_LOCALE, { skipLocaleChunks: true });
+    }
   }
 
   const rootElement = document.getElementById("root");

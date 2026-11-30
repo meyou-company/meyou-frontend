@@ -1,4 +1,9 @@
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES, normalizeLocale } from './config';
+import {
+  LOCALE_CHUNK_RELOAD_MODULE_ID,
+  isStaleChunkLoadError,
+  tryReloadOnceForStaleChunk,
+} from '../utils/chunkLoadRecovery';
 
 /** @type {Record<string, () => Promise<{ default: Record<string, unknown> }>>} */
 const LOCALE_IMPORTERS = {
@@ -25,7 +30,7 @@ export function localesRequiredForLanguage(locale) {
   return [...required];
 }
 
-async function importLocaleBundle(locale) {
+async function importLocaleBundle(locale, { allowStaleChunkReload = false } = {}) {
   const code = normalizeLocale(locale);
   if (!SUPPORTED_LOCALES.includes(code)) {
     throw new Error(`Unsupported locale: ${code}`);
@@ -34,8 +39,17 @@ async function importLocaleBundle(locale) {
   if (!importer) {
     throw new Error(`Missing locale importer: ${code}`);
   }
-  const mod = await importer();
-  return mod?.default ?? mod;
+  try {
+    const mod = await importer();
+    return mod?.default ?? mod;
+  } catch (error) {
+    if (allowStaleChunkReload && isStaleChunkLoadError(error)) {
+      if (tryReloadOnceForStaleChunk(LOCALE_CHUNK_RELOAD_MODULE_ID)) {
+        return new Promise(() => {});
+      }
+    }
+    throw error;
+  }
 }
 
 /**
@@ -43,7 +57,11 @@ async function importLocaleBundle(locale) {
  * @param {import('i18next').i18n} i18nInstance
  * @param {string} locale
  */
-export async function loadLocaleBundle(i18nInstance, locale) {
+export async function loadLocaleBundle(
+  i18nInstance,
+  locale,
+  { allowStaleChunkReload = false } = {},
+) {
   const code = normalizeLocale(locale);
   if (loadedLocales.has(code)) {
     return;
@@ -56,7 +74,7 @@ export async function loadLocaleBundle(i18nInstance, locale) {
   }
 
   pending = (async () => {
-    const bundle = await importLocaleBundle(code);
+    const bundle = await importLocaleBundle(code, { allowStaleChunkReload });
     if (typeof i18nInstance?.addResourceBundle === 'function') {
       i18nInstance.addResourceBundle(code, 'translation', bundle, true, true);
     }
@@ -69,9 +87,17 @@ export async function loadLocaleBundle(i18nInstance, locale) {
   await pending;
 }
 
-export async function ensureLocalesLoaded(i18nInstance, locale) {
+export async function ensureLocalesLoaded(
+  i18nInstance,
+  locale,
+  { allowStaleChunkReload = false } = {},
+) {
   const targets = localesRequiredForLanguage(locale);
-  await Promise.all(targets.map((code) => loadLocaleBundle(i18nInstance, code)));
+  await Promise.all(
+    targets.map((code) =>
+      loadLocaleBundle(i18nInstance, code, { allowStaleChunkReload }),
+    ),
+  );
 }
 
 /** Test-only reset between vitest cases. */

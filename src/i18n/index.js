@@ -24,7 +24,7 @@ export async function changeLanguage(locale) {
   const serial = ++languageChangeSerial;
 
   try {
-    await ensureLocalesLoaded(i18n, code);
+    await ensureLocalesLoaded(i18n, code, { allowStaleChunkReload: false });
   } catch (error) {
     console.error('[i18n] failed to load locale', code, error);
     if (code !== DEFAULT_LOCALE) {
@@ -51,7 +51,10 @@ export async function changeLanguage(locale) {
   return applyDocumentLocale(code);
 }
 
-export async function initI18n(initialLocale = DEFAULT_LOCALE) {
+export async function initI18n(
+  initialLocale = DEFAULT_LOCALE,
+  { skipLocaleChunks = false, allowStaleChunkReload = false } = {},
+) {
   const locale = normalizeLocale(initialLocale);
 
   if (!initialized) {
@@ -76,10 +79,12 @@ export async function initI18n(initialLocale = DEFAULT_LOCALE) {
     initialized = true;
   }
 
-  await ensureLocalesLoaded(i18n, locale);
+  if (!skipLocaleChunks) {
+    await ensureLocalesLoaded(i18n, locale, { allowStaleChunkReload });
 
-  if (normalizeLocale(i18n.language) !== locale) {
-    await i18n.changeLanguage(locale);
+    if (normalizeLocale(i18n.language) !== locale) {
+      await i18n.changeLanguage(locale);
+    }
   }
 
   applyDocumentLocale(locale);
