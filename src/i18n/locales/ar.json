@@ -705,6 +705,11 @@
     "optimizingPhoto": "جارٍ تحسين الصورة…",
     "uploadError": "فشل الرفع",
     "voiceNotSupported": "تسجيل الصوت غير مدعوم في هذا المتصفح",
+    "voiceRecording": "تسجيل صوتي",
+    "voiceCancelRecording": "إلغاء",
+    "voiceFinishRecording": "تم",
+    "voiceEmptyRecording": "التسجيل فارغ. حاول مرة أخرى.",
+    "voiceRecordingFailed": "تعذّر تسجيل الصوت",
     "voicePermissionDenied": "تم رفض الوصول إلى الميكروفون",
     "forward": {
       "title": "إعادة توجيه إلى",
@@ -1545,6 +1550,8 @@
       "cancel": "إلغاء",
       "publish": "نشر",
       "publishing": "جارٍ النشر…",
+      "processingMedia": "جارٍ معالجة الوسائط…",
+      "creatingPost": "جارٍ نشر المنشور…",
       "uploadingVideo": "جارٍ رفع الفيديو {{percent}}%",
       "privacy": "أصدقاؤك فقط يرون موقعك"
     },

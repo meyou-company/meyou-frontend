@@ -16,7 +16,9 @@
   max-width: 80vw;
   height: auto;
   max-height: min(80vh, calc(100dvh - 32px));
-  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   overscroll-behavior: contain;
   border-radius: 30px;
   padding: 28px 32px 24px;
@@ -34,14 +36,19 @@
   -webkit-overflow-scrolling: touch;
 }
 
-.createPostModal__content {
-  max-height: calc(100vh - 120px);
+.createPostModal__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
-  padding-bottom: 96px;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   scroll-behavior: smooth;
+  padding-bottom: 8px;
 }
 
 .createPostModal__header {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -550,11 +557,13 @@
 }
 
 .createPostModal__progress {
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
   margin-top: 8px;
   width: 100%;
+  padding: 0 2px;
 }
 
 .createPostModal__progressTrack {
@@ -578,12 +587,15 @@
 }
 
 .createPostModal__footer {
+  flex-shrink: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: stretch;
   gap: 12px;
-  margin-top: 8px;
+  margin-top: 12px;
   width: 100%;
+  padding-top: 8px;
+  border-top: 1px solid rgba(167, 139, 250, 0.16);
 }
 
 .createPostModal__cancelBtn {
@@ -662,6 +674,7 @@
 }
 
 .createPostModal__privacy {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -738,14 +751,10 @@
     margin: 12px auto 0;
     border-radius: 24px;
     padding: 20px 16px;
-    max-height: calc(100vh - 96px);
-    overflow: visible;
+    max-height: min(92dvh, calc(100dvh - 24px));
+    overflow: hidden;
     overscroll-behavior: contain;
     box-sizing: border-box;
-  }
-
-  .createPostModal__content {
-    padding-bottom: 120px;
   }
 
   .createPostModal__actions {

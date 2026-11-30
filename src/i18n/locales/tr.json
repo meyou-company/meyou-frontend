@@ -722,6 +722,11 @@
     "optimizingPhoto": "Optimizing photo…",
     "uploadError": "Upload failed",
     "voiceNotSupported": "Voice recording is not supported in this browser",
+    "voiceRecording": "Ses kaydı",
+    "voiceCancelRecording": "İptal",
+    "voiceFinishRecording": "Bitti",
+    "voiceEmptyRecording": "Kayıt boş. Tekrar deneyin.",
+    "voiceRecordingFailed": "Ses kaydı başarısız",
     "voicePermissionDenied": "Microphone access denied",
     "forward": {
       "title": "Forward to",
@@ -1619,6 +1624,8 @@
       "cancel": "Cancel",
       "publish": "Publish",
       "publishing": "Publishing…",
+      "processingMedia": "Medya işleniyor…",
+      "creatingPost": "Gönderi yayınlanıyor…",
       "uploadingVideo": "Uploading video {{percent}}%",
       "privacy": "Only your friends see your location"
     },

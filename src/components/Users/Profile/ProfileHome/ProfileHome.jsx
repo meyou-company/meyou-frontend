@@ -98,6 +98,7 @@ export default function ProfileHome({
   const [locationPanelOpen, setLocationPanelOpen] = useState(false);
   const [isPublishingPost, setIsPublishingPost] = useState(false);
   const [postVideoUploadProgress, setPostVideoUploadProgress] = useState(null);
+  const [postPublishPhase, setPostPublishPhase] = useState(null);
   const [cropModalSrc, setCropModalSrc] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
   /** URL фото для перегляду в повному розмірі (null = закрито) */
@@ -367,6 +368,7 @@ export default function ProfileHome({
     let publishPhase = "upload";
     try {
       setIsPublishingPost(true);
+      setPostPublishPhase("upload");
       setPostVideoUploadProgress(null);
 
       // Upload all selected media first. If any file fails — do NOT create the post.
@@ -407,6 +409,7 @@ export default function ProfileHome({
       }
 
       publishPhase = "create";
+      setPostPublishPhase("create");
       const locationName = postLocation.trim();
       const created = await postsApi.create({
         fullText: trimmedText || "\u200B",
@@ -477,6 +480,7 @@ export default function ProfileHome({
       // Keep modal open and preserve text / selected media.
     } finally {
       setIsPublishingPost(false);
+      setPostPublishPhase(null);
       setPostVideoUploadProgress(null);
     }
   };
@@ -967,6 +971,7 @@ export default function ProfileHome({
           isDetectingLocation={isDetectingLocation}
           isPublishing={isPublishingPost}
           uploadProgress={postVideoUploadProgress}
+          publishPhase={postPublishPhase}
           onPublish={handlePublishPost}
           onClose={closeComposer}
           canPublish={
