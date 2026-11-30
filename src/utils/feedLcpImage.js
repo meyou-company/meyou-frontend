@@ -42,6 +42,37 @@ export function feedLcpPreloadHref(canonicalUrl, viewportWidth) {
   return cloudinaryDisplayUrlForWidth(canonicalUrl, width);
 }
 
+/** Layout of the first in-feed image (repost embed vs normal post). */
+export function resolveFeedLcpPostLayout(post) {
+  if (!post) return null;
+  const narrowMainTile = isRepostCard(post);
+  const target = narrowMainTile ? post.originalPost : post;
+  if (!target) return null;
+  const { images } = splitPostMedia(target);
+  const canonical = images[0]?.url?.trim();
+  if (!canonical) return null;
+  return {
+    canonical,
+    imageCount: images.length,
+    narrowMainTile,
+  };
+}
+
+/**
+ * Same delivery URL as the LCP <img> `src` (primarySrcWidth path), not a separate width guess.
+ */
+export function resolveFeedLcpImgSrc(post) {
+  const layout = resolveFeedLcpPostLayout(post);
+  if (!layout) return null;
+  const width = resolveFeedLcpPrimarySrcWidth({
+    isLcpTile: true,
+    imageCount: layout.imageCount,
+    narrowMainTile: layout.narrowMainTile,
+  });
+  if (!width) return null;
+  return cloudinaryDisplayUrlForWidth(layout.canonical, width);
+}
+
 export function resolveFeedMainImageSizes({ imageCount, narrowMainTile }) {
   if (imageCount >= 2 && narrowMainTile) {
     return CLOUDINARY_FEED_MAIN_SIZES_GRID;

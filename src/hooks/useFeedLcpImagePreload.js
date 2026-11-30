@@ -1,23 +1,45 @@
 import { useEffect } from 'react';
 import {
-  feedLcpPreloadHref,
-  resolveFirstFeedImageUrl,
+  resolveFeedLcpImgSrc,
+  resolveFeedLcpPostLayout,
 } from '../utils/feedLcpImage';
 
 const PRELOAD_ATTR = 'data-lunmeyo-feed-lcp';
 
-/**
- * Injects a single dynamic <link rel="preload"> for the first feed image (not index.html).
- */
-export function useFeedLcpImagePreload(firstPost) {
-  useEffect(() => {
-    const canonical = resolveFirstFeedImageUrl(firstPost);
-    const href = feedLcpPreloadHref(canonical);
-    if (!href || typeof document === 'undefined') return undefined;
+function removeFeedLcpPreloadLink() {
+  if (typeof document === 'undefined') return;
+  document.head
+    .querySelector(`link[rel="preload"][${PRELOAD_ATTR}]`)
+    ?.remove();
+}
 
-    const existing = document.head.querySelector(`link[rel="preload"][${PRELOAD_ATTR}]`);
-    if (existing instanceof HTMLLinkElement && existing.href === href) {
+/**
+ * Dynamic <link rel="preload"> for the first feed image while the feed is still loading (not index.html).
+ * Uses the same transformed URL as the LCP img `src` to avoid a second variant download.
+ */
+export function useFeedLcpImagePreload(firstPost, { viewerId, enabled = true } = {}) {
+  const layout = resolveFeedLcpPostLayout(firstPost);
+  const canonical = layout?.canonical ?? null;
+  const imageCount = layout?.imageCount ?? 0;
+  const narrowMainTile = layout?.narrowMainTile ?? false;
+
+  useEffect(() => {
+    if (!enabled || !viewerId || !firstPost) {
+      removeFeedLcpPreloadLink();
       return undefined;
+    }
+
+    const href = resolveFeedLcpImgSrc(firstPost);
+    if (!href || typeof document === 'undefined') {
+      removeFeedLcpPreloadLink();
+      return undefined;
+    }
+
+    const existing = document.head.querySelector(
+      `link[rel="preload"][${PRELOAD_ATTR}]`,
+    );
+    if (existing instanceof HTMLLinkElement && existing.href === href) {
+      return () => removeFeedLcpPreloadLink();
     }
     existing?.remove();
 
@@ -29,7 +51,7 @@ export function useFeedLcpImagePreload(firstPost) {
     document.head.appendChild(link);
 
     return () => {
-      if (link.parentNode) link.remove();
+      removeFeedLcpPreloadLink();
     };
-  }, [firstPost]);
+  }, [viewerId, enabled, canonical, imageCount, narrowMainTile]);
 }
