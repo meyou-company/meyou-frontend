@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
+import { musicUploadApi } from '../../services/musicUploadApi';
 import { MUSIC_FALLBACK_GENRE_IDS } from './musicTypes';
 import { MusicIconClose, MusicIconImage, MusicIconUpload } from './MusicIcons';
 import './MusicUploadModal.scss';
@@ -8,7 +9,7 @@ import './MusicUploadModal.scss';
 const AUDIO_ACCEPT = 'audio/mpeg,audio/wav,audio/mp4,audio/x-m4a,.mp3,.wav,.m4a';
 const COVER_ACCEPT = 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp';
 
-export default function MusicUploadModal({ isOpen, onClose }) {
+export default function MusicUploadModal({ isOpen, onClose, onCompleted }) {
   const { t } = useTranslation();
   const audioRef = useRef(null);
   const coverRef = useRef(null);
@@ -18,8 +19,13 @@ export default function MusicUploadModal({ isOpen, onClose }) {
   const [album, setAlbum] = useState('');
   const [genre, setGenre] = useState(MUSIC_FALLBACK_GENRE_IDS[0]);
   const [audioFile, setAudioFile] = useState(null);
+  const [coverFile, setCoverFile] = useState(null);
   const [coverPreview, setCoverPreview] = useState('');
   const [rightsAccepted, setRightsAccepted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [error, setError] = useState('');
+  const abortRef = useRef(null);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -51,6 +57,7 @@ export default function MusicUploadModal({ isOpen, onClose }) {
     setAlbum('');
     setGenre(MUSIC_FALLBACK_GENRE_IDS[0]);
     setAudioFile(null);
+    setCoverFile(null);
     setCoverPreview('');
     setRightsAccepted(false);
   };
@@ -69,12 +76,14 @@ export default function MusicUploadModal({ isOpen, onClose }) {
   const handleCoverChange = (e) => {
     const file = e.target.files?.[0];
     if (coverPreview) URL.revokeObjectURL(coverPreview);
+    setCoverFile(file || null);
     setCoverPreview(file ? URL.createObjectURL(file) : '');
     e.target.value = '';
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
     if (!audioFile) {
       toast.error(t('musicUi.upload.validation.audioRequired'));
       return;
@@ -91,7 +100,89 @@ export default function MusicUploadModal({ isOpen, onClose }) {
       toast.error(t('musicUi.upload.validation.rightsRequired'));
       return;
     }
-    toast.message(t('musicUi.upload.notConnected'));
+
+    const idempotencyKey = musicUploadApi.idempotencyKey();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setSubmitting(true);
+    setProgress(0);
+    setError('');
+
+    try {
+      const init = await musicUploadApi.initUpload(
+        {
+          title: title.trim(),
+          artistName: artist.trim(),
+          album: album.trim() || undefined,
+          genre,
+          rightsAccepted: true,
+          idempotencyKey,
+          audioMime: audioFile.type,
+          audioExt: audioFile.name.split('.').pop()?.toLowerCase(),
+          explicit: false,
+        },
+        controller.signal,
+      );
+
+      const trackId = init.track?.id;
+      const audioPresign = init.audioPresign;
+      if (!trackId || !audioPresign) {
+        throw new Error('missing upload session');
+      }
+
+      await musicUploadApi.cloudinaryDirectUpload(audioPresign, audioFile, {
+        signal: controller.signal,
+        onProgress: (ratio) => setProgress(Math.round(ratio * 85)),
+      });
+
+      setProgress(90);
+      await musicUploadApi.confirmUpload(
+        trackId,
+        {
+          audioFolder: audioPresign.folder,
+          audioPublicId: audioPresign.publicId ?? audioPresign.public_id,
+          idempotencyKey,
+        },
+        controller.signal,
+      );
+
+      if (coverFile) {
+        {
+          const coverPresign = await musicUploadApi.presignCover(trackId, controller.signal);
+          const uploaded = await musicUploadApi.cloudinaryDirectUpload(coverPresign, coverFile, {
+            signal: controller.signal,
+          });
+          await musicUploadApi.bindCover(
+            trackId,
+            {
+              coverFolder: coverPresign.folder,
+              coverPublicId: coverPresign.publicId ?? coverPresign.public_id,
+              coverDeliveryUrl: uploaded?.secure_url ?? uploaded?.secureUrl,
+            },
+            controller.signal,
+          );
+        }
+      }
+
+      setProgress(100);
+      toast.success(t('musicUi.upload.success'));
+      onCompleted?.(trackId);
+      handleClose();
+    } catch (err) {
+      if (err?.name === 'AbortError') {
+        toast.message(t('musicUi.upload.cancelled'));
+      } else {
+        setError(err?.message || t('musicUi.upload.failed'));
+        toast.error(t('musicUi.upload.failed'));
+      }
+    } finally {
+      setSubmitting(false);
+      abortRef.current = null;
+    }
+  };
+
+  const handleCancelUpload = () => {
+    abortRef.current?.abort();
   };
 
   return (
@@ -219,11 +310,24 @@ export default function MusicUploadModal({ isOpen, onClose }) {
             </section>
           </div>
 
+          {submitting ? (
+            <div className="musicUploadModal__progress" role="status">
+              <span>{t('musicUi.upload.progress', { percent: progress })}</span>
+              <progress value={progress} max="100" />
+            </div>
+          ) : null}
+          {error ? <p className="musicUploadModal__error">{error}</p> : null}
+
           <footer className="musicUploadModal__footer">
-            <button type="button" className="musicUploadModal__cancel" onClick={handleClose}>
-              {t('musicUi.upload.cancel')}
+            <button
+              type="button"
+              className="musicUploadModal__cancel"
+              onClick={submitting ? handleCancelUpload : handleClose}
+              disabled={false}
+            >
+              {submitting ? t('musicUi.upload.stop') : t('musicUi.upload.cancel')}
             </button>
-            <button type="submit" className="musicUploadModal__submit">
+            <button type="submit" className="musicUploadModal__submit" disabled={submitting}>
               {t('musicUi.upload.submit')}
             </button>
           </footer>

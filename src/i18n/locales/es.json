@@ -1401,7 +1401,13 @@
     "MUSIC_LIBRARY_LIMIT": "Tu biblioteca está llena.",
     "MUSIC_PLAYLIST_LIMIT": "Límite de listas alcanzado.",
     "MUSIC_PLAYLIST_TRACK_LIMIT": "Esta lista está llena.",
-    "MUSIC_PLAYLIST_NOT_FOUND": "Lista no encontrada."
+    "MUSIC_PLAYLIST_NOT_FOUND": "Lista no encontrada.",
+    "MUSIC_USER_UPLOADS_DISABLED": "Las subidas de música aún no están habilitadas.",
+    "MUSIC_UPLOAD_LIMIT": "Límite de subidas alcanzado. Inténtalo más tarde.",
+    "MUSIC_UPLOAD_NOT_FOUND": "Subida no encontrada.",
+    "MUSIC_UPLOAD_INVALID": "Subida no válida. Revisa el archivo y los metadatos.",
+    "MUSIC_UPLOAD_STATE": "No se puede modificar esta subida en su estado actual.",
+    "MUSIC_MODERATION_FORBIDDEN": "No tienes permiso para moderar música."
   },
   "gifts": {
     "loadMore": "Cargar más",
@@ -2408,6 +2414,7 @@
       "search": "No hay resultados para tu búsqueda.",
       "library": "Tu biblioteca está vacía. Añade temas con el botón +.",
       "uploads": "Aún no has subido temas.",
+      "uploadsDisabled": "Las subidas de usuario aún no están habilitadas para tu cuenta.",
       "playlists": "Aún no hay listas.",
       "error": "No se pudo cargar la música. Inténtalo de nuevo.",
       "integrationOff": "La integración musical no está disponible temporalmente.",
@@ -2432,7 +2439,31 @@
       "rulesSoon": "Las normas se publicarán en una próxima actualización.",
       "cancel": "Cancelar",
       "submit": "Subir canción",
-      "notConnected": "La subida aún no está conectada al servidor — solo vista previa de la interfaz.",
+      "notConnected": "La subida no está disponible ahora.",
+      "success": "Pista enviada para procesamiento",
+      "failed": "Error al subir",
+      "cancelled": "Subida cancelada",
+      "progress": "Subiendo {{percent}}%",
+      "stop": "Detener subida",
+      "loadingList": "Cargando tus subidas…",
+      "empty": "Aún no has subido ninguna pista.",
+      "open": "Subir pista",
+      "status": {
+        "uploading": "Subiendo",
+        "processing": "Procesando",
+        "pendingReview": "Pendiente de revisión",
+        "approved": "Aprobada",
+        "rejected": "Rechazada",
+        "blocked": "Bloqueada",
+        "removed": "Eliminada",
+        "failed": "Error"
+      },
+      "actions": {
+        "refresh": "Actualizar",
+        "edit": "Editar",
+        "resubmit": "Reenviar",
+        "delete": "Eliminar"
+      },
       "validation": {
         "audioRequired": "Selecciona un archivo de audio",
         "titleRequired": "Introduce el título",

@@ -82,6 +82,12 @@ export const useMusicPlayerStore = create(
       set({ queue: merged });
     },
 
+    patchCurrentTrack(patch) {
+      const { currentTrack } = get();
+      if (!currentTrack) return;
+      set({ currentTrack: { ...currentTrack, ...patch } });
+    },
+
     setMusicPageFullscreen(value) {
       set({ musicPageFullscreen: Boolean(value) });
     },

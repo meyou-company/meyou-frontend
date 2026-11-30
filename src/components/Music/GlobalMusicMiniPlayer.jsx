@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useMusicPlayerStore } from '../../zustand/useMusicPlayerStore';
+import { useMusicFavoriteToggle } from '../../hooks/useMusicFavoriteToggle';
 import MusicPlayerBar from './MusicPlayerBar';
 import './GlobalMusicMiniPlayer.scss';
 
@@ -24,6 +25,7 @@ export default function GlobalMusicMiniPlayer({ pathname }) {
   const toggleMute = useMusicPlayerStore((s) => s.toggleMute);
   const seek = useMusicPlayerStore((s) => s.seek);
   const dismissPlayer = useMusicPlayerStore((s) => s.dismissPlayer);
+  const toggleLike = useMusicFavoriteToggle();
 
   const onMusicRoute = pathname === '/music' || pathname.startsWith('/music/');
   const visible = Boolean(currentTrack) && !onMusicRoute;
@@ -88,7 +90,7 @@ export default function GlobalMusicMiniPlayer({ pathname }) {
         onVolumeChange={setVolume}
         onToggleMute={toggleMute}
         onSeek={seek}
-        onToggleLike={() => {}}
+        onToggleLike={(track) => void toggleLike(track)}
         onClose={dismissPlayer}
         onExpand={() => navigate('/music')}
       />

@@ -1401,7 +1401,13 @@
     "MUSIC_LIBRARY_LIMIT": "Knihovna je plná.",
     "MUSIC_PLAYLIST_LIMIT": "Byl dosažen limit playlistů.",
     "MUSIC_PLAYLIST_TRACK_LIMIT": "Playlist je plný.",
-    "MUSIC_PLAYLIST_NOT_FOUND": "Playlist nenalezen."
+    "MUSIC_PLAYLIST_NOT_FOUND": "Playlist nenalezen.",
+    "MUSIC_USER_UPLOADS_DISABLED": "Nahrávání hudby uživateli zatím není povoleno.",
+    "MUSIC_UPLOAD_LIMIT": "Dosažen limit nahrávání. Zkuste to později.",
+    "MUSIC_UPLOAD_NOT_FOUND": "Nahrávka nenalezena.",
+    "MUSIC_UPLOAD_INVALID": "Neplatné nahrání. Zkontrolujte soubor a metadata.",
+    "MUSIC_UPLOAD_STATE": "Toto nahrání nelze v aktuálním stavu změnit.",
+    "MUSIC_MODERATION_FORBIDDEN": "Nemáte oprávnění moderovat hudbu."
   },
   "gifts": {
     "loadMore": "Načíst další",
@@ -2411,6 +2417,7 @@
       "search": "Pro váš dotaz nic nenalezeno.",
       "library": "Knihovna je prázdná. Přidávejte skladby tlačítkem +.",
       "uploads": "Zatím nemáte nahrané skladby.",
+      "uploadsDisabled": "Nahrávání hudby uživatelem zatím není pro váš účet povoleno.",
       "playlists": "Zatím žádné playlisty.",
       "error": "Hudbu se nepodařilo načíst. Zkuste to znovu.",
       "integrationOff": "Hudební integrace je dočasně nedostupná.",
@@ -2435,7 +2442,31 @@
       "rulesSoon": "Pravidla budou zveřejněna v příští aktualizaci.",
       "cancel": "Zrušit",
       "submit": "Nahrát skladbu",
-      "notConnected": "Nahrávání zatím není připojeno k serveru — pouze náhled rozhraní.",
+      "notConnected": "Nahrávání není momentálně k dispozici.",
+      "success": "Skladba odeslána ke zpracování",
+      "failed": "Nahrání se nezdařilo",
+      "cancelled": "Nahrání zrušeno",
+      "progress": "Nahrávání {{percent}} %",
+      "stop": "Zastavit nahrávání",
+      "loadingList": "Načítání vašich nahrávek…",
+      "empty": "Zatím jste nenahráli žádné skladby.",
+      "open": "Nahrát skladbu",
+      "status": {
+        "uploading": "Nahrávání",
+        "processing": "Zpracování",
+        "pendingReview": "Čeká na kontrolu",
+        "approved": "Schváleno",
+        "rejected": "Zamítnuto",
+        "blocked": "Blokováno",
+        "removed": "Odebráno",
+        "failed": "Chyba"
+      },
+      "actions": {
+        "refresh": "Obnovit",
+        "edit": "Upravit",
+        "resubmit": "Odeslat znovu",
+        "delete": "Smazat"
+      },
       "validation": {
         "audioRequired": "Vyberte audio soubor",
         "titleRequired": "Zadejte název skladby",

@@ -51,36 +51,49 @@ export const musicLibraryApi = {
     return data;
   },
 
-  async addToLibrary(externalTrackId, signal) {
-    const { data } = await musicPost('/music/me/library', { externalTrackId }, signal);
-    return data;
-  },
-
-  async removeFromLibrary(externalTrackId, signal) {
-    const { data } = await musicDelete(
-      `/music/me/library/audius/${encodeURIComponent(externalTrackId)}`,
+  async addToLibrary(externalTrackId, provider = 'audius', signal) {
+    const { data } = await musicPost(
+      '/music/me/library',
+      { externalTrackId, provider },
       signal,
     );
     return data;
   },
 
-  async setFavorite(externalTrackId, favorite, signal) {
+  async removeFromLibrary(externalTrackId, provider = 'audius', signal) {
+    const { data } = await musicDelete(
+      `/music/me/library/${encodeURIComponent(provider)}/${encodeURIComponent(externalTrackId)}`,
+      signal,
+    );
+    return data;
+  },
+
+  async setFavorite(externalTrackId, favorite, provider = 'audius', signal) {
     const { data } = await musicPut(
-      `/music/me/library/audius/${encodeURIComponent(externalTrackId)}/favorite`,
+      `/music/me/library/${encodeURIComponent(provider)}/${encodeURIComponent(externalTrackId)}/favorite`,
       { favorite },
       signal,
     );
     return data;
   },
 
-  async getFlags(externalIds, signal) {
-    const key = `flags:${externalIds.join(',')}`;
+  async presignPlaylistCover(playlistId, signal) {
+    const { data } = await musicPost(
+      `/music/me/playlists/${playlistId}/cover/presign`,
+      {},
+      signal,
+    );
+    return data;
+  },
+
+  async getFlags(tracks, signal) {
+    const refs = tracks.map((t) =>
+      typeof t === 'string' ? { provider: 'audius', externalTrackId: t } : t,
+    );
+    const key = `flags:${refs.map((r) => `${r.provider}:${r.externalTrackId}`).join(',')}`;
     return dedupeRequest(key, async () => {
-      const { data } = await musicGet(
-        '/music/me/library/flags',
-        { externalIds: externalIds.join(',') },
-        signal,
-      );
+      const externalIds = refs.map((r) => `${r.provider}:${r.externalTrackId}`).join(',');
+      const { data } = await musicGet('/music/me/library/flags', { externalIds }, signal);
       return data;
     });
   },

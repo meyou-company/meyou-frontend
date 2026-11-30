@@ -50,6 +50,7 @@ export function useMusicPage() {
   const [trendingOffset, setTrendingOffset] = useState(0);
   const [hasMoreTrending, setHasMoreTrending] = useState(true);
   const [favoritePreview, setFavoritePreview] = useState([]);
+  const [userUploadsEnabled, setUserUploadsEnabled] = useState(false);
 
   const library = useMusicLibrary({
     enabled: catalogReady && !integrationDisabled && !accessDenied,
@@ -93,6 +94,7 @@ export function useMusicPage() {
       if (!statusCheckedRef.current) {
         const status = await musicApi.getIntegrationStatus(controller.signal);
         statusCheckedRef.current = true;
+        setUserUploadsEnabled(Boolean(status?.userUploadsEnabled));
         if (!status?.integrationEnabled) {
           setIntegrationDisabled(true);
           setCatalogReady(false);
@@ -360,6 +362,7 @@ export function useMusicPage() {
     loadError,
     emptyVariant,
     catalogReady,
+    userUploadsEnabled,
     recommended,
     popular,
     recent,

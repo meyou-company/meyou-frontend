@@ -1401,7 +1401,13 @@
     "MUSIC_LIBRARY_LIMIT": "Votre bibliothèque est pleine.",
     "MUSIC_PLAYLIST_LIMIT": "Limite de playlists atteinte.",
     "MUSIC_PLAYLIST_TRACK_LIMIT": "Cette playlist est pleine.",
-    "MUSIC_PLAYLIST_NOT_FOUND": "Playlist introuvable."
+    "MUSIC_PLAYLIST_NOT_FOUND": "Playlist introuvable.",
+    "MUSIC_USER_UPLOADS_DISABLED": "Les imports musicaux ne sont pas encore activés.",
+    "MUSIC_UPLOAD_LIMIT": "Limite d'import atteinte. Réessayez plus tard.",
+    "MUSIC_UPLOAD_NOT_FOUND": "Import introuvable.",
+    "MUSIC_UPLOAD_INVALID": "Import invalide. Vérifiez le fichier et les métadonnées.",
+    "MUSIC_UPLOAD_STATE": "Cet import ne peut pas être modifié dans son état actuel.",
+    "MUSIC_MODERATION_FORBIDDEN": "Vous n'avez pas l'autorisation de modérer la musique."
   },
   "gifts": {
     "loadMore": "Afficher plus",
@@ -2408,6 +2414,7 @@
       "search": "Aucun résultat pour votre recherche.",
       "library": "Votre bibliothèque est vide. Ajoutez des titres avec le bouton +.",
       "uploads": "Vous n’avez pas encore importé de titres.",
+      "uploadsDisabled": "Les imports utilisateur ne sont pas encore activés pour votre compte.",
       "playlists": "Aucune playlist pour le moment.",
       "error": "Impossible de charger la musique. Réessayez.",
       "integrationOff": "L’intégration musicale est temporairement indisponible.",
@@ -2432,7 +2439,31 @@
       "rulesSoon": "Les règles seront publiées dans une prochaine mise à jour.",
       "cancel": "Annuler",
       "submit": "Importer le morceau",
-      "notConnected": "L’import n’est pas encore connecté au serveur — aperçu de l’interface uniquement.",
+      "notConnected": "L’import n’est pas disponible pour le moment.",
+      "success": "Titre soumis pour traitement",
+      "failed": "Échec de l’import",
+      "cancelled": "Import annulé",
+      "progress": "Import {{percent}} %",
+      "stop": "Arrêter l’import",
+      "loadingList": "Chargement de vos imports…",
+      "empty": "Vous n’avez pas encore importé de titres.",
+      "open": "Importer un titre",
+      "status": {
+        "uploading": "Import en cours",
+        "processing": "Traitement",
+        "pendingReview": "En attente de modération",
+        "approved": "Approuvé",
+        "rejected": "Refusé",
+        "blocked": "Bloqué",
+        "removed": "Retiré",
+        "failed": "Échec"
+      },
+      "actions": {
+        "refresh": "Actualiser",
+        "edit": "Modifier",
+        "resubmit": "Soumettre à nouveau",
+        "delete": "Supprimer"
+      },
       "validation": {
         "audioRequired": "Sélectionnez un fichier audio",
         "titleRequired": "Saisissez le titre",

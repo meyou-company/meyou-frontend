@@ -1401,7 +1401,13 @@
     "MUSIC_LIBRARY_LIMIT": "Kütüphaneniz dolu.",
     "MUSIC_PLAYLIST_LIMIT": "Çalma listesi sınırına ulaşıldı.",
     "MUSIC_PLAYLIST_TRACK_LIMIT": "Bu liste dolu.",
-    "MUSIC_PLAYLIST_NOT_FOUND": "Çalma listesi bulunamadı."
+    "MUSIC_PLAYLIST_NOT_FOUND": "Çalma listesi bulunamadı.",
+    "MUSIC_USER_UPLOADS_DISABLED": "Kullanıcı müzik yüklemesi henüz etkin değil.",
+    "MUSIC_UPLOAD_LIMIT": "Yükleme limitine ulaşıldı. Daha sonra tekrar deneyin.",
+    "MUSIC_UPLOAD_NOT_FOUND": "Yükleme bulunamadı.",
+    "MUSIC_UPLOAD_INVALID": "Geçersiz yükleme. Dosyayı ve metadata'yı kontrol edin.",
+    "MUSIC_UPLOAD_STATE": "Bu yükleme mevcut durumda değiştirilemez.",
+    "MUSIC_MODERATION_FORBIDDEN": "Müziği moderasyon yapma izniniz yok."
   },
   "gifts": {
     "loadMore": "Daha fazla yükle",
@@ -2408,6 +2414,7 @@
       "search": "Aramanız için sonuç bulunamadı.",
       "library": "Kütüphaneniz boş. + düğmesiyle parça ekleyin.",
       "uploads": "Henüz yüklenmiş parça yok.",
+      "uploadsDisabled": "Kullanıcı yüklemeleri hesabınız için henüz etkin değil.",
       "playlists": "Henüz çalma listesi yok.",
       "error": "Müzik yüklenemedi. Tekrar deneyin.",
       "integrationOff": "Müzik entegrasyonu geçici olarak kullanılamıyor.",
@@ -2432,7 +2439,31 @@
       "rulesSoon": "Kurallar gelecek güncellemede yayımlanacak.",
       "cancel": "İptal",
       "submit": "Parçayı yükle",
-      "notConnected": "Yükleme henüz sunucuya bağlı değil — yalnızca arayüz önizlemesi.",
+      "notConnected": "Yükleme şu anda kullanılamıyor.",
+      "success": "Parça işleme gönderildi",
+      "failed": "Yükleme başarısız",
+      "cancelled": "Yükleme iptal edildi",
+      "progress": "Yükleniyor {{percent}}%",
+      "stop": "Yüklemeyi durdur",
+      "loadingList": "Yüklemeleriniz alınıyor…",
+      "empty": "Henüz parça yüklemediniz.",
+      "open": "Parça yükle",
+      "status": {
+        "uploading": "Yükleniyor",
+        "processing": "İşleniyor",
+        "pendingReview": "İnceleme bekliyor",
+        "approved": "Onaylandı",
+        "rejected": "Reddedildi",
+        "blocked": "Engellendi",
+        "removed": "Kaldırıldı",
+        "failed": "Başarısız"
+      },
+      "actions": {
+        "refresh": "Yenile",
+        "edit": "Düzenle",
+        "resubmit": "Yeniden gönder",
+        "delete": "Sil"
+      },
       "validation": {
         "audioRequired": "Bir ses dosyası seçin",
         "titleRequired": "Şarkı adını girin",

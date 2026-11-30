@@ -31,8 +31,11 @@ export function mapApiTrackToUi(raw, opts = {}) {
   const artworkUrl = raw?.artwork?.url?.trim() || null;
   const durationSec = Math.max(0, Math.floor(Number(raw?.duration) || 0));
 
+  const provider = String(raw?.provider ?? 'audius').trim().toLowerCase() || 'audius';
+
   return {
     id: externalId || String(raw?.id ?? ''),
+    provider,
     externalId,
     title,
     artist,

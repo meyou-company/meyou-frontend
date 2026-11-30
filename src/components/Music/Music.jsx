@@ -13,6 +13,9 @@ import MusicFullscreenPlayer from './MusicFullscreenPlayer';
 import MusicTrackContextMenu from './MusicTrackContextMenu';
 import MusicMyMusicPanel from './MusicMyMusicPanel';
 import MusicPlaylistsPanel from './MusicPlaylistsPanel';
+import MusicMyUploadsPanel from './MusicMyUploadsPanel';
+import { useMusicUploads } from '../../hooks/useMusicUploads';
+import { musicUploadApi } from '../../services/musicUploadApi';
 import MusicPlaylistDetailModal from './MusicPlaylistDetailModal';
 import MusicAddToPlaylistModal from './MusicAddToPlaylistModal';
 import './Music.scss';
@@ -30,6 +33,7 @@ export default function Music() {
   const [playlistDetail, setPlaylistDetail] = useState(null);
   const [addToPlaylistTrack, setAddToPlaylistTrack] = useState(null);
   const tabBtnRefs = useRef({});
+  const uploads = useMusicUploads({ enabled: music.userUploadsEnabled && music.catalogReady });
 
   const currentTrack = useMusicPlayerStore((s) => s.currentTrack);
   const isPlaying = useMusicPlayerStore((s) => s.isPlaying);
@@ -104,6 +108,12 @@ export default function Music() {
   const isMyMusic = music.activeTab === 'myMusic';
   const isPlaylists = music.activeTab === 'playlists';
   const isMyUploads = music.activeTab === 'myUploads';
+
+  useEffect(() => {
+    if (isMyUploads && music.userUploadsEnabled) {
+      void uploads.loadUploads();
+    }
+  }, [isMyUploads, music.userUploadsEnabled, uploads]);
   const hasList = music.searched.length > 0;
   const hasSectionContent =
     showForYouSections &&
@@ -217,7 +227,25 @@ export default function Music() {
               onPlayPlaylist={(pl) => void music.handlePlayPlaylist(pl)}
             />
           ) : isMyUploads ? (
-            <MusicEmptyState variant="uploads" />
+            music.userUploadsEnabled ? (
+              <MusicMyUploadsPanel
+                items={uploads.items}
+                loading={uploads.loading}
+                onOpenUpload={() => setUploadOpen(true)}
+                onRefresh={(row) => void uploads.refreshOne(row.id)}
+                onDelete={async (row) => {
+                  await musicUploadApi.deleteUpload(row.id);
+                  uploads.removeLocal(row.id);
+                }}
+                onResubmit={async (row) => {
+                  await musicUploadApi.resubmit(row.id);
+                  await uploads.refreshOne(row.id);
+                }}
+                onEdit={() => setUploadOpen(true)}
+              />
+            ) : (
+              <MusicEmptyState variant="uploadsDisabled" />
+            )
           ) : (
             <>
               {showForYouSections ? (
@@ -329,7 +357,11 @@ export default function Music() {
 
       {uploadOpen ? (
         <Suspense fallback={null}>
-          <MusicUploadModal isOpen={uploadOpen} onClose={() => setUploadOpen(false)} />
+          <MusicUploadModal
+            isOpen={uploadOpen}
+            onClose={() => setUploadOpen(false)}
+            onCompleted={() => void uploads.loadUploads()}
+          />
         </Suspense>
       ) : null}
     </div>

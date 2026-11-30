@@ -45,9 +45,14 @@ export function useMusicLibrary({ enabled = true } = {}) {
           sort: opts.sort ?? sort,
           q: opts.q ?? libraryQuery,
           limit: 30,
-          offset: 0,
+          offset: opts.offset ?? 0,
         });
-        setLibraryItems((res.items ?? []).map(mapLibraryItemToUi));
+        const rows = (res.items ?? []).map(mapLibraryItemToUi);
+        if ((opts.offset ?? 0) > 0) {
+          setLibraryItems((prev) => [...prev, ...rows]);
+        } else {
+          setLibraryItems(rows);
+        }
         setLibraryTotal(res.total ?? 0);
       } catch (err) {
         toastErr(err, t);
@@ -57,6 +62,11 @@ export function useMusicLibrary({ enabled = true } = {}) {
     },
     [enabled, libraryQuery, sort, t],
   );
+
+  const loadMoreLibrary = useCallback(async () => {
+    if (!enabled || libraryItems.length >= libraryTotal) return;
+    await loadLibrary({ offset: libraryItems.length });
+  }, [enabled, libraryItems.length, libraryTotal, loadLibrary]);
 
   const loadHistory = useCallback(async () => {
     if (!enabled) return;
@@ -84,20 +94,27 @@ export function useMusicLibrary({ enabled = true } = {}) {
   const applyFlags = useCallback(
     async (tracks) => {
       if (!enabled || !tracks?.length) return tracks;
-      const ids = tracks.map((tr) => tr.externalId).filter(Boolean);
-      const missing = ids.filter((id) => !flagsCache.current.has(id));
+      const refs = tracks
+        .map((tr) => ({
+          provider: tr.provider ?? 'audius',
+          externalTrackId: tr.externalId,
+        }))
+        .filter((r) => r.externalTrackId);
+      const missing = refs.filter(
+        (r) => !flagsCache.current.has(`${r.provider}:${r.externalTrackId}`),
+      );
       if (missing.length) {
         try {
           const rows = await musicLibraryApi.getFlags(missing);
           for (const row of rows) {
-            flagsCache.current.set(row.externalTrackId, row);
+            flagsCache.current.set(`${row.provider}:${row.externalTrackId}`, row);
           }
         } catch {
           return tracks;
         }
       }
       return tracks.map((tr) => {
-        const row = flagsCache.current.get(tr.externalId);
+        const row = flagsCache.current.get(`${tr.provider ?? 'audius'}:${tr.externalId}`);
         if (!row) return tr;
         return {
           ...tr,
@@ -112,11 +129,14 @@ export function useMusicLibrary({ enabled = true } = {}) {
   const toggleLibrary = useCallback(
     async (track) => {
       const id = track.externalId;
+      const provider = track.provider ?? 'audius';
+      const flagKey = `${provider}:${id}`;
       try {
         if (track.inLibrary) {
-          await musicLibraryApi.removeFromLibrary(id);
-          flagsCache.current.set(id, {
-            ...(flagsCache.current.get(id) ?? {}),
+          await musicLibraryApi.removeFromLibrary(id, provider);
+          flagsCache.current.set(flagKey, {
+            ...(flagsCache.current.get(flagKey) ?? {}),
+            provider,
             externalTrackId: id,
             inLibrary: false,
             isFavorite: false,
@@ -124,11 +144,12 @@ export function useMusicLibrary({ enabled = true } = {}) {
           toast.message(t('musicUi.library.removed'));
           return { inLibrary: false, isLiked: false };
         }
-        await musicLibraryApi.addToLibrary(id);
-        flagsCache.current.set(id, {
+        await musicLibraryApi.addToLibrary(id, provider);
+        flagsCache.current.set(flagKey, {
+          provider,
           externalTrackId: id,
           inLibrary: true,
-          isFavorite: flagsCache.current.get(id)?.isFavorite ?? false,
+          isFavorite: flagsCache.current.get(flagKey)?.isFavorite ?? false,
         });
         toast.message(t('musicUi.library.saved'));
         void refreshSummary();
@@ -144,14 +165,17 @@ export function useMusicLibrary({ enabled = true } = {}) {
   const toggleFavorite = useCallback(
     async (track) => {
       const id = track.externalId;
+      const provider = track.provider ?? 'audius';
+      const flagKey = `${provider}:${id}`;
       const next = !track.isLiked;
       try {
-        await musicLibraryApi.setFavorite(id, next);
-        flagsCache.current.set(id, {
+        await musicLibraryApi.setFavorite(id, next, provider);
+        flagsCache.current.set(flagKey, {
+          provider,
           externalTrackId: id,
           inLibrary: true,
           isFavorite: next,
-          ...(flagsCache.current.get(id) ?? {}),
+          ...(flagsCache.current.get(flagKey) ?? {}),
         });
         void refreshSummary();
         return { isLiked: next, inLibrary: true };
@@ -195,6 +219,7 @@ export function useMusicLibrary({ enabled = true } = {}) {
     libraryQuery,
     setLibraryQuery,
     loadLibrary,
+    loadMoreLibrary,
     loadHistory,
     loadPlaylists,
     applyFlags,

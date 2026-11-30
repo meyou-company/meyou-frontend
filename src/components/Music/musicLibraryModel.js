@@ -1,9 +1,11 @@
 import { mapApiTrackToUi } from './musicTrackModel';
 
 export function mapLibraryItemToUi(item) {
+  const provider = item.provider ?? item.track?.provider ?? 'audius';
   const base = item.track
     ? mapApiTrackToUi(item.track)
     : mapApiTrackToUi({
+        provider,
         externalId: item.externalTrackId,
         title: item.titleSnapshot ?? '—',
         artist: item.artistSnapshot ?? '—',

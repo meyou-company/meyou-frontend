@@ -1371,7 +1371,13 @@
     "MUSIC_LIBRARY_LIMIT": "مكتبتك ممتلئة.",
     "MUSIC_PLAYLIST_LIMIT": "تم بلوغ حد قوائم التشغيل.",
     "MUSIC_PLAYLIST_TRACK_LIMIT": "هذه القائمة ممتلئة.",
-    "MUSIC_PLAYLIST_NOT_FOUND": "لم يتم العثور على القائمة."
+    "MUSIC_PLAYLIST_NOT_FOUND": "لم يتم العثور على القائمة.",
+    "MUSIC_USER_UPLOADS_DISABLED": "تحميل الموسيقى من المستخدمين غير مفعّل بعد.",
+    "MUSIC_UPLOAD_LIMIT": "تم الوصول إلى حد التحميل. حاول لاحقًا.",
+    "MUSIC_UPLOAD_NOT_FOUND": "لم يتم العثور على التحميل.",
+    "MUSIC_UPLOAD_INVALID": "تحميل غير صالح. تحقق من الملف والبيانات الوصفية.",
+    "MUSIC_UPLOAD_STATE": "لا يمكن تعديل هذا التحميل في حالته الحالية.",
+    "MUSIC_MODERATION_FORBIDDEN": "ليست لديك صلاحية إشراف على الموسيقى."
   },
   "gifts": {
     "title": "الهدايا",
@@ -2322,6 +2328,7 @@
       "search": "لا نتائج لبحثك.",
       "library": "مكتبتك فارغة. أضف مقاطع بزر +.",
       "uploads": "لا تحميلات بعد.",
+      "uploadsDisabled": "تحميل الموسيقى من المستخدمين غير متاح لحسابك بعد.",
       "playlists": "لا قوائم تشغيل بعد.",
       "error": "تعذّر تحميل الموسيقى. حاول مجدداً.",
       "integrationOff": "تكامل الموسيقى غير متاح مؤقتًا.",
@@ -2346,7 +2353,31 @@
       "rulesSoon": "ستُنشر القواعد في تحديث لاحق.",
       "cancel": "إلغاء",
       "submit": "رفع المقطع",
-      "notConnected": "الرفع غير مربوط بالخادم بعد — واجهة فقط.",
+      "notConnected": "الرفع غير متاح حالياً.",
+      "success": "تم إرسال المقطع للمعالجة",
+      "failed": "فشل الرفع",
+      "cancelled": "تم إلغاء الرفع",
+      "progress": "جارٍ الرفع {{percent}}%",
+      "stop": "إيقاف الرفع",
+      "loadingList": "جارٍ تحميل رفوعاتك…",
+      "empty": "لم ترفع أي مقاطع بعد.",
+      "open": "رفع مقطع",
+      "status": {
+        "uploading": "جارٍ الرفع",
+        "processing": "قيد المعالجة",
+        "pendingReview": "بانتظار المراجعة",
+        "approved": "مقبول",
+        "rejected": "مرفوض",
+        "blocked": "محظور",
+        "removed": "محذوف",
+        "failed": "فشل"
+      },
+      "actions": {
+        "refresh": "تحديث",
+        "edit": "تعديل",
+        "resubmit": "إعادة الإرسال",
+        "delete": "حذف"
+      },
       "validation": {
         "audioRequired": "اختر ملفاً صوتياً",
         "titleRequired": "أدخل عنوان المقطع",

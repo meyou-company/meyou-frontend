@@ -61,6 +61,16 @@ export default function MusicMyMusicPanel({
         </div>
       ) : null}
       <MusicSectionBlock sectionId="library" tracks={library.libraryItems} {...sectionProps} />
+      {library.libraryItems.length > 0 &&
+      library.libraryItems.length < (library.libraryTotal || 0) ? (
+        <button
+          type="button"
+          className="music__loadMore"
+          onClick={() => void library.loadMoreLibrary()}
+        >
+          {t('musicUi.loadMore')}
+        </button>
+      ) : null}
       {!library.libraryItems.length && !library.loading ? <MusicEmptyState variant="library" /> : null}
       <header className="musicLibrary__historyHead">
         <h2 className="musicSection__title">{t('musicUi.sections.recent')}</h2>
