@@ -722,6 +722,11 @@
     "optimizingPhoto": "Optimizing photo…",
     "uploadError": "Upload failed",
     "voiceNotSupported": "Voice recording is not supported in this browser",
+    "voiceRecording": "Enregistrement vocal",
+    "voiceCancelRecording": "Annuler",
+    "voiceFinishRecording": "Terminer",
+    "voiceEmptyRecording": "Enregistrement vide. Réessayez.",
+    "voiceRecordingFailed": "Impossible d’enregistrer la voix",
     "voicePermissionDenied": "Microphone access denied",
     "forward": {
       "title": "Forward to",
@@ -1619,6 +1624,8 @@
       "cancel": "Cancel",
       "publish": "Publish",
       "publishing": "Publishing…",
+      "processingMedia": "Traitement du média…",
+      "creatingPost": "Publication du post…",
       "uploadingVideo": "Uploading video {{percent}}%",
       "privacy": "Only your friends see your location"
     },

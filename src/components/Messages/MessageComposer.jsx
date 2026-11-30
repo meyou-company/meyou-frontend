@@ -21,6 +21,13 @@ import {
 } from '../../utils/composerTextarea';
 import { getLunmeyoItemFromMessage } from '../../constants/lunmeyoCatalog';
 import { toLunmeyoToken } from '../../utils/lunmeyoToken';
+import {
+  acquireVoiceInputStream,
+  createVoiceMediaRecorder,
+  isVoiceBlobUsable,
+  stopMediaStream,
+  voiceFileExtensionForMime,
+} from '../../utils/voiceMessageRecorder';
 import './MessageComposer.scss';
 
 function createPendingAttachment(file) {
@@ -54,6 +61,14 @@ export default function MessageComposer({
   const [pendingAttachments, setPendingAttachments] = useState([]);
   const mediaRecorderRef = useRef(null);
   const recordChunksRef = useRef([]);
+  const recordStreamRef = useRef(null);
+  const recordMimeRef = useRef('');
+  const recordTimerRef = useRef(null);
+  const recordStartedAtRef = useRef(0);
+  const analyserRafRef = useRef(null);
+  const audioContextRef = useRef(null);
+  const [recordingMs, setRecordingMs] = useState(0);
+  const [voiceLevel, setVoiceLevel] = useState(0);
 
   const busy = sending || uploadingFile || optimizingPhoto;
   const hasText = Boolean((value ?? '').trim());
@@ -204,46 +219,131 @@ export default function MessageComposer({
     inputRef.current?.click();
   };
 
-  const stopRecording = () => {
-    mediaRecorderRef.current?.stop();
+  const cleanupVoiceRecording = useCallback(() => {
+    if (recordTimerRef.current) {
+      clearInterval(recordTimerRef.current);
+      recordTimerRef.current = null;
+    }
+    if (analyserRafRef.current) {
+      cancelAnimationFrame(analyserRafRef.current);
+      analyserRafRef.current = null;
+    }
+    if (audioContextRef.current) {
+      void audioContextRef.current.close?.();
+      audioContextRef.current = null;
+    }
+    stopMediaStream(recordStreamRef.current);
+    recordStreamRef.current = null;
+    mediaRecorderRef.current = null;
+    recordChunksRef.current = [];
+    setRecordingMs(0);
+    setVoiceLevel(0);
     setRecording(false);
-  };
+  }, []);
+
+  useEffect(() => () => cleanupVoiceRecording(), [cleanupVoiceRecording]);
+
+  const finalizeRecorderStop = useCallback(
+    (discard = false) => {
+      const mime = recordMimeRef.current || recordChunksRef.current[0]?.type || 'audio/webm';
+      const blob = new Blob(recordChunksRef.current, { type: mime });
+      cleanupVoiceRecording();
+      if (discard) return;
+      if (!isVoiceBlobUsable(blob)) {
+        toast.error(t('messenger.voiceEmptyRecording'));
+        return;
+      }
+      const ext = voiceFileExtensionForMime(mime);
+      const file = new File([blob], `voice-${Date.now()}.${ext}`, { type: mime || `audio/${ext}` });
+      addPendingFiles([file]);
+    },
+    [addPendingFiles, cleanupVoiceRecording, t],
+  );
+
+  const stopRecording = useCallback(
+    (discard = false) => {
+      const recorder = mediaRecorderRef.current;
+      if (!recorder || recorder.state === 'inactive') {
+        if (discard) cleanupVoiceRecording();
+        return;
+      }
+      try {
+        recorder.onstop = () => finalizeRecorderStop(discard);
+        recorder.stop();
+      } catch {
+        finalizeRecorderStop(discard);
+      }
+    },
+    [cleanupVoiceRecording, finalizeRecorderStop],
+  );
 
   const startRecording = async () => {
     if (busy || recording) return;
-    if (!navigator.mediaDevices?.getUserMedia) {
-      toast.error(t('messenger.voiceNotSupported'));
-      return;
-    }
 
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const recorder = new MediaRecorder(stream);
+      const { stream, mimeType } = await acquireVoiceInputStream();
+      recordStreamRef.current = stream;
+      recordMimeRef.current = mimeType;
+      const recorder = createVoiceMediaRecorder(stream, mimeType);
       recordChunksRef.current = [];
+
       recorder.ondataavailable = (ev) => {
         if (ev.data?.size) recordChunksRef.current.push(ev.data);
       };
-      recorder.onstop = () => {
-        stream.getTracks().forEach((track) => track.stop());
-        const blob = new Blob(recordChunksRef.current, { type: 'audio/webm' });
-        if (!blob.size) return;
-        const file = new File([blob], `voice-${Date.now()}.webm`, { type: 'audio/webm' });
-        addPendingFiles([file]);
+      recorder.onerror = () => {
+        toast.error(t('messenger.voiceRecordingFailed'));
+        stopRecording(true);
       };
+
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        const ctx = new AudioCtx();
+        audioContextRef.current = ctx;
+        const source = ctx.createMediaStreamSource(stream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        const tick = () => {
+          analyser.getByteFrequencyData(data);
+          let sum = 0;
+          for (let i = 0; i < data.length; i += 1) sum += data[i];
+          setVoiceLevel(Math.min(1, sum / (data.length * 255 * 0.35)));
+          analyserRafRef.current = requestAnimationFrame(tick);
+        };
+        analyserRafRef.current = requestAnimationFrame(tick);
+      }
+
       mediaRecorderRef.current = recorder;
-      recorder.start();
+      recorder.start(250);
+      recordStartedAtRef.current = Date.now();
+      recordTimerRef.current = setInterval(() => {
+        setRecordingMs(Date.now() - recordStartedAtRef.current);
+      }, 200);
       setRecording(true);
-    } catch {
-      toast.error(t('messenger.voicePermissionDenied'));
+    } catch (err) {
+      if (err?.message === 'VOICE_UNSUPPORTED') {
+        toast.error(t('messenger.voiceNotSupported'));
+      } else {
+        toast.error(t('messenger.voicePermissionDenied'));
+      }
+      cleanupVoiceRecording();
     }
   };
 
   const handleVoiceClick = () => {
     if (recording) {
-      stopRecording();
+      stopRecording(false);
     } else {
       void startRecording();
     }
+  };
+
+  const formatRecordingTime = (ms) => {
+    const sec = Math.floor(ms / 1000);
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
   };
 
   return (
@@ -358,6 +458,33 @@ export default function MessageComposer({
       ) : null}
       {uploadingFile ? (
         <p className="msgComposer__uploadHint">{t('messenger.uploading')}</p>
+      ) : null}
+
+      {recording ? (
+        <div className="msgComposer__voiceRecorder" role="status" aria-live="polite">
+          <span className="msgComposer__voiceDot" aria-hidden="true" />
+          <span className="msgComposer__voiceLabel">{t('messenger.voiceRecording')}</span>
+          <span className="msgComposer__voiceTime">{formatRecordingTime(recordingMs)}</span>
+          <span
+            className="msgComposer__voiceWave"
+            style={{ '--voice-level': voiceLevel }}
+            aria-hidden="true"
+          />
+          <button
+            type="button"
+            className="msgComposer__voiceCancel"
+            onClick={() => stopRecording(true)}
+          >
+            {t('messenger.voiceCancelRecording')}
+          </button>
+          <button
+            type="button"
+            className="msgComposer__voiceDone"
+            onClick={() => stopRecording(false)}
+          >
+            {t('messenger.voiceFinishRecording')}
+          </button>
+        </div>
       ) : null}
 
       <div className="msgComposer__fileInputs" aria-hidden="true">

@@ -36,6 +36,10 @@ export const StoryArchivePage = lazyPage(
   () => import('../pages/Stories/StoryArchivePage'),
   { moduleId: 'page-stories-archive' },
 );
+export const StoryDeepLinkPage = lazyPage(
+  () => import('../pages/Stories/StoryDeepLinkPage'),
+  { moduleId: 'page-story-deep-link' },
+);
 export const LoginPage = lazyPage(
   () => import('../pages/Auth/Login/LoginPage'),
   { moduleId: 'page-login' },

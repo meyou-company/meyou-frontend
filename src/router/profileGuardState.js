@@ -4,6 +4,7 @@ import {
   OAUTH_CALLBACK_PATHS,
 } from '../constants/publicRoutes';
 import { hasAcceptedTerms } from '../utils/authTerms';
+import { setPendingAppNavigation } from '../utils/pendingAppNavigation';
 
 /** Public auth screens stay mountable during bootstrap and when a session exists (pre–nav-guard behavior). */
 export const PUBLIC_AUTH_FORM_PATHS = new Set([
@@ -50,13 +51,15 @@ export function resolveProfileGuardState({
   }
 
   if ((!isAuthed || !user) && !isPublicPage) {
+    const returnPath = pathname;
+    setPendingAppNavigation(returnPath);
     return {
       phase: 'unauthorized',
       renderChildren: false,
       redirect: {
         to: '/auth/login',
         replace: true,
-        state: { redirectTo: pathname },
+        state: { redirectTo: returnPath },
       },
     };
   }

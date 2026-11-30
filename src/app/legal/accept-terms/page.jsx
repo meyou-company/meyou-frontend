@@ -7,16 +7,7 @@ import { getLegalUi } from '../../../i18n/legal';
 import { profileApi } from '../../../services/profileApi';
 import { useAuthStore } from '../../../zustand/useAuthStore';
 import { getApiErrorMessage } from '../../../utils/getApiErrorMessage';
-
-function postAuthPath(user) {
-  const verified =
-    user?.isVerified === true ||
-    user?.emailVerified === true ||
-    Boolean(user?.emailVerifiedAt || user?.email_verified);
-  if (!verified) return '/auth/verify-email';
-  if (user?.profileCompleted !== true) return '/users/profile/complete';
-  return '/profile';
-}
+import { resolveDestinationAfterTermsAccepted } from '../../../utils/pendingAppNavigation';
 
 export default function LegalAcceptTermsPage() {
   const { i18n } = useTranslation();
@@ -42,7 +33,7 @@ export default function LegalAcceptTermsPage() {
       } catch (refreshError) {
         if (!user) throw refreshError;
       }
-      navigate(postAuthPath(user), { replace: true });
+      navigate(resolveDestinationAfterTermsAccepted(user), { replace: true });
     } catch (error) {
       toast.error(getApiErrorMessage(error) || ui.acceptTermsSubmitting);
     } finally {

@@ -146,6 +146,7 @@ function AppLayout() {
                 <Route path="/messages" element={<LazyPages.MessagesPage />} />
                 <Route path="/messages/:conversationId" element={<LazyPages.MessagesPage />} />
                 <Route path="/stories/archive" element={<LazyPages.StoryArchivePage />} />
+                <Route path="/stories/:storyId" element={<LazyPages.StoryDeepLinkPage />} />
                 <Route path="/first-page" element={<LazyPages.FirstPage />} />
                 <Route path="/wallet" element={<LazyPages.WalletPage />} />
 

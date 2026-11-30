@@ -17,6 +17,7 @@ import { LuClock } from 'react-icons/lu';
 import BrandLogo from '../../components/BrandLogo/BrandLogo';
 import MfaCodeField from '../../components/Auth/MfaCodeField';
 import { hasAcceptedTerms } from '../../utils/authTerms';
+import { resolvePostAuthDestination } from '../../utils/pendingAppNavigation';
 import '../../components/Auth/Login/LoginForm.scss';
 import './MfaVerifyPage.scss';
 
@@ -28,7 +29,7 @@ function postAuthPath(user) {
     Boolean(user.emailVerifiedAt || user.email_verified);
   if (!verified) return '/auth/verify-email';
   if (user.profileCompleted !== true) return '/users/profile/complete';
-  return '/profile';
+  return resolvePostAuthDestination('/profile');
 }
 
 function resolveMfaErrorMessage(err, t) {

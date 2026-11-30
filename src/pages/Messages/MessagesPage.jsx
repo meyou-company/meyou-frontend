@@ -35,6 +35,7 @@ import TypingIndicator from '../../components/Messages/TypingIndicator';
 import OnlineStatus from '../../components/Presence/OnlineStatus';
 import { useCloudinaryImageSrc } from '../../hooks/useCloudinaryImageSrc';
 import { CLOUDINARY_DISPLAY_PROFILE } from '../../utils/cloudinaryDisplayProfiles';
+import { buildStoryViewerGroupFromOpen } from '../../utils/storyViewerOpen';
 
 function ConversationListAvatar({ src, alt = '', sizesPx = 64 }) {
   const { src: displaySrc, onError } = useCloudinaryImageSrc(
@@ -290,42 +291,6 @@ function applyReactionRemoved(messages, envelope, currentUserId) {
 function isConversationMuted(conversation) {
   if (!conversation?.mutedUntil) return false;
   return new Date(conversation.mutedUntil).getTime() > Date.now();
-}
-
-function buildStoryViewerGroupFromOpen(openPayload, fallbackAuthor) {
-  if (!openPayload?.available || !openPayload.story) return null;
-
-  const apiAuthor = openPayload.author || {};
-  const author = {
-    id: apiAuthor.id || fallbackAuthor?.id,
-    username: apiAuthor.username || fallbackAuthor?.username || '',
-    name: [apiAuthor.firstName, apiAuthor.lastName].filter(Boolean).join(' ').trim()
-      || fallbackAuthor?.name
-      || '',
-    firstName: apiAuthor.firstName || '',
-    lastName: apiAuthor.lastName || '',
-    avatarUrl: apiAuthor.avatarUrl || fallbackAuthor?.avatarUrl || null,
-  };
-
-  const story = openPayload.story;
-  const mediaType = String(story.mediaType || 'IMAGE').toLowerCase();
-
-  return {
-    author,
-    stories: [
-      {
-        id: story.id,
-        storyId: story.id,
-        mediaUrl: story.mediaUrl,
-        mediaType: mediaType === 'video' ? 'video' : 'image',
-        text: story.text || '',
-        createdAt: story.createdAt,
-        expiresAt: story.expiresAt,
-        author,
-        authorId: story.authorId || author.id,
-      },
-    ],
-  };
 }
 
 export default function MessagesPage() {

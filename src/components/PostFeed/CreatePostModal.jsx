@@ -86,6 +86,8 @@ export default function CreatePostModal({
   isDetectingLocation = false,
   isPublishing = false,
   uploadProgress = null,
+  /** @type {'upload' | 'create' | null} */
+  publishPhase = null,
   onPublish,
   onClose,
   canPublish = false,
@@ -123,6 +125,31 @@ export default function CreatePostModal({
   useEffect(() => {
     syncComposerTextareaHeight(textareaRef?.current);
   }, [text, textareaRef, showLocationPanel, postMediaFiles.length]);
+
+  useEffect(() => {
+    const prevHtml = document.documentElement.style.overflow;
+    const prevBody = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = prevHtml;
+      document.body.style.overflow = prevBody;
+    };
+  }, []);
+
+  const progressLabel = (() => {
+    if (!isPublishing) return null;
+    if (publishPhase === "create") {
+      return t("posts.create.creatingPost");
+    }
+    if (typeof uploadProgress === "number") {
+      if (uploadProgress >= 100) {
+        return t("posts.create.processingMedia");
+      }
+      return t("posts.create.uploadingVideo", { percent: uploadProgress });
+    }
+    return t("posts.create.publishing");
+  })();
 
   const charCount = countPostChars(text);
   const overLimit = isPostFullTextTooLong(text);
@@ -168,7 +195,7 @@ export default function CreatePostModal({
           </button>
         </header>
 
-        <div className="createPostModal__content">
+        <div className="createPostModal__body">
           <div className="createPostModal__user">
             <div className="createPostModal__avatarWrap">
               <img
@@ -389,50 +416,47 @@ export default function CreatePostModal({
             </section>
           )}
 
-          {typeof uploadProgress === 'number' && (
-            <div className="createPostModal__progress" aria-live="polite">
+        </div>
+
+        {isPublishing && progressLabel ? (
+          <div className="createPostModal__progress" aria-live="polite">
+            {typeof uploadProgress === 'number' ? (
               <div className="createPostModal__progressTrack">
                 <div
                   className="createPostModal__progressBar"
-                  style={{ width: `${uploadProgress}%` }}
+                  style={{ width: `${Math.min(100, uploadProgress)}%` }}
                 />
               </div>
-              <span className="createPostModal__progressLabel">
-                {t('posts.create.uploadingVideo', { percent: uploadProgress })}
-              </span>
-            </div>
-          )}
+            ) : null}
+            <span className="createPostModal__progressLabel">{progressLabel}</span>
+          </div>
+        ) : null}
 
-          <footer className="createPostModal__footer">
-            <button
-              type="button"
-              className="createPostModal__cancelBtn"
-              onClick={onClose}
-              disabled={isPublishing}
-            >
-              {t('posts.create.cancel')}
-            </button>
-            <button
-              type="button"
-              className="createPostModal__publishBtn"
-              disabled={isPublishing || !publishEnabled}
-              onClick={onPublish}
-            >
-              {isPublishing
-                ? typeof uploadProgress === 'number'
-                  ? t('posts.create.uploadingVideo', { percent: uploadProgress })
-                  : t('posts.create.publishing')
-                : t('posts.create.publish')}
-            </button>
-          </footer>
+        <footer className="createPostModal__footer">
+          <button
+            type="button"
+            className="createPostModal__cancelBtn"
+            onClick={onClose}
+            disabled={isPublishing}
+          >
+            {t('posts.create.cancel')}
+          </button>
+          <button
+            type="button"
+            className="createPostModal__publishBtn"
+            disabled={isPublishing || !publishEnabled}
+            onClick={onPublish}
+          >
+            {isPublishing ? progressLabel || t('posts.create.publishing') : t('posts.create.publish')}
+          </button>
+        </footer>
 
-          <p className="createPostModal__privacy">
-            <span className="createPostModal__privacyLock" aria-hidden="true">
-              🔒
-            </span>
-            <span>{t('posts.create.privacy')}</span>
-          </p>
-        </div>
+        <p className="createPostModal__privacy">
+          <span className="createPostModal__privacyLock" aria-hidden="true">
+            🔒
+          </span>
+          <span>{t('posts.create.privacy')}</span>
+        </p>
       </div>
     </div>
   );

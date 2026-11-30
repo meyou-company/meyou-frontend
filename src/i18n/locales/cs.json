@@ -722,6 +722,11 @@
     "optimizingPhoto": "Optimizing photo…",
     "uploadError": "Upload failed",
     "voiceNotSupported": "Voice recording is not supported in this browser",
+    "voiceRecording": "Nahrávání hlasu",
+    "voiceCancelRecording": "Zrušit",
+    "voiceFinishRecording": "Hotovo",
+    "voiceEmptyRecording": "Nahrávka je prázdná. Zkuste to znovu.",
+    "voiceRecordingFailed": "Hlas se nepodařilo nahrát",
     "voicePermissionDenied": "Microphone access denied",
     "forward": {
       "title": "Forward to",
@@ -1621,6 +1626,8 @@
       "cancel": "Cancel",
       "publish": "Publish",
       "publishing": "Publishing…",
+      "processingMedia": "Zpracování médií…",
+      "creatingPost": "Publikujeme příspěvek…",
       "uploadingVideo": "Uploading video {{percent}}%",
       "privacy": "Only your friends see your location"
     },

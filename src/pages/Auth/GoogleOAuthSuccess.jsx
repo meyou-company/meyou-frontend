@@ -5,6 +5,7 @@ import { readOAuthQueryError, restoreOAuthSession } from '../../services/authSes
 import { useAuthStore } from '../../zustand/useAuthStore';
 import AuthLoadingScreen from '../../components/Auth/AuthLoadingScreen';
 import { hasAcceptedTerms } from '../../utils/authTerms';
+import { resolvePostAuthDestination } from '../../utils/pendingAppNavigation';
 
 function postAuthPath(user) {
   const needsTerms = !hasAcceptedTerms(user);
@@ -16,7 +17,7 @@ function postAuthPath(user) {
     Boolean(user.emailVerifiedAt || user.email_verified);
   if (!verified) return '/auth/verify-email';
   if (user.profileCompleted !== true) return '/users/profile/complete';
-  return '/profile';
+  return resolvePostAuthDestination('/profile');
 }
 
 /**
