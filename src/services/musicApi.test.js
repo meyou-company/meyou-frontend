@@ -31,6 +31,14 @@ describe('musicApi', () => {
     expect(getMock).toHaveBeenCalledTimes(1);
   });
 
+  it('does not send offset on trending (backend whitelist)', async () => {
+    getMock.mockResolvedValue({ data: [] });
+    await musicApi.getTrending({ limit: 20, offset: 5 });
+    const params = getMock.mock.calls[0][1]?.params;
+    expect(params).toEqual({ limit: 20 });
+    expect(params?.offset).toBeUndefined();
+  });
+
   it('resolves stream redirect location without following', async () => {
     getMock.mockResolvedValue({
       headers: { location: 'https://cdn.audius.example/stream.mp3' },
