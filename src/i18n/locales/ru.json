@@ -306,6 +306,7 @@
   },
   "menu": {
     "myProfile": "Мой профиль",
+    "music": "Музыка",
     "edit": "Редактировать",
     "viewAsGuest": "Посмотреть как гость",
     "darkTheme": "Тёмная тема",
@@ -525,7 +526,8 @@
       "addReels": "Рилс",
       "reels": "Reels",
       "live": "Эфир",
-      "liveDesktop": "Прямой эфир"
+      "liveDesktop": "Прямой эфир",
+      "music": "Музыка"
     },
     "friends": {
       "title": "Друзья",
@@ -2413,6 +2415,10 @@
   "adminAudit": {
     "usersPlaceholder": "Управление пользователями пока недоступно в этой сборке.",
     "usersComingSoon": "Скоро"
+  },
+  "music": {
+    "title": "Музыка",
+    "placeholder": "Раздел LUNMEYO Music в разработке. Полный функционал появится в следующих обновлениях."
   },
   "about": {
     "title": "О LunMeYo",

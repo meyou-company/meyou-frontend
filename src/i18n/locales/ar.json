@@ -63,6 +63,7 @@
   },
   "menu": {
     "myProfile": "ملفي الشخصي",
+    "music": "موسيقى",
     "edit": "تعديل",
     "viewAsGuest": "العرض كزائر",
     "darkTheme": "الوضع الداكن",
@@ -286,7 +287,8 @@
       "addReels": "إضافة ريل",
       "reels": "ريلز",
       "live": "مباشر",
-      "liveDesktop": "بث مباشر"
+      "liveDesktop": "بث مباشر",
+      "music": "موسيقى"
     },
     "friends": {
       "title": "الأصدقاء",
@@ -2014,6 +2016,10 @@
     "noReports": "لم يُعثر على بلاغات",
     "overviewError": "تعذّر تحميل النظرة العامة",
     "overview": "نظرة عامة على قائمة انتظار الإشراف لـ {{brand}}."
+  },
+  "music": {
+    "title": "موسيقى",
+    "placeholder": "قسم LUNMEYO Music قيد الإعداد. ستتوفر التجربة الكاملة في تحديث قادم."
   },
   "about": {
     "title": "عن LunMeYo",

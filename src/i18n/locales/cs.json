@@ -80,6 +80,7 @@
   },
   "menu": {
     "myProfile": "My profile",
+    "music": "Hudba",
     "edit": "Edit",
     "viewAsGuest": "View as guest",
     "darkTheme": "Dark theme",
@@ -303,7 +304,8 @@
       "addReels": "Add reel",
       "reels": "Reels",
       "live": "Live",
-      "liveDesktop": "Go live"
+      "liveDesktop": "Živý přenos",
+      "music": "Hudba"
     },
     "friends": {
       "title": "Friends",
@@ -2516,6 +2518,10 @@
     "loading": "Načítání...",
     "no_archived_stories_yet": "Zatím žádné archivované příběhy",
     "vip": "VIP"
+  },
+  "music": {
+    "title": "Hudba",
+    "placeholder": "LUNMEYO Music se připravuje. Plná podpora přijde v další aktualizaci."
   },
   "about": {
     "title": "O LunMeYo",

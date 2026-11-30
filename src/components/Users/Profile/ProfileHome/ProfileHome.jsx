@@ -56,6 +56,7 @@ const actionIcons = {
   plus: "/icon-black/plus.svg",
   video: "/icon-black/videocamera.svg",
   pencil: "/icon-black/pencil.svg",
+  music: profileIcons.storyEditorMusic,
 };
 
 export default function ProfileHome({
@@ -736,29 +737,33 @@ export default function ProfileHome({
         <section className="actionsSection">
           <div className="actionsBlock">
             <div className="actionsRowDesktop">
-              <button className="actionBtn actionBtnDesktop" type="button" onClick={() => setIsStoryUploadOpen(true)}>
+              <button
+                className="actionBtn actionBtnDesktop"
+                type="button"
+                onClick={() => setIsStoryUploadOpen(true)}
+                aria-label="Stories"
+              >
                 <span className="actionBtnLeft">
                   <span className="actionRound">
                     <img src={actionIcons.plus} alt="" />
                   </span>
-                  <span className="actionLabel actionLabel--mobile">{t('profile.actions.addStoryShort')}</span>
-                  <span className="actionLabel actionLabel--desktop">{t('profile.actions.addStory')}</span>
+                  <span className="actionLabel actionLabel--mobile">Stories</span>
+                  <span className="actionLabel actionLabel--desktop">Stories</span>
                 </span>
-                <span className="actionRightDots" aria-hidden="true">•••</span>
               </button>
 
               <button
                 className="actionBtn actionBtnDesktop"
                 type="button"
                 onClick={() => navigate("/video")}
-                aria-label={t('profile.actions.reels')}
+                aria-label="Reels"
               >
                 <span className="actionBtnLeft">
                   <span className="actionRound">
                     <img src={actionIcons.video} alt="" />
                   </span>
-                  <span className="actionLabel actionLabel--mobile">{t('profile.actions.reels')}</span>
-                  <span className="actionLabel actionLabel--desktop">{t('profile.actions.addReels')}</span>
+                  <span className="actionLabel actionLabel--mobile">Reels</span>
+                  <span className="actionLabel actionLabel--desktop">Reels</span>
                 </span>
               </button>
 
@@ -766,6 +771,7 @@ export default function ProfileHome({
                 className="actionBtn actionBtnDesktop"
                 type="button"
                 onClick={() => navigate("/live", { state: { mode: "owner" } })}
+                aria-label={t('profile.actions.liveDesktop')}
               >
                 <span className="actionBtnLeft">
                   <span className="actionRound">
@@ -775,6 +781,21 @@ export default function ProfileHome({
                   <span className="actionLabel actionLabel--desktop">{t('profile.actions.liveDesktop')}</span>
                 </span>
                 <span className="actionRightArrow" aria-hidden="true">›</span>
+              </button>
+
+              <button
+                className="actionBtn actionBtnDesktop"
+                type="button"
+                onClick={() => navigate("/music")}
+                aria-label={t('profile.actions.music')}
+              >
+                <span className="actionBtnLeft">
+                  <span className="actionRound">
+                    <img src={actionIcons.music} alt="" />
+                  </span>
+                  <span className="actionLabel actionLabel--mobile">{t('profile.actions.music')}</span>
+                  <span className="actionLabel actionLabel--desktop">{t('profile.actions.music')}</span>
+                </span>
               </button>
             </div>
 

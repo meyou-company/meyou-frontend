@@ -157,6 +157,7 @@ function AppLayout() {
                 <Route path="/my-gifts" element={<LazyPages.MyGiftsPage />} />
 
                 <Route path="/video" element={<LazyPages.VideoPage />} />
+                <Route path="/music" element={<LazyPages.MusicPage />} />
                 <Route path="/live/:liveId?" element={<LazyPages.LivePage />} />
                 <Route path="/saved" element={<LazyPages.SavedPage />} />
                 <Route path="/saved/collections/:collectionId" element={<LazyPages.SavedPage />} />

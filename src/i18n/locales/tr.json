@@ -80,6 +80,7 @@
   },
   "menu": {
     "myProfile": "My profile",
+    "music": "Müzik",
     "edit": "Edit",
     "viewAsGuest": "View as guest",
     "darkTheme": "Dark theme",
@@ -303,7 +304,8 @@
       "addReels": "Add reel",
       "reels": "Reels",
       "live": "Live",
-      "liveDesktop": "Go live"
+      "liveDesktop": "Canlı yayın",
+      "music": "Müzik"
     },
     "friends": {
       "title": "Friends",
@@ -2513,6 +2515,10 @@
     "loading": "Yükleniyor...",
     "no_archived_stories_yet": "Henüz arşivlenmiş hikaye yok",
     "vip": "VIP"
+  },
+  "music": {
+    "title": "Müzik",
+    "placeholder": "LUNMEYO Music yakında. Tam deneyim gelecek güncellemelerde."
   },
   "about": {
     "title": "LunMeYo hakkında",

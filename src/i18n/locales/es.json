@@ -80,6 +80,7 @@
   },
   "menu": {
     "myProfile": "My profile",
+    "music": "Música",
     "edit": "Edit",
     "viewAsGuest": "View as guest",
     "darkTheme": "Dark theme",
@@ -303,7 +304,8 @@
       "addReels": "Add reel",
       "reels": "Reels",
       "live": "Live",
-      "liveDesktop": "Go live"
+      "liveDesktop": "Directo",
+      "music": "Música"
     },
     "friends": {
       "title": "Friends",
@@ -2513,6 +2515,10 @@
     "loading": "Cargando...",
     "no_archived_stories_yet": "Aún no hay historias archivadas",
     "vip": "VIP"
+  },
+  "music": {
+    "title": "Música",
+    "placeholder": "LUNMEYO Music llegará pronto. La experiencia completa estará disponible en una próxima actualización."
   },
   "about": {
     "title": "Acerca de LunMeYo",

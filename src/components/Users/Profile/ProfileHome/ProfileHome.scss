@@ -3000,7 +3000,7 @@ html[data-theme='dark'] .profile-home .postActionCount {
   display: none;
 }
 
-/* Один ряд з трьома кнопками: на мобілці/планшеті — короткі підписи, на великому екрані — повні */
+/* Чотири кнопки: на мобілці — колонка (іконка + текст), на десктопі — ряд (іконка + текст) */
 .actionLabel--desktop {
   display: none;
 }
@@ -3015,12 +3015,12 @@ html[data-theme='dark'] .profile-home .postActionCount {
   }
 }
 
-/* До 1023px: той самий ряд з трьох кнопок (actionsRowDesktop), що й на десктопі */
+/* До 1023px: чотири кнопки в ряд (іконка зверху, текст знизу) */
 @media (max-width: 1023px) {
   .actionsRowDesktop {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
     align-items: stretch;
   }
 
@@ -3032,28 +3032,39 @@ html[data-theme='dark'] .profile-home .postActionCount {
   }
 
   .actionBtnDesktop {
-    height: 46px;
+    min-height: 56px;
+    height: auto;
     border-radius: 14px;
     border: 1px solid rgba(121, 86, 175, 0.2);
     background: rgba(255, 255, 255, 0.82);
-    padding: 0 10px;
-    justify-content: space-between;
+    padding: 6px 4px;
+    justify-content: center;
+    width: 100%;
   }
 
-  .actionBtnDesktop span {
-    font-size: 12px;
+  .actionBtnDesktop .actionLabel {
+    font-size: 11px;
     font-weight: 500;
     color: rgba(74, 50, 106, 0.82);
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow: visible;
+    text-overflow: unset;
+    text-align: center;
+    line-height: 1.15;
   }
 
   .actionBtnLeft {
-    display: inline-flex;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    gap: 4px;
     min-width: 0;
+    width: 100%;
+  }
+
+  .actionBtnDesktop .actionRightArrow {
+    display: none;
   }
 
   .actionRound {
@@ -3072,12 +3083,21 @@ html[data-theme='dark'] .profile-home .postActionCount {
     filter: brightness(0) invert(1);
   }
 
-  .actionRightDots,
   .actionRightArrow {
     font-size: 16px;
     line-height: 1;
     margin-left: 4px;
     color: rgba(94, 72, 126, 0.62);
+  }
+}
+
+@media (max-width: 360px) {
+  .actionsRowDesktop {
+    gap: 4px;
+  }
+
+  .actionBtnDesktop .actionLabel {
+    font-size: 10px;
   }
 }
 
@@ -3177,7 +3197,7 @@ html[data-theme='dark'] .profile-home .postActionCount {
 
   .actionsRowDesktop {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
     align-items: stretch;
   }
