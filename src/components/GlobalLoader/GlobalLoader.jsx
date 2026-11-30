@@ -1,4 +1,9 @@
 import { useGlobalLoader } from "../../context/GlobalLoaderContext";
+import {
+  COMET_FALLBACK_SRC,
+  COMET_RESPONSIVE_SIZES,
+  COMET_WEBP_SRCSET,
+} from "../../constants/brandLogoAssets";
 import "./GlobalLoader.scss";
 
 export default function GlobalLoader() {
@@ -12,16 +17,21 @@ export default function GlobalLoader() {
 
     <img
       src="/earth.png"
-      alt="earth"
+      alt=""
       className="earth"
+      aria-hidden="true"
     />
 
     <div className="cometOrbit">
-      <img
-        src="/comet.png"
-        alt="comet"
-        className="comet"
-      />
+      <picture>
+        <source type="image/webp" srcSet={COMET_WEBP_SRCSET} sizes={COMET_RESPONSIVE_SIZES} />
+        <img
+          src={COMET_FALLBACK_SRC}
+          alt=""
+          className="comet"
+          aria-hidden="true"
+        />
+      </picture>
     </div>
 
   </div>

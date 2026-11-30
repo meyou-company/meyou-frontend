@@ -50,6 +50,7 @@ export default function LanguageSwitcher({ className = '' }) {
         className="langSwitch__trigger"
         aria-haspopup="menu"
         aria-expanded={open}
+        aria-label={t('settings.languageTitle')}
         onClick={() => setOpen((v) => !v)}
       >
         <span aria-hidden="true">🌐</span>
