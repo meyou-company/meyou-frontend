@@ -3,9 +3,16 @@ import { useLocation } from 'react-router-dom';
 import { initMusicPlayerEngine, useMusicPlayerStore } from '../zustand/useMusicPlayerStore';
 import { useCallsStore } from '../zustand/useCallsStore';
 import { useAuthStore } from '../zustand/useAuthStore';
+import {
+  MEDIA_SOUND_PRIORITY,
+  mediaSoundAcquire,
+  mediaSoundRelease,
+} from '../music/mediaSoundCoordinator';
 import GlobalMusicMiniPlayer from '../components/Music/GlobalMusicMiniPlayer';
 
 const CALL_PHASES = new Set(['outgoing', 'incoming', 'connecting', 'active']);
+const CALL_SOUND_ID = 'call-active';
+const LIVE_ROUTE_SOUND_ID = 'live-route';
 
 export default function GlobalMusicProvider() {
   const location = useLocation();
@@ -17,15 +24,21 @@ export default function GlobalMusicProvider() {
     return useCallsStore.subscribe((state, prev) => {
       const now = CALL_PHASES.has(state.phase);
       const before = CALL_PHASES.has(prev.phase);
-      if (now && !before) useMusicPlayerStore.getState().pauseForExternalMedia();
-      if (!now && before) useMusicPlayerStore.getState().resumeAfterExternalMedia();
+      if (now && !before) {
+        mediaSoundAcquire(CALL_SOUND_ID, MEDIA_SOUND_PRIORITY.call, { kind: 'call' });
+      }
+      if (!now && before) {
+        mediaSoundRelease(CALL_SOUND_ID);
+      }
     });
   }, []);
 
   useEffect(() => {
     if (location.pathname.startsWith('/live')) {
-      useMusicPlayerStore.getState().pauseForExternalMedia();
+      mediaSoundAcquire(LIVE_ROUTE_SOUND_ID, MEDIA_SOUND_PRIORITY.live, { kind: 'live' });
+      return () => mediaSoundRelease(LIVE_ROUTE_SOUND_ID);
     }
+    return undefined;
   }, [location.pathname]);
 
   useEffect(() => {

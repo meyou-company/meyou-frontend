@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useCloudinaryImageSrc } from '../../hooks/useCloudinaryImageSrc';
 import { CLOUDINARY_DISPLAY_PROFILE } from '../../utils/cloudinaryDisplayProfiles';
 import { resolveFeedVideoPosterUrl } from '../../utils/videoThumbnail';
+import { useMediaSoundElement } from '../../music/useMediaSoundElement';
 
 /**
  * In-feed post video: poster still for LCP when available; otherwise prior preload behavior.
@@ -15,6 +16,7 @@ export default function PostFeedVideo({
   paused = false,
 }) {
   const videoRef = useRef(null);
+  const mediaSoundRef = useMediaSoundElement({ kind: 'video', active: Boolean(url) && !paused });
   const posterCanonical = useMemo(
     () => resolveFeedVideoPosterUrl(url, thumbnailUrl, { prioritized: prioritize }),
     [url, thumbnailUrl, prioritize],
@@ -70,7 +72,10 @@ export default function PostFeedVideo({
   return (
     <div className={wrapperClassName}>
       <video
-        ref={videoRef}
+        ref={(node) => {
+          videoRef.current = node;
+          mediaSoundRef(node);
+        }}
         src={url}
         className={videoClassName}
         controls

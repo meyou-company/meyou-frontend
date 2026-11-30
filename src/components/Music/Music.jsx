@@ -29,6 +29,7 @@ export default function Music() {
   const isPlaying = useMusicPlayerStore((s) => s.isPlaying);
   const currentTime = useMusicPlayerStore((s) => s.currentTime);
   const volume = useMusicPlayerStore((s) => s.volume);
+  const isMuted = useMusicPlayerStore((s) => s.isMuted);
   const shuffle = useMusicPlayerStore((s) => s.shuffle);
   const repeatMode = useMusicPlayerStore((s) => s.repeatMode);
   const musicPageFullscreen = useMusicPlayerStore((s) => s.musicPageFullscreen);
@@ -38,8 +39,9 @@ export default function Music() {
   const toggleShuffle = useMusicPlayerStore((s) => s.toggleShuffle);
   const cycleRepeatMode = useMusicPlayerStore((s) => s.cycleRepeatMode);
   const setVolume = useMusicPlayerStore((s) => s.setVolume);
+  const toggleMute = useMusicPlayerStore((s) => s.toggleMute);
   const seek = useMusicPlayerStore((s) => s.seek);
-  const stopAndClear = useMusicPlayerStore((s) => s.stopAndClear);
+  const dismissPlayer = useMusicPlayerStore((s) => s.dismissPlayer);
   const setMusicPageFullscreen = useMusicPlayerStore((s) => s.setMusicPageFullscreen);
 
   const tabs = useMemo(
@@ -234,6 +236,7 @@ export default function Music() {
           repeatOn={repeatOn}
           repeatMode={repeatMode}
           volume={volume}
+          isMuted={isMuted}
           isLiked={currentTrack.isLiked}
           layout={isPlayerMobile ? 'mobile' : 'desktop'}
           onTogglePlay={() => void togglePlay()}
@@ -242,9 +245,10 @@ export default function Music() {
           onToggleShuffle={toggleShuffle}
           onToggleRepeat={cycleRepeatMode}
           onVolumeChange={setVolume}
+          onToggleMute={toggleMute}
           onSeek={seek}
           onToggleLike={(track) => music.patchTrack(track.id, { isLiked: !track.isLiked })}
-          onClose={stopAndClear}
+          onClose={dismissPlayer}
           onExpand={() => setMusicPageFullscreen(true)}
         />
       ) : null}

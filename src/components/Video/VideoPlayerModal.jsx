@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import profileIcons from '../../constants/profileIcons';
 import { useVideoViewRegistration } from '../../hooks/useVideoViewRegistration';
 import { resolveVideoCardThumbnail } from '../../utils/videoThumbnail';
+import { useMediaSoundElement } from '../../music/useMediaSoundElement';
 import './VideoPlayerModal.scss';
 
 export default function VideoPlayerModal({
@@ -28,6 +29,10 @@ export default function VideoPlayerModal({
 }) {
   const { t } = useTranslation();
   const videoRef = useRef(null);
+  const mediaSoundRef = useMediaSoundElement({
+    kind: 'video',
+    active: Boolean(isOpen && video?.videoUrl),
+  });
   const [posterUrl, setPosterUrl] = useState(undefined);
   const [isMobileVideo, setIsMobileVideo] = useState(
     () => window.matchMedia('(max-width: 550px)').matches
@@ -212,7 +217,10 @@ export default function VideoPlayerModal({
           ></img>
         </button>
         <video
-          ref={videoRef}
+          ref={(node) => {
+            videoRef.current = node;
+            mediaSoundRef(node);
+          }}
           className="videoPlayerModal__player"
           src={video.videoUrl}
           poster={posterUrl}

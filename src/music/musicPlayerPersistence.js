@@ -12,6 +12,7 @@ const PREFS_KEY = 'meyou_music_prefs_v1';
  *   shuffle?: boolean;
  *   lastTrackExternalId?: string;
  *   lastPositionSec?: number;
+ *   lastOwnerUserId?: string;
  * }}
  */
 export function readMusicPlayerPrefs() {
@@ -40,6 +41,18 @@ export function writeMusicPlayerPrefs(patch) {
 export function clearMusicPlayerPrefs() {
   try {
     localStorage.removeItem(PREFS_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+export function clearMusicLastTrackPrefs() {
+  try {
+    const prev = readMusicPlayerPrefs();
+    delete prev.lastTrackExternalId;
+    delete prev.lastPositionSec;
+    delete prev.lastOwnerUserId;
+    localStorage.setItem(PREFS_KEY, JSON.stringify(prev));
   } catch {
     /* ignore */
   }

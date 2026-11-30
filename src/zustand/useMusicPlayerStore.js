@@ -14,17 +14,19 @@ import {
 } from '../music/musicPlayerQueue';
 import {
   clearMusicPlayerPrefs,
+  clearMusicLastTrackPrefs,
   readMusicPlayerPrefs,
   writeMusicPlayerPrefs,
 } from '../music/musicPlayerPersistence';
 import { bindMusicMediaSessionHandlers, syncMusicMediaSession } from '../music/musicMediaSession';
 import { AUTH_SESSION_CLEARED_EVENT } from '../services/api';
+import { clearMusicStreamCache } from '../music/musicStreamCache';
+import { refreshMusicStreamUrlAfterError, resolveMusicStreamUrl } from '../music/resolveMusicStreamUrl';
+import { mediaSoundForceReset } from '../music/mediaSoundCoordinator';
+import { useAuthStore } from './useAuthStore';
 
 let playGeneration = 0;
 let playbackAbort = null;
-/** @type {Map<string, { url: string; at: number }>} */
-const streamUrlCache = new Map();
-const STREAM_CACHE_MS = 45 * 60 * 1000;
 
 function toastMusicError(error) {
   const code = getApiErrorCode(error);
@@ -33,6 +35,10 @@ function toastMusicError(error) {
       ? i18n.t(`errors.${code}`, { defaultValue: getApiErrorMessage(error) })
       : getApiErrorMessage(error);
   toast.error(localized || i18n.t('musicUi.errors.generic'));
+}
+
+function ownerUserId() {
+  return useAuthStore.getState().user?.id ?? null;
 }
 
 const prefs = readMusicPlayerPrefs();
@@ -53,11 +59,12 @@ export const useMusicPlayerStore = create(
     playbackError: null,
     shuffleOrder: [],
     musicPageFullscreen: false,
-    suppressedByMedia: false,
+    externalSuppressionDepth: 0,
     wasPlayingBeforeSuppression: false,
+    userPausedManually: false,
+    pendingSeekSec: null,
     hydrated: false,
 
-    /** @param {import('../components/Music/musicTypes').MusicUiTrack[]} queue */
     setQueue(queue) {
       set({ queue: queue.slice() });
     },
@@ -105,28 +112,67 @@ export const useMusicPlayerStore = create(
     seek(sec) {
       const audio = getGlobalMusicAudio();
       const next = Math.max(0, Number(sec) || 0);
-      set({ currentTime: next });
-      if (audio?.src) audio.currentTime = next;
+      const max = get().duration || (Number.isFinite(audio?.duration) ? audio.duration : 0);
+      const clamped = max > 0 ? Math.min(next, max) : next;
+      set({ currentTime: clamped });
+      if (audio?.src) audio.currentTime = clamped;
+    },
+
+    applyPendingSeek() {
+      const audio = getGlobalMusicAudio();
+      const pending = get().pendingSeekSec;
+      if (pending == null || !audio?.src) return;
+      const max = Number.isFinite(audio.duration) ? audio.duration : get().duration;
+      const clamped = max > 0 ? Math.min(pending, max) : pending;
+      audio.currentTime = clamped;
+      set({ pendingSeekSec: null, currentTime: clamped, duration: max > 0 ? max : get().duration });
     },
 
     async hydrateLastTrack() {
       if (get().hydrated) return;
-      const { lastTrackExternalId, lastPositionSec } = readMusicPlayerPrefs();
+      const { lastTrackExternalId, lastPositionSec, lastOwnerUserId } = readMusicPlayerPrefs();
       set({ hydrated: true });
-      if (!lastTrackExternalId) return;
+      const uid = ownerUserId();
+      if (!lastTrackExternalId || (lastOwnerUserId && uid && lastOwnerUserId !== uid)) {
+        return;
+      }
       try {
         const raw = await musicApi.getTrack(lastTrackExternalId);
         const track = mapApiTrackToUi(raw);
         set({
           currentTrack: track,
           duration: track.durationSec || 0,
-          currentTime: Math.max(0, Number(lastPositionSec) || 0),
+          currentTime: 0,
+          pendingSeekSec: Math.max(0, Number(lastPositionSec) || 0),
           playbackStatus: 'idle',
           isPlaying: false,
         });
       } catch {
-        /* ignore stale track */
+        clearMusicLastTrackPrefs();
       }
+    },
+
+    acquireExternalSuppression() {
+      const { externalSuppressionDepth, isPlaying } = get();
+      if (externalSuppressionDepth === 0) {
+        set({ wasPlayingBeforeSuppression: isPlaying && !get().userPausedManually });
+      }
+      set({ externalSuppressionDepth: externalSuppressionDepth + 1 });
+      const audio = getGlobalMusicAudio();
+      audio?.pause();
+      set({ isPlaying: false, playbackStatus: 'paused' });
+      syncMusicMediaSession(get().currentTrack, false);
+    },
+
+    releaseExternalSuppression() {
+      const depth = Math.max(0, get().externalSuppressionDepth - 1);
+      set({ externalSuppressionDepth: depth });
+      if (depth > 0) return;
+      const { wasPlayingBeforeSuppression, userPausedManually, currentTrack } = get();
+      if (wasPlayingBeforeSuppression && !userPausedManually && currentTrack) {
+        void get().togglePlay();
+      }
+      set({ wasPlayingBeforeSuppression: false });
     },
 
     stopAndClear() {
@@ -138,7 +184,8 @@ export const useMusicPlayerStore = create(
         audio.removeAttribute('src');
         audio.load();
       }
-      streamUrlCache.clear();
+      clearMusicStreamCache();
+      mediaSoundForceReset();
       clearMusicPlayerPrefs();
       set({
         currentTrack: null,
@@ -151,36 +198,41 @@ export const useMusicPlayerStore = create(
         playbackError: null,
         shuffleOrder: [],
         musicPageFullscreen: false,
-        suppressedByMedia: false,
+        externalSuppressionDepth: 0,
         wasPlayingBeforeSuppression: false,
+        userPausedManually: false,
+        pendingSeekSec: null,
       });
       syncMusicMediaSession(null, false);
     },
 
-    pauseForExternalMedia() {
-      const { isPlaying, playbackStatus } = get();
-      if (playbackStatus === 'idle' && !get().currentTrack) return;
-      set({ wasPlayingBeforeSuppression: isPlaying, suppressedByMedia: true });
+    dismissPlayer() {
+      playbackAbort?.abort();
+      playGeneration += 1;
       const audio = getGlobalMusicAudio();
-      audio?.pause();
-      set({ isPlaying: false, playbackStatus: 'paused' });
-      syncMusicMediaSession(get().currentTrack, false);
-    },
-
-    resumeAfterExternalMedia() {
-      const { suppressedByMedia, wasPlayingBeforeSuppression, currentTrack } = get();
-      if (!suppressedByMedia) return;
-      set({ suppressedByMedia: false });
-      if (wasPlayingBeforeSuppression && currentTrack) {
-        void get().togglePlay();
+      if (audio) {
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
       }
+      clearMusicStreamCache();
+      clearMusicLastTrackPrefs();
+      set({
+        currentTrack: null,
+        queue: [],
+        currentIndex: -1,
+        isPlaying: false,
+        currentTime: 0,
+        playbackStatus: 'idle',
+        playbackError: null,
+        musicPageFullscreen: false,
+        userPausedManually: false,
+        pendingSeekSec: null,
+      });
+      syncMusicMediaSession(null, false);
     },
 
-    /**
-     * @param {import('../components/Music/musicTypes').MusicUiTrack} track
-     * @param {import('../components/Music/musicTypes').MusicUiTrack[]} [queue]
-     */
-    async playTrack(track, queue) {
+    async playTrack(track, queue, opts = {}) {
       if (!canStreamUiTrack(track)) {
         toast.error(i18n.t('musicUi.errors.rightsBlocked'));
         set({ playbackError: 'rights' });
@@ -202,6 +254,8 @@ export const useMusicPlayerStore = create(
       const playable = playableQueueIndices(nextQueue);
       const shuffleOrder = get().shuffle ? buildShuffleOrder(playable, index) : [];
 
+      const startSec = Math.max(0, Number(opts.startSec) || 0);
+
       set({
         queue: nextQueue,
         currentIndex: index,
@@ -210,20 +264,18 @@ export const useMusicPlayerStore = create(
         playbackStatus: 'loading',
         playbackError: null,
         duration: track.durationSec || 0,
+        userPausedManually: false,
+        pendingSeekSec: null,
       });
 
       try {
         await musicApi.preparePlayback(track.externalId, controller.signal);
         if (generation !== playGeneration) return;
 
-        let cdnUrl;
-        const cached = streamUrlCache.get(track.externalId);
-        if (cached && Date.now() - cached.at < STREAM_CACHE_MS) {
-          cdnUrl = cached.url;
-        } else {
-          cdnUrl = await musicApi.resolveStreamRedirectUrl(track.externalId, controller.signal);
-          streamUrlCache.set(track.externalId, { url: cdnUrl, at: Date.now() });
-        }
+        const cdnUrl = await resolveMusicStreamUrl(track.externalId, {
+          signal: controller.signal,
+          forceRefresh: Boolean(opts.forceRefresh),
+        });
         if (generation !== playGeneration) return;
 
         const audio = getGlobalMusicAudio();
@@ -231,23 +283,46 @@ export const useMusicPlayerStore = create(
         audio.pause();
         audio.src = cdnUrl;
         audio.volume = get().isMuted ? 0 : get().volume / 100;
-        audio.currentTime = 0;
+
+        await new Promise((resolve, reject) => {
+          const onMeta = () => {
+            audio.removeEventListener('loadedmetadata', onMeta);
+            audio.removeEventListener('error', onErr);
+            resolve();
+          };
+          const onErr = () => {
+            audio.removeEventListener('loadedmetadata', onMeta);
+            audio.removeEventListener('error', onErr);
+            reject(new Error('MUSIC_METADATA_ERROR'));
+          };
+          audio.addEventListener('loadedmetadata', onMeta);
+          audio.addEventListener('error', onErr);
+          audio.load();
+        });
+
+        if (generation !== playGeneration) return;
+
+        const max = Number.isFinite(audio.duration) ? audio.duration : track.durationSec;
+        const seekTo = max > 0 ? Math.min(startSec, max) : startSec;
+        audio.currentTime = seekTo;
+        set({ currentTime: seekTo, duration: max > 0 ? max : get().duration });
+
         await audio.play();
 
+        const uid = ownerUserId();
         writeMusicPlayerPrefs({
           lastTrackExternalId: track.externalId,
-          lastPositionSec: 0,
+          lastPositionSec: Math.floor(seekTo),
+          ...(uid ? { lastOwnerUserId: String(uid) } : {}),
         });
 
         set({
           isPlaying: true,
           playbackStatus: 'playing',
-          currentTime: 0,
         });
         syncMusicMediaSession(track, true);
       } catch (err) {
         if (err?.name === 'CanceledError' || err?.code === 'ERR_CANCELED') return;
-        streamUrlCache.delete(track.externalId);
         toastMusicError(err);
         set({
           isPlaying: false,
@@ -258,8 +333,9 @@ export const useMusicPlayerStore = create(
     },
 
     async togglePlay() {
-      const { currentTrack, playbackStatus } = get();
+      const { currentTrack, playbackStatus, externalSuppressionDepth } = get();
       if (!currentTrack) return;
+      if (externalSuppressionDepth > 0) return;
       const audio = getGlobalMusicAudio();
       if (!audio) return;
 
@@ -272,16 +348,33 @@ export const useMusicPlayerStore = create(
 
       if (get().isPlaying) {
         audio.pause();
-        set({ isPlaying: false, playbackStatus: 'paused' });
+        set({ isPlaying: false, playbackStatus: 'paused', userPausedManually: true });
         syncMusicMediaSession(currentTrack, false);
         return;
       }
+
+      set({ userPausedManually: false });
 
       try {
         await audio.play();
         set({ isPlaying: true, playbackStatus: 'playing' });
         syncMusicMediaSession(currentTrack, true);
       } catch {
+        const refreshed = await refreshMusicStreamUrlAfterError(
+          currentTrack.externalId,
+          playbackAbort?.signal,
+        );
+        if (refreshed) {
+          audio.src = refreshed;
+          try {
+            await audio.play();
+            set({ isPlaying: true, playbackStatus: 'playing' });
+            syncMusicMediaSession(currentTrack, true);
+            return;
+          } catch {
+            /* fall through */
+          }
+        }
         toast.error(i18n.t('musicUi.errors.playbackFailed'));
       }
     },
@@ -317,6 +410,35 @@ export const useMusicPlayerStore = create(
       void get().playNext();
     },
 
+    async handlePlaybackError() {
+      const { currentTrack } = get();
+      if (!currentTrack) {
+        set({ isPlaying: false, playbackStatus: 'error' });
+        return;
+      }
+      const refreshed = await refreshMusicStreamUrlAfterError(
+        currentTrack.externalId,
+        playbackAbort?.signal,
+      );
+      if (!refreshed) {
+        toast.error(i18n.t('musicUi.errors.playbackFailed'));
+        set({ isPlaying: false, playbackStatus: 'error' });
+        return;
+      }
+      const audio = getGlobalMusicAudio();
+      if (!audio) return;
+      const pos = audio.currentTime || get().currentTime;
+      audio.src = refreshed;
+      audio.currentTime = pos;
+      try {
+        await audio.play();
+        set({ isPlaying: true, playbackStatus: 'playing' });
+      } catch {
+        toast.error(i18n.t('musicUi.errors.playbackFailed'));
+        set({ isPlaying: false, playbackStatus: 'error' });
+      }
+    },
+
     tickFromAudio() {
       const audio = getGlobalMusicAudio();
       if (!audio || !get().currentTrack) return;
@@ -324,9 +446,11 @@ export const useMusicPlayerStore = create(
       const d = Number.isFinite(audio.duration) ? audio.duration : get().duration;
       set({ currentTime: t, duration: d > 0 ? d : get().duration });
       if (get().isPlaying) {
+        const max = d > 0 ? d : t;
         writeMusicPlayerPrefs({
           lastTrackExternalId: get().currentTrack.externalId,
-          lastPositionSec: Math.floor(t),
+          lastPositionSec: Math.floor(Math.min(t, max)),
+          ...(ownerUserId() ? { lastOwnerUserId: String(ownerUserId()) } : {}),
         });
       }
     },
@@ -351,9 +475,16 @@ export function initMusicPlayerEngine() {
     lastTick = now;
     useMusicPlayerStore.getState().tickFromAudio();
   };
-  const onLoadedMetadata = () => useMusicPlayerStore.getState().tickFromAudio();
+  const onLoadedMetadata = () => {
+    useMusicPlayerStore.getState().applyPendingSeek();
+    useMusicPlayerStore.getState().tickFromAudio();
+  };
   const onEnded = () => useMusicPlayerStore.getState().onTrackEnded();
   const onPlay = () => {
+    if (useMusicPlayerStore.getState().externalSuppressionDepth > 0) {
+      audio.pause();
+      return;
+    }
     useMusicPlayerStore.setState({ isPlaying: true, playbackStatus: 'playing' });
     syncMusicMediaSession(useMusicPlayerStore.getState().currentTrack, true);
   };
@@ -362,8 +493,7 @@ export function initMusicPlayerEngine() {
     syncMusicMediaSession(useMusicPlayerStore.getState().currentTrack, false);
   };
   const onError = () => {
-    toast.error(i18n.t('musicUi.errors.playbackFailed'));
-    useMusicPlayerStore.setState({ isPlaying: false, playbackStatus: 'error' });
+    void useMusicPlayerStore.getState().handlePlaybackError();
   };
 
   audio.addEventListener('timeupdate', onTimeUpdate);

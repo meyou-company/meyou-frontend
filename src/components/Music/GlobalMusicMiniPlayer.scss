@@ -10,13 +10,18 @@
   }
 }
 
+.globalMusicMini--mobile.globalMusicMini--messenger {
+  bottom: calc(120px + env(safe-area-inset-bottom, 0px) + var(--music-keyboard, 0px));
+}
+
 .globalMusicMini--desktop {
   bottom: 0;
   padding: 0 12px 12px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
 }
 
 .globalMusicMini--mobile {
-  bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(64px + env(safe-area-inset-bottom, 0px) + var(--music-keyboard, 0px));
   padding: 0 8px 8px;
 
   .musicPlayer--mobile {

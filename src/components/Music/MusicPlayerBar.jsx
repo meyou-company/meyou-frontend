@@ -11,6 +11,7 @@ export default function MusicPlayerBar({
   repeatOn,
   repeatMode = 'off',
   volume,
+  isMuted = false,
   isLiked,
   layout,
   onTogglePlay,
@@ -19,6 +20,7 @@ export default function MusicPlayerBar({
   onToggleShuffle,
   onToggleRepeat,
   onVolumeChange,
+  onToggleMute,
   onSeek,
   onToggleLike,
   onClose,
@@ -62,6 +64,14 @@ export default function MusicPlayerBar({
           >
             {isPlaying ? '❚❚' : '▶'}
           </button>
+          <button
+            type="button"
+            className="musicPlayer__mobileMute"
+            onClick={onToggleMute}
+            aria-label={isMuted ? t('musicUi.player.unmute') : t('musicUi.player.mute')}
+          >
+            <MusicIconVolume className="musicPlayer__volumeIcon" muted={isMuted} />
+          </button>
           <button type="button" className="musicPlayer__mobileNext" onClick={onNext} aria-label={t('musicUi.player.next')}>
             ››
           </button>
@@ -90,7 +100,14 @@ export default function MusicPlayerBar({
           onTogglePlay={onTogglePlay}
           onSeek={onSeek}
         />
-        <PlayerRight t={t} volume={volume} onVolumeChange={onVolumeChange} onClose={onClose} />
+        <PlayerRight
+          t={t}
+          volume={volume}
+          isMuted={isMuted}
+          onVolumeChange={onVolumeChange}
+          onToggleMute={onToggleMute}
+          onClose={onClose}
+        />
       </div>
     </footer>
   );
@@ -153,10 +170,18 @@ function PlayerCenter(props) {
   );
 }
 
-function PlayerRight({ t, volume, onVolumeChange, onClose }) {
+function PlayerRight({ t, volume, isMuted, onVolumeChange, onToggleMute, onClose }) {
   return (
     <div className="musicPlayer__right">
-      <MusicIconVolume className="musicPlayer__volumeIcon" />
+      <button
+        type="button"
+        className="musicPlayer__muteBtn"
+        onClick={onToggleMute}
+        aria-label={isMuted ? t('musicUi.player.unmute') : t('musicUi.player.mute')}
+        aria-pressed={isMuted}
+      >
+        <MusicIconVolume className="musicPlayer__volumeIcon" muted={isMuted} />
+      </button>
       <input
         type="range"
         className="musicRange musicPlayer__volume"

@@ -2448,6 +2448,8 @@
       "repeat": "Opakovat",
       "progress": "Průběh přehrávání",
       "volume": "Hlasitost",
+      "mute": "Ztlumit",
+      "unmute": "Zapnout zvuk",
       "close": "Zavřít přehrávač",
       "fullscreen": "Celá obrazovka",
       "collapse": "Sbalit přehrávač",

@@ -2445,6 +2445,8 @@
       "repeat": "Repetir",
       "progress": "Progreso",
       "volume": "Volumen",
+      "mute": "Silenciar",
+      "unmute": "Activar sonido",
       "close": "Cerrar reproductor",
       "fullscreen": "Reproductor a pantalla completa",
       "collapse": "Minimizar reproductor",

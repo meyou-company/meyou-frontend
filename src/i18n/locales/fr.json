@@ -2445,6 +2445,8 @@
       "repeat": "Répéter",
       "progress": "Progression",
       "volume": "Volume",
+      "mute": "Couper le son",
+      "unmute": "Réactiver le son",
       "close": "Fermer le lecteur",
       "fullscreen": "Lecteur plein écran",
       "collapse": "Réduire le lecteur",

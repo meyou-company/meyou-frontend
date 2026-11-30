@@ -2445,6 +2445,8 @@
       "repeat": "Tekrarla",
       "progress": "Oynatma ilerlemesi",
       "volume": "Ses",
+      "mute": "Sessiz",
+      "unmute": "Sesi aç",
       "close": "Çaları kapat",
       "fullscreen": "Tam ekran çalar",
       "collapse": "Çaları küçült",

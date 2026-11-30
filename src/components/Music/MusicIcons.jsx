@@ -19,7 +19,7 @@ export function MusicIconPlus({ className = '' }) {
   );
 }
 
-export function MusicIconVolume({ className = '' }) {
+export function MusicIconVolume({ className = '', muted = false }) {
   return (
     <svg className={className} width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
       <path
@@ -29,6 +29,15 @@ export function MusicIconVolume({ className = '' }) {
         strokeLinecap="round"
         d="M5 10v4h3l4 3V7L8 10H5zm9.5 2a4.5 4.5 0 0 0-2-3.7M16 6.8a8 8 0 0 1 0 10.4"
       />
+      {muted ? (
+        <path
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          d="M4 4l16 16"
+        />
+      ) : null}
     </svg>
   );
 }

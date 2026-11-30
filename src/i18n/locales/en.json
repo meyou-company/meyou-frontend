@@ -294,6 +294,8 @@
       "repeatOne": "Repeat one track",
       "progress": "Playback progress",
       "volume": "Volume",
+      "mute": "Mute",
+      "unmute": "Unmute",
       "close": "Close player",
       "fullscreen": "Fullscreen player",
       "collapse": "Minimize player"
