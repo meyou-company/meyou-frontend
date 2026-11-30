@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   cloudinaryDisplaySrcSet,
   cloudinaryDisplayUrl,
+  cloudinaryDisplayUrlForWidth,
 } from '../utils/cloudinaryDisplayUrl';
 
 /**
@@ -9,16 +10,22 @@ import {
  *
  * @param {string | null | undefined} canonicalUrl
  * @param {string} [profile]
- * @param {{ srcSetWidths?: number[]; sizes?: string }} [responsive]
+ * @param {{ srcSetWidths?: number[]; sizes?: string; primarySrcWidth?: number }} [responsive]
  */
 export function useCloudinaryImageSrc(canonicalUrl, profile, responsive) {
   const canonical = canonicalUrl || '';
   const srcSetWidths = responsive?.srcSetWidths;
   const sizes = responsive?.sizes;
-  const optimized = useMemo(
-    () => cloudinaryDisplayUrl(canonical, profile),
-    [canonical, profile],
-  );
+  const primarySrcWidth = responsive?.primarySrcWidth;
+  const optimized = useMemo(() => {
+    if (primarySrcWidth) {
+      return (
+        cloudinaryDisplayUrlForWidth(canonical, primarySrcWidth) ||
+        cloudinaryDisplayUrl(canonical, profile)
+      );
+    }
+    return cloudinaryDisplayUrl(canonical, profile);
+  }, [canonical, profile, primarySrcWidth]);
   const srcSet = useMemo(
     () => cloudinaryDisplaySrcSet(canonical, srcSetWidths),
     [canonical, srcSetWidths],
@@ -28,8 +35,8 @@ export function useCloudinaryImageSrc(canonicalUrl, profile, responsive) {
 
   useEffect(() => {
     fellBackRef.current = false;
-    setSrc(cloudinaryDisplayUrl(canonical, profile));
-  }, [canonical, profile]);
+    setSrc(optimized);
+  }, [canonical, profile, optimized]);
 
   const onError = useCallback(() => {
     if (fellBackRef.current) return;

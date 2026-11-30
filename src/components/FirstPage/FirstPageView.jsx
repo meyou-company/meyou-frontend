@@ -24,6 +24,7 @@ import {
   readFirstPageFeedCache,
   writeFirstPageFeedCache,
 } from '../../utils/feedCache';
+import { useFeedLcpImagePreload } from '../../hooks/useFeedLcpImagePreload';
 import { getProfileRouteHandle } from '../../utils/profileFriendNav';
 import { resolvePostMenuPermissions } from '../../utils/postMenuPermissions';
 import { downloadPhoto, photoUrlToFile } from '../../utils/photoViewerActions';
@@ -346,7 +347,13 @@ export default function FirstPageView({
   }, [setStoriesGroups]);
 
   const [feedPosts, setFeedPosts] = useState([]);
-  const [previewPosts, setPreviewPosts] = useState([]);
+  const isAuthed = useAuthStore((s) => s.isAuthed);
+  const [previewPosts, setPreviewPosts] = useState(() => {
+    if (typeof window === 'undefined') return [];
+    const { user, isAuthed: authed } = useAuthStore.getState();
+    if (!authed || !user?.id) return [];
+    return readFirstPageFeedCache(user.id);
+  });
   const [feedLoading, setFeedLoading] = useState(true);
   const [feedError, setFeedError] = useState(null);
   const [feedPage, setFeedPage] = useState(1);
@@ -490,6 +497,14 @@ export default function FirstPageView({
   const showPreview =
     feedLoading && !feedError && previewPosts.length > 0 && feedPosts.length === 0;
   const postsToShow = feedError ? [] : showPreview ? previewPosts : feedPosts;
+  const firstFeedPost = !feedError && postsToShow.length > 0 ? postsToShow[0] : null;
+  const preloadLcpImage =
+    Boolean(currentUserId && isAuthed) &&
+    (showPreview || (feedLoading && postsToShow.length > 0));
+  useFeedLcpImagePreload(firstFeedPost, {
+    viewerId: currentUserId,
+    enabled: preloadLcpImage,
+  });
 
   return (
     <div className="first-page-view relative -mx-4 flex min-h-screen w-[calc(100%+2rem)] max-w-[100vw] flex-col overflow-x-hidden pb-10 md:pb-0">

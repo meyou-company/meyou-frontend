@@ -11,6 +11,7 @@ export default function PostFeedMedia({
   postId,
   onOpenLightbox,
   prioritizeMainImage = false,
+  narrowMainTile = false,
   videoWrapperClassName = "postMedia",
   videoClassName = "postMediaImg",
 }) {
@@ -30,6 +31,7 @@ export default function PostFeedMedia({
           mediaItems={images}
           onOpenLightbox={onOpenLightbox}
           prioritizeMainImage={prioritizeMainImage}
+          narrowMainTile={narrowMainTile}
         />
       )}
       {videos.map((mediaItem, videoIndex) => (
