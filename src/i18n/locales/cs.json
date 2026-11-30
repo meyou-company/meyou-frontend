@@ -2450,7 +2450,11 @@
       "volume": "Hlasitost",
       "close": "Zavřít přehrávač",
       "fullscreen": "Celá obrazovka",
-      "collapse": "Sbalit přehrávač"
+      "collapse": "Sbalit přehrávač",
+      "globalAria": "Globální hudební přehrávač",
+      "repeatOff": "Opakování vyp.",
+      "repeatAll": "Opakovat vše",
+      "repeatOne": "Opakovat skladbu"
     },
     "loadMore": "Načíst další skladby",
     "errors": {

@@ -26,6 +26,8 @@ import { StoriesSocketProvider } from '../providers/StoriesSocketProvider';
 import { CallsProvider } from '../providers/CallsProvider';
 import { GiftInboxProvider } from '../providers/GiftInboxProvider';
 import { resolveProfileUsername } from '../utils/profileUsername';
+import GlobalMusicProvider from '../providers/GlobalMusicProvider';
+import { useMusicPlayerStore } from '../zustand/useMusicPlayerStore';
 
 function LegacyPostShareRedirect() {
   const { postId } = useParams();
@@ -100,6 +102,8 @@ function AppLayout() {
 
   const user = useAuthStore((s) => s.user);
   const isAuthed = useAuthStore((s) => s.isAuthed);
+  const hasGlobalMusic = useMusicPlayerStore((s) => Boolean(s.currentTrack));
+  const onMusicRoute = location.pathname === '/music' || location.pathname.startsWith('/music/');
 
   const isAuthRoute =
     location.pathname.startsWith('/auth') || location.pathname === '/auth/callback';
@@ -131,7 +135,9 @@ function AppLayout() {
     <>
       <div className="app-shell">
         <div className="app-page">
-          <div className={`app-container${showBottomNav ? ' app-container--has-bottom-nav' : ''}`}>
+          <div
+            className={`app-container${showBottomNav ? ' app-container--has-bottom-nav' : ''}${hasGlobalMusic && !onMusicRoute ? ' app-container--has-global-music' : ''}`}
+          >
             <Suspense fallback={<RouteChunkFallback />}>
               <Routes>
                 <Route path="/" element={<LazyPages.HomePage />} />
@@ -214,6 +220,7 @@ function AppLayout() {
         </div>
       </div>
       {showBottomNav && <AppBottomNav />}
+      <GlobalMusicProvider />
     </>
   );
 }

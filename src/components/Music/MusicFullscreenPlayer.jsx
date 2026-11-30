@@ -9,6 +9,7 @@ export default function MusicFullscreenPlayer({
   progressSec,
   shuffleOn,
   repeatOn,
+  repeatMode = 'off',
   isLiked,
   onTogglePlay,
   onPrev,
@@ -79,7 +80,9 @@ export default function MusicFullscreenPlayer({
             {isPlaying ? '❚❚' : '▶'}
           </button>
           <button type="button" className="musicPlayerFs__nav" onClick={onNext} aria-label={t('musicUi.player.next')}>››</button>
-          <button type="button" className={`musicPlayerFs__toggler${repeatOn ? ' is-on' : ''}`} onClick={onToggleRepeat} aria-label={t('musicUi.player.repeat')}>↻</button>
+          <button type="button" className={`musicPlayerFs__toggler${repeatOn ? ' is-on' : ''}${repeatMode === 'one' ? ' is-one' : ''}`} onClick={onToggleRepeat} aria-label={t(`musicUi.player.repeat${repeatMode === 'one' ? 'One' : repeatMode === 'all' ? 'All' : 'Off'}`)}>
+            {repeatMode === 'one' ? '①' : '↻'}
+          </button>
         </div>
       </div>
     </div>

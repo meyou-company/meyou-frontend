@@ -2447,7 +2447,11 @@
       "volume": "Ses",
       "close": "Çaları kapat",
       "fullscreen": "Tam ekran çalar",
-      "collapse": "Çaları küçült"
+      "collapse": "Çaları küçült",
+      "globalAria": "Global müzik çalar",
+      "repeatOff": "Tekrar kapalı",
+      "repeatAll": "Tümünü tekrarla",
+      "repeatOne": "Bir parçayı tekrarla"
     },
     "loadMore": "Daha fazla parça yükle",
     "errors": {

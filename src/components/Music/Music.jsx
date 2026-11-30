@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import Header from '../Navigation/Header';
 import profileIcons from '../../constants/profileIcons';
 import { useMusicPage } from '../../hooks/useMusicPage';
+import { useMusicPlayerStore } from '../../zustand/useMusicPlayerStore';
 import MusicEmptyState from './MusicEmptyState';
 import MusicSectionBlock from './MusicSectionBlock';
 import MusicSidebar from './MusicSidebar';
@@ -24,12 +25,31 @@ export default function Music() {
   const [menuState, setMenuState] = useState({ open: false, track: null, rect: null });
   const tabBtnRefs = useRef({});
 
+  const currentTrack = useMusicPlayerStore((s) => s.currentTrack);
+  const isPlaying = useMusicPlayerStore((s) => s.isPlaying);
+  const currentTime = useMusicPlayerStore((s) => s.currentTime);
+  const volume = useMusicPlayerStore((s) => s.volume);
+  const shuffle = useMusicPlayerStore((s) => s.shuffle);
+  const repeatMode = useMusicPlayerStore((s) => s.repeatMode);
+  const musicPageFullscreen = useMusicPlayerStore((s) => s.musicPageFullscreen);
+  const togglePlay = useMusicPlayerStore((s) => s.togglePlay);
+  const playNext = useMusicPlayerStore((s) => s.playNext);
+  const playPrev = useMusicPlayerStore((s) => s.playPrev);
+  const toggleShuffle = useMusicPlayerStore((s) => s.toggleShuffle);
+  const cycleRepeatMode = useMusicPlayerStore((s) => s.cycleRepeatMode);
+  const setVolume = useMusicPlayerStore((s) => s.setVolume);
+  const seek = useMusicPlayerStore((s) => s.seek);
+  const stopAndClear = useMusicPlayerStore((s) => s.stopAndClear);
+  const setMusicPageFullscreen = useMusicPlayerStore((s) => s.setMusicPageFullscreen);
+
   const tabs = useMemo(
     () => TAB_IDS.map((id) => ({ id, label: t(`musicUi.tabs.${id}`) })),
     [t],
   );
 
   const isPlayerMobile = !isDesktop;
+  const playerVisible = Boolean(currentTrack);
+  const repeatOn = repeatMode !== 'off';
 
   useEffect(() => {
     const onResize = () => setIsDesktop(window.innerWidth >= 1024);
@@ -78,12 +98,12 @@ export default function Music() {
 
   const sectionProps = {
     onPlay: music.handlePlay,
-    onTogglePlay: music.handleTogglePlay,
+    onTogglePlay: () => void togglePlay(),
     onToggleLike: (track) => music.patchTrack(track.id, { isLiked: !track.isLiked }),
     onToggleLibrary: (track) => music.patchTrack(track.id, { inLibrary: !track.inLibrary }),
     onOpenMenu: handleOpenMenu,
-    currentTrackId: music.playerTrack?.id,
-    isPlaying: music.isPlaying,
+    currentTrackId: currentTrack?.id,
+    isPlaying,
     compact: isPlayerMobile,
   };
 
@@ -93,7 +113,7 @@ export default function Music() {
 
   return (
     <div
-      className={`music${music.playerVisible ? ' music--hasPlayer' : ''}${music.playerVisible && isPlayerMobile ? ' music--hasPlayerMobile' : ''}${music.playerFullscreen ? ' music--playerFullscreen' : ''}`}
+      className={`music${playerVisible ? ' music--hasPlayer' : ''}${playerVisible && isPlayerMobile ? ' music--hasPlayerMobile' : ''}${musicPageFullscreen ? ' music--playerFullscreen' : ''}`}
     >
       <Header alwaysVisible />
 
@@ -205,49 +225,48 @@ export default function Music() {
         {isDesktop ? <MusicSidebar onUnavailable={notifyUnavailable} /> : null}
       </div>
 
-      {music.playerVisible && music.playerTrack && !music.playerFullscreen ? (
+      {playerVisible && currentTrack && !musicPageFullscreen ? (
         <MusicPlayerBar
-          track={music.playerTrack}
-          isPlaying={music.isPlaying}
-          progressSec={music.progressSec}
-          shuffleOn={music.shuffleOn}
-          repeatOn={music.repeatOn}
-          volume={music.volume}
-          isLiked={music.playerTrack.isLiked}
+          track={currentTrack}
+          isPlaying={isPlaying}
+          progressSec={currentTime}
+          shuffleOn={shuffle}
+          repeatOn={repeatOn}
+          repeatMode={repeatMode}
+          volume={volume}
+          isLiked={currentTrack.isLiked}
           layout={isPlayerMobile ? 'mobile' : 'desktop'}
-          onTogglePlay={music.handleTogglePlay}
-          onPrev={music.handlePrev}
-          onNext={music.handleNext}
-          onToggleShuffle={() => music.setShuffleOn((v) => !v)}
-          onToggleRepeat={() => music.setRepeatOn((v) => !v)}
-          onVolumeChange={music.setVolume}
-          onSeek={music.handleSeek}
+          onTogglePlay={() => void togglePlay()}
+          onPrev={() => void playPrev()}
+          onNext={() => void playNext()}
+          onToggleShuffle={toggleShuffle}
+          onToggleRepeat={cycleRepeatMode}
+          onVolumeChange={setVolume}
+          onSeek={seek}
           onToggleLike={(track) => music.patchTrack(track.id, { isLiked: !track.isLiked })}
-          onClose={() => {
-            music.setPlayerVisible(false);
-            music.stopPlayback();
-          }}
-          onExpand={() => music.setPlayerFullscreen(true)}
+          onClose={stopAndClear}
+          onExpand={() => setMusicPageFullscreen(true)}
         />
       ) : null}
 
-      {music.playerFullscreen && music.playerTrack ? (
+      {musicPageFullscreen && currentTrack ? (
         <MusicFullscreenPlayer
-          track={music.playerTrack}
-          isPlaying={music.isPlaying}
-          progressSec={music.progressSec}
-          shuffleOn={music.shuffleOn}
-          repeatOn={music.repeatOn}
-          isLiked={music.playerTrack.isLiked}
-          onTogglePlay={music.handleTogglePlay}
-          onPrev={music.handlePrev}
-          onNext={music.handleNext}
-          onToggleShuffle={() => music.setShuffleOn((v) => !v)}
-          onToggleRepeat={() => music.setRepeatOn((v) => !v)}
-          onSeek={music.handleSeek}
+          track={currentTrack}
+          isPlaying={isPlaying}
+          progressSec={currentTime}
+          shuffleOn={shuffle}
+          repeatOn={repeatOn}
+          repeatMode={repeatMode}
+          isLiked={currentTrack.isLiked}
+          onTogglePlay={() => void togglePlay()}
+          onPrev={() => void playPrev()}
+          onNext={() => void playNext()}
+          onToggleShuffle={toggleShuffle}
+          onToggleRepeat={cycleRepeatMode}
+          onSeek={seek}
           onToggleLike={(track) => music.patchTrack(track.id, { isLiked: !track.isLiked })}
           onOpenMenu={handleOpenMenu}
-          onCollapse={() => music.setPlayerFullscreen(false)}
+          onCollapse={() => setMusicPageFullscreen(false)}
         />
       ) : null}
 

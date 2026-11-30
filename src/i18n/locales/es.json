@@ -2447,7 +2447,11 @@
       "volume": "Volumen",
       "close": "Cerrar reproductor",
       "fullscreen": "Reproductor a pantalla completa",
-      "collapse": "Minimizar reproductor"
+      "collapse": "Minimizar reproductor",
+      "globalAria": "Reproductor musical global",
+      "repeatOff": "Repetición desactivada",
+      "repeatAll": "Repetir todo",
+      "repeatOne": "Repetir una pista"
     },
     "loadMore": "Cargar más pistas",
     "errors": {

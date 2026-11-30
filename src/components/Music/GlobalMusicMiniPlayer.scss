@@ -1,0 +1,41 @@
+.globalMusicMini {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 9998;
+  pointer-events: none;
+
+  .musicPlayer {
+    pointer-events: auto;
+  }
+}
+
+.globalMusicMini--desktop {
+  bottom: 0;
+  padding: 0 12px 12px;
+}
+
+.globalMusicMini--mobile {
+  bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  padding: 0 8px 8px;
+
+  .musicPlayer--mobile {
+    border-radius: 14px;
+    box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.12);
+  }
+}
+
+body.dark .globalMusicMini--mobile .musicPlayer--mobile,
+html[data-theme='dark'] .globalMusicMini--mobile .musicPlayer--mobile {
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.45);
+}
+
+.app-container--has-bottom-nav.app-container--has-global-music {
+  padding-bottom: calc(80px + 72px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  .app-container--has-global-music {
+    padding-bottom: 92px;
+  }
+}

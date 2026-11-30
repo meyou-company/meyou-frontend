@@ -9,6 +9,7 @@ export default function MusicPlayerBar({
   progressSec,
   shuffleOn,
   repeatOn,
+  repeatMode = 'off',
   volume,
   isLiked,
   layout,
@@ -78,6 +79,7 @@ export default function MusicPlayerBar({
           isPlaying={isPlaying}
           shuffleOn={shuffleOn}
           repeatOn={repeatOn}
+          repeatMode={repeatMode}
           progressSec={progressSec}
           total={total}
           pct={pct}
@@ -116,7 +118,7 @@ function PlayerLeft({ t, track, isLiked, onToggleLike }) {
 
 function PlayerCenter(props) {
   const {
-    t, isPlaying, shuffleOn, repeatOn, progressSec, total, pct,
+    t, isPlaying, shuffleOn, repeatOn, repeatMode = 'off', progressSec, total, pct,
     onToggleShuffle, onToggleRepeat, onPrev, onNext, onTogglePlay, onSeek,
   } = props;
   return (
@@ -128,7 +130,9 @@ function PlayerCenter(props) {
           {isPlaying ? '❚❚' : '▶'}
         </button>
         <button type="button" className="musicPlayer__nav" onClick={onNext} aria-label={t('musicUi.player.next')}>››</button>
-        <button type="button" className={`musicPlayer__toggler${repeatOn ? ' is-on' : ''}`} onClick={onToggleRepeat} aria-label={t('musicUi.player.repeat')}>↻</button>
+        <button type="button" className={`musicPlayer__toggler${repeatOn ? ' is-on' : ''}${repeatMode === 'one' ? ' is-one' : ''}`} onClick={onToggleRepeat} aria-label={t(`musicUi.player.repeat${repeatMode === 'one' ? 'One' : repeatMode === 'all' ? 'All' : 'Off'}`)}>
+          {repeatMode === 'one' ? '①' : '↻'}
+        </button>
       </div>
       <div className="musicPlayer__timeline">
         <span className="musicPlayer__time">{formatTrackDuration(progressSec)}</span>

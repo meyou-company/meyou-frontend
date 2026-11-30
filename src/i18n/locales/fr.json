@@ -2447,7 +2447,11 @@
       "volume": "Volume",
       "close": "Fermer le lecteur",
       "fullscreen": "Lecteur plein écran",
-      "collapse": "Réduire le lecteur"
+      "collapse": "Réduire le lecteur",
+      "globalAria": "Lecteur musical global",
+      "repeatOff": "Répétition désactivée",
+      "repeatAll": "Répéter tout",
+      "repeatOne": "Répéter une piste"
     },
     "loadMore": "Charger plus de titres",
     "errors": {
