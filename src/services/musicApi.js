@@ -1,4 +1,3 @@
-import { fetchMusicStreamRedirectUrl } from '../music/musicStreamRedirect';
 import { api, apiPath } from './api';
 
 /** @typedef {import('../components/Music/musicTypes').NormalizedTrackDto} NormalizedTrackDto */
@@ -108,14 +107,4 @@ export const musicApi = {
     return data;
   },
 
-  /**
-   * Resolve Audius CDN URL via credentialed fetch (redirect: manual) — avoids axios following
-   * the 302 to Audius CDN with cookies (CORS + credentials failure).
-   * @returns {Promise<string>}
-   */
-  async resolveStreamRedirectUrl(externalId, signal) {
-    const id = String(externalId ?? '').trim();
-    const key = `music:stream:${id}`;
-    return dedupeRequest(key, async () => fetchMusicStreamRedirectUrl(id, signal));
-  },
 };
