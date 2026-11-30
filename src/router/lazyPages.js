@@ -84,6 +84,18 @@ export const VideoPage = lazyPage(
   () => import('../pages/Video/VideoPage'),
   { moduleId: 'page-video' },
 );
+export const MusicDeepLinkPage = lazyPage(
+  () => import('../pages/Music/MusicDeepLinkPage'),
+  { moduleId: 'page-music-deeplink' },
+);
+export const AdminMusicModerationPage = lazyPage(
+  () => import('../pages/Admin/AdminMusicModerationPage'),
+  { moduleId: 'page-admin-music' },
+);
+export const MusicPage = lazyPage(
+  () => import('../pages/Music/MusicPage'),
+  { moduleId: 'page-music' },
+);
 export const OopsPage = lazyPage(
   () => import('../pages/Oops/OopsPage'),
   { moduleId: 'page-oops' },

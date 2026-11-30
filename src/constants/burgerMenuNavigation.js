@@ -1,5 +1,6 @@
 /** Real destinations for burger menu ids (no /oops placeholders). */
 export const BURGER_MENU_ACTIONS = {
+  music: { kind: 'route', path: '/music' },
   favorites: { kind: 'route', path: '/saved' },
   support: { kind: 'feedback', view: 'compose', composeIntent: 'support' },
   report: { kind: 'feedback', view: 'compose', composeIntent: 'report' },

@@ -10,6 +10,7 @@ import {
 } from "../../utils/postText";
 import { clipLunmeyoSafe } from "../../utils/lunmeyoToken";
 import LunmeyoRichText from "../Lunmeyo/LunmeyoRichText";
+import PostFeedMusicEmbed from "./PostFeedMusicEmbed";
 import "./PostFeedBody.scss";
 import "./RepostUi.scss";
 
@@ -82,6 +83,7 @@ export default function PostFeedBody({
   return (
     <>
       <PostExpandableText text={resolveFeedPostText(post)} />
+      {post.musicEmbed ? <PostFeedMusicEmbed embed={post.musicEmbed} /> : null}
       <PostFeedMedia
         post={post}
         postId={postId ?? post?.id}

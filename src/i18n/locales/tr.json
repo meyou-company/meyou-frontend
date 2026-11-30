@@ -80,6 +80,7 @@
   },
   "menu": {
     "myProfile": "My profile",
+    "music": "Müzik",
     "edit": "Edit",
     "viewAsGuest": "View as guest",
     "darkTheme": "Dark theme",
@@ -303,7 +304,8 @@
       "addReels": "Add reel",
       "reels": "Reels",
       "live": "Live",
-      "liveDesktop": "Go live"
+      "liveDesktop": "Canlı yayın",
+      "music": "Müzik"
     },
     "friends": {
       "title": "Friends",
@@ -1388,7 +1390,24 @@
     "ACCOUNT_SUSPENDED_GUIDELINES": "Topluluk kuralları",
     "ACCOUNT_SUSPENDED_SUPPORT_PAGE": "Yardım ve destek",
     "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — hesap erişimi",
-    "VALIDATION_EMAIL_INVALID": "Geçerli bir e-posta adresi girin"
+    "VALIDATION_EMAIL_INVALID": "Geçerli bir e-posta adresi girin",
+    "MUSIC_INTEGRATION_DISABLED": "Müzik entegrasyonu geçici olarak kullanılamıyor.",
+    "MUSIC_PROVIDER_UNAVAILABLE": "Müzik kataloğu geçici olarak kullanılamıyor. Daha sonra deneyin.",
+    "MUSIC_CATALOG_UNAVAILABLE": "Müzik kataloğu hesabınız için kullanılamıyor.",
+    "MUSIC_PROVIDER_RATE_LIMITED": "Çok fazla müzik isteği. Bekleyip tekrar deneyin.",
+    "MUSIC_TRACK_NOT_FOUND": "Parça bulunamadı.",
+    "MUSIC_ARTIST_NOT_FOUND": "Sanatçı bulunamadı.",
+    "MUSIC_RIGHTS_BLOCKED": "Haklar onaylanmadan çalma izni yok.",
+    "MUSIC_LIBRARY_LIMIT": "Kütüphaneniz dolu.",
+    "MUSIC_PLAYLIST_LIMIT": "Çalma listesi sınırına ulaşıldı.",
+    "MUSIC_PLAYLIST_TRACK_LIMIT": "Bu liste dolu.",
+    "MUSIC_PLAYLIST_NOT_FOUND": "Çalma listesi bulunamadı.",
+    "MUSIC_USER_UPLOADS_DISABLED": "Kullanıcı müzik yüklemesi henüz etkin değil.",
+    "MUSIC_UPLOAD_LIMIT": "Yükleme limitine ulaşıldı. Daha sonra tekrar deneyin.",
+    "MUSIC_UPLOAD_NOT_FOUND": "Yükleme bulunamadı.",
+    "MUSIC_UPLOAD_INVALID": "Geçersiz yükleme. Dosyayı ve metadata'yı kontrol edin.",
+    "MUSIC_UPLOAD_STATE": "Bu yükleme mevcut durumda değiştirilemez.",
+    "MUSIC_MODERATION_FORBIDDEN": "Müziği moderasyon yapma izniniz yok."
   },
   "gifts": {
     "loadMore": "Daha fazla yükle",
@@ -2336,6 +2355,150 @@
     "chooseFile": "Bir video dosyası seçin",
     "added": "Video eklendi"
   },
+  "musicUi": {
+    "uploadCta": "Müzik yükle",
+    "searchPlaceholder": "Şarkı, sanatçı, albüm ara",
+    "loading": "Müzik yükleniyor…",
+    "showAll": "Tümünü gör",
+    "actionNotAvailable": "Bu işlem müzik hizmetleri bağlandığında kullanılabilir olacak.",
+    "like": "Beğen",
+    "unlike": "Beğeniyi kaldır",
+    "addToLibrary": "Kütüphaneye ekle",
+    "removeFromLibrary": "Kütüphaneden çıkar",
+    "tabs": {
+      "forYou": "Senin için",
+      "myMusic": "Müziğim",
+      "playlists": "Çalma listeleri",
+      "myUploads": "Yüklemelerim"
+    },
+    "sections": {
+      "recommended": "Önerilen parçalar",
+      "popular": "Popüler parçalar",
+      "genres": "Müzik türleri",
+      "recent": "Son dinlenenler",
+      "favorites": "Favori parçalar",
+      "library": "Parçalar"
+    },
+    "genres": {
+      "pop": "Pop",
+      "rock": "Rock",
+      "electronic": "Elektronik",
+      "jazz": "Caz",
+      "hiphop": "Hip-hop",
+      "indie": "Indie"
+    },
+    "playlists": {
+      "favorites": "Favoriler",
+      "mood": "Ruh halim",
+      "road": "Yolda",
+      "trackCount": "{{count}} parça"
+    },
+    "sidebar": {
+      "aria": "Müzik kenar çubuğu",
+      "playlists": "Çalma listelerim",
+      "artists": "Benzer sanatçılar"
+    },
+    "menu": {
+      "open": "Parça menüsü",
+      "addToPlaylist": "Çalma listesine ekle",
+      "share": "Paylaş",
+      "goToArtist": "Sanatçıya git",
+      "useInStories": "Stories veya videoda kullan",
+      "reportCopyright": "Telif ihlalini bildir",
+      "edit": "Düzenle",
+      "delete": "Sil",
+      "deletedLocal": "Demo listeden kaldırıldı"
+    },
+    "empty": {
+      "default": "Henüz parça yok.",
+      "search": "Aramanız için sonuç bulunamadı.",
+      "library": "Kütüphaneniz boş. + düğmesiyle parça ekleyin.",
+      "uploads": "Henüz yüklenmiş parça yok.",
+      "uploadsDisabled": "Kullanıcı yüklemeleri hesabınız için henüz etkin değil.",
+      "playlists": "Henüz çalma listesi yok.",
+      "error": "Müzik yüklenemedi. Tekrar deneyin.",
+      "integrationOff": "Müzik entegrasyonu geçici olarak kullanılamıyor.",
+      "accessDenied": "Müzik kataloğu hesabınız için henüz kullanılamıyor."
+    },
+    "upload": {
+      "title": "Müzik yükle",
+      "chooseAudio": "Ses dosyası seç",
+      "replaceAudio": "Ses dosyasını değiştir",
+      "audioFormats": "MP3, WAV, M4A · en fazla 50 MB",
+      "chooseCover": "Kapak görseli",
+      "replaceCover": "Kapağı değiştir",
+      "coverFormats": "JPG, PNG · en fazla 10 MB",
+      "songTitle": "Şarkı adı *",
+      "artistName": "Sanatçı *",
+      "album": "Albüm (isteğe bağlı)",
+      "genre": "Tür *",
+      "copyrightTitle": "Telif hakları ve sorumluluk",
+      "copyrightBody": "Bir parça yükleyerek hak sahibi olduğunuzu veya yayın izniniz olduğunu onaylarsınız. İçeriğin yasallığından siz sorumlusunuz. LUNMEYO telif ihlali durumunda parçayı kaldırabilir.",
+      "rightsCheckbox": "Gerekli haklara sahip olduğumu onaylıyor ve müzik kullanım koşullarını kabul ediyorum.",
+      "rulesLink": "Müzik kullanım kuralları (yakında)",
+      "rulesSoon": "Kurallar gelecek güncellemede yayımlanacak.",
+      "cancel": "İptal",
+      "submit": "Parçayı yükle",
+      "notConnected": "Yükleme şu anda kullanılamıyor.",
+      "success": "Parça işleme gönderildi",
+      "failed": "Yükleme başarısız",
+      "cancelled": "Yükleme iptal edildi",
+      "progress": "Yükleniyor {{percent}}%",
+      "stop": "Yüklemeyi durdur",
+      "loadingList": "Yüklemeleriniz alınıyor…",
+      "empty": "Henüz parça yüklemediniz.",
+      "open": "Parça yükle",
+      "status": {
+        "uploading": "Yükleniyor",
+        "processing": "İşleniyor",
+        "pendingReview": "İnceleme bekliyor",
+        "approved": "Onaylandı",
+        "rejected": "Reddedildi",
+        "blocked": "Engellendi",
+        "removed": "Kaldırıldı",
+        "failed": "Başarısız"
+      },
+      "actions": {
+        "refresh": "Yenile",
+        "edit": "Düzenle",
+        "resubmit": "Yeniden gönder",
+        "delete": "Sil"
+      },
+      "validation": {
+        "audioRequired": "Bir ses dosyası seçin",
+        "titleRequired": "Şarkı adını girin",
+        "artistRequired": "Sanatçı adını girin",
+        "rightsRequired": "Telif beyanını onaylayın"
+      }
+    },
+    "player": {
+      "aria": "Müzik çalar",
+      "play": "Oynat",
+      "pause": "Duraklat",
+      "prev": "Önceki parça",
+      "next": "Sonraki parça",
+      "shuffle": "Karıştır",
+      "repeat": "Tekrarla",
+      "progress": "Oynatma ilerlemesi",
+      "volume": "Ses",
+      "mute": "Sessiz",
+      "unmute": "Sesi aç",
+      "close": "Çaları kapat",
+      "fullscreen": "Tam ekran çalar",
+      "collapse": "Çaları küçült",
+      "globalAria": "Global müzik çalar",
+      "repeatOff": "Tekrar kapalı",
+      "repeatAll": "Tümünü tekrarla",
+      "repeatOne": "Bir parçayı tekrarla"
+    },
+    "loadMore": "Daha fazla parça yükle",
+    "errors": {
+      "generic": "İşlem tamamlanamadı. Tekrar deneyin.",
+      "rightsBlocked": "Parça hakları onaylanmadan oynatma yapılamaz.",
+      "playbackFailed": "Parça oynatılamadı. Daha sonra tekrar deneyin.",
+      "coverFailed": "Kapak görseli yüklenemedi."
+    }
+  },
   "storyUpload": {
     "followers": "Takipçi",
     "friends": "Arkadaşlar",
@@ -2513,6 +2676,10 @@
     "loading": "Yükleniyor...",
     "no_archived_stories_yet": "Henüz arşivlenmiş hikaye yok",
     "vip": "VIP"
+  },
+  "music": {
+    "title": "Müzik",
+    "placeholder": "LUNMEYO Music yakında. Tam deneyim gelecek güncellemelerde."
   },
   "about": {
     "title": "LunMeYo hakkında",

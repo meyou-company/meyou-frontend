@@ -80,6 +80,7 @@
   },
   "menu": {
     "myProfile": "My profile",
+    "music": "Musique",
     "edit": "Edit",
     "viewAsGuest": "View as guest",
     "darkTheme": "Dark theme",
@@ -303,7 +304,8 @@
       "addReels": "Add reel",
       "reels": "Reels",
       "live": "Live",
-      "liveDesktop": "Go live"
+      "liveDesktop": "Direct",
+      "music": "Musique"
     },
     "friends": {
       "title": "Friends",
@@ -1388,7 +1390,24 @@
     "ACCOUNT_SUSPENDED_GUIDELINES": "Règles de la communauté",
     "ACCOUNT_SUSPENDED_SUPPORT_PAGE": "Aide et support",
     "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — accès au compte",
-    "VALIDATION_EMAIL_INVALID": "Saisissez une adresse e-mail valide"
+    "VALIDATION_EMAIL_INVALID": "Saisissez une adresse e-mail valide",
+    "MUSIC_INTEGRATION_DISABLED": "L’intégration musicale est temporairement indisponible.",
+    "MUSIC_CATALOG_UNAVAILABLE": "Le catalogue musical n’est pas disponible pour votre compte.",
+    "MUSIC_PROVIDER_UNAVAILABLE": "Le catalogue musical est temporairement indisponible. Réessayez plus tard.",
+    "MUSIC_PROVIDER_RATE_LIMITED": "Trop de requêtes musicales. Patientez puis réessayez.",
+    "MUSIC_TRACK_NOT_FOUND": "Titre introuvable.",
+    "MUSIC_ARTIST_NOT_FOUND": "Artiste introuvable.",
+    "MUSIC_RIGHTS_BLOCKED": "La lecture n'est pas autorisée sans droits confirmés.",
+    "MUSIC_LIBRARY_LIMIT": "Votre bibliothèque est pleine.",
+    "MUSIC_PLAYLIST_LIMIT": "Limite de playlists atteinte.",
+    "MUSIC_PLAYLIST_TRACK_LIMIT": "Cette playlist est pleine.",
+    "MUSIC_PLAYLIST_NOT_FOUND": "Playlist introuvable.",
+    "MUSIC_USER_UPLOADS_DISABLED": "Les imports musicaux ne sont pas encore activés.",
+    "MUSIC_UPLOAD_LIMIT": "Limite d'import atteinte. Réessayez plus tard.",
+    "MUSIC_UPLOAD_NOT_FOUND": "Import introuvable.",
+    "MUSIC_UPLOAD_INVALID": "Import invalide. Vérifiez le fichier et les métadonnées.",
+    "MUSIC_UPLOAD_STATE": "Cet import ne peut pas être modifié dans son état actuel.",
+    "MUSIC_MODERATION_FORBIDDEN": "Vous n'avez pas l'autorisation de modérer la musique."
   },
   "gifts": {
     "loadMore": "Afficher plus",
@@ -2336,6 +2355,150 @@
     "chooseFile": "Choisissez un fichier vidéo",
     "added": "Vidéo ajoutée"
   },
+  "musicUi": {
+    "uploadCta": "Importer de la musique",
+    "searchPlaceholder": "Rechercher des titres, artistes, albums",
+    "loading": "Chargement de la musique…",
+    "showAll": "Tout afficher",
+    "actionNotAvailable": "Cette action sera disponible lorsque les services musicaux seront connectés.",
+    "like": "J’aime",
+    "unlike": "Retirer le j’aime",
+    "addToLibrary": "Ajouter à la bibliothèque",
+    "removeFromLibrary": "Retirer de la bibliothèque",
+    "tabs": {
+      "forYou": "Pour toi",
+      "myMusic": "Ma musique",
+      "playlists": "Playlists",
+      "myUploads": "Mes imports"
+    },
+    "sections": {
+      "recommended": "Titres recommandés",
+      "popular": "Titres populaires",
+      "genres": "Genres musicaux",
+      "recent": "Écoutés récemment",
+      "favorites": "Titres favoris",
+      "library": "Titres"
+    },
+    "genres": {
+      "pop": "Pop",
+      "rock": "Rock",
+      "electronic": "Électronique",
+      "jazz": "Jazz",
+      "hiphop": "Hip-hop",
+      "indie": "Indie"
+    },
+    "playlists": {
+      "favorites": "Favoris",
+      "mood": "Mon humeur",
+      "road": "En route",
+      "trackCount": "{{count}} titres"
+    },
+    "sidebar": {
+      "aria": "Panneau latéral musique",
+      "playlists": "Mes playlists",
+      "artists": "Artistes similaires"
+    },
+    "menu": {
+      "open": "Menu du titre",
+      "addToPlaylist": "Ajouter à une playlist",
+      "share": "Partager",
+      "goToArtist": "Voir l’artiste",
+      "useInStories": "Utiliser le son dans Stories ou une vidéo",
+      "reportCopyright": "Signaler une violation de droits",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "deletedLocal": "Retiré de la liste démo"
+    },
+    "empty": {
+      "default": "Aucun titre pour le moment.",
+      "search": "Aucun résultat pour votre recherche.",
+      "library": "Votre bibliothèque est vide. Ajoutez des titres avec le bouton +.",
+      "uploads": "Vous n’avez pas encore importé de titres.",
+      "uploadsDisabled": "Les imports utilisateur ne sont pas encore activés pour votre compte.",
+      "playlists": "Aucune playlist pour le moment.",
+      "error": "Impossible de charger la musique. Réessayez.",
+      "integrationOff": "L’intégration musicale est temporairement indisponible.",
+      "accessDenied": "Le catalogue musical n’est pas encore disponible pour votre compte."
+    },
+    "upload": {
+      "title": "Importer de la musique",
+      "chooseAudio": "Choisir un fichier audio",
+      "replaceAudio": "Remplacer le fichier audio",
+      "audioFormats": "MP3, WAV, M4A · jusqu’à 50 Mo",
+      "chooseCover": "Pochette",
+      "replaceCover": "Remplacer la pochette",
+      "coverFormats": "JPG, PNG · jusqu’à 10 Mo",
+      "songTitle": "Titre du morceau *",
+      "artistName": "Artiste *",
+      "album": "Album (facultatif)",
+      "genre": "Genre *",
+      "copyrightTitle": "Droits d’auteur et responsabilité",
+      "copyrightBody": "En important un morceau, vous confirmez détenir les droits ou disposer de l’autorisation de le diffuser. Vous êtes responsable de la légalité du contenu. LUNMEYO peut retirer un morceau en cas de violation des droits.",
+      "rightsCheckbox": "Je confirme détenir les droits nécessaires et j’accepte les conditions d’utilisation de la musique.",
+      "rulesLink": "Règles d’utilisation de la musique (bientôt)",
+      "rulesSoon": "Les règles seront publiées dans une prochaine mise à jour.",
+      "cancel": "Annuler",
+      "submit": "Importer le morceau",
+      "notConnected": "L’import n’est pas disponible pour le moment.",
+      "success": "Titre soumis pour traitement",
+      "failed": "Échec de l’import",
+      "cancelled": "Import annulé",
+      "progress": "Import {{percent}} %",
+      "stop": "Arrêter l’import",
+      "loadingList": "Chargement de vos imports…",
+      "empty": "Vous n’avez pas encore importé de titres.",
+      "open": "Importer un titre",
+      "status": {
+        "uploading": "Import en cours",
+        "processing": "Traitement",
+        "pendingReview": "En attente de modération",
+        "approved": "Approuvé",
+        "rejected": "Refusé",
+        "blocked": "Bloqué",
+        "removed": "Retiré",
+        "failed": "Échec"
+      },
+      "actions": {
+        "refresh": "Actualiser",
+        "edit": "Modifier",
+        "resubmit": "Soumettre à nouveau",
+        "delete": "Supprimer"
+      },
+      "validation": {
+        "audioRequired": "Sélectionnez un fichier audio",
+        "titleRequired": "Saisissez le titre",
+        "artistRequired": "Saisissez le nom de l’artiste",
+        "rightsRequired": "Confirmez la déclaration sur les droits d’auteur"
+      }
+    },
+    "player": {
+      "aria": "Lecteur de musique",
+      "play": "Lecture",
+      "pause": "Pause",
+      "prev": "Titre précédent",
+      "next": "Titre suivant",
+      "shuffle": "Aléatoire",
+      "repeat": "Répéter",
+      "progress": "Progression",
+      "volume": "Volume",
+      "mute": "Couper le son",
+      "unmute": "Réactiver le son",
+      "close": "Fermer le lecteur",
+      "fullscreen": "Lecteur plein écran",
+      "collapse": "Réduire le lecteur",
+      "globalAria": "Lecteur musical global",
+      "repeatOff": "Répétition désactivée",
+      "repeatAll": "Répéter tout",
+      "repeatOne": "Répéter une piste"
+    },
+    "loadMore": "Charger plus de titres",
+    "errors": {
+      "generic": "Impossible de terminer cette action. Réessayez.",
+      "rightsBlocked": "La lecture n’est pas autorisée tant que les droits du titre ne sont pas confirmés.",
+      "playbackFailed": "Impossible de lire ce titre. Réessayez plus tard.",
+      "coverFailed": "Impossible de charger la pochette."
+    }
+  },
   "storyUpload": {
     "followers": "Abonnés",
     "friends": "Amis",
@@ -2513,6 +2676,10 @@
     "loading": "Chargement...",
     "no_archived_stories_yet": "Aucune histoire archivée pour l'instant",
     "vip": "VIP"
+  },
+  "music": {
+    "title": "Musique",
+    "placeholder": "LUNMEYO Music arrive bientôt. L’expérience complète sera disponible dans une prochaine mise à jour."
   },
   "about": {
     "title": "À propos de LunMeYo",

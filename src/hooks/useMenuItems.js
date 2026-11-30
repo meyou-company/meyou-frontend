@@ -8,6 +8,7 @@ export function useMenuItems() {
   return useMemo(
     () => [
       { id: 'profile', icon: profileIcons.profileBlack, label: t('menu.myProfile') },
+      { id: 'music', icon: profileIcons.musicBlack, label: t('menu.music') },
       { id: 'edit', icon: profileIcons.pencilBlack, label: t('menu.edit') },
       { id: 'guest', icon: profileIcons.eyeBlack, label: t('menu.viewAsGuest') },
       { id: 'dark', icon: profileIcons.moonBlack, label: t('menu.darkTheme') },

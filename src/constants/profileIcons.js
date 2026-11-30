@@ -82,6 +82,7 @@ const profileIcons = {
   aboutBlack: `${BLACK}/about.svg`,
   exitBlack: `${BLACK}/exit.svg`,
   lockBmBlack: `${BLACK}/lock-bm.svg`,
+  musicBlack: `${STORIES}/music-note.svg`,
   arrowRightFilledBlack: `${BLACK}/arrow-right-filled.svg`,
   /* === WALLET === */
   giftIcon: `${WALLET}/gift.svg`,

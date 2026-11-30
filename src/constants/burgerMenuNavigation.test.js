@@ -13,6 +13,13 @@ const burgerSource = readFileSync(
 );
 
 describe('burgerMenuNavigation', () => {
+  it('maps music to music page', () => {
+    expect(resolveBurgerMenuAction('music')).toEqual({
+      kind: 'route',
+      path: '/music',
+    });
+  });
+
   it('maps favorites to saved posts', () => {
     expect(resolveBurgerMenuAction('favorites')).toEqual({
       kind: 'route',

@@ -26,6 +26,8 @@ import { StoriesSocketProvider } from '../providers/StoriesSocketProvider';
 import { CallsProvider } from '../providers/CallsProvider';
 import { GiftInboxProvider } from '../providers/GiftInboxProvider';
 import { resolveProfileUsername } from '../utils/profileUsername';
+import GlobalMusicProvider from '../providers/GlobalMusicProvider';
+import { useMusicPlayerStore } from '../zustand/useMusicPlayerStore';
 
 function LegacyPostShareRedirect() {
   const { postId } = useParams();
@@ -100,6 +102,8 @@ function AppLayout() {
 
   const user = useAuthStore((s) => s.user);
   const isAuthed = useAuthStore((s) => s.isAuthed);
+  const hasGlobalMusic = useMusicPlayerStore((s) => Boolean(s.currentTrack));
+  const onMusicRoute = location.pathname === '/music' || location.pathname.startsWith('/music/');
 
   const isAuthRoute =
     location.pathname.startsWith('/auth') || location.pathname === '/auth/callback';
@@ -131,7 +135,9 @@ function AppLayout() {
     <>
       <div className="app-shell">
         <div className="app-page">
-          <div className={`app-container${showBottomNav ? ' app-container--has-bottom-nav' : ''}`}>
+          <div
+            className={`app-container${showBottomNav ? ' app-container--has-bottom-nav' : ''}${hasGlobalMusic && !onMusicRoute ? ' app-container--has-global-music' : ''}`}
+          >
             <Suspense fallback={<RouteChunkFallback />}>
               <Routes>
                 <Route path="/" element={<LazyPages.HomePage />} />
@@ -157,6 +163,9 @@ function AppLayout() {
                 <Route path="/my-gifts" element={<LazyPages.MyGiftsPage />} />
 
                 <Route path="/video" element={<LazyPages.VideoPage />} />
+                <Route path="/music" element={<LazyPages.MusicPage />} />
+                <Route path="/music/track/:provider/:trackId" element={<LazyPages.MusicDeepLinkPage />} />
+                <Route path="/music/playlist/:playlistId" element={<LazyPages.MusicDeepLinkPage />} />
                 <Route path="/live/:liveId?" element={<LazyPages.LivePage />} />
                 <Route path="/saved" element={<LazyPages.SavedPage />} />
                 <Route path="/saved/collections/:collectionId" element={<LazyPages.SavedPage />} />
@@ -178,6 +187,7 @@ function AppLayout() {
                   <Route path="feedback" element={<LazyPages.AdminFeedbackPage />} />
                   <Route path="reports" element={<LazyPages.AdminReportsPage />} />
                   <Route path="users" element={<LazyPages.AdminUsersPage />} />
+                  <Route path="music" element={<LazyPages.AdminMusicModerationPage />} />
                 </Route>
 
                 <Route path="/legal/privacy" element={<LazyPages.LegalPrivacyPage />} />
@@ -213,6 +223,7 @@ function AppLayout() {
         </div>
       </div>
       {showBottomNav && <AppBottomNav />}
+      <GlobalMusicProvider />
     </>
   );
 }

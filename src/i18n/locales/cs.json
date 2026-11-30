@@ -80,6 +80,7 @@
   },
   "menu": {
     "myProfile": "My profile",
+    "music": "Hudba",
     "edit": "Edit",
     "viewAsGuest": "View as guest",
     "darkTheme": "Dark theme",
@@ -303,7 +304,8 @@
       "addReels": "Add reel",
       "reels": "Reels",
       "live": "Live",
-      "liveDesktop": "Go live"
+      "liveDesktop": "Živý přenos",
+      "music": "Hudba"
     },
     "friends": {
       "title": "Friends",
@@ -1388,7 +1390,24 @@
     "ACCOUNT_SUSPENDED_GUIDELINES": "Pravidla komunity",
     "ACCOUNT_SUSPENDED_SUPPORT_PAGE": "Nápověda a podpora",
     "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — přístup k účtu",
-    "VALIDATION_EMAIL_INVALID": "Zadejte platnou e-mailovou adresu"
+    "VALIDATION_EMAIL_INVALID": "Zadejte platnou e-mailovou adresu",
+    "MUSIC_INTEGRATION_DISABLED": "Hudební integrace je dočasně nedostupná.",
+    "MUSIC_CATALOG_UNAVAILABLE": "Hudební katalog není pro váš účet dostupný.",
+    "MUSIC_PROVIDER_UNAVAILABLE": "Hudební katalog je dočasně nedostupný. Zkuste to později.",
+    "MUSIC_PROVIDER_RATE_LIMITED": "Příliš mnoho hudebních požadavků. Počkejte a zkuste to znovu.",
+    "MUSIC_TRACK_NOT_FOUND": "Skladba nebyla nalezena.",
+    "MUSIC_ARTIST_NOT_FOUND": "Interpret nebyl nalezen.",
+    "MUSIC_RIGHTS_BLOCKED": "Přehrávání není povoleno bez vyjasněných práv.",
+    "MUSIC_LIBRARY_LIMIT": "Knihovna je plná.",
+    "MUSIC_PLAYLIST_LIMIT": "Byl dosažen limit playlistů.",
+    "MUSIC_PLAYLIST_TRACK_LIMIT": "Playlist je plný.",
+    "MUSIC_PLAYLIST_NOT_FOUND": "Playlist nenalezen.",
+    "MUSIC_USER_UPLOADS_DISABLED": "Nahrávání hudby uživateli zatím není povoleno.",
+    "MUSIC_UPLOAD_LIMIT": "Dosažen limit nahrávání. Zkuste to později.",
+    "MUSIC_UPLOAD_NOT_FOUND": "Nahrávka nenalezena.",
+    "MUSIC_UPLOAD_INVALID": "Neplatné nahrání. Zkontrolujte soubor a metadata.",
+    "MUSIC_UPLOAD_STATE": "Toto nahrání nelze v aktuálním stavu změnit.",
+    "MUSIC_MODERATION_FORBIDDEN": "Nemáte oprávnění moderovat hudbu."
   },
   "gifts": {
     "loadMore": "Načíst další",
@@ -2339,6 +2358,150 @@
     "chooseFile": "Vyberte soubor videa",
     "added": "Video přidáno"
   },
+  "musicUi": {
+    "uploadCta": "Nahrát hudbu",
+    "searchPlaceholder": "Hledat skladby, interprety, alba",
+    "loading": "Načítání hudby…",
+    "showAll": "Zobrazit vše",
+    "actionNotAvailable": "Tato akce bude dostupná po připojení hudebních služeb.",
+    "like": "To se mi líbí",
+    "unlike": "Odebrat „líbí se“",
+    "addToLibrary": "Přidat do knihovny",
+    "removeFromLibrary": "Odebrat z knihovny",
+    "tabs": {
+      "forYou": "Pro tebe",
+      "myMusic": "Moje hudba",
+      "playlists": "Playlisty",
+      "myUploads": "Moje nahrané"
+    },
+    "sections": {
+      "recommended": "Doporučené skladby",
+      "popular": "Populární skladby",
+      "genres": "Hudební žánry",
+      "recent": "Nedávno přehrané",
+      "favorites": "Oblíbené skladby",
+      "library": "Skladby"
+    },
+    "genres": {
+      "pop": "Pop",
+      "rock": "Rock",
+      "electronic": "Elektronika",
+      "jazz": "Jazz",
+      "hiphop": "Hip hop",
+      "indie": "Indie"
+    },
+    "playlists": {
+      "favorites": "Oblíbené",
+      "mood": "Moje nálada",
+      "road": "Na cestu",
+      "trackCount": "{{count}} skladeb"
+    },
+    "sidebar": {
+      "aria": "Postranní panel hudby",
+      "playlists": "Moje playlisty",
+      "artists": "Podobní interpreti"
+    },
+    "menu": {
+      "open": "Menu skladby",
+      "addToPlaylist": "Přidat do playlistu",
+      "share": "Sdílet",
+      "goToArtist": "Přejít na interpreta",
+      "useInStories": "Použít zvuk ve Stories nebo videu",
+      "reportCopyright": "Nahlásit porušení autorských práv",
+      "edit": "Upravit",
+      "delete": "Smazat",
+      "deletedLocal": "Odebráno z demo seznamu"
+    },
+    "empty": {
+      "default": "Zatím žádné skladby.",
+      "search": "Pro váš dotaz nic nenalezeno.",
+      "library": "Knihovna je prázdná. Přidávejte skladby tlačítkem +.",
+      "uploads": "Zatím nemáte nahrané skladby.",
+      "uploadsDisabled": "Nahrávání hudby uživatelem zatím není pro váš účet povoleno.",
+      "playlists": "Zatím žádné playlisty.",
+      "error": "Hudbu se nepodařilo načíst. Zkuste to znovu.",
+      "integrationOff": "Hudební integrace je dočasně nedostupná.",
+      "accessDenied": "Hudební katalog zatím není pro váš účet dostupný."
+    },
+    "upload": {
+      "title": "Nahrát hudbu",
+      "chooseAudio": "Vybrat audio soubor",
+      "replaceAudio": "Nahradit audio soubor",
+      "audioFormats": "MP3, WAV, M4A · do 50 MB",
+      "chooseCover": "Obal skladby",
+      "replaceCover": "Vyměnit obal",
+      "coverFormats": "JPG, PNG · do 10 MB",
+      "songTitle": "Název skladby *",
+      "artistName": "Interpret *",
+      "album": "Album (volitelné)",
+      "genre": "Žánr *",
+      "copyrightTitle": "Autorská práva a odpovědnost",
+      "copyrightBody": "Nahráním skladby potvrzujete, že jste držitelem práv nebo máte povolení k šíření. Odpovídáte za zákonnost obsahu. LUNMEYO může skladbu při porušení autorských práv odstranit.",
+      "rightsCheckbox": "Potvrzuji, že mám potřebná práva a souhlasím s podmínkami používání hudby.",
+      "rulesLink": "Pravidla používání hudby (brzy)",
+      "rulesSoon": "Pravidla budou zveřejněna v příští aktualizaci.",
+      "cancel": "Zrušit",
+      "submit": "Nahrát skladbu",
+      "notConnected": "Nahrávání není momentálně k dispozici.",
+      "success": "Skladba odeslána ke zpracování",
+      "failed": "Nahrání se nezdařilo",
+      "cancelled": "Nahrání zrušeno",
+      "progress": "Nahrávání {{percent}} %",
+      "stop": "Zastavit nahrávání",
+      "loadingList": "Načítání vašich nahrávek…",
+      "empty": "Zatím jste nenahráli žádné skladby.",
+      "open": "Nahrát skladbu",
+      "status": {
+        "uploading": "Nahrávání",
+        "processing": "Zpracování",
+        "pendingReview": "Čeká na kontrolu",
+        "approved": "Schváleno",
+        "rejected": "Zamítnuto",
+        "blocked": "Blokováno",
+        "removed": "Odebráno",
+        "failed": "Chyba"
+      },
+      "actions": {
+        "refresh": "Obnovit",
+        "edit": "Upravit",
+        "resubmit": "Odeslat znovu",
+        "delete": "Smazat"
+      },
+      "validation": {
+        "audioRequired": "Vyberte audio soubor",
+        "titleRequired": "Zadejte název skladby",
+        "artistRequired": "Zadejte jméno interpreta",
+        "rightsRequired": "Potvrďte prohlášení o autorských právech"
+      }
+    },
+    "player": {
+      "aria": "Hudební přehrávač",
+      "play": "Přehrát",
+      "pause": "Pozastavit",
+      "prev": "Předchozí skladba",
+      "next": "Další skladba",
+      "shuffle": "Náhodně",
+      "repeat": "Opakovat",
+      "progress": "Průběh přehrávání",
+      "volume": "Hlasitost",
+      "mute": "Ztlumit",
+      "unmute": "Zapnout zvuk",
+      "close": "Zavřít přehrávač",
+      "fullscreen": "Celá obrazovka",
+      "collapse": "Sbalit přehrávač",
+      "globalAria": "Globální hudební přehrávač",
+      "repeatOff": "Opakování vyp.",
+      "repeatAll": "Opakovat vše",
+      "repeatOne": "Opakovat skladbu"
+    },
+    "loadMore": "Načíst další skladby",
+    "errors": {
+      "generic": "Akci se nepodařilo dokončit. Zkuste to znovu.",
+      "rightsBlocked": "Přehrávání není povoleno, dokud nejsou potvrzena práva ke skladbě.",
+      "playbackFailed": "Skladbu se nepodařilo přehrát. Zkuste to později.",
+      "coverFailed": "Obal se nepodařilo načíst."
+    }
+  },
   "storyUpload": {
     "followers": "Následovníci",
     "friends": "Přátelé",
@@ -2516,6 +2679,10 @@
     "loading": "Načítání...",
     "no_archived_stories_yet": "Zatím žádné archivované příběhy",
     "vip": "VIP"
+  },
+  "music": {
+    "title": "Hudba",
+    "placeholder": "LUNMEYO Music se připravuje. Plná podpora přijde v další aktualizaci."
   },
   "about": {
     "title": "O LunMeYo",

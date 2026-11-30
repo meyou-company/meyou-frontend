@@ -1,0 +1,390 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
+import {
+  canStreamUiTrack,
+  mapApiTracksToUi,
+  normalizeGenreList,
+} from '../components/Music/musicTrackModel';
+import {
+  filterTracksByQuery,
+  tracksForTab,
+  tracksWithTag,
+} from '../components/Music/musicUtils';
+import { musicApi } from '../services/musicApi';
+import { getApiErrorCode, getApiErrorMessage } from '../utils/getApiErrorMessage';
+import { MUSIC_SEARCH_DEBOUNCE_MS, MUSIC_TRENDING_PAGE } from '../config/musicCatalog';
+import { useMusicPlayerStore } from '../zustand/useMusicPlayerStore';
+import { mapLibraryItemToUi } from '../components/Music/musicLibraryModel';
+import { useMusicLibrary } from './useMusicLibrary';
+import { musicLibraryApi } from '../services/musicLibraryApi';
+import { mapPlaylistTracksToUi } from '../components/Music/musicPlaylistModel';
+
+function toastMusicError(error, t) {
+  const code = getApiErrorCode(error);
+  const localized =
+    code && code.startsWith('MUSIC_')
+      ? t(`errors.${code}`, { defaultValue: getApiErrorMessage(error) })
+      : getApiErrorMessage(error);
+  toast.error(localized || t('musicUi.errors.generic'));
+}
+
+export function useMusicPage() {
+  const { t } = useTranslation();
+  const playTrack = useMusicPlayerStore((s) => s.playTrack);
+  const playbackStatus = useMusicPlayerStore((s) => s.playbackStatus);
+  const enqueueTracks = useMusicPlayerStore((s) => s.enqueueTracks);
+
+  const [tracks, setTracks] = useState([]);
+  const [genres, setGenres] = useState([]);
+  const [catalogReady, setCatalogReady] = useState(false);
+  const [integrationDisabled, setIntegrationDisabled] = useState(false);
+  const [accessDenied, setAccessDenied] = useState(false);
+  const [activeTab, setActiveTab] = useState('forYou');
+  const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [selectedGenre, setSelectedGenre] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [searchLoading, setSearchLoading] = useState(false);
+  const [loadError, setLoadError] = useState('');
+  const [trendingOffset, setTrendingOffset] = useState(0);
+  const [hasMoreTrending, setHasMoreTrending] = useState(true);
+  const [favoritePreview, setFavoritePreview] = useState([]);
+  const [userUploadsEnabled, setUserUploadsEnabled] = useState(false);
+  const [sharingEnabled, setSharingEnabled] = useState(false);
+
+  const library = useMusicLibrary({
+    enabled: catalogReady && !integrationDisabled && !accessDenied,
+  });
+
+  const catalogAbortRef = useRef(null);
+  const searchAbortRef = useRef(null);
+  const statusCheckedRef = useRef(false);
+  const prevDebouncedSearchRef = useRef('');
+  const flagsGenRef = useRef(0);
+
+  const syncTrackFlags = useCallback(
+    async (list) => {
+      if (!list.length) return list;
+      const gen = flagsGenRef.current + 1;
+      flagsGenRef.current = gen;
+      const enriched = await library.applyFlags(list);
+      if (flagsGenRef.current !== gen) return list;
+      return enriched;
+    },
+    [library],
+  );
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setDebouncedSearch(search.trim());
+    }, MUSIC_SEARCH_DEBOUNCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [search]);
+
+  const loadInitialCatalog = useCallback(async () => {
+    catalogAbortRef.current?.abort();
+    const controller = new AbortController();
+    catalogAbortRef.current = controller;
+    setLoading(true);
+    setLoadError('');
+    setIntegrationDisabled(false);
+    setAccessDenied(false);
+
+    try {
+      if (!statusCheckedRef.current) {
+        const status = await musicApi.getIntegrationStatus(controller.signal);
+        statusCheckedRef.current = true;
+        setUserUploadsEnabled(Boolean(status?.userUploadsEnabled));
+        setSharingEnabled(Boolean(status?.sharingEnabled));
+        if (!status?.integrationEnabled) {
+          setIntegrationDisabled(true);
+          setCatalogReady(false);
+          setTracks([]);
+          setLoading(false);
+          return;
+        }
+      }
+
+      const [trending, genreRows] = await Promise.all([
+        musicApi.getTrending({
+          limit: MUSIC_TRENDING_PAGE,
+          genre: selectedGenre || undefined,
+          offset: 0,
+          signal: controller.signal,
+        }),
+        musicApi.listGenres(controller.signal),
+      ]);
+
+      let mapped = mapApiTracksToUi(trending, {});
+      mapped.forEach((tr, i) => {
+        if (i < 6) tr.tags.push('recommended');
+        if (i < 10) tr.tags.push('popular');
+      });
+      mapped = await syncTrackFlags(mapped);
+      setTracks(mapped);
+      setGenres(normalizeGenreList(genreRows));
+      setTrendingOffset(mapped.length);
+      setHasMoreTrending(mapped.length >= MUSIC_TRENDING_PAGE);
+      setCatalogReady(true);
+    } catch (err) {
+      if (err?.name === 'CanceledError' || err?.code === 'ERR_CANCELED') return;
+      const code = getApiErrorCode(err);
+      if (code === 'MUSIC_INTEGRATION_DISABLED' || code === 'MUSIC_PROVIDER_UNAVAILABLE') {
+        setIntegrationDisabled(true);
+      } else if (code === 'MUSIC_CATALOG_UNAVAILABLE') {
+        setAccessDenied(true);
+      } else {
+        setLoadError(code || 'error');
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [selectedGenre, syncTrackFlags]);
+
+  useEffect(() => {
+    void loadInitialCatalog();
+    return () => catalogAbortRef.current?.abort();
+  }, [loadInitialCatalog]);
+
+  useEffect(() => {
+    if (!catalogReady || integrationDisabled || accessDenied) return;
+    void library.loadHistory();
+    void (async () => {
+      try {
+        const res = await musicLibraryApi.listLibrary({
+          favoritesOnly: true,
+          limit: 6,
+          sort: 'addedAt',
+        });
+        setFavoritePreview((res.items ?? []).map(mapLibraryItemToUi));
+      } catch {
+        setFavoritePreview([]);
+      }
+    })();
+  }, [catalogReady, integrationDisabled, accessDenied, library]);
+
+  useEffect(() => {
+    if (!catalogReady || integrationDisabled || accessDenied) return undefined;
+    const q = debouncedSearch;
+    if (!q) {
+      searchAbortRef.current?.abort();
+      setSearchLoading(false);
+      return undefined;
+    }
+
+    searchAbortRef.current?.abort();
+    const controller = new AbortController();
+    searchAbortRef.current = controller;
+    setSearchLoading(true);
+
+    const run = async () => {
+      try {
+        const rows = await musicApi.searchTracks({
+          q,
+          limit: MUSIC_TRENDING_PAGE,
+          offset: 0,
+          signal: controller.signal,
+        });
+        const mapped = await syncTrackFlags(mapApiTracksToUi(rows));
+        setTracks(mapped);
+      } catch (err) {
+        if (err?.name === 'CanceledError' || err?.code === 'ERR_CANCELED') return;
+        toastMusicError(err, t);
+      } finally {
+        setSearchLoading(false);
+      }
+    };
+    void run();
+    return () => controller.abort();
+  }, [debouncedSearch, catalogReady, integrationDisabled, accessDenied, t, syncTrackFlags]);
+
+  useEffect(() => {
+    if (
+      prevDebouncedSearchRef.current &&
+      !debouncedSearch &&
+      catalogReady &&
+      !integrationDisabled &&
+      !accessDenied
+    ) {
+      void loadInitialCatalog();
+    }
+    prevDebouncedSearchRef.current = debouncedSearch;
+  }, [debouncedSearch, catalogReady, integrationDisabled, accessDenied, loadInitialCatalog]);
+
+  const tabTracks = useMemo(() => tracksForTab(tracks, activeTab), [tracks, activeTab]);
+  const searched = useMemo(() => {
+    if (debouncedSearch) return tabTracks;
+    return filterTracksByQuery(tabTracks, search);
+  }, [tabTracks, search, debouncedSearch]);
+
+  const recommended = useMemo(() => tracksWithTag(searched, 'recommended').slice(0, 6), [searched]);
+  const popular = useMemo(() => tracksWithTag(searched, 'popular').slice(0, 5), [searched]);
+  const recent = useMemo(() => library.historyItems.slice(0, 6), [library.historyItems]);
+  const favorites = useMemo(
+    () => (favoritePreview.length ? favoritePreview : tracks.filter((tr) => tr.isLiked).slice(0, 6)),
+    [favoritePreview, tracks],
+  );
+
+  const queue = useMemo(() => {
+    if (activeTab === 'forYou' && !debouncedSearch) return [...recommended, ...popular];
+    if (activeTab === 'myMusic') return library.libraryItems;
+    return searched;
+  }, [activeTab, recommended, popular, searched, debouncedSearch, library.libraryItems]);
+
+  const playQueueFrom = useCallback(
+    (track, list) => {
+      const playable = list.filter((tr) => canStreamUiTrack(tr));
+      if (!playable.length) {
+        toast.error(t('musicUi.errors.rightsBlocked'));
+        return;
+      }
+      const start = playable.find((tr) => tr.id === track.id) ?? playable[0];
+      void playTrack(start, playable);
+    },
+    [playTrack, t],
+  );
+
+  const handlePlay = useCallback(
+    (track) => {
+      playQueueFrom(track, queue);
+    },
+    [playQueueFrom, queue],
+  );
+
+  const handlePlayAll = useCallback(
+    (list) => {
+      const playable = list.filter((tr) => canStreamUiTrack(tr));
+      if (!playable.length) {
+        toast.error(t('musicUi.errors.rightsBlocked'));
+        return;
+      }
+      void playTrack(playable[0], playable);
+    },
+    [playTrack, t],
+  );
+
+  const handlePlayPlaylist = useCallback(
+    async (playlist) => {
+      try {
+        const detail = await musicLibraryApi.getPlaylist(playlist.id);
+        const list = mapPlaylistTracksToUi(detail);
+        handlePlayAll(list);
+      } catch (err) {
+        toastMusicError(err, t);
+      }
+    },
+    [handlePlayAll, t],
+  );
+
+  const handleEnqueuePlaylist = useCallback(
+    async (playlist) => {
+      try {
+        const detail = await musicLibraryApi.getPlaylist(playlist.id);
+        const list = mapPlaylistTracksToUi(detail).filter((tr) => canStreamUiTrack(tr));
+        if (!list.length) {
+          toast.error(t('musicUi.errors.rightsBlocked'));
+          return;
+        }
+        enqueueTracks(list);
+        toast.message(t('musicUi.playlists.addedToQueue'));
+      } catch (err) {
+        toastMusicError(err, t);
+      }
+    },
+    [enqueueTracks, t],
+  );
+
+  const patchTrack = useCallback((id, patch) => {
+    setTracks((prev) => prev.map((tr) => (tr.id === id ? { ...tr, ...patch } : tr)));
+    library.patchLocalTrack(id, patch);
+    const { currentTrack } = useMusicPlayerStore.getState();
+    if (currentTrack?.id === id) {
+      useMusicPlayerStore.setState({ currentTrack: { ...currentTrack, ...patch } });
+    }
+  }, [library]);
+
+  const toggleLike = useCallback(
+    async (track) => {
+      const patch = await library.toggleFavorite(track);
+      if (patch) patchTrack(track.id, patch);
+    },
+    [library, patchTrack],
+  );
+
+  const toggleLibrary = useCallback(
+    async (track) => {
+      const patch = await library.toggleLibrary(track);
+      if (patch) patchTrack(track.id, patch);
+    },
+    [library, patchTrack],
+  );
+
+  const loadMoreTrending = useCallback(async () => {
+    if (!hasMoreTrending || debouncedSearch) return;
+    try {
+      const rows = await musicApi.getTrending({
+        limit: MUSIC_TRENDING_PAGE,
+        genre: selectedGenre || undefined,
+        offset: trendingOffset,
+      });
+      let mapped = mapApiTracksToUi(rows);
+      mapped = await syncTrackFlags(mapped);
+      setTracks((prev) => [...prev, ...mapped]);
+      setTrendingOffset((o) => o + mapped.length);
+      setHasMoreTrending(mapped.length >= MUSIC_TRENDING_PAGE);
+    } catch (err) {
+      toastMusicError(err, t);
+    }
+  }, [debouncedSearch, hasMoreTrending, selectedGenre, syncTrackFlags, t, trendingOffset]);
+
+  const emptyVariant = useMemo(() => {
+    if (loadError) return 'error';
+    if (integrationDisabled) return 'integrationOff';
+    if (accessDenied) return 'accessDenied';
+    if (search.trim()) return 'search';
+    if (activeTab === 'myMusic') return 'library';
+    if (activeTab === 'myUploads') return 'uploads';
+    if (activeTab === 'playlists') return 'playlists';
+    return 'default';
+  }, [accessDenied, activeTab, integrationDisabled, loadError, search]);
+
+  const showForYouSections = activeTab === 'forYou' && !debouncedSearch;
+
+  return {
+    tracks,
+    genres,
+    activeTab,
+    setActiveTab,
+    search,
+    setSearch,
+    selectedGenre,
+    setSelectedGenre,
+    loading: loading || searchLoading || playbackStatus === 'loading',
+    loadError,
+    emptyVariant,
+    catalogReady,
+    userUploadsEnabled,
+    sharingEnabled,
+    recommended,
+    popular,
+    recent,
+    favorites,
+    searched,
+    debouncedSearch,
+    queue,
+    handlePlay,
+    handlePlayAll,
+    handlePlayPlaylist,
+    handleEnqueuePlaylist,
+    playQueueFrom,
+    patchTrack,
+    toggleLike,
+    toggleLibrary,
+    reloadCatalog: loadInitialCatalog,
+    loadMoreTrending,
+    hasMoreTrending,
+    library,
+    showForYouSections,
+  };
+}

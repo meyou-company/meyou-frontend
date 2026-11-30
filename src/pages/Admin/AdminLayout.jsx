@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { to: '/admin/feedback', labelKey: 'admin.nav.feedback' },
   { to: '/admin/reports', labelKey: 'admin.nav.reports' },
   { to: '/admin/users', labelKey: 'admin.nav.users' },
+  { to: '/admin/music', labelKey: 'admin.nav.music' },
 ];
 
 function isAdminUser(user) {

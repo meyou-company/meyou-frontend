@@ -12,6 +12,7 @@ import {
   normalizeElementDuration,
   pickAttachmentDurationSeconds,
 } from '../../utils/audioDuration';
+import { useMediaSoundElement } from '../../music/useMediaSoundElement';
 import './VoiceMessagePlayer.scss';
 
 const WAVE_BARS = 28;
@@ -32,6 +33,7 @@ export default function VoiceMessagePlayer({
 }) {
   const { t } = useTranslation();
   const audioRef = useRef(null);
+  const mediaSoundRef = useMediaSoundElement({ kind: 'voice', active: Boolean(src) });
   const trackRef = useRef(null);
   const scrubbingRef = useRef(false);
   const probeGenRef = useRef(0);
@@ -271,7 +273,10 @@ export default function VoiceMessagePlayer({
       </div>
 
       <audio
-        ref={audioRef}
+        ref={(node) => {
+          audioRef.current = node;
+          mediaSoundRef(node);
+        }}
         className="voiceMsgPlayer__audio"
         src={src}
         preload="metadata"

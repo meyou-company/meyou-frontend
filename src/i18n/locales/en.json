@@ -182,6 +182,204 @@
     "chooseFile": "Choose a video file",
     "added": "Video added"
   },
+  "musicUi": {
+    "uploadCta": "Upload music",
+    "searchPlaceholder": "Search songs, artists, albums",
+    "loading": "Loading music…",
+    "loadMore": "Load more tracks",
+    "showAll": "See all",
+    "actionNotAvailable": "This action will be available when music services are connected.",
+    "like": "Like",
+    "unlike": "Remove like",
+    "addToLibrary": "Add to library",
+    "removeFromLibrary": "Remove from library",
+    "tabs": {
+      "forYou": "For you",
+      "myMusic": "My music",
+      "playlists": "Playlists",
+      "myUploads": "My uploads"
+    },
+    "sections": {
+      "recommended": "Recommended tracks",
+      "popular": "Popular tracks",
+      "genres": "Genres",
+      "recent": "Recently played",
+      "favorites": "Favorite tracks",
+      "library": "Tracks"
+    },
+    "genres": {
+      "pop": "Pop",
+      "rock": "Rock",
+      "electronic": "Electronic",
+      "jazz": "Jazz",
+      "hiphop": "Hip-hop",
+      "indie": "Indie"
+    },
+    "library": {
+      "count": "{{count}} saved tracks",
+      "sort": "Sort library",
+      "sortAdded": "Date added",
+      "sortTitle": "Title",
+      "sortArtist": "Artist",
+      "searchPlaceholder": "Search your library",
+      "playAll": "Play all",
+      "saved": "Added to your library",
+      "removed": "Removed from your library"
+    },
+    "history": {
+      "clear": "Clear history",
+      "cleared": "Listening history cleared"
+    },
+    "playlists": {
+      "favorites": "Favorites",
+      "mood": "My mood",
+      "road": "On the road",
+      "trackCount": "{{count}} tracks",
+      "create": "Create playlist",
+      "createNew": "Create new playlist",
+      "edit": "Edit playlist",
+      "created": "Playlist created",
+      "updated": "Playlist updated",
+      "deleted": "Playlist deleted",
+      "deleteConfirm": "Delete this playlist? Your saved tracks will not be removed from My Music.",
+      "delete": "Delete playlist",
+      "addedTrack": "Added to playlist",
+      "addedToQueue": "Playlist added to queue",
+      "addToQueue": "Add to queue",
+      "total": "{{count}} playlists",
+      "nameLabel": "Name",
+      "descriptionLabel": "Description",
+      "visibilityLabel": "Visibility",
+      "visibilityHint": "Sharing and profile display arrive in a future release.",
+      "titleRequired": "Enter a playlist name",
+      "coverModeLabel": "Cover",
+      "coverMode": {
+        "DEFAULT": "Default",
+        "AUTO": "From first track",
+        "CUSTOM": "Custom upload"
+      },
+      "reorderAria": "Reorder playlist tracks",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "visibility": {
+        "PRIVATE": "Private",
+        "FRIENDS": "Friends only",
+        "PUBLIC": "Public"
+      }
+    },
+    "sidebar": {
+      "aria": "Music sidebar",
+      "playlists": "My playlists",
+      "artists": "Similar artists"
+    },
+    "share": {
+      "openMusic": "Open in Music",
+      "backToMusic": "Back to Music",
+      "unavailable": "This music is no longer available.",
+      "messagePreview": "Shared music",
+      "playlistPreview": "Playlist: {{title}}",
+      "profileSection": "Music"
+    },
+    "menu": {
+      "open": "Track menu",
+      "addToPlaylist": "Add to playlist",
+      "share": "Share",
+      "goToArtist": "Go to artist",
+      "useInStories": "Use sound in Stories or video",
+      "reportCopyright": "Report copyright violation",
+      "edit": "Edit track",
+      "delete": "Delete track",
+      "deletedLocal": "Removed from demo list"
+    },
+    "empty": {
+      "default": "No tracks to show yet.",
+      "search": "No results for your search.",
+      "library": "Your library is empty. Add tracks with the + button.",
+      "uploads": "You have no uploaded tracks yet.",
+      "uploadsDisabled": "User uploads are not enabled for your account yet.",
+      "playlists": "No playlists yet.",
+      "error": "Could not load music. Try again.",
+      "integrationOff": "Music integration is temporarily unavailable.",
+      "accessDenied": "Music catalog is not available for your account yet."
+    },
+    "errors": {
+      "generic": "Could not complete this music action. Try again.",
+      "rightsBlocked": "Playback is not allowed until rights are confirmed for this track.",
+      "playbackFailed": "Could not play this track. Try again later.",
+      "coverFailed": "Cover image could not be loaded."
+    },
+    "upload": {
+      "title": "Upload music",
+      "chooseAudio": "Choose audio file",
+      "replaceAudio": "Replace audio file",
+      "audioFormats": "MP3, WAV, M4A · up to 50 MB",
+      "chooseCover": "Song cover",
+      "replaceCover": "Replace cover",
+      "coverFormats": "JPG, PNG · up to 10 MB",
+      "songTitle": "Song title *",
+      "artistName": "Artist *",
+      "album": "Album (optional)",
+      "genre": "Genre *",
+      "copyrightTitle": "Copyright & responsibility",
+      "copyrightBody": "By uploading a track, you confirm that you own the rights or have permission to distribute it. You are responsible for the legality of uploaded content. LUNMEYO may remove tracks that violate copyright.",
+      "rightsCheckbox": "I confirm that I have the necessary rights and agree to the music usage terms.",
+      "rulesLink": "Music usage rules (coming soon)",
+      "rulesSoon": "Music usage rules will be published in a future update.",
+      "cancel": "Cancel",
+      "submit": "Upload track",
+      "notConnected": "Upload is not available right now.",
+      "success": "Track submitted for processing",
+      "failed": "Upload failed",
+      "cancelled": "Upload cancelled",
+      "progress": "Uploading {{percent}}%",
+      "stop": "Stop upload",
+      "loadingList": "Loading your uploads…",
+      "empty": "You have not uploaded any tracks yet.",
+      "open": "Upload track",
+      "status": {
+        "uploading": "Uploading",
+        "processing": "Processing",
+        "pendingReview": "Pending review",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "blocked": "Blocked",
+        "removed": "Removed",
+        "failed": "Failed"
+      },
+      "actions": {
+        "refresh": "Refresh",
+        "edit": "Edit",
+        "resubmit": "Resubmit",
+        "delete": "Delete"
+      },
+      "validation": {
+        "audioRequired": "Select an audio file",
+        "titleRequired": "Enter the song title",
+        "artistRequired": "Enter the artist name",
+        "rightsRequired": "Confirm your copyright declaration"
+      }
+    },
+    "player": {
+      "aria": "Music player",
+      "globalAria": "Global music player",
+      "play": "Play",
+      "pause": "Pause",
+      "prev": "Previous track",
+      "next": "Next track",
+      "shuffle": "Shuffle",
+      "repeat": "Repeat",
+      "repeatOff": "Repeat off",
+      "repeatAll": "Repeat all",
+      "repeatOne": "Repeat one track",
+      "progress": "Playback progress",
+      "volume": "Volume",
+      "mute": "Mute",
+      "unmute": "Unmute",
+      "close": "Close player",
+      "fullscreen": "Fullscreen player",
+      "collapse": "Minimize player"
+    }
+  },
   "storyUpload": {
     "followers": "Followers",
     "friends": "Friends",
@@ -375,6 +573,7 @@
   },
   "menu": {
     "myProfile": "My profile",
+    "music": "Music",
     "edit": "Edit",
     "viewAsGuest": "View as guest",
     "darkTheme": "Dark theme",
@@ -598,7 +797,8 @@
       "addReels": "Add reel",
       "reels": "Reels",
       "live": "Live",
-      "liveDesktop": "Go live"
+      "liveDesktop": "Live stream",
+      "music": "Music"
     },
     "friends": {
       "title": "Friends",
@@ -1673,6 +1873,26 @@
     "LUNA_OPENAI_RATE_LIMIT": "Too many requests. Please wait a moment and try again.",
     "LUNA_OPENAI_CONFIG_ERROR": "Luna is temporarily unavailable. Please try again later.",
     "LUNA_AI_UNAVAILABLE": "Luna could not respond to your request. Please try again later.",
+    "MUSIC_INTEGRATION_DISABLED": "Music integration is temporarily unavailable.",
+    "MUSIC_CATALOG_UNAVAILABLE": "Music catalog is not available for your account.",
+    "MUSIC_PROVIDER_UNAVAILABLE": "Music catalog is temporarily unavailable. Try again later.",
+    "MUSIC_PROVIDER_RATE_LIMITED": "Too many music requests. Please wait and try again.",
+    "MUSIC_TRACK_NOT_FOUND": "This track was not found.",
+    "MUSIC_ARTIST_NOT_FOUND": "This artist was not found.",
+    "MUSIC_RIGHTS_BLOCKED": "Playback is not allowed until commercial rights are cleared for this track.",
+    "MUSIC_LIBRARY_LIMIT": "Your music library is full.",
+    "MUSIC_PLAYLIST_LIMIT": "You reached the playlist limit.",
+    "MUSIC_PLAYLIST_TRACK_LIMIT": "This playlist is full.",
+    "MUSIC_PLAYLIST_NOT_FOUND": "Playlist not found.",
+    "MUSIC_USER_UPLOADS_DISABLED": "User music uploads are not enabled yet.",
+    "MUSIC_UPLOAD_LIMIT": "Upload limit reached. Try again later.",
+    "MUSIC_UPLOAD_NOT_FOUND": "Upload not found.",
+    "MUSIC_UPLOAD_INVALID": "Invalid upload. Check the file and metadata.",
+    "MUSIC_UPLOAD_STATE": "This upload cannot be changed in its current state.",
+    "MUSIC_MODERATION_FORBIDDEN": "You do not have permission to moderate music.",
+    "MUSIC_SHARING_DISABLED": "Music sharing is not enabled yet.",
+    "MUSIC_SHARE_FORBIDDEN": "You cannot share this music.",
+    "MUSIC_SHARE_NOT_FOUND": "Music not found.",
     "LUNA_NETWORK_ERROR": "Could not reach Luna. Check your internet connection.",
     "LUNA_TIMEOUT": "Luna did not respond in time. Please try again later.",
     "LUNA_UPLOAD_FAILED": "Could not upload the image. Please try again.",
@@ -2282,7 +2502,17 @@
       "dashboard": "Dashboard",
       "feedback": "Feedback",
       "reports": "Reports",
-      "users": "Users"
+      "users": "Users",
+      "music": "Music"
+    },
+    "music": {
+      "title": "Music moderation",
+      "search": "Search title or artist",
+      "allStatuses": "All statuses",
+      "approve": "Approve",
+      "reject": "Reject",
+      "block": "Block",
+      "reasonPrompt": "Reason (optional)"
     },
     "feedback": {
       "title": "Suggestions / Feedback",
@@ -2513,6 +2743,9 @@
     "restrictedDescription": "This content is not available for link preview. Open LUNMEYO to learn more.",
     "profileTitle": "{{name}} (@{{username}}) · LUNMEYO",
     "langQueryHint": "Add ?lang=en to suggest preview language (not all platforms honor it)."
+  },
+  "music": {
+    "title": "Music"
   },
   "about": {
     "title": "About LunMeYo",

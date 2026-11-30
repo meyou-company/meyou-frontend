@@ -16,6 +16,7 @@ import { dedupeAsync } from '../../../../utils/dedupeAsync';
 import { useProfileAuthorFeed } from '../../../../hooks/useProfileAuthorFeed';
 import ProfilePostsFeed from '../ProfilePostsFeed/ProfilePostsFeed';
 import ProfileInfoPanel from '../ProfileInfoPanel/ProfileInfoPanel';
+import ProfileMusicSection from '../ProfileMusicSection';
 import ProfileVipMediaPanel from '../ProfileVipMediaPanel/ProfileVipMediaPanel';
 import VipAccessInfoModal from '../VipAccessInfoModal/VipAccessInfoModal';
 import { storiesApi } from '../../../../services/storiesApi';
@@ -536,6 +537,8 @@ export default function ProfileVisitorPublic({
           friendsCount={displayFriendsCount}
           postsCount={profilePostsCount}
         />
+
+        <ProfileMusicSection userId={user?.id} enabled={visitorTab === 'info'} />
 
         <ProfileVipMediaPanel
           user={user}

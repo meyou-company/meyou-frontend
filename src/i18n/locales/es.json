@@ -80,6 +80,7 @@
   },
   "menu": {
     "myProfile": "My profile",
+    "music": "Música",
     "edit": "Edit",
     "viewAsGuest": "View as guest",
     "darkTheme": "Dark theme",
@@ -303,7 +304,8 @@
       "addReels": "Add reel",
       "reels": "Reels",
       "live": "Live",
-      "liveDesktop": "Go live"
+      "liveDesktop": "Directo",
+      "music": "Música"
     },
     "friends": {
       "title": "Friends",
@@ -1388,7 +1390,24 @@
     "ACCOUNT_SUSPENDED_GUIDELINES": "Normas de la comunidad",
     "ACCOUNT_SUSPENDED_SUPPORT_PAGE": "Ayuda y soporte",
     "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — acceso a la cuenta",
-    "VALIDATION_EMAIL_INVALID": "Introduce una dirección de correo válida"
+    "VALIDATION_EMAIL_INVALID": "Introduce una dirección de correo válida",
+    "MUSIC_INTEGRATION_DISABLED": "La integración musical no está disponible temporalmente.",
+    "MUSIC_CATALOG_UNAVAILABLE": "El catálogo musical no está disponible para tu cuenta.",
+    "MUSIC_PROVIDER_UNAVAILABLE": "El catálogo musical no está disponible temporalmente. Inténtalo más tarde.",
+    "MUSIC_PROVIDER_RATE_LIMITED": "Demasiadas solicitudes de música. Espera e inténtalo de nuevo.",
+    "MUSIC_TRACK_NOT_FOUND": "No se encontró la pista.",
+    "MUSIC_ARTIST_NOT_FOUND": "No se encontró el artista.",
+    "MUSIC_RIGHTS_BLOCKED": "La reproducción no está permitida sin derechos confirmados.",
+    "MUSIC_LIBRARY_LIMIT": "Tu biblioteca está llena.",
+    "MUSIC_PLAYLIST_LIMIT": "Límite de listas alcanzado.",
+    "MUSIC_PLAYLIST_TRACK_LIMIT": "Esta lista está llena.",
+    "MUSIC_PLAYLIST_NOT_FOUND": "Lista no encontrada.",
+    "MUSIC_USER_UPLOADS_DISABLED": "Las subidas de música aún no están habilitadas.",
+    "MUSIC_UPLOAD_LIMIT": "Límite de subidas alcanzado. Inténtalo más tarde.",
+    "MUSIC_UPLOAD_NOT_FOUND": "Subida no encontrada.",
+    "MUSIC_UPLOAD_INVALID": "Subida no válida. Revisa el archivo y los metadatos.",
+    "MUSIC_UPLOAD_STATE": "No se puede modificar esta subida en su estado actual.",
+    "MUSIC_MODERATION_FORBIDDEN": "No tienes permiso para moderar música."
   },
   "gifts": {
     "loadMore": "Cargar más",
@@ -2336,6 +2355,150 @@
     "chooseFile": "Elige un archivo de vídeo",
     "added": "Vídeo añadido"
   },
+  "musicUi": {
+    "uploadCta": "Subir música",
+    "searchPlaceholder": "Buscar canciones, artistas, álbumes",
+    "loading": "Cargando música…",
+    "showAll": "Ver todo",
+    "actionNotAvailable": "Esta acción estará disponible cuando se conecten los servicios de música.",
+    "like": "Me gusta",
+    "unlike": "Quitar me gusta",
+    "addToLibrary": "Añadir a la biblioteca",
+    "removeFromLibrary": "Quitar de la biblioteca",
+    "tabs": {
+      "forYou": "Para ti",
+      "myMusic": "Mi música",
+      "playlists": "Listas",
+      "myUploads": "Mis subidas"
+    },
+    "sections": {
+      "recommended": "Temas recomendados",
+      "popular": "Temas populares",
+      "genres": "Géneros musicales",
+      "recent": "Escuchados recientemente",
+      "favorites": "Temas favoritos",
+      "library": "Temas"
+    },
+    "genres": {
+      "pop": "Pop",
+      "rock": "Rock",
+      "electronic": "Electrónica",
+      "jazz": "Jazz",
+      "hiphop": "Hip-hop",
+      "indie": "Indie"
+    },
+    "playlists": {
+      "favorites": "Favoritos",
+      "mood": "Mi estado de ánimo",
+      "road": "En el camino",
+      "trackCount": "{{count}} temas"
+    },
+    "sidebar": {
+      "aria": "Panel lateral de música",
+      "playlists": "Mis listas",
+      "artists": "Artistas similares"
+    },
+    "menu": {
+      "open": "Menú del tema",
+      "addToPlaylist": "Añadir a lista",
+      "share": "Compartir",
+      "goToArtist": "Ir al artista",
+      "useInStories": "Usar sonido en Stories o video",
+      "reportCopyright": "Denunciar violación de derechos",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "deletedLocal": "Eliminado de la lista demo"
+    },
+    "empty": {
+      "default": "Aún no hay temas.",
+      "search": "No hay resultados para tu búsqueda.",
+      "library": "Tu biblioteca está vacía. Añade temas con el botón +.",
+      "uploads": "Aún no has subido temas.",
+      "uploadsDisabled": "Las subidas de usuario aún no están habilitadas para tu cuenta.",
+      "playlists": "Aún no hay listas.",
+      "error": "No se pudo cargar la música. Inténtalo de nuevo.",
+      "integrationOff": "La integración musical no está disponible temporalmente.",
+      "accessDenied": "El catálogo musical aún no está disponible para tu cuenta."
+    },
+    "upload": {
+      "title": "Subir música",
+      "chooseAudio": "Elegir archivo de audio",
+      "replaceAudio": "Reemplazar audio",
+      "audioFormats": "MP3, WAV, M4A · hasta 50 MB",
+      "chooseCover": "Portada",
+      "replaceCover": "Reemplazar portada",
+      "coverFormats": "JPG, PNG · hasta 10 MB",
+      "songTitle": "Título de la canción *",
+      "artistName": "Artista *",
+      "album": "Álbum (opcional)",
+      "genre": "Género *",
+      "copyrightTitle": "Derechos de autor y responsabilidad",
+      "copyrightBody": "Al subir una canción, confirmas que eres titular de los derechos o tienes permiso para distribuirla. Eres responsable de la legalidad del contenido. LUNMEYO puede eliminar canciones que infrinjan derechos de autor.",
+      "rightsCheckbox": "Confirmo que tengo los derechos necesarios y acepto las condiciones de uso de la música.",
+      "rulesLink": "Normas de uso de la música (próximamente)",
+      "rulesSoon": "Las normas se publicarán en una próxima actualización.",
+      "cancel": "Cancelar",
+      "submit": "Subir canción",
+      "notConnected": "La subida no está disponible ahora.",
+      "success": "Pista enviada para procesamiento",
+      "failed": "Error al subir",
+      "cancelled": "Subida cancelada",
+      "progress": "Subiendo {{percent}}%",
+      "stop": "Detener subida",
+      "loadingList": "Cargando tus subidas…",
+      "empty": "Aún no has subido ninguna pista.",
+      "open": "Subir pista",
+      "status": {
+        "uploading": "Subiendo",
+        "processing": "Procesando",
+        "pendingReview": "Pendiente de revisión",
+        "approved": "Aprobada",
+        "rejected": "Rechazada",
+        "blocked": "Bloqueada",
+        "removed": "Eliminada",
+        "failed": "Error"
+      },
+      "actions": {
+        "refresh": "Actualizar",
+        "edit": "Editar",
+        "resubmit": "Reenviar",
+        "delete": "Eliminar"
+      },
+      "validation": {
+        "audioRequired": "Selecciona un archivo de audio",
+        "titleRequired": "Introduce el título",
+        "artistRequired": "Introduce el nombre del artista",
+        "rightsRequired": "Confirma la declaración de derechos de autor"
+      }
+    },
+    "player": {
+      "aria": "Reproductor de música",
+      "play": "Reproducir",
+      "pause": "Pausar",
+      "prev": "Tema anterior",
+      "next": "Tema siguiente",
+      "shuffle": "Aleatorio",
+      "repeat": "Repetir",
+      "progress": "Progreso",
+      "volume": "Volumen",
+      "mute": "Silenciar",
+      "unmute": "Activar sonido",
+      "close": "Cerrar reproductor",
+      "fullscreen": "Reproductor a pantalla completa",
+      "collapse": "Minimizar reproductor",
+      "globalAria": "Reproductor musical global",
+      "repeatOff": "Repetición desactivada",
+      "repeatAll": "Repetir todo",
+      "repeatOne": "Repetir una pista"
+    },
+    "loadMore": "Cargar más pistas",
+    "errors": {
+      "generic": "No se pudo completar la acción. Inténtalo de nuevo.",
+      "rightsBlocked": "La reproducción no está permitida hasta confirmar los derechos de la pista.",
+      "playbackFailed": "No se pudo reproducir la pista. Inténtalo más tarde.",
+      "coverFailed": "No se pudo cargar la portada."
+    }
+  },
   "storyUpload": {
     "followers": "Seguidores",
     "friends": "Amigos",
@@ -2513,6 +2676,10 @@
     "loading": "Cargando...",
     "no_archived_stories_yet": "Aún no hay historias archivadas",
     "vip": "VIP"
+  },
+  "music": {
+    "title": "Música",
+    "placeholder": "LUNMEYO Music llegará pronto. La experiencia completa estará disponible en una próxima actualización."
   },
   "about": {
     "title": "Acerca de LunMeYo",

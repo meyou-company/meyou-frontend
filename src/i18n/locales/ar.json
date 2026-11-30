@@ -63,6 +63,7 @@
   },
   "menu": {
     "myProfile": "ملفي الشخصي",
+    "music": "موسيقى",
     "edit": "تعديل",
     "viewAsGuest": "العرض كزائر",
     "darkTheme": "الوضع الداكن",
@@ -286,7 +287,8 @@
       "addReels": "إضافة ريل",
       "reels": "ريلز",
       "live": "مباشر",
-      "liveDesktop": "بث مباشر"
+      "liveDesktop": "بث مباشر",
+      "music": "موسيقى"
     },
     "friends": {
       "title": "الأصدقاء",
@@ -1358,7 +1360,24 @@
     "ACCOUNT_SUSPENDED_SUPPORT_PAGE": "المساعدة والدعم",
     "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — الوصول إلى الحساب",
     "PHONE_ALREADY_EXISTS": "رقم الهاتف هذا مستخدَم بالفعل.",
-    "VALIDATION_EMAIL_INVALID": "أدخل عنوان بريد إلكتروني صالحًا"
+    "VALIDATION_EMAIL_INVALID": "أدخل عنوان بريد إلكتروني صالحًا",
+    "MUSIC_INTEGRATION_DISABLED": "تكامل الموسيقى غير متاح مؤقتًا.",
+    "MUSIC_CATALOG_UNAVAILABLE": "كتالوج الموسيقى غير متاح لحسابك.",
+    "MUSIC_PROVIDER_UNAVAILABLE": "كتالوج الموسيقى غير متاح مؤقتًا. حاول لاحقًا.",
+    "MUSIC_PROVIDER_RATE_LIMITED": "طلبات موسيقى كثيرة جدًا. انتظر ثم حاول مرة أخرى.",
+    "MUSIC_TRACK_NOT_FOUND": "لم يتم العثور على المقطع.",
+    "MUSIC_ARTIST_NOT_FOUND": "لم يتم العثور على الفنان.",
+    "MUSIC_RIGHTS_BLOCKED": "التشغيل غير مسموح دون تأكيد الحقوق.",
+    "MUSIC_LIBRARY_LIMIT": "مكتبتك ممتلئة.",
+    "MUSIC_PLAYLIST_LIMIT": "تم بلوغ حد قوائم التشغيل.",
+    "MUSIC_PLAYLIST_TRACK_LIMIT": "هذه القائمة ممتلئة.",
+    "MUSIC_PLAYLIST_NOT_FOUND": "لم يتم العثور على القائمة.",
+    "MUSIC_USER_UPLOADS_DISABLED": "تحميل الموسيقى من المستخدمين غير مفعّل بعد.",
+    "MUSIC_UPLOAD_LIMIT": "تم الوصول إلى حد التحميل. حاول لاحقًا.",
+    "MUSIC_UPLOAD_NOT_FOUND": "لم يتم العثور على التحميل.",
+    "MUSIC_UPLOAD_INVALID": "تحميل غير صالح. تحقق من الملف والبيانات الوصفية.",
+    "MUSIC_UPLOAD_STATE": "لا يمكن تعديل هذا التحميل في حالته الحالية.",
+    "MUSIC_MODERATION_FORBIDDEN": "ليست لديك صلاحية إشراف على الموسيقى."
   },
   "gifts": {
     "title": "الهدايا",
@@ -2015,6 +2034,10 @@
     "overviewError": "تعذّر تحميل النظرة العامة",
     "overview": "نظرة عامة على قائمة انتظار الإشراف لـ {{brand}}."
   },
+  "music": {
+    "title": "موسيقى",
+    "placeholder": "قسم LUNMEYO Music قيد الإعداد. ستتوفر التجربة الكاملة في تحديث قادم."
+  },
   "about": {
     "title": "عن LunMeYo",
     "subtitle": "LunMeYo مساحة اجتماعية للبقاء على تواصل ومشاركة اللحظات واستخدام أدوات التواصل المدمجة.",
@@ -2245,6 +2268,150 @@
     "titleTooLong": "يجب ألا يتجاوز العنوان 15 حرفاً",
     "chooseFile": "اختر ملف فيديو",
     "added": "تمت إضافة الفيديو"
+  },
+  "musicUi": {
+    "uploadCta": "رفع موسيقى",
+    "searchPlaceholder": "ابحث عن الأغاني والفنانين والألبومات",
+    "loading": "جارٍ تحميل الموسيقى…",
+    "showAll": "عرض الكل",
+    "actionNotAvailable": "ستكون هذه الميزة متاحة عند ربط خدمات الموسيقى.",
+    "like": "إعجاب",
+    "unlike": "إزالة الإعجاب",
+    "addToLibrary": "إضافة إلى المكتبة",
+    "removeFromLibrary": "إزالة من المكتبة",
+    "tabs": {
+      "forYou": "لك",
+      "myMusic": "موسيقاي",
+      "playlists": "قوائم التشغيل",
+      "myUploads": "تحميلاتي"
+    },
+    "sections": {
+      "recommended": "مقترح",
+      "popular": "الأكثر شعبية",
+      "genres": "الأنواع",
+      "recent": "مُستمع مؤخراً",
+      "favorites": "المفضلة",
+      "library": "المقاطع"
+    },
+    "genres": {
+      "pop": "بوب",
+      "rock": "روك",
+      "electronic": "إلكتروني",
+      "jazz": "جاز",
+      "hiphop": "هيب هوب",
+      "indie": "إيندي"
+    },
+    "playlists": {
+      "favorites": "المفضلة",
+      "mood": "مزاجي",
+      "road": "في الطريق",
+      "trackCount": "{{count}} مقطع"
+    },
+    "sidebar": {
+      "aria": "الشريط الجانبي للموسيقى",
+      "playlists": "قوائمي",
+      "artists": "فنانون مشابهون"
+    },
+    "menu": {
+      "open": "قائمة المقطع",
+      "addToPlaylist": "إضافة إلى قائمة",
+      "share": "مشاركة",
+      "goToArtist": "الانتقال إلى الفنان",
+      "useInStories": "استخدام في Stories أو فيديو",
+      "reportCopyright": "إبلاغ عن انتهاك حقوق",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "deletedLocal": "أُزيل من القائمة التجريبية"
+    },
+    "empty": {
+      "default": "لا توجد مقاطع بعد.",
+      "search": "لا نتائج لبحثك.",
+      "library": "مكتبتك فارغة. أضف مقاطع بزر +.",
+      "uploads": "لا تحميلات بعد.",
+      "uploadsDisabled": "تحميل الموسيقى من المستخدمين غير متاح لحسابك بعد.",
+      "playlists": "لا قوائم تشغيل بعد.",
+      "error": "تعذّر تحميل الموسيقى. حاول مجدداً.",
+      "integrationOff": "تكامل الموسيقى غير متاح مؤقتًا.",
+      "accessDenied": "كتالوج الموسيقى غير متاح لحسابك بعد."
+    },
+    "upload": {
+      "title": "رفع موسيقى",
+      "chooseAudio": "اختر ملف صوت",
+      "replaceAudio": "استبدال ملف الصوت",
+      "audioFormats": "MP3, WAV, M4A · حتى 50 ميغابايت",
+      "chooseCover": "غلاف الأغنية",
+      "replaceCover": "استبدال الغلاف",
+      "coverFormats": "JPG, PNG · حتى 10 ميغابايت",
+      "songTitle": "عنوان المقطع *",
+      "artistName": "الفنان *",
+      "album": "الألبوم (اختياري)",
+      "genre": "النوع *",
+      "copyrightTitle": "حقوق النشر والمسؤولية",
+      "copyrightBody": "برفعك مقطعاً تؤكد أنك تملك الحقوق أو لديك إذن بنشره. أنت مسؤول عن قانونية المحتوى. يحق لـ LUNMEYO حذف المقاطع المخالفة.",
+      "rightsCheckbox": "أؤكد امتلاكي الحقوق وأوافق على شروط استخدام الموسيقى.",
+      "rulesLink": "قواعد الاستخدام (قريباً)",
+      "rulesSoon": "ستُنشر القواعد في تحديث لاحق.",
+      "cancel": "إلغاء",
+      "submit": "رفع المقطع",
+      "notConnected": "الرفع غير متاح حالياً.",
+      "success": "تم إرسال المقطع للمعالجة",
+      "failed": "فشل الرفع",
+      "cancelled": "تم إلغاء الرفع",
+      "progress": "جارٍ الرفع {{percent}}%",
+      "stop": "إيقاف الرفع",
+      "loadingList": "جارٍ تحميل رفوعاتك…",
+      "empty": "لم ترفع أي مقاطع بعد.",
+      "open": "رفع مقطع",
+      "status": {
+        "uploading": "جارٍ الرفع",
+        "processing": "قيد المعالجة",
+        "pendingReview": "بانتظار المراجعة",
+        "approved": "مقبول",
+        "rejected": "مرفوض",
+        "blocked": "محظور",
+        "removed": "محذوف",
+        "failed": "فشل"
+      },
+      "actions": {
+        "refresh": "تحديث",
+        "edit": "تعديل",
+        "resubmit": "إعادة الإرسال",
+        "delete": "حذف"
+      },
+      "validation": {
+        "audioRequired": "اختر ملفاً صوتياً",
+        "titleRequired": "أدخل عنوان المقطع",
+        "artistRequired": "أدخل اسم الفنان",
+        "rightsRequired": "أكد إقرار حقوق النشر"
+      }
+    },
+    "player": {
+      "aria": "مشغّل الموسيقى",
+      "play": "تشغيل",
+      "pause": "إيقاف مؤقت",
+      "prev": "السابق",
+      "next": "التالي",
+      "shuffle": "عشوائي",
+      "repeat": "تكرار",
+      "progress": "تقدم التشغيل",
+      "volume": "الصوت",
+      "mute": "كتم",
+      "unmute": "إلغاء الكتم",
+      "close": "إغلاق المشغّل",
+      "fullscreen": "مشغّل بملء الشاشة",
+      "collapse": "تصغير المشغّل",
+      "globalAria": "مشغل الموسيقى العام",
+      "repeatOff": "إيقاف التكرار",
+      "repeatAll": "تكرار الكل",
+      "repeatOne": "تكرار مقطع واحد"
+    },
+    "loadMore": "تحميل المزيد من المقاطع",
+    "errors": {
+      "generic": "تعذر إكمال الإجراء. حاول مرة أخرى.",
+      "rightsBlocked": "التشغيل غير مسموح حتى يتم تأكيد حقوق المقطع.",
+      "playbackFailed": "تعذر تشغيل المقطع. حاول لاحقًا.",
+      "coverFailed": "تعذر تحميل الغلاف."
+    }
   },
   "storyUpload": {
     "followers": "المتابعون",
