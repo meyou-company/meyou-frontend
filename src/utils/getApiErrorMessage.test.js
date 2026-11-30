@@ -8,8 +8,8 @@ import {
 import { createCloudinaryUploadError } from './mediaUploadApiError.js';
 
 describe('getApiErrorMessage — upload / rate limit', () => {
-  beforeAll(() => {
-    initI18n('en');
+  beforeAll(async () => {
+    await initI18n('en');
   });
 
   it('maps presign HTTP 429 with RATE_LIMITED body and retryAfterSeconds', () => {
@@ -77,8 +77,8 @@ describe('getApiErrorMessage — upload / rate limit', () => {
 });
 
 describe('getApiErrorMessage — Luna errors', () => {
-  beforeAll(() => {
-    initI18n('uk');
+  beforeAll(async () => {
+    await initI18n('uk');
   });
 
   it('maps Luna OpenAI rate limit with retry metadata', async () => {
