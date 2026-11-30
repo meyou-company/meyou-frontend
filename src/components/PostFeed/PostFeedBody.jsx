@@ -72,6 +72,7 @@ export default function PostFeedBody({
             postId={original?.id ?? postId}
             onOpenLightbox={onOpenLightbox}
             prioritizeMainImage={prioritizeFeedMedia}
+            narrowMainTile
           />
         </div>
       </div>

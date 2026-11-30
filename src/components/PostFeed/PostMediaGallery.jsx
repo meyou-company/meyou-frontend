@@ -5,6 +5,11 @@ import {
   CLOUDINARY_FEED_MAIN_SIZES,
   CLOUDINARY_FEED_TILE_SIZES,
 } from "../../utils/cloudinaryDisplayUrl";
+import {
+  resolveFeedLcpPrimarySrcWidth,
+  resolveFeedLcpSrcWidths,
+  resolveFeedMainImageSizes,
+} from "../../utils/feedLcpImage";
 import "./PostMediaGallery.scss";
 
 function normalizeImages(mediaItems = []) {
@@ -19,18 +24,28 @@ function GalleryImage({
   profile,
   prioritizeTile,
   tileIndex,
+  imageCount,
+  narrowMainTile,
 }) {
   const isMainTile = tileIndex === 0;
   const isLcpTile = isMainTile && prioritizeTile;
-  const srcSetWidths = isLcpTile
-    ? [420, 640, 840, 1200]
-    : isMainTile
-      ? [360, 480, 640, 840]
-      : [280, 360, 480];
-  const sizes = isMainTile ? CLOUDINARY_FEED_MAIN_SIZES : CLOUDINARY_FEED_TILE_SIZES;
+  const lcpWidths = resolveFeedLcpSrcWidths({ isLcpTile, imageCount });
+  const srcSetWidths =
+    lcpWidths ??
+    (isMainTile ? [360, 480, 640, 840] : [280, 360, 480]);
+  const customMainSizes = resolveFeedMainImageSizes({ imageCount, narrowMainTile });
+  const sizes = isMainTile
+    ? customMainSizes || CLOUDINARY_FEED_MAIN_SIZES
+    : CLOUDINARY_FEED_TILE_SIZES;
+  const primarySrcWidth = resolveFeedLcpPrimarySrcWidth({
+    isLcpTile,
+    imageCount,
+    narrowMainTile,
+  });
   const { src, srcSet, onError } = useCloudinaryImageSrc(url, profile, {
     srcSetWidths,
     sizes,
+    ...(primarySrcWidth ? { primarySrcWidth } : {}),
   });
   const loading = isLcpTile ? undefined : "lazy";
   const fetchPriority = isLcpTile ? "high" : undefined;
@@ -55,6 +70,7 @@ export default function PostMediaGallery({
   mediaItems = [],
   onOpenLightbox,
   prioritizeMainImage = false,
+  narrowMainTile = false,
 }) {
 
 const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
@@ -86,6 +102,8 @@ useEffect(() => {
       profile={tileIndex === 0 ? mainProfile : sideProfile}
       prioritizeTile={prioritizeMainImage && tileIndex === 0}
       tileIndex={tileIndex}
+      imageCount={total}
+      narrowMainTile={narrowMainTile}
     />
   );
 
