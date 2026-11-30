@@ -3,6 +3,7 @@ export const DESKTOP_WIDTH = 380;
 export const DESKTOP_MAX_HEIGHT = 480;
 export const DESKTOP_MIN_HEIGHT = 280;
 export const MOBILE_MAX_HEIGHT = 440;
+export const MOBILE_COMMENT_MAX_HEIGHT = 320;
 export const MOBILE_MIN_HEIGHT = 240;
 export const GAP = 10;
 export const VIEWPORT_PAD = 12;
@@ -60,6 +61,7 @@ export function computeMobilePosition(
     innerWidth = 390,
     innerHeight = 844,
     visualViewport = null,
+    maxHeight = MOBILE_MAX_HEIGHT,
   } = {},
 ) {
   const vv = visualViewport;
@@ -76,7 +78,7 @@ export function computeMobilePosition(
   );
   const height = Math.max(
     200,
-    Math.min(MOBILE_MAX_HEIGHT, available, vvHeight - VIEWPORT_PAD),
+    Math.min(maxHeight, available, vvHeight - VIEWPORT_PAD),
   );
 
   return { width: vw, height, bottom };

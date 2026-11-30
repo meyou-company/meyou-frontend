@@ -73,7 +73,7 @@ export default function CommentComposer({
             onChange={(next) => onChange?.(replaceLunmeyoComposerDisplay(value, next))}
             onSelectLunmeyo={(item) => onChange?.(addLunmeyoComposerSticker(value, item.id))}
             variant="inline"
-            layout="post"
+            layout="comment"
             ariaLabel={t('comments.addEmoji')}
           />
           <button

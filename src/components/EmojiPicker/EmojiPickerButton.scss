@@ -88,6 +88,18 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+.emoji-picker-btn__popover--comment {
+  max-height: min(52dvh, 360px) !important;
+}
+
+.emoji-picker-btn__popover--comment .emoji-picker-btn__body {
+  overflow: hidden;
+}
+
+.emoji-picker-btn__popover--comment .emoji-picker-react {
+  max-height: 100%;
+}
+
 .emoji-picker-btn__popover--ready {
   visibility: visible;
 }

@@ -12,6 +12,7 @@ import { insertEmojiAtCursor } from "../../utils/insertEmojiAtCursor";
 import { toLunmeyoToken } from "../../utils/lunmeyoToken";
 import {
   MOBILE_MAX,
+  MOBILE_COMMENT_MAX_HEIGHT,
   TAB_BAR_HEIGHT,
   Z_INDEX_PICKER,
   computeDesktopPosition,
@@ -61,7 +62,7 @@ export default function EmojiPickerButton({
   pickerClassName = "",
   ariaLabel = "Додати емодзі",
   variant = "default",
-  layout: _layout = "anchored",
+  layout = "anchored",
   popoverContainerRef: _popoverContainerRef,
   closeOnSelect = false,
   enableLunmeyo = true,
@@ -119,10 +120,13 @@ export default function EmojiPickerButton({
       height: 44,
     };
     if (isMobile) {
+      const mobileMaxHeight =
+        layout === "comment" ? MOBILE_COMMENT_MAX_HEIGHT : undefined;
       const mobile = computeMobilePosition(rect, {
         innerWidth: window.innerWidth,
         innerHeight: window.innerHeight,
         visualViewport: window.visualViewport,
+        ...(mobileMaxHeight ? { maxHeight: mobileMaxHeight } : {}),
       });
       setCoords((prev) => ({ ...prev, ...mobile, placement: "above" }));
       return;
@@ -133,7 +137,7 @@ export default function EmojiPickerButton({
         vh: window.innerHeight,
       }),
     );
-  }, [isMobile]);
+  }, [isMobile, layout]);
 
   useLayoutEffect(() => {
     if (!open) {
@@ -333,7 +337,7 @@ export default function EmojiPickerButton({
               className={[
                 "emoji-picker-btn__popover",
                 isMobile
-                  ? "emoji-picker-btn__popover--mobile"
+                  ? `emoji-picker-btn__popover--mobile${layout === "comment" ? " emoji-picker-btn__popover--comment" : ""}`
                   : "emoji-picker-btn__popover--desktop",
                 positionReady ? "emoji-picker-btn__popover--ready" : "",
                 pickerClassName,
