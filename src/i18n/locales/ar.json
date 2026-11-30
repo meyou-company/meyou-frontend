@@ -1360,7 +1360,13 @@
     "ACCOUNT_SUSPENDED_SUPPORT_PAGE": "المساعدة والدعم",
     "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — الوصول إلى الحساب",
     "PHONE_ALREADY_EXISTS": "رقم الهاتف هذا مستخدَم بالفعل.",
-    "VALIDATION_EMAIL_INVALID": "أدخل عنوان بريد إلكتروني صالحًا"
+    "VALIDATION_EMAIL_INVALID": "أدخل عنوان بريد إلكتروني صالحًا",
+    "MUSIC_INTEGRATION_DISABLED": "تكامل الموسيقى غير متاح مؤقتًا.",
+    "MUSIC_CATALOG_UNAVAILABLE": "كتالوج الموسيقى غير متاح لحسابك.",
+    "MUSIC_PROVIDER_UNAVAILABLE": "كتالوج الموسيقى غير متاح مؤقتًا. حاول لاحقًا.",
+    "MUSIC_PROVIDER_RATE_LIMITED": "طلبات موسيقى كثيرة جدًا. انتظر ثم حاول مرة أخرى.",
+    "MUSIC_TRACK_NOT_FOUND": "لم يتم العثور على المقطع.",
+    "MUSIC_ARTIST_NOT_FOUND": "لم يتم العثور على الفنان."
   },
   "gifts": {
     "title": "الهدايا",
@@ -2312,7 +2318,9 @@
       "library": "مكتبتك فارغة. أضف مقاطع بزر +.",
       "uploads": "لا تحميلات بعد.",
       "playlists": "لا قوائم تشغيل بعد.",
-      "error": "تعذّر تحميل الموسيقى. حاول مجدداً."
+      "error": "تعذّر تحميل الموسيقى. حاول مجدداً.",
+      "integrationOff": "تكامل الموسيقى غير متاح مؤقتًا.",
+      "accessDenied": "كتالوج الموسيقى غير متاح لحسابك بعد."
     },
     "upload": {
       "title": "رفع موسيقى",
@@ -2354,6 +2362,13 @@
       "close": "إغلاق المشغّل",
       "fullscreen": "مشغّل بملء الشاشة",
       "collapse": "تصغير المشغّل"
+    },
+    "loadMore": "تحميل المزيد من المقاطع",
+    "errors": {
+      "generic": "تعذر إكمال الإجراء. حاول مرة أخرى.",
+      "rightsBlocked": "التشغيل غير مسموح حتى يتم تأكيد حقوق المقطع.",
+      "playbackFailed": "تعذر تشغيل المقطع. حاول لاحقًا.",
+      "coverFailed": "تعذر تحميل الغلاف."
     }
   },
   "storyUpload": {

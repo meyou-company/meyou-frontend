@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { formatTrackDuration } from './musicUtils';
 import { MusicIconHeart, MusicIconPause, MusicIconPlay, MusicIconPlus } from './MusicIcons';
+import MusicTrackCover from './MusicTrackCover';
 
 export default function MusicTrackRow({
   track,
@@ -41,10 +42,11 @@ export default function MusicTrackRow({
       ) : null}
 
       <div className="musicTrack__coverWrap">
-        <button
+        <MusicTrackCover
+          track={track}
+          as="button"
           type="button"
           className="musicTrack__coverBtn"
-          style={{ background: track.coverGradient }}
           onClick={handleCoverClick}
           aria-label={
             isActive

@@ -186,6 +186,7 @@
     "uploadCta": "Upload music",
     "searchPlaceholder": "Search songs, artists, albums",
     "loading": "Loading music…",
+    "loadMore": "Load more tracks",
     "showAll": "See all",
     "actionNotAvailable": "This action will be available when music services are connected.",
     "like": "Like",
@@ -242,7 +243,15 @@
       "library": "Your library is empty. Add tracks with the + button.",
       "uploads": "You have no uploaded tracks yet.",
       "playlists": "No playlists yet.",
-      "error": "Could not load music. Try again."
+      "error": "Could not load music. Try again.",
+      "integrationOff": "Music integration is temporarily unavailable.",
+      "accessDenied": "Music catalog is not available for your account yet."
+    },
+    "errors": {
+      "generic": "Could not complete this music action. Try again.",
+      "rightsBlocked": "Playback is not allowed until rights are confirmed for this track.",
+      "playbackFailed": "Could not play this track. Try again later.",
+      "coverFailed": "Cover image could not be loaded."
     },
     "upload": {
       "title": "Upload music",
@@ -1779,6 +1788,12 @@
     "LUNA_OPENAI_RATE_LIMIT": "Too many requests. Please wait a moment and try again.",
     "LUNA_OPENAI_CONFIG_ERROR": "Luna is temporarily unavailable. Please try again later.",
     "LUNA_AI_UNAVAILABLE": "Luna could not respond to your request. Please try again later.",
+    "MUSIC_INTEGRATION_DISABLED": "Music integration is temporarily unavailable.",
+    "MUSIC_CATALOG_UNAVAILABLE": "Music catalog is not available for your account.",
+    "MUSIC_PROVIDER_UNAVAILABLE": "Music catalog is temporarily unavailable. Try again later.",
+    "MUSIC_PROVIDER_RATE_LIMITED": "Too many music requests. Please wait and try again.",
+    "MUSIC_TRACK_NOT_FOUND": "This track was not found.",
+    "MUSIC_ARTIST_NOT_FOUND": "This artist was not found.",
     "LUNA_NETWORK_ERROR": "Could not reach Luna. Check your internet connection.",
     "LUNA_TIMEOUT": "Luna did not respond in time. Please try again later.",
     "LUNA_UPLOAD_FAILED": "Could not upload the image. Please try again.",

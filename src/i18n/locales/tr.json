@@ -1390,7 +1390,13 @@
     "ACCOUNT_SUSPENDED_GUIDELINES": "Topluluk kuralları",
     "ACCOUNT_SUSPENDED_SUPPORT_PAGE": "Yardım ve destek",
     "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — hesap erişimi",
-    "VALIDATION_EMAIL_INVALID": "Geçerli bir e-posta adresi girin"
+    "VALIDATION_EMAIL_INVALID": "Geçerli bir e-posta adresi girin",
+    "MUSIC_INTEGRATION_DISABLED": "Müzik entegrasyonu geçici olarak kullanılamıyor.",
+    "MUSIC_PROVIDER_UNAVAILABLE": "Müzik kataloğu geçici olarak kullanılamıyor. Daha sonra deneyin.",
+    "MUSIC_CATALOG_UNAVAILABLE": "Müzik kataloğu hesabınız için kullanılamıyor.",
+    "MUSIC_PROVIDER_RATE_LIMITED": "Çok fazla müzik isteği. Bekleyip tekrar deneyin.",
+    "MUSIC_TRACK_NOT_FOUND": "Parça bulunamadı.",
+    "MUSIC_ARTIST_NOT_FOUND": "Sanatçı bulunamadı."
   },
   "gifts": {
     "loadMore": "Daha fazla yükle",
@@ -2398,7 +2404,9 @@
       "library": "Kütüphaneniz boş. + düğmesiyle parça ekleyin.",
       "uploads": "Henüz yüklenmiş parça yok.",
       "playlists": "Henüz çalma listesi yok.",
-      "error": "Müzik yüklenemedi. Tekrar deneyin."
+      "error": "Müzik yüklenemedi. Tekrar deneyin.",
+      "integrationOff": "Müzik entegrasyonu geçici olarak kullanılamıyor.",
+      "accessDenied": "Müzik kataloğu hesabınız için henüz kullanılamıyor."
     },
     "upload": {
       "title": "Müzik yükle",
@@ -2440,6 +2448,13 @@
       "close": "Çaları kapat",
       "fullscreen": "Tam ekran çalar",
       "collapse": "Çaları küçült"
+    },
+    "loadMore": "Daha fazla parça yükle",
+    "errors": {
+      "generic": "İşlem tamamlanamadı. Tekrar deneyin.",
+      "rightsBlocked": "Parça hakları onaylanmadan oynatma yapılamaz.",
+      "playbackFailed": "Parça oynatılamadı. Daha sonra tekrar deneyin.",
+      "coverFailed": "Kapak görseli yüklenemedi."
     }
   },
   "storyUpload": {

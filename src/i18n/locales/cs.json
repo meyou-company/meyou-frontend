@@ -1390,7 +1390,13 @@
     "ACCOUNT_SUSPENDED_GUIDELINES": "Pravidla komunity",
     "ACCOUNT_SUSPENDED_SUPPORT_PAGE": "Nápověda a podpora",
     "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — přístup k účtu",
-    "VALIDATION_EMAIL_INVALID": "Zadejte platnou e-mailovou adresu"
+    "VALIDATION_EMAIL_INVALID": "Zadejte platnou e-mailovou adresu",
+    "MUSIC_INTEGRATION_DISABLED": "Hudební integrace je dočasně nedostupná.",
+    "MUSIC_CATALOG_UNAVAILABLE": "Hudební katalog není pro váš účet dostupný.",
+    "MUSIC_PROVIDER_UNAVAILABLE": "Hudební katalog je dočasně nedostupný. Zkuste to později.",
+    "MUSIC_PROVIDER_RATE_LIMITED": "Příliš mnoho hudebních požadavků. Počkejte a zkuste to znovu.",
+    "MUSIC_TRACK_NOT_FOUND": "Skladba nebyla nalezena.",
+    "MUSIC_ARTIST_NOT_FOUND": "Interpret nebyl nalezen."
   },
   "gifts": {
     "loadMore": "Načíst další",
@@ -2401,7 +2407,9 @@
       "library": "Knihovna je prázdná. Přidávejte skladby tlačítkem +.",
       "uploads": "Zatím nemáte nahrané skladby.",
       "playlists": "Zatím žádné playlisty.",
-      "error": "Hudbu se nepodařilo načíst. Zkuste to znovu."
+      "error": "Hudbu se nepodařilo načíst. Zkuste to znovu.",
+      "integrationOff": "Hudební integrace je dočasně nedostupná.",
+      "accessDenied": "Hudební katalog zatím není pro váš účet dostupný."
     },
     "upload": {
       "title": "Nahrát hudbu",
@@ -2443,6 +2451,13 @@
       "close": "Zavřít přehrávač",
       "fullscreen": "Celá obrazovka",
       "collapse": "Sbalit přehrávač"
+    },
+    "loadMore": "Načíst další skladby",
+    "errors": {
+      "generic": "Akci se nepodařilo dokončit. Zkuste to znovu.",
+      "rightsBlocked": "Přehrávání není povoleno, dokud nejsou potvrzena práva ke skladbě.",
+      "playbackFailed": "Skladbu se nepodařilo přehrát. Zkuste to později.",
+      "coverFailed": "Obal se nepodařilo načíst."
     }
   },
   "storyUpload": {

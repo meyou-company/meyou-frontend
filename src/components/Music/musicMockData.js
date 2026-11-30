@@ -1,4 +1,4 @@
-/** Demo-only fictional tracks for UI preview (no copyrighted audio). */
+/** Demo-only fictional tracks — use in unit tests and isolated stories (not production catalog). */
 
 const COVER_GRADIENTS = [
   ['#ff6cc2', '#8d75ff'],

@@ -1390,7 +1390,13 @@
     "ACCOUNT_SUSPENDED_GUIDELINES": "Normas de la comunidad",
     "ACCOUNT_SUSPENDED_SUPPORT_PAGE": "Ayuda y soporte",
     "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — acceso a la cuenta",
-    "VALIDATION_EMAIL_INVALID": "Introduce una dirección de correo válida"
+    "VALIDATION_EMAIL_INVALID": "Introduce una dirección de correo válida",
+    "MUSIC_INTEGRATION_DISABLED": "La integración musical no está disponible temporalmente.",
+    "MUSIC_CATALOG_UNAVAILABLE": "El catálogo musical no está disponible para tu cuenta.",
+    "MUSIC_PROVIDER_UNAVAILABLE": "El catálogo musical no está disponible temporalmente. Inténtalo más tarde.",
+    "MUSIC_PROVIDER_RATE_LIMITED": "Demasiadas solicitudes de música. Espera e inténtalo de nuevo.",
+    "MUSIC_TRACK_NOT_FOUND": "No se encontró la pista.",
+    "MUSIC_ARTIST_NOT_FOUND": "No se encontró el artista."
   },
   "gifts": {
     "loadMore": "Cargar más",
@@ -2398,7 +2404,9 @@
       "library": "Tu biblioteca está vacía. Añade temas con el botón +.",
       "uploads": "Aún no has subido temas.",
       "playlists": "Aún no hay listas.",
-      "error": "No se pudo cargar la música. Inténtalo de nuevo."
+      "error": "No se pudo cargar la música. Inténtalo de nuevo.",
+      "integrationOff": "La integración musical no está disponible temporalmente.",
+      "accessDenied": "El catálogo musical aún no está disponible para tu cuenta."
     },
     "upload": {
       "title": "Subir música",
@@ -2440,6 +2448,13 @@
       "close": "Cerrar reproductor",
       "fullscreen": "Reproductor a pantalla completa",
       "collapse": "Minimizar reproductor"
+    },
+    "loadMore": "Cargar más pistas",
+    "errors": {
+      "generic": "No se pudo completar la acción. Inténtalo de nuevo.",
+      "rightsBlocked": "La reproducción no está permitida hasta confirmar los derechos de la pista.",
+      "playbackFailed": "No se pudo reproducir la pista. Inténtalo más tarde.",
+      "coverFailed": "No se pudo cargar la portada."
     }
   },
   "storyUpload": {

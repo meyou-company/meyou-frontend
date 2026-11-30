@@ -3,24 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import Header from '../Navigation/Header';
 import profileIcons from '../../constants/profileIcons';
+import { useMusicPage } from '../../hooks/useMusicPage';
 import MusicEmptyState from './MusicEmptyState';
 import MusicSectionBlock from './MusicSectionBlock';
 import MusicSidebar from './MusicSidebar';
 import MusicPlayerBar from './MusicPlayerBar';
 import MusicFullscreenPlayer from './MusicFullscreenPlayer';
 import MusicTrackContextMenu from './MusicTrackContextMenu';
-import {
-  INITIAL_MOCK_TRACKS,
-  MUSIC_GENRE_IDS,
-  RECENT_TRACK_IDS,
-} from './musicMockData';
-import {
-  filterTracksByQuery,
-  tracksByIds,
-  tracksForTab,
-  tracksLiked,
-  tracksWithTag,
-} from './musicUtils';
 import './Music.scss';
 
 const MusicUploadModal = lazy(() => import('./MusicUploadModal'));
@@ -29,30 +18,18 @@ const TAB_IDS = ['forYou', 'myMusic', 'playlists', 'myUploads'];
 
 export default function Music() {
   const { t } = useTranslation();
-  const [tracks, setTracks] = useState(INITIAL_MOCK_TRACKS);
-  const [activeTab, setActiveTab] = useState('forYou');
-  const [search, setSearch] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [loadError, setLoadError] = useState('');
+  const music = useMusicPage();
   const [uploadOpen, setUploadOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(() => window.innerWidth >= 1024);
   const [menuState, setMenuState] = useState({ open: false, track: null, rect: null });
-
-  const [playerTrack, setPlayerTrack] = useState(null);
-  const [playerVisible, setPlayerVisible] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [progressSec, setProgressSec] = useState(0);
-  const [shuffleOn, setShuffleOn] = useState(false);
-  const [repeatOn, setRepeatOn] = useState(false);
-  const [volume, setVolume] = useState(72);
-  const [playerFullscreen, setPlayerFullscreen] = useState(false);
-  const isPlayerMobile = !isDesktop;
+  const tabBtnRefs = useRef({});
 
   const tabs = useMemo(
     () => TAB_IDS.map((id) => ({ id, label: t(`musicUi.tabs.${id}`) })),
     [t],
   );
-  const tabBtnRefs = useRef({});
+
+  const isPlayerMobile = !isDesktop;
 
   useEffect(() => {
     const onResize = () => setIsDesktop(window.innerWidth >= 1024);
@@ -61,73 +38,14 @@ export default function Music() {
   }, []);
 
   useEffect(() => {
-    const el = tabBtnRefs.current[activeTab];
+    const el = tabBtnRefs.current[music.activeTab];
     if (!el) return;
     el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-  }, [activeTab]);
-
-
-  const tabTracks = useMemo(() => tracksForTab(tracks, activeTab), [tracks, activeTab]);
-  const searched = useMemo(() => filterTracksByQuery(tabTracks, search), [tabTracks, search]);
-
-  const recommended = useMemo(() => tracksWithTag(searched, 'recommended').slice(0, 6), [searched]);
-  const popular = useMemo(() => tracksWithTag(searched, 'popular').slice(0, 5), [searched]);
-  const recent = useMemo(() => tracksByIds(searched, RECENT_TRACK_IDS), [searched]);
-  const favorites = useMemo(() => tracksLiked(searched).slice(0, 6), [searched]);
-
-  const queue = useMemo(() => {
-    if (activeTab === 'forYou') return [...recommended, ...popular];
-    return searched;
-  }, [activeTab, recommended, popular, searched]);
+  }, [music.activeTab]);
 
   const notifyUnavailable = useCallback(() => {
     toast.message(t('musicUi.actionNotAvailable'));
   }, [t]);
-
-  const patchTrack = useCallback((id, patch) => {
-    setTracks((prev) => prev.map((tr) => (tr.id === id ? { ...tr, ...patch } : tr)));
-    setPlayerTrack((prev) => (prev?.id === id ? { ...prev, ...patch } : prev));
-  }, []);
-
-  const handlePlay = useCallback((track) => {
-    setPlayerTrack(track);
-    setPlayerVisible(true);
-    setProgressSec(0);
-    setIsPlaying(false);
-  }, []);
-
-  const handleTogglePlay = useCallback(() => {
-    if (!playerTrack) return;
-    setIsPlaying((p) => !p);
-  }, [playerTrack]);
-
-  const handleNext = useCallback(() => {
-    if (!playerTrack || !queue.length) return;
-    const idx = queue.findIndex((tr) => tr.id === playerTrack.id);
-    const next = queue[idx + 1] || queue[0];
-    if (next) handlePlay(next);
-  }, [playerTrack, queue, handlePlay]);
-
-  const handlePrev = useCallback(() => {
-    if (!playerTrack || !queue.length) return;
-    const idx = queue.findIndex((tr) => tr.id === playerTrack.id);
-    const prev = queue[idx - 1] || queue[queue.length - 1];
-    if (prev) handlePlay(prev);
-  }, [playerTrack, queue, handlePlay]);
-
-  const handleToggleLike = useCallback(
-    (track) => {
-      patchTrack(track.id, { isLiked: !track.isLiked });
-    },
-    [patchTrack],
-  );
-
-  const handleToggleLibrary = useCallback(
-    (track) => {
-      patchTrack(track.id, { inLibrary: !track.inLibrary });
-    },
-    [patchTrack],
-  );
 
   const handleOpenMenu = useCallback((e, track) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -137,13 +55,7 @@ export default function Music() {
   const handleMenuAction = useCallback(
     (actionId, track) => {
       if (actionId === 'delete' && track.isOwn) {
-        setTracks((prev) => prev.filter((tr) => tr.id !== track.id));
-        if (playerTrack?.id === track.id) {
-          setPlayerTrack(null);
-          setPlayerVisible(false);
-          setIsPlaying(false);
-        }
-        toast.success(t('musicUi.menu.deletedLocal'));
+        toast.message(t('musicUi.actionNotAvailable'));
         return;
       }
       if (actionId === 'edit' && track.isOwn) {
@@ -152,37 +64,36 @@ export default function Music() {
       }
       notifyUnavailable();
     },
-    [notifyUnavailable, playerTrack?.id, t],
+    [notifyUnavailable, t],
   );
 
-  const listEmptyVariant = useMemo(() => {
-    if (search.trim()) return 'search';
-    if (activeTab === 'myMusic') return 'library';
-    if (activeTab === 'myUploads') return 'uploads';
-    if (activeTab === 'playlists') return 'playlists';
-    return 'default';
-  }, [activeTab, search]);
-
-  const showForYouSections = activeTab === 'forYou' && !search.trim();
-  const hasList = searched.length > 0;
+  const showForYouSections = music.activeTab === 'forYou' && !music.debouncedSearch;
+  const hasList = music.searched.length > 0;
   const hasSectionContent =
     showForYouSections &&
-    (recommended.length || popular.length || recent.length || favorites.length);
+    (music.recommended.length ||
+      music.popular.length ||
+      music.recent.length ||
+      music.favorites.length);
 
   const sectionProps = {
-    onPlay: handlePlay,
-    onTogglePlay: handleTogglePlay,
-    onToggleLike: handleToggleLike,
-    onToggleLibrary: handleToggleLibrary,
+    onPlay: music.handlePlay,
+    onTogglePlay: music.handleTogglePlay,
+    onToggleLike: (track) => music.patchTrack(track.id, { isLiked: !track.isLiked }),
+    onToggleLibrary: (track) => music.patchTrack(track.id, { inLibrary: !track.inLibrary }),
     onOpenMenu: handleOpenMenu,
-    currentTrackId: playerTrack?.id,
-    isPlaying,
+    currentTrackId: music.playerTrack?.id,
+    isPlaying: music.isPlaying,
     compact: isPlayerMobile,
+  };
+
+  const handleGenreClick = (genreId) => {
+    music.setSelectedGenre((prev) => (prev === genreId ? '' : genreId));
   };
 
   return (
     <div
-      className={`music${playerVisible ? ' music--hasPlayer' : ''}${playerVisible && isPlayerMobile ? ' music--hasPlayerMobile' : ''}${playerFullscreen ? ' music--playerFullscreen' : ''}`}
+      className={`music${music.playerVisible ? ' music--hasPlayer' : ''}${music.playerVisible && isPlayerMobile ? ' music--hasPlayerMobile' : ''}${music.playerFullscreen ? ' music--playerFullscreen' : ''}`}
     >
       <Header alwaysVisible />
 
@@ -199,8 +110,8 @@ export default function Music() {
         <input
           type="search"
           className="music__search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          value={music.search}
+          onChange={(e) => music.setSearch(e.target.value)}
           placeholder={t('musicUi.searchPlaceholder')}
           aria-label={t('musicUi.searchPlaceholder')}
         />
@@ -215,8 +126,8 @@ export default function Music() {
                   if (node) tabBtnRefs.current[tab.id] = node;
                 }}
                 type="button"
-                className={`music__tab${activeTab === tab.id ? ' is-active' : ''}`}
-                onClick={() => setActiveTab(tab.id)}
+                className={`music__tab${music.activeTab === tab.id ? ' is-active' : ''}`}
+                onClick={() => music.setActiveTab(tab.id)}
               >
                 {tab.label}
               </button>
@@ -228,10 +139,14 @@ export default function Music() {
       <div className="musicGenres">
         <h2 className="musicGenres__title">{t('musicUi.sections.genres')}</h2>
         <ul className="musicGenres__list">
-          {MUSIC_GENRE_IDS.map((id) => (
-            <li key={id}>
-              <button type="button" className="musicGenres__chip" onClick={notifyUnavailable}>
-                {t(`musicUi.genres.${id}`)}
+          {music.genres.map((genre) => (
+            <li key={genre.id}>
+              <button
+                type="button"
+                className={`musicGenres__chip${music.selectedGenre === genre.id ? ' is-active' : ''}`}
+                onClick={() => handleGenreClick(genre.id)}
+              >
+                {t(`musicUi.genres.${genre.id}`, { defaultValue: genre.name })}
               </button>
             </li>
           ))}
@@ -240,15 +155,14 @@ export default function Music() {
 
       <div className={`music__layout${isDesktop ? ' music__layout--desktop' : ''}`}>
         <div className="music__mainCol">
-          {loadError ? (
+          {music.loadError ? (
             <MusicEmptyState
               variant="error"
               onRetry={() => {
-                setLoadError('');
-                setLoading(false);
+                void music.reloadCatalog();
               }}
             />
-          ) : loading ? (
+          ) : music.loading && !music.catalogReady ? (
             <div className="musicState musicState--loading" role="status">
               {t('musicUi.loading')}
             </div>
@@ -256,23 +170,33 @@ export default function Music() {
             <>
               {showForYouSections ? (
                 <>
-                  <MusicSectionBlock sectionId="recommended" tracks={recommended} {...sectionProps} />
-                  <MusicSectionBlock sectionId="popular" tracks={popular} {...sectionProps} />
-                  <MusicSectionBlock sectionId="recent" tracks={recent} {...sectionProps} />
-                  <MusicSectionBlock sectionId="favorites" tracks={favorites} {...sectionProps} />
+                  <MusicSectionBlock sectionId="recommended" tracks={music.recommended} {...sectionProps} />
+                  <MusicSectionBlock sectionId="popular" tracks={music.popular} {...sectionProps} />
+                  <MusicSectionBlock sectionId="recent" tracks={music.recent} {...sectionProps} />
+                  <MusicSectionBlock sectionId="favorites" tracks={music.favorites} {...sectionProps} />
                 </>
               ) : null}
 
               {!showForYouSections ? (
                 hasList ? (
-                  <MusicSectionBlock sectionId="library" tracks={searched} {...sectionProps} />
+                  <MusicSectionBlock sectionId="library" tracks={music.searched} {...sectionProps} />
                 ) : (
-                  <MusicEmptyState variant={listEmptyVariant} />
+                  <MusicEmptyState variant={music.emptyVariant} />
                 )
               ) : null}
 
               {showForYouSections && !hasSectionContent ? (
-                <MusicEmptyState variant="default" />
+                <MusicEmptyState variant={music.emptyVariant} />
+              ) : null}
+
+              {music.hasMoreTrending && showForYouSections && !music.debouncedSearch ? (
+                <button
+                  type="button"
+                  className="music__loadMore"
+                  onClick={() => void music.loadMoreTrending()}
+                >
+                  {t('musicUi.loadMore')}
+                </button>
               ) : null}
             </>
           )}
@@ -281,49 +205,49 @@ export default function Music() {
         {isDesktop ? <MusicSidebar onUnavailable={notifyUnavailable} /> : null}
       </div>
 
-      {playerVisible && playerTrack && !playerFullscreen ? (
+      {music.playerVisible && music.playerTrack && !music.playerFullscreen ? (
         <MusicPlayerBar
-          track={playerTrack}
-          isPlaying={isPlaying}
-          progressSec={progressSec}
-          shuffleOn={shuffleOn}
-          repeatOn={repeatOn}
-          volume={volume}
-          isLiked={playerTrack.isLiked}
+          track={music.playerTrack}
+          isPlaying={music.isPlaying}
+          progressSec={music.progressSec}
+          shuffleOn={music.shuffleOn}
+          repeatOn={music.repeatOn}
+          volume={music.volume}
+          isLiked={music.playerTrack.isLiked}
           layout={isPlayerMobile ? 'mobile' : 'desktop'}
-          onTogglePlay={handleTogglePlay}
-          onPrev={handlePrev}
-          onNext={handleNext}
-          onToggleShuffle={() => setShuffleOn((v) => !v)}
-          onToggleRepeat={() => setRepeatOn((v) => !v)}
-          onVolumeChange={setVolume}
-          onSeek={setProgressSec}
-          onToggleLike={handleToggleLike}
+          onTogglePlay={music.handleTogglePlay}
+          onPrev={music.handlePrev}
+          onNext={music.handleNext}
+          onToggleShuffle={() => music.setShuffleOn((v) => !v)}
+          onToggleRepeat={() => music.setRepeatOn((v) => !v)}
+          onVolumeChange={music.setVolume}
+          onSeek={music.handleSeek}
+          onToggleLike={(track) => music.patchTrack(track.id, { isLiked: !track.isLiked })}
           onClose={() => {
-            setPlayerVisible(false);
-            setIsPlaying(false);
+            music.setPlayerVisible(false);
+            music.stopPlayback();
           }}
-          onExpand={() => setPlayerFullscreen(true)}
+          onExpand={() => music.setPlayerFullscreen(true)}
         />
       ) : null}
 
-      {playerFullscreen && playerTrack ? (
+      {music.playerFullscreen && music.playerTrack ? (
         <MusicFullscreenPlayer
-          track={playerTrack}
-          isPlaying={isPlaying}
-          progressSec={progressSec}
-          shuffleOn={shuffleOn}
-          repeatOn={repeatOn}
-          isLiked={playerTrack.isLiked}
-          onTogglePlay={handleTogglePlay}
-          onPrev={handlePrev}
-          onNext={handleNext}
-          onToggleShuffle={() => setShuffleOn((v) => !v)}
-          onToggleRepeat={() => setRepeatOn((v) => !v)}
-          onSeek={setProgressSec}
-          onToggleLike={handleToggleLike}
+          track={music.playerTrack}
+          isPlaying={music.isPlaying}
+          progressSec={music.progressSec}
+          shuffleOn={music.shuffleOn}
+          repeatOn={music.repeatOn}
+          isLiked={music.playerTrack.isLiked}
+          onTogglePlay={music.handleTogglePlay}
+          onPrev={music.handlePrev}
+          onNext={music.handleNext}
+          onToggleShuffle={() => music.setShuffleOn((v) => !v)}
+          onToggleRepeat={() => music.setRepeatOn((v) => !v)}
+          onSeek={music.handleSeek}
+          onToggleLike={(track) => music.patchTrack(track.id, { isLiked: !track.isLiked })}
           onOpenMenu={handleOpenMenu}
-          onCollapse={() => setPlayerFullscreen(false)}
+          onCollapse={() => music.setPlayerFullscreen(false)}
         />
       ) : null}
 

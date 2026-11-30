@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { formatTrackDuration } from './musicUtils';
 import { MusicIconClose, MusicIconHeart, MusicIconVolume } from './MusicIcons';
+import MusicTrackCover from './MusicTrackCover';
 
 export default function MusicPlayerBar({
   track,
@@ -46,7 +47,7 @@ export default function MusicPlayerBar({
         />
         <div className="musicPlayer__mobileRow">
           <button type="button" className="musicPlayer__mobileInfo" onClick={onExpand}>
-            <span className="musicPlayer__cover" style={{ background: track.coverGradient }} aria-hidden="true" />
+            <MusicTrackCover track={track} className="musicPlayer__cover" aria-hidden="true" />
             <span className="musicPlayer__meta">
               <span className="musicPlayer__title">{track.title}</span>
               <span className="musicPlayer__artist">{track.artist}</span>
@@ -96,7 +97,7 @@ export default function MusicPlayerBar({
 function PlayerLeft({ t, track, isLiked, onToggleLike }) {
   return (
     <div className="musicPlayer__left">
-      <span className="musicPlayer__cover" style={{ background: track.coverGradient }} aria-hidden="true" />
+      <MusicTrackCover track={track} className="musicPlayer__cover" aria-hidden="true" />
       <div className="musicPlayer__meta">
         <span className="musicPlayer__title">{track.title}</span>
         <span className="musicPlayer__artist">{track.artist}</span>

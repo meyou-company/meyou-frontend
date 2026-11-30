@@ -1390,7 +1390,13 @@
     "ACCOUNT_SUSPENDED_GUIDELINES": "Règles de la communauté",
     "ACCOUNT_SUSPENDED_SUPPORT_PAGE": "Aide et support",
     "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "LunMeYo — accès au compte",
-    "VALIDATION_EMAIL_INVALID": "Saisissez une adresse e-mail valide"
+    "VALIDATION_EMAIL_INVALID": "Saisissez une adresse e-mail valide",
+    "MUSIC_INTEGRATION_DISABLED": "L’intégration musicale est temporairement indisponible.",
+    "MUSIC_CATALOG_UNAVAILABLE": "Le catalogue musical n’est pas disponible pour votre compte.",
+    "MUSIC_PROVIDER_UNAVAILABLE": "Le catalogue musical est temporairement indisponible. Réessayez plus tard.",
+    "MUSIC_PROVIDER_RATE_LIMITED": "Trop de requêtes musicales. Patientez puis réessayez.",
+    "MUSIC_TRACK_NOT_FOUND": "Titre introuvable.",
+    "MUSIC_ARTIST_NOT_FOUND": "Artiste introuvable."
   },
   "gifts": {
     "loadMore": "Afficher plus",
@@ -2398,7 +2404,9 @@
       "library": "Votre bibliothèque est vide. Ajoutez des titres avec le bouton +.",
       "uploads": "Vous n’avez pas encore importé de titres.",
       "playlists": "Aucune playlist pour le moment.",
-      "error": "Impossible de charger la musique. Réessayez."
+      "error": "Impossible de charger la musique. Réessayez.",
+      "integrationOff": "L’intégration musicale est temporairement indisponible.",
+      "accessDenied": "Le catalogue musical n’est pas encore disponible pour votre compte."
     },
     "upload": {
       "title": "Importer de la musique",
@@ -2440,6 +2448,13 @@
       "close": "Fermer le lecteur",
       "fullscreen": "Lecteur plein écran",
       "collapse": "Réduire le lecteur"
+    },
+    "loadMore": "Charger plus de titres",
+    "errors": {
+      "generic": "Impossible de terminer cette action. Réessayez.",
+      "rightsBlocked": "La lecture n’est pas autorisée tant que les droits du titre ne sont pas confirmés.",
+      "playbackFailed": "Impossible de lire ce titre. Réessayez plus tard.",
+      "coverFailed": "Impossible de charger la pochette."
     }
   },
   "storyUpload": {

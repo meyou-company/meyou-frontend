@@ -300,6 +300,28 @@ body.dark .music .music__searchIcon {
   height: 44px;
 }
 
+.musicTrack__coverImg,
+.musicPlayer__cover .musicTrack__coverImg,
+.musicPlayerFs__cover .musicTrack__coverImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: inherit;
+}
+
+.music__loadMore {
+  display: block;
+  width: 100%;
+  margin: 1rem auto 1.5rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--music-border, rgba(255, 255, 255, 0.12));
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
 .musicTrack__coverBtn {
   width: 100%;
   height: 100%;

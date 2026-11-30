@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { formatTrackDuration } from './musicUtils';
+import MusicTrackCover from './MusicTrackCover';
 import { MusicIconCollapse, MusicIconHeart } from './MusicIcons';
 
 export default function MusicFullscreenPlayer({
@@ -43,7 +44,7 @@ export default function MusicFullscreenPlayer({
       </header>
 
       <div className="musicPlayerFs__body">
-        <span className="musicPlayerFs__cover" style={{ background: track.coverGradient }} aria-hidden="true" />
+        <MusicTrackCover track={track} className="musicPlayerFs__cover" aria-hidden="true" />
         <h2 className="musicPlayerFs__title">{track.title}</h2>
         <p className="musicPlayerFs__artist">{track.artist}</p>
         <button

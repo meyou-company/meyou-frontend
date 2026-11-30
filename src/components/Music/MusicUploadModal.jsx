@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import { MUSIC_GENRE_IDS } from './musicMockData';
+import { MUSIC_FALLBACK_GENRE_IDS } from './musicTypes';
 import { MusicIconClose, MusicIconImage, MusicIconUpload } from './MusicIcons';
 import './MusicUploadModal.scss';
 
@@ -16,7 +16,7 @@ export default function MusicUploadModal({ isOpen, onClose }) {
   const [title, setTitle] = useState('');
   const [artist, setArtist] = useState('');
   const [album, setAlbum] = useState('');
-  const [genre, setGenre] = useState(MUSIC_GENRE_IDS[0]);
+  const [genre, setGenre] = useState(MUSIC_FALLBACK_GENRE_IDS[0]);
   const [audioFile, setAudioFile] = useState(null);
   const [coverPreview, setCoverPreview] = useState('');
   const [rightsAccepted, setRightsAccepted] = useState(false);
@@ -49,7 +49,7 @@ export default function MusicUploadModal({ isOpen, onClose }) {
     setTitle('');
     setArtist('');
     setAlbum('');
-    setGenre(MUSIC_GENRE_IDS[0]);
+    setGenre(MUSIC_FALLBACK_GENRE_IDS[0]);
     setAudioFile(null);
     setCoverPreview('');
     setRightsAccepted(false);
@@ -188,7 +188,7 @@ export default function MusicUploadModal({ isOpen, onClose }) {
             <label className="musicUploadModal__field">
               <span className="musicUploadModal__label">{t('musicUi.upload.genre')}</span>
               <select className="musicUploadModal__input" value={genre} onChange={(e) => setGenre(e.target.value)}>
-                {MUSIC_GENRE_IDS.map((id) => (
+                {MUSIC_FALLBACK_GENRE_IDS.map((id) => (
                   <option key={id} value={id}>
                     {t(`musicUi.genres.${id}`)}
                   </option>
