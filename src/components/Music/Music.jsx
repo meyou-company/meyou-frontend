@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import Header from '../Navigation/Header';
@@ -31,7 +31,7 @@ export default function Music() {
   const [tracks, setTracks] = useState(INITIAL_MOCK_TRACKS);
   const [activeTab, setActiveTab] = useState('forYou');
   const [search, setSearch] = useState('');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState('');
   const [uploadOpen, setUploadOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(() => window.innerWidth >= 1024);
@@ -44,7 +44,6 @@ export default function Music() {
   const [shuffleOn, setShuffleOn] = useState(false);
   const [repeatOn, setRepeatOn] = useState(false);
   const [volume, setVolume] = useState(72);
-  const tickRef = useRef(null);
 
   const tabs = useMemo(
     () => TAB_IDS.map((id) => ({ id, label: t(`musicUi.tabs.${id}`) })),
@@ -57,33 +56,6 @@ export default function Music() {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  useEffect(() => {
-    setLoading(true);
-    setLoadError('');
-    const timer = window.setTimeout(() => setLoading(false), 420);
-    return () => window.clearTimeout(timer);
-  }, [activeTab]);
-
-  useEffect(() => {
-    if (!isPlaying || !playerTrack) {
-      if (tickRef.current) window.clearInterval(tickRef.current);
-      tickRef.current = null;
-      return undefined;
-    }
-    tickRef.current = window.setInterval(() => {
-      setProgressSec((prev) => {
-        const next = prev + 1;
-        if (next >= playerTrack.durationSec) {
-          setIsPlaying(false);
-          return playerTrack.durationSec;
-        }
-        return next;
-      });
-    }, 1000);
-    return () => {
-      if (tickRef.current) window.clearInterval(tickRef.current);
-    };
-  }, [isPlaying, playerTrack]);
 
   const tabTracks = useMemo(() => tracksForTab(tracks, activeTab), [tracks, activeTab]);
   const searched = useMemo(() => filterTracksByQuery(tabTracks, search), [tabTracks, search]);
@@ -111,7 +83,7 @@ export default function Music() {
     setPlayerTrack(track);
     setPlayerVisible(true);
     setProgressSec(0);
-    setIsPlaying(true);
+    setIsPlaying(false);
   }, []);
 
   const handleTogglePlay = useCallback(() => {
@@ -252,7 +224,13 @@ export default function Music() {
       <div className={`music__layout${isDesktop ? ' music__layout--desktop' : ''}`}>
         <div className="music__mainCol">
           {loadError ? (
-            <MusicEmptyState variant="error" onRetry={() => setLoadError('')} />
+            <MusicEmptyState
+              variant="error"
+              onRetry={() => {
+                setLoadError('');
+                setLoading(false);
+              }}
+            />
           ) : loading ? (
             <div className="musicState musicState--loading" role="status">
               {t('musicUi.loading')}
