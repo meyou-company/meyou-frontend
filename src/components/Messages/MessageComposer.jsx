@@ -247,6 +247,9 @@ export default function MessageComposer({
     (discard = false) => {
       const mime = recordMimeRef.current || recordChunksRef.current[0]?.type || 'audio/webm';
       const blob = new Blob(recordChunksRef.current, { type: mime });
+      const recordedMs = recordStartedAtRef.current
+        ? Math.max(0, Date.now() - recordStartedAtRef.current)
+        : 0;
       cleanupVoiceRecording();
       if (discard) return;
       if (!isVoiceBlobUsable(blob)) {
@@ -254,7 +257,14 @@ export default function MessageComposer({
         return;
       }
       const ext = voiceFileExtensionForMime(mime);
-      const file = new File([blob], `voice-${Date.now()}.${ext}`, { type: mime || `audio/${ext}` });
+      const file = new File([blob], `voice-${Date.now()}.${ext}`, {
+        type: mime || `audio/${ext}`,
+      });
+      const durationSec = Math.max(0.1, recordedMs / 1000);
+      Object.defineProperty(file, 'voiceDurationSec', {
+        value: durationSec,
+        enumerable: true,
+      });
       addPendingFiles([file]);
     },
     [addPendingFiles, cleanupVoiceRecording, t],

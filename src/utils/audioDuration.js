@@ -6,6 +6,34 @@ export function isFiniteAudioDuration(value) {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0;
 }
 
+/** Reject 0, Infinity, and sub-50ms noise from broken WebM metadata. */
+export function normalizeElementDuration(value) {
+  if (!isFiniteAudioDuration(value) || value < 0.05) return null;
+  return value;
+}
+
+/**
+ * @param {number} barIndex 0-based
+ * @param {number} barCount
+ * @param {number} progress 0..1
+ */
+export function isVoiceWaveBarPlayed(barIndex, barCount, progress) {
+  if (!barCount || barCount < 1) return false;
+  const clamped = Math.min(1, Math.max(0, progress));
+  return (barIndex + 1) / barCount <= clamped + 1e-9;
+}
+
+/**
+ * @param {number} currentSec
+ * @param {number | null | undefined} durationSec
+ */
+export function computeVoicePlaybackProgress(currentSec, durationSec) {
+  const total = normalizeElementDuration(durationSec);
+  if (!total) return 0;
+  const current = normalizeElementDuration(currentSec) ?? 0;
+  return Math.min(1, Math.max(0, current / total));
+}
+
 /**
  * Parse attachment / API hints (seconds or ms).
  * @param {Record<string, unknown> | null | undefined} att
@@ -23,7 +51,9 @@ export function pickAttachmentDurationSeconds(att) {
   for (const raw of candidates) {
     const n = Number(raw);
     if (!Number.isFinite(n) || n < 0) continue;
-    return n > 86400 ? n / 1000 : n;
+    const seconds = n > 86400 ? n / 1000 : n;
+    const normalized = normalizeElementDuration(seconds);
+    if (normalized) return normalized;
   }
   return null;
 }
@@ -33,8 +63,9 @@ export function pickAttachmentDurationSeconds(att) {
  * @returns {string | null} null when duration unknown
  */
 export function formatAudioDuration(totalSeconds) {
-  if (!isFiniteAudioDuration(totalSeconds)) return null;
-  const total = Math.floor(totalSeconds);
+  const normalized = normalizeElementDuration(totalSeconds);
+  if (normalized == null) return null;
+  const total = Math.floor(normalized);
   const h = Math.floor(total / 3600);
   const m = Math.floor((total % 3600) / 60);
   const s = total % 60;
@@ -51,12 +82,13 @@ export function formatAudioDuration(totalSeconds) {
  * @param {'idle' | 'active'} mode
  */
 export function formatVoiceTimeLabel(currentSec, totalSec, mode) {
-  const totalLabel = formatAudioDuration(totalSec);
   const placeholder = '--:--';
+  const totalLabel = formatAudioDuration(totalSec);
+  const hasTotal = totalLabel != null;
   if (mode === 'idle') {
-    return totalLabel ?? placeholder;
+    return hasTotal ? totalLabel : placeholder;
   }
   const currentLabel = formatAudioDuration(currentSec) ?? placeholder;
-  const endLabel = totalLabel ?? placeholder;
-  return `${currentLabel} / ${endLabel}`;
+  if (!hasTotal) return currentLabel;
+  return `${currentLabel} / ${totalLabel}`;
 }

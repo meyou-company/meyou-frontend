@@ -161,11 +161,18 @@ export async function uploadMessageMedia(file, options) {
 }
 
 export function buildAttachmentFromFile(file, url) {
+  const durationSec =
+    typeof file?.voiceDurationSec === 'number'
+      ? file.voiceDurationSec
+      : typeof file?.durationSec === 'number'
+        ? file.durationSec
+        : undefined;
   return {
     url,
     mimeType: resolveFileMime(file),
     fileName: file.name || undefined,
     size: file.size,
+    ...(durationSec != null && durationSec > 0 ? { durationSec } : {}),
   };
 }
 

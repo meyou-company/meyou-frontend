@@ -1,24 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LuPause, LuPlay } from 'react-icons/lu';
+import { probeAudioElementDuration } from '../../utils/audioElementDurationProbe';
 import {
+  computeVoicePlaybackProgress,
   formatVoiceTimeLabel,
-  isFiniteAudioDuration,
+  isVoiceWaveBarPlayed,
+  normalizeElementDuration,
   pickAttachmentDurationSeconds,
 } from '../../utils/audioDuration';
 import './VoiceMessagePlayer.scss';
 
 const WAVE_BARS = 28;
 
-function readAudioDuration(audio) {
-  if (!audio) return null;
-  const d = audio.duration;
-  return isFiniteAudioDuration(d) ? d : null;
-}
-
-function coerceDuration(metaSeconds, audioSeconds) {
-  if (isFiniteAudioDuration(metaSeconds)) return metaSeconds;
-  return audioSeconds;
+function mergeDuration(...candidates) {
+  for (const value of candidates) {
+    const n = normalizeElementDuration(value);
+    if (n) return n;
+  }
+  return null;
 }
 
 export default function VoiceMessagePlayer({
@@ -31,29 +31,43 @@ export default function VoiceMessagePlayer({
   const audioRef = useRef(null);
   const trackRef = useRef(null);
   const scrubbingRef = useRef(false);
+  const probeGenRef = useRef(0);
+  const durationRef = useRef(null);
 
   const metaDuration = pickAttachmentDurationSeconds(attachment);
-  const [duration, setDuration] = useState(
-    isFiniteAudioDuration(metaDuration) ? metaDuration : null,
-  );
+  const [duration, setDuration] = useState(() => mergeDuration(metaDuration));
+  durationRef.current = duration;
   const [currentTime, setCurrentTime] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
 
-  const syncDuration = useCallback(() => {
+  const applyDuration = useCallback(
+    (next) => {
+      const normalized = mergeDuration(metaDuration, next);
+      if (normalized) setDuration(normalized);
+    },
+    [metaDuration],
+  );
+
+  const syncDurationFromElement = useCallback(() => {
     const audio = audioRef.current;
-    const fromAudio = readAudioDuration(audio);
-    setDuration((prev) => coerceDuration(metaDuration, fromAudio ?? prev));
-  }, [metaDuration]);
+    if (!audio) return;
+    const fromElement = normalizeElementDuration(audio.duration);
+    if (fromElement) applyDuration(fromElement);
+  }, [applyDuration]);
 
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio) return undefined;
+    if (!audio || !src) return undefined;
 
-    const onLoadedMetadata = () => syncDuration();
-    const onDurationChange = () => syncDuration();
+    const generation = probeGenRef.current + 1;
+    probeGenRef.current = generation;
+
+    const onLoadedMetadata = () => syncDurationFromElement();
+    const onDurationChange = () => syncDurationFromElement();
     const onTimeUpdate = () => {
       setCurrentTime(audio.currentTime);
+      if (!durationRef.current) syncDurationFromElement();
     };
     const onPlay = () => {
       setIsPlaying(true);
@@ -61,11 +75,14 @@ export default function VoiceMessagePlayer({
     };
     const onPause = () => setIsPlaying(false);
     const onEnded = () => {
+      const finalPos = normalizeElementDuration(audio.currentTime);
+      if (finalPos) applyDuration(finalPos);
       setIsPlaying(false);
       setHasStarted(false);
       setCurrentTime(0);
       audio.currentTime = 0;
     };
+    const onError = (ev) => onMediaError?.(ev);
 
     audio.addEventListener('loadedmetadata', onLoadedMetadata);
     audio.addEventListener('durationchange', onDurationChange);
@@ -73,33 +90,38 @@ export default function VoiceMessagePlayer({
     audio.addEventListener('play', onPlay);
     audio.addEventListener('pause', onPause);
     audio.addEventListener('ended', onEnded);
-    audio.addEventListener('error', onMediaError);
+    audio.addEventListener('error', onError);
+
+    let cancelled = false;
+    void probeAudioElementDuration(audio).then((probed) => {
+      if (cancelled || probeGenRef.current !== generation) return;
+      if (probed) applyDuration(probed);
+    });
 
     return () => {
+      cancelled = true;
       audio.removeEventListener('loadedmetadata', onLoadedMetadata);
       audio.removeEventListener('durationchange', onDurationChange);
       audio.removeEventListener('timeupdate', onTimeUpdate);
       audio.removeEventListener('play', onPlay);
       audio.removeEventListener('pause', onPause);
       audio.removeEventListener('ended', onEnded);
-      audio.removeEventListener('error', onMediaError);
+      audio.removeEventListener('error', onError);
     };
-  }, [onMediaError, src, syncDuration]);
+  }, [applyDuration, onMediaError, src, syncDurationFromElement]);
 
   useEffect(() => {
-    if (isFiniteAudioDuration(metaDuration)) {
-      setDuration(metaDuration);
-    }
-  }, [metaDuration]);
+    applyDuration(metaDuration);
+  }, [applyDuration, metaDuration]);
 
   useEffect(() => {
     setCurrentTime(0);
     setIsPlaying(false);
     setHasStarted(false);
-  }, [src]);
+    setDuration(mergeDuration(metaDuration));
+  }, [metaDuration, src]);
 
-  const progress =
-    duration && duration > 0 ? Math.min(1, Math.max(0, currentTime / duration)) : 0;
+  const progress = computeVoicePlaybackProgress(currentTime, duration);
 
   const timeMode = hasStarted && (isPlaying || currentTime > 0) ? 'active' : 'idle';
   const timeLabel = formatVoiceTimeLabel(currentTime, duration, timeMode);
@@ -108,10 +130,11 @@ export default function VoiceMessagePlayer({
     (clientX) => {
       const audio = audioRef.current;
       const track = trackRef.current;
-      if (!audio || !track || !isFiniteAudioDuration(duration) || duration <= 0) return;
+      const total = normalizeElementDuration(duration);
+      if (!audio || !track || !total) return;
       const rect = track.getBoundingClientRect();
       const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-      const next = ratio * duration;
+      const next = ratio * total;
       audio.currentTime = next;
       setCurrentTime(next);
       setHasStarted(true);
@@ -150,6 +173,8 @@ export default function VoiceMessagePlayer({
     trackRef.current?.releasePointerCapture?.(e.pointerId);
   };
 
+  const totalForSlider = normalizeElementDuration(duration) ?? 0;
+
   return (
     <div
       className={`voiceMsgPlayer${isMine ? ' voiceMsgPlayer--mine' : ' voiceMsgPlayer--theirs'}`}
@@ -172,7 +197,7 @@ export default function VoiceMessagePlayer({
           className="voiceMsgPlayer__track"
           role="slider"
           aria-valuemin={0}
-          aria-valuemax={duration ?? 0}
+          aria-valuemax={totalForSlider}
           aria-valuenow={currentTime}
           aria-label={t('messenger.voiceSeekAria')}
           tabIndex={0}
@@ -181,13 +206,14 @@ export default function VoiceMessagePlayer({
           onPointerUp={onTrackPointerUp}
           onPointerCancel={onTrackPointerUp}
           onKeyDown={(e) => {
-            if (!isFiniteAudioDuration(duration)) return;
+            const total = normalizeElementDuration(duration);
+            if (!total) return;
             const step = e.key === 'ArrowLeft' ? -3 : e.key === 'ArrowRight' ? 3 : 0;
             if (!step) return;
             e.preventDefault();
             const audio = audioRef.current;
             if (!audio) return;
-            const next = Math.min(duration, Math.max(0, audio.currentTime + step));
+            const next = Math.min(total, Math.max(0, audio.currentTime + step));
             audio.currentTime = next;
             setCurrentTime(next);
             setHasStarted(true);
@@ -195,19 +221,14 @@ export default function VoiceMessagePlayer({
         >
           <div className="voiceMsgPlayer__wave" aria-hidden="true">
             {Array.from({ length: WAVE_BARS }, (_, i) => (
-              <span key={i} className="voiceMsgPlayer__bar" data-i={i % 7} />
+              <span
+                key={i}
+                className={`voiceMsgPlayer__bar${
+                  isVoiceWaveBarPlayed(i, WAVE_BARS, progress) ? ' is-played' : ''
+                }`}
+                data-i={i % 7}
+              />
             ))}
-          </div>
-          <div
-            className="voiceMsgPlayer__progress"
-            style={{ '--voice-progress': `${progress * 100}%` }}
-            aria-hidden="true"
-          >
-            <div className="voiceMsgPlayer__wave voiceMsgPlayer__wave--played">
-              {Array.from({ length: WAVE_BARS }, (_, i) => (
-                <span key={i} className="voiceMsgPlayer__bar" data-i={i % 7} />
-              ))}
-            </div>
           </div>
         </div>
         <time className="voiceMsgPlayer__time" dateTime={`PT${Math.floor(currentTime)}S`}>

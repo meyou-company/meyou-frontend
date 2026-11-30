@@ -115,6 +115,11 @@ html[data-theme='dark'] {
   min-width: 2px;
   border-radius: 2px;
   background: var(--voice-bar-bg);
+  transition: background-color 0.08s linear;
+
+  &.is-played {
+    background: var(--voice-bar-played);
+  }
 }
 
 .voiceMsgPlayer__bar[data-i='0'] {
@@ -139,19 +144,6 @@ html[data-theme='dark'] {
   height: 62%;
 }
 
-.voiceMsgPlayer__progress {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  width: var(--voice-progress, 0%);
-  pointer-events: none;
-  transition: width 0.08s linear;
-
-  .voiceMsgPlayer__bar {
-    background: var(--voice-bar-played);
-  }
-}
-
 .voiceMsgPlayer__time {
   font-size: 12px;
   font-variant-numeric: tabular-nums;
@@ -169,7 +161,7 @@ html[data-theme='dark'] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .voiceMsgPlayer__progress {
+  .voiceMsgPlayer__bar {
     transition: none;
   }
 }

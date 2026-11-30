@@ -1,15 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import {
+  computeVoicePlaybackProgress,
   formatAudioDuration,
   formatVoiceTimeLabel,
   isFiniteAudioDuration,
+  isVoiceWaveBarPlayed,
+  normalizeElementDuration,
   pickAttachmentDurationSeconds,
 } from './audioDuration';
 
 describe('audioDuration', () => {
-  it('rejects non-finite durations', () => {
+  it('rejects non-finite and zero element durations', () => {
     expect(isFiniteAudioDuration(NaN)).toBe(false);
     expect(isFiniteAudioDuration(Infinity)).toBe(false);
+    expect(normalizeElementDuration(0)).toBeNull();
+    expect(normalizeElementDuration(Infinity)).toBeNull();
+    expect(formatAudioDuration(0)).toBeNull();
     expect(formatAudioDuration(NaN)).toBeNull();
   });
 
@@ -24,11 +30,22 @@ describe('audioDuration', () => {
     expect(pickAttachmentDurationSeconds({ duration: 12 })).toBe(12);
     expect(pickAttachmentDurationSeconds({ durationSec: 3.5 })).toBe(3.5);
     expect(pickAttachmentDurationSeconds({ metadata: { duration: 90000 } })).toBe(90);
+    expect(pickAttachmentDurationSeconds({ duration: 0 })).toBeNull();
   });
 
-  it('formats idle and active labels', () => {
+  it('formats idle and active labels without invalid totals', () => {
     expect(formatVoiceTimeLabel(0, 28, 'idle')).toBe('0:28');
     expect(formatVoiceTimeLabel(12, 28, 'active')).toBe('0:12 / 0:28');
     expect(formatVoiceTimeLabel(0, null, 'idle')).toBe('--:--');
+    expect(formatVoiceTimeLabel(4, 0, 'active')).toBe('0:04');
+    expect(formatVoiceTimeLabel(4, null, 'active')).toBe('0:04');
+  });
+
+  it('maps progress to discrete waveform bars', () => {
+    const total = 28;
+    expect(isVoiceWaveBarPlayed(13, total, 0.5)).toBe(true);
+    expect(isVoiceWaveBarPlayed(14, total, 0.5)).toBe(false);
+    expect(computeVoicePlaybackProgress(4, 8)).toBe(0.5);
+    expect(computeVoicePlaybackProgress(4, 0)).toBe(0);
   });
 });
