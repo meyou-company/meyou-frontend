@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../zustand/useAuthStore';
 import { useFeedbackStore } from '../../zustand/useFeedbackStore';
-import FeedbackModal from './FeedbackModal';
+import FeedbackModalGate from './FeedbackModalGate';
 import './FeedbackWidget.scss';
 
 export default function FeedbackWidget() {
@@ -37,5 +37,5 @@ export default function FeedbackWidget() {
     return undefined;
   }, [location.search, location.pathname, isAuthed, open, navigate]);
 
-  return <FeedbackModal isOpen={isOpen} onClose={close} />;
+  return <FeedbackModalGate isOpen={isOpen} onClose={close} />;
 }
