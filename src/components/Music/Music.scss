@@ -1016,3 +1016,89 @@ body.dark .musicContextMenu {
     font-size: 15px;
   }
 }
+
+.musicLibrary__toolbar,
+.musicPlaylists__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.musicLibrary__search {
+  flex: 1;
+  min-width: 160px;
+  border-radius: 999px;
+  border: 1px solid var(--music-border);
+  padding: 8px 14px;
+  background: var(--music-surface);
+  color: inherit;
+}
+
+.musicPlaylists__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.musicPlaylistCard {
+  border: 1px solid var(--music-border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--music-surface);
+}
+
+.musicPlaylistCard__cover {
+  height: 120px;
+  background: linear-gradient(135deg, #ff6cc2, #8d75ff);
+  background-size: cover;
+  background-position: center;
+}
+
+.musicModal {
+  position: fixed;
+  inset: 0;
+  z-index: 10030;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.musicModal__backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: rgba(10, 6, 20, 0.45);
+}
+
+.musicModal__panel {
+  position: relative;
+  width: min(100%, 420px);
+  max-height: min(88vh, 640px);
+  overflow-y: auto;
+  border-radius: 16px;
+  border: 1px solid var(--music-border);
+  background: var(--music-surface-strong);
+  padding: 16px;
+  color: var(--music-text);
+}
+
+.musicModal__panel--wide {
+  width: min(100%, 640px);
+}
+
+.musicModal__actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.musicModal__actionsRow .is-danger {
+  color: #c62828;
+}

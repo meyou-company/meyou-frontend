@@ -1366,7 +1366,12 @@
     "MUSIC_PROVIDER_UNAVAILABLE": "كتالوج الموسيقى غير متاح مؤقتًا. حاول لاحقًا.",
     "MUSIC_PROVIDER_RATE_LIMITED": "طلبات موسيقى كثيرة جدًا. انتظر ثم حاول مرة أخرى.",
     "MUSIC_TRACK_NOT_FOUND": "لم يتم العثور على المقطع.",
-    "MUSIC_ARTIST_NOT_FOUND": "لم يتم العثور على الفنان."
+    "MUSIC_ARTIST_NOT_FOUND": "لم يتم العثور على الفنان.",
+    "MUSIC_RIGHTS_BLOCKED": "التشغيل غير مسموح دون تأكيد الحقوق.",
+    "MUSIC_LIBRARY_LIMIT": "مكتبتك ممتلئة.",
+    "MUSIC_PLAYLIST_LIMIT": "تم بلوغ حد قوائم التشغيل.",
+    "MUSIC_PLAYLIST_TRACK_LIMIT": "هذه القائمة ممتلئة.",
+    "MUSIC_PLAYLIST_NOT_FOUND": "لم يتم العثور على القائمة."
   },
   "gifts": {
     "title": "الهدايا",

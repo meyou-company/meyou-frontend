@@ -11,6 +11,10 @@ import MusicSidebar from './MusicSidebar';
 import MusicPlayerBar from './MusicPlayerBar';
 import MusicFullscreenPlayer from './MusicFullscreenPlayer';
 import MusicTrackContextMenu from './MusicTrackContextMenu';
+import MusicMyMusicPanel from './MusicMyMusicPanel';
+import MusicPlaylistsPanel from './MusicPlaylistsPanel';
+import MusicPlaylistDetailModal from './MusicPlaylistDetailModal';
+import MusicAddToPlaylistModal from './MusicAddToPlaylistModal';
 import './Music.scss';
 
 const MusicUploadModal = lazy(() => import('./MusicUploadModal'));
@@ -23,6 +27,8 @@ export default function Music() {
   const [uploadOpen, setUploadOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(() => window.innerWidth >= 1024);
   const [menuState, setMenuState] = useState({ open: false, track: null, rect: null });
+  const [playlistDetail, setPlaylistDetail] = useState(null);
+  const [addToPlaylistTrack, setAddToPlaylistTrack] = useState(null);
   const tabBtnRefs = useRef({});
 
   const currentTrack = useMusicPlayerStore((s) => s.currentTrack);
@@ -76,6 +82,11 @@ export default function Music() {
 
   const handleMenuAction = useCallback(
     (actionId, track) => {
+      if (actionId === 'playlist') {
+        setAddToPlaylistTrack(track);
+        setMenuState({ open: false, track: null, rect: null });
+        return;
+      }
       if (actionId === 'delete' && track.isOwn) {
         toast.message(t('musicUi.actionNotAvailable'));
         return;
@@ -89,7 +100,10 @@ export default function Music() {
     [notifyUnavailable, t],
   );
 
-  const showForYouSections = music.activeTab === 'forYou' && !music.debouncedSearch;
+  const showForYouSections = music.showForYouSections;
+  const isMyMusic = music.activeTab === 'myMusic';
+  const isPlaylists = music.activeTab === 'playlists';
+  const isMyUploads = music.activeTab === 'myUploads';
   const hasList = music.searched.length > 0;
   const hasSectionContent =
     showForYouSections &&
@@ -101,8 +115,8 @@ export default function Music() {
   const sectionProps = {
     onPlay: music.handlePlay,
     onTogglePlay: () => void togglePlay(),
-    onToggleLike: (track) => music.patchTrack(track.id, { isLiked: !track.isLiked }),
-    onToggleLibrary: (track) => music.patchTrack(track.id, { inLibrary: !track.inLibrary }),
+    onToggleLike: (track) => void music.toggleLike(track),
+    onToggleLibrary: (track) => void music.toggleLibrary(track),
     onOpenMenu: handleOpenMenu,
     currentTrackId: currentTrack?.id,
     isPlaying,
@@ -158,22 +172,24 @@ export default function Music() {
         </ul>
       </nav>
 
-      <div className="musicGenres">
-        <h2 className="musicGenres__title">{t('musicUi.sections.genres')}</h2>
-        <ul className="musicGenres__list">
-          {music.genres.map((genre) => (
-            <li key={genre.id}>
-              <button
-                type="button"
-                className={`musicGenres__chip${music.selectedGenre === genre.id ? ' is-active' : ''}`}
-                onClick={() => handleGenreClick(genre.id)}
-              >
-                {t(`musicUi.genres.${genre.id}`, { defaultValue: genre.name })}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {showForYouSections ? (
+        <div className="musicGenres">
+          <h2 className="musicGenres__title">{t('musicUi.sections.genres')}</h2>
+          <ul className="musicGenres__list">
+            {music.genres.map((genre) => (
+              <li key={genre.id}>
+                <button
+                  type="button"
+                  className={`musicGenres__chip${music.selectedGenre === genre.id ? ' is-active' : ''}`}
+                  onClick={() => handleGenreClick(genre.id)}
+                >
+                  {t(`musicUi.genres.${genre.id}`, { defaultValue: genre.name })}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       <div className={`music__layout${isDesktop ? ' music__layout--desktop' : ''}`}>
         <div className="music__mainCol">
@@ -188,6 +204,20 @@ export default function Music() {
             <div className="musicState musicState--loading" role="status">
               {t('musicUi.loading')}
             </div>
+          ) : isMyMusic ? (
+            <MusicMyMusicPanel
+              library={music.library}
+              sectionProps={sectionProps}
+              onPlayAll={music.handlePlayAll}
+            />
+          ) : isPlaylists ? (
+            <MusicPlaylistsPanel
+              library={music.library}
+              onOpenPlaylist={(pl) => setPlaylistDetail(pl)}
+              onPlayPlaylist={(pl) => void music.handlePlayPlaylist(pl)}
+            />
+          ) : isMyUploads ? (
+            <MusicEmptyState variant="uploads" />
           ) : (
             <>
               {showForYouSections ? (
@@ -199,13 +229,11 @@ export default function Music() {
                 </>
               ) : null}
 
-              {!showForYouSections ? (
-                hasList ? (
-                  <MusicSectionBlock sectionId="library" tracks={music.searched} {...sectionProps} />
-                ) : (
-                  <MusicEmptyState variant={music.emptyVariant} />
-                )
+              {!showForYouSections && hasList ? (
+                <MusicSectionBlock sectionId="library" tracks={music.searched} {...sectionProps} />
               ) : null}
+
+              {!showForYouSections && !hasList ? <MusicEmptyState variant={music.emptyVariant} /> : null}
 
               {showForYouSections && !hasSectionContent ? (
                 <MusicEmptyState variant={music.emptyVariant} />
@@ -247,7 +275,7 @@ export default function Music() {
           onVolumeChange={setVolume}
           onToggleMute={toggleMute}
           onSeek={seek}
-          onToggleLike={(track) => music.patchTrack(track.id, { isLiked: !track.isLiked })}
+          onToggleLike={(track) => void music.toggleLike(track)}
           onClose={dismissPlayer}
           onExpand={() => setMusicPageFullscreen(true)}
         />
@@ -268,9 +296,26 @@ export default function Music() {
           onToggleShuffle={toggleShuffle}
           onToggleRepeat={cycleRepeatMode}
           onSeek={seek}
-          onToggleLike={(track) => music.patchTrack(track.id, { isLiked: !track.isLiked })}
+          onToggleLike={(track) => void music.toggleLike(track)}
           onOpenMenu={handleOpenMenu}
           onCollapse={() => setMusicPageFullscreen(false)}
+        />
+      ) : null}
+
+      <MusicAddToPlaylistModal
+        isOpen={Boolean(addToPlaylistTrack)}
+        track={addToPlaylistTrack}
+        onClose={() => setAddToPlaylistTrack(null)}
+      />
+
+      {playlistDetail ? (
+        <MusicPlaylistDetailModal
+          playlist={playlistDetail}
+          onClose={() => setPlaylistDetail(null)}
+          sectionProps={sectionProps}
+          onPlayAll={music.handlePlayAll}
+          onEnqueue={(pl) => void music.handleEnqueuePlaylist(pl)}
+          onDeleted={() => void music.library.loadPlaylists()}
         />
       ) : null}
 

@@ -23,6 +23,7 @@ import { AUTH_SESSION_CLEARED_EVENT } from '../services/api';
 import { clearMusicStreamCache } from '../music/musicStreamCache';
 import { refreshMusicStreamUrlAfterError, resolveMusicStreamUrl } from '../music/resolveMusicStreamUrl';
 import { mediaSoundForceReset } from '../music/mediaSoundCoordinator';
+import { maybeRecordMusicPlayHistory } from '../music/musicPlaybackHistory';
 import { useAuthStore } from './useAuthStore';
 
 let playGeneration = 0;
@@ -67,6 +68,18 @@ export const useMusicPlayerStore = create(
 
     setQueue(queue) {
       set({ queue: queue.slice() });
+    },
+
+    enqueueTracks(extraTracks) {
+      const { queue } = get();
+      const ids = new Set(queue.map((t) => t.id));
+      const merged = queue.slice();
+      for (const tr of extraTracks ?? []) {
+        if (!tr?.id || ids.has(tr.id)) continue;
+        ids.add(tr.id);
+        merged.push(tr);
+      }
+      set({ queue: merged });
     },
 
     setMusicPageFullscreen(value) {
@@ -451,6 +464,12 @@ export const useMusicPlayerStore = create(
           lastTrackExternalId: get().currentTrack.externalId,
           lastPositionSec: Math.floor(Math.min(t, max)),
           ...(ownerUserId() ? { lastOwnerUserId: String(ownerUserId()) } : {}),
+        });
+        void maybeRecordMusicPlayHistory({
+          externalId: get().currentTrack.externalId,
+          generation: playGeneration,
+          currentTimeSec: t,
+          isPlaying: true,
         });
       }
     },

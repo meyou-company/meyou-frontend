@@ -1396,7 +1396,12 @@
     "MUSIC_PROVIDER_UNAVAILABLE": "Hudební katalog je dočasně nedostupný. Zkuste to později.",
     "MUSIC_PROVIDER_RATE_LIMITED": "Příliš mnoho hudebních požadavků. Počkejte a zkuste to znovu.",
     "MUSIC_TRACK_NOT_FOUND": "Skladba nebyla nalezena.",
-    "MUSIC_ARTIST_NOT_FOUND": "Interpret nebyl nalezen."
+    "MUSIC_ARTIST_NOT_FOUND": "Interpret nebyl nalezen.",
+    "MUSIC_RIGHTS_BLOCKED": "Přehrávání není povoleno bez vyjasněných práv.",
+    "MUSIC_LIBRARY_LIMIT": "Knihovna je plná.",
+    "MUSIC_PLAYLIST_LIMIT": "Byl dosažen limit playlistů.",
+    "MUSIC_PLAYLIST_TRACK_LIMIT": "Playlist je plný.",
+    "MUSIC_PLAYLIST_NOT_FOUND": "Playlist nenalezen."
   },
   "gifts": {
     "loadMore": "Načíst další",

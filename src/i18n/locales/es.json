@@ -1396,7 +1396,12 @@
     "MUSIC_PROVIDER_UNAVAILABLE": "El catálogo musical no está disponible temporalmente. Inténtalo más tarde.",
     "MUSIC_PROVIDER_RATE_LIMITED": "Demasiadas solicitudes de música. Espera e inténtalo de nuevo.",
     "MUSIC_TRACK_NOT_FOUND": "No se encontró la pista.",
-    "MUSIC_ARTIST_NOT_FOUND": "No se encontró el artista."
+    "MUSIC_ARTIST_NOT_FOUND": "No se encontró el artista.",
+    "MUSIC_RIGHTS_BLOCKED": "La reproducción no está permitida sin derechos confirmados.",
+    "MUSIC_LIBRARY_LIMIT": "Tu biblioteca está llena.",
+    "MUSIC_PLAYLIST_LIMIT": "Límite de listas alcanzado.",
+    "MUSIC_PLAYLIST_TRACK_LIMIT": "Esta lista está llena.",
+    "MUSIC_PLAYLIST_NOT_FOUND": "Lista no encontrada."
   },
   "gifts": {
     "loadMore": "Cargar más",

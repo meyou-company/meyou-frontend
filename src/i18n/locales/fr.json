@@ -1396,7 +1396,12 @@
     "MUSIC_PROVIDER_UNAVAILABLE": "Le catalogue musical est temporairement indisponible. Réessayez plus tard.",
     "MUSIC_PROVIDER_RATE_LIMITED": "Trop de requêtes musicales. Patientez puis réessayez.",
     "MUSIC_TRACK_NOT_FOUND": "Titre introuvable.",
-    "MUSIC_ARTIST_NOT_FOUND": "Artiste introuvable."
+    "MUSIC_ARTIST_NOT_FOUND": "Artiste introuvable.",
+    "MUSIC_RIGHTS_BLOCKED": "La lecture n'est pas autorisée sans droits confirmés.",
+    "MUSIC_LIBRARY_LIMIT": "Votre bibliothèque est pleine.",
+    "MUSIC_PLAYLIST_LIMIT": "Limite de playlists atteinte.",
+    "MUSIC_PLAYLIST_TRACK_LIMIT": "Cette playlist est pleine.",
+    "MUSIC_PLAYLIST_NOT_FOUND": "Playlist introuvable."
   },
   "gifts": {
     "loadMore": "Afficher plus",

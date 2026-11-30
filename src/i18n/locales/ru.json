@@ -1703,7 +1703,12 @@
     "MUSIC_PROVIDER_UNAVAILABLE": "Музыкальный каталог временно недоступен. Попробуйте позже.",
     "MUSIC_PROVIDER_RATE_LIMITED": "Слишком много запросов к музыке. Подождите и попробуйте снова.",
     "MUSIC_TRACK_NOT_FOUND": "Трек не найден.",
-    "MUSIC_ARTIST_NOT_FOUND": "Исполнитель не найден."
+    "MUSIC_ARTIST_NOT_FOUND": "Исполнитель не найден.",
+    "MUSIC_RIGHTS_BLOCKED": "Воспроизведение недоступно без подтверждённых прав.",
+    "MUSIC_LIBRARY_LIMIT": "Библиотека заполнена.",
+    "MUSIC_PLAYLIST_LIMIT": "Достигнут лимит плейлистов.",
+    "MUSIC_PLAYLIST_TRACK_LIMIT": "Плейлист заполнен.",
+    "MUSIC_PLAYLIST_NOT_FOUND": "Плейлист не найден."
   },
   "gifts": {
     "title": "Подарки",

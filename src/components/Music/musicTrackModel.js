@@ -61,6 +61,8 @@ export function mapApiTracksToUi(rows, opts) {
 /** Playback allowed only with explicit clearance (stage 3.2 policy). */
 export function canStreamUiTrack(track) {
   if (!track?.externalId) return false;
+  if (track.unavailable) return false;
+  if (track.playbackAllowed === false) return false;
   if (track.isStreamable === false) return false;
   return track.rightsStatus === 'cleared';
 }

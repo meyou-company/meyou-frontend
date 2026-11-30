@@ -155,11 +155,48 @@
       "hiphop": "Хіп-хоп",
       "indie": "Інді"
     },
+    "library": {
+      "count": "{{count}} збережених треків",
+      "sort": "Сортування",
+      "sortAdded": "Дата додавання",
+      "sortTitle": "Назва",
+      "sortArtist": "Виконавець",
+      "searchPlaceholder": "Пошук у бібліотеці",
+      "playAll": "Відтворити все",
+      "saved": "Додано до бібліотеки",
+      "removed": "Видалено з бібліотеки"
+    },
+    "history": {
+      "clear": "Очистити історію",
+      "cleared": "Історію прослуховування очищено"
+    },
     "playlists": {
       "favorites": "Обране",
       "mood": "Мій настрій",
       "road": "В дорогу",
-      "trackCount": "{{count}} треків"
+      "trackCount": "{{count}} треків",
+      "create": "Створити плейлист",
+      "createNew": "Новий плейлист",
+      "edit": "Редагувати плейлист",
+      "created": "Плейлист створено",
+      "updated": "Плейлист оновлено",
+      "deleted": "Плейлист видалено",
+      "deleteConfirm": "Видалити плейлист? Треки залишаться в «Моїй музиці».",
+      "delete": "Видалити плейлист",
+      "addedTrack": "Додано до плейлиста",
+      "addedToQueue": "Плейлист додано до черги",
+      "addToQueue": "Додати до черги",
+      "total": "{{count}} плейлистів",
+      "nameLabel": "Назва",
+      "descriptionLabel": "Опис",
+      "visibilityLabel": "Видимість",
+      "visibilityHint": "Публічний доступ з’явиться в наступних релізах.",
+      "titleRequired": "Введіть назву плейлиста",
+      "visibility": {
+        "PRIVATE": "Приватний",
+        "FRIENDS": "Для друзів",
+        "PUBLIC": "Публічний"
+      }
     },
     "sidebar": {
       "aria": "Бічна панель музики",
@@ -1751,7 +1788,12 @@
     "MUSIC_PROVIDER_UNAVAILABLE": "Музичний каталог тимчасово недоступний. Спробуйте пізніше.",
     "MUSIC_PROVIDER_RATE_LIMITED": "Забагато запитів до музики. Зачекайте і спробуйте знову.",
     "MUSIC_TRACK_NOT_FOUND": "Трек не знайдено.",
-    "MUSIC_ARTIST_NOT_FOUND": "Виконавця не знайдено."
+    "MUSIC_ARTIST_NOT_FOUND": "Виконавця не знайдено.",
+    "MUSIC_RIGHTS_BLOCKED": "Відтворення недоступне, доки не підтверджено комерційні права.",
+    "MUSIC_LIBRARY_LIMIT": "Бібліотека заповнена.",
+    "MUSIC_PLAYLIST_LIMIT": "Досягнуто ліміт плейлистів.",
+    "MUSIC_PLAYLIST_TRACK_LIMIT": "Цей плейлист заповнений.",
+    "MUSIC_PLAYLIST_NOT_FOUND": "Плейлист не знайдено."
   },
   "gifts": {
     "title": "Подарунки",

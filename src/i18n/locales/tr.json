@@ -1396,7 +1396,12 @@
     "MUSIC_CATALOG_UNAVAILABLE": "Müzik kataloğu hesabınız için kullanılamıyor.",
     "MUSIC_PROVIDER_RATE_LIMITED": "Çok fazla müzik isteği. Bekleyip tekrar deneyin.",
     "MUSIC_TRACK_NOT_FOUND": "Parça bulunamadı.",
-    "MUSIC_ARTIST_NOT_FOUND": "Sanatçı bulunamadı."
+    "MUSIC_ARTIST_NOT_FOUND": "Sanatçı bulunamadı.",
+    "MUSIC_RIGHTS_BLOCKED": "Haklar onaylanmadan çalma izni yok.",
+    "MUSIC_LIBRARY_LIMIT": "Kütüphaneniz dolu.",
+    "MUSIC_PLAYLIST_LIMIT": "Çalma listesi sınırına ulaşıldı.",
+    "MUSIC_PLAYLIST_TRACK_LIMIT": "Bu liste dolu.",
+    "MUSIC_PLAYLIST_NOT_FOUND": "Çalma listesi bulunamadı."
   },
   "gifts": {
     "loadMore": "Daha fazla yükle",

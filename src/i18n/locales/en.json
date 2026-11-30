@@ -215,11 +215,48 @@
       "hiphop": "Hip-hop",
       "indie": "Indie"
     },
+    "library": {
+      "count": "{{count}} saved tracks",
+      "sort": "Sort library",
+      "sortAdded": "Date added",
+      "sortTitle": "Title",
+      "sortArtist": "Artist",
+      "searchPlaceholder": "Search your library",
+      "playAll": "Play all",
+      "saved": "Added to your library",
+      "removed": "Removed from your library"
+    },
+    "history": {
+      "clear": "Clear history",
+      "cleared": "Listening history cleared"
+    },
     "playlists": {
       "favorites": "Favorites",
       "mood": "My mood",
       "road": "On the road",
-      "trackCount": "{{count}} tracks"
+      "trackCount": "{{count}} tracks",
+      "create": "Create playlist",
+      "createNew": "Create new playlist",
+      "edit": "Edit playlist",
+      "created": "Playlist created",
+      "updated": "Playlist updated",
+      "deleted": "Playlist deleted",
+      "deleteConfirm": "Delete this playlist? Your saved tracks will not be removed from My Music.",
+      "delete": "Delete playlist",
+      "addedTrack": "Added to playlist",
+      "addedToQueue": "Playlist added to queue",
+      "addToQueue": "Add to queue",
+      "total": "{{count}} playlists",
+      "nameLabel": "Name",
+      "descriptionLabel": "Description",
+      "visibilityLabel": "Visibility",
+      "visibilityHint": "Sharing and profile display arrive in a future release.",
+      "titleRequired": "Enter a playlist name",
+      "visibility": {
+        "PRIVATE": "Private",
+        "FRIENDS": "Friends only",
+        "PUBLIC": "Public"
+      }
     },
     "sidebar": {
       "aria": "Music sidebar",
@@ -1800,6 +1837,11 @@
     "MUSIC_PROVIDER_RATE_LIMITED": "Too many music requests. Please wait and try again.",
     "MUSIC_TRACK_NOT_FOUND": "This track was not found.",
     "MUSIC_ARTIST_NOT_FOUND": "This artist was not found.",
+    "MUSIC_RIGHTS_BLOCKED": "Playback is not allowed until commercial rights are cleared for this track.",
+    "MUSIC_LIBRARY_LIMIT": "Your music library is full.",
+    "MUSIC_PLAYLIST_LIMIT": "You reached the playlist limit.",
+    "MUSIC_PLAYLIST_TRACK_LIMIT": "This playlist is full.",
+    "MUSIC_PLAYLIST_NOT_FOUND": "Playlist not found.",
     "LUNA_NETWORK_ERROR": "Could not reach Luna. Check your internet connection.",
     "LUNA_TIMEOUT": "Luna did not respond in time. Please try again later.",
     "LUNA_UPLOAD_FAILED": "Could not upload the image. Please try again.",
