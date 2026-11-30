@@ -43,11 +43,9 @@ export const musicApi = {
   async getTrending({ limit = 20, genre, offset = 0, signal } = {}) {
     const key = `music:trending:${limit}:${genre ?? ''}:${offset}`;
     return dedupeRequest(key, async () => {
-      const { data } = await musicGet(
-        '/music/tracks/trending',
-        { limit, genre, offset },
-        signal,
-      );
+      const params = { limit };
+      if (genre) params.genre = genre;
+      const { data } = await musicGet('/music/tracks/trending', params, signal);
       return data;
     });
   },

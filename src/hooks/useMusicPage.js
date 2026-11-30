@@ -29,6 +29,21 @@ function toastMusicError(error, t) {
   toast.error(localized || t('musicUi.errors.generic'));
 }
 
+function isRequestCanceled(err) {
+  return err?.name === 'CanceledError' || err?.code === 'ERR_CANCELED';
+}
+
+function isFatalCatalogError(err) {
+  const status = err?.response?.status;
+  if (status === 400 || status === 401 || status === 403 || status === 404) return true;
+  const code = getApiErrorCode(err);
+  return (
+    code === 'MUSIC_INTEGRATION_DISABLED' ||
+    code === 'MUSIC_PROVIDER_UNAVAILABLE' ||
+    code === 'MUSIC_CATALOG_UNAVAILABLE'
+  );
+}
+
 export function useMusicPage() {
   const { t } = useTranslation();
   const playTrack = useMusicPlayerStore((s) => s.playTrack);
@@ -53,27 +68,29 @@ export function useMusicPage() {
   const [userUploadsEnabled, setUserUploadsEnabled] = useState(false);
   const [sharingEnabled, setSharingEnabled] = useState(false);
 
-  const library = useMusicLibrary({
-    enabled: catalogReady && !integrationDisabled && !accessDenied,
-  });
+  const libraryEnabled = catalogReady && !integrationDisabled && !accessDenied;
+  const library = useMusicLibrary({ enabled: libraryEnabled });
+  const applyFlags = library.applyFlags;
+  const loadHistory = library.loadHistory;
+  const loadPlaylists = library.loadPlaylists;
+  const applyFlagsRef = useRef(applyFlags);
+  applyFlagsRef.current = applyFlags;
 
   const catalogAbortRef = useRef(null);
   const searchAbortRef = useRef(null);
   const statusCheckedRef = useRef(false);
+  const catalogHaltedRef = useRef(false);
   const prevDebouncedSearchRef = useRef('');
   const flagsGenRef = useRef(0);
 
-  const syncTrackFlags = useCallback(
-    async (list) => {
-      if (!list.length) return list;
-      const gen = flagsGenRef.current + 1;
-      flagsGenRef.current = gen;
-      const enriched = await library.applyFlags(list);
-      if (flagsGenRef.current !== gen) return list;
-      return enriched;
-    },
-    [library],
-  );
+  const syncTrackFlags = useCallback(async (list) => {
+    if (!list.length) return list;
+    const gen = flagsGenRef.current + 1;
+    flagsGenRef.current = gen;
+    const enriched = await applyFlagsRef.current(list);
+    if (flagsGenRef.current !== gen) return list;
+    return enriched;
+  }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -83,13 +100,12 @@ export function useMusicPage() {
   }, [search]);
 
   const loadInitialCatalog = useCallback(async () => {
+    if (catalogHaltedRef.current) return;
     catalogAbortRef.current?.abort();
     const controller = new AbortController();
     catalogAbortRef.current = controller;
     setLoading(true);
     setLoadError('');
-    setIntegrationDisabled(false);
-    setAccessDenied(false);
 
     try {
       if (!statusCheckedRef.current) {
@@ -98,6 +114,7 @@ export function useMusicPage() {
         setUserUploadsEnabled(Boolean(status?.userUploadsEnabled));
         setSharingEnabled(Boolean(status?.sharingEnabled));
         if (!status?.integrationEnabled) {
+          catalogHaltedRef.current = true;
           setIntegrationDisabled(true);
           setCatalogReady(false);
           setTracks([]);
@@ -110,7 +127,6 @@ export function useMusicPage() {
         musicApi.getTrending({
           limit: MUSIC_TRENDING_PAGE,
           genre: selectedGenre || undefined,
-          offset: 0,
           signal: controller.signal,
         }),
         musicApi.listGenres(controller.signal),
@@ -125,20 +141,32 @@ export function useMusicPage() {
       setTracks(mapped);
       setGenres(normalizeGenreList(genreRows));
       setTrendingOffset(mapped.length);
-      setHasMoreTrending(mapped.length >= MUSIC_TRENDING_PAGE);
+      setHasMoreTrending(false);
       setCatalogReady(true);
     } catch (err) {
-      if (err?.name === 'CanceledError' || err?.code === 'ERR_CANCELED') return;
-      const code = getApiErrorCode(err);
-      if (code === 'MUSIC_INTEGRATION_DISABLED' || code === 'MUSIC_PROVIDER_UNAVAILABLE') {
-        setIntegrationDisabled(true);
-      } else if (code === 'MUSIC_CATALOG_UNAVAILABLE') {
-        setAccessDenied(true);
-      } else {
-        setLoadError(code || 'error');
+      if (isRequestCanceled(err)) return;
+      if (isFatalCatalogError(err)) {
+        catalogHaltedRef.current = true;
+        const code = getApiErrorCode(err);
+        if (code === 'MUSIC_INTEGRATION_DISABLED' || code === 'MUSIC_PROVIDER_UNAVAILABLE') {
+          setIntegrationDisabled(true);
+        } else if (code === 'MUSIC_CATALOG_UNAVAILABLE' || err?.response?.status === 403) {
+          setAccessDenied(true);
+        } else if (err?.response?.status === 401 || err?.response?.status === 404) {
+          setAccessDenied(true);
+        } else {
+          setIntegrationDisabled(true);
+        }
+        setCatalogReady(false);
+        setTracks([]);
+        return;
       }
+      const code = getApiErrorCode(err);
+      setLoadError(code || 'error');
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
     }
   }, [selectedGenre, syncTrackFlags]);
 
@@ -149,7 +177,8 @@ export function useMusicPage() {
 
   useEffect(() => {
     if (!catalogReady || integrationDisabled || accessDenied) return;
-    void library.loadHistory();
+    void loadHistory();
+    void loadPlaylists();
     void (async () => {
       try {
         const res = await musicLibraryApi.listLibrary({
@@ -162,7 +191,7 @@ export function useMusicPage() {
         setFavoritePreview([]);
       }
     })();
-  }, [catalogReady, integrationDisabled, accessDenied, library]);
+  }, [catalogReady, integrationDisabled, accessDenied, loadHistory, loadPlaylists]);
 
   useEffect(() => {
     if (!catalogReady || integrationDisabled || accessDenied) return undefined;
@@ -189,7 +218,7 @@ export function useMusicPage() {
         const mapped = await syncTrackFlags(mapApiTracksToUi(rows));
         setTracks(mapped);
       } catch (err) {
-        if (err?.name === 'CanceledError' || err?.code === 'ERR_CANCELED') return;
+        if (isRequestCanceled(err)) return;
         toastMusicError(err, t);
       } finally {
         setSearchLoading(false);
@@ -326,7 +355,6 @@ export function useMusicPage() {
       const rows = await musicApi.getTrending({
         limit: MUSIC_TRENDING_PAGE,
         genre: selectedGenre || undefined,
-        offset: trendingOffset,
       });
       let mapped = mapApiTracksToUi(rows);
       mapped = await syncTrackFlags(mapped);

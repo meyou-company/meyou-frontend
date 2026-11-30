@@ -304,7 +304,12 @@ export default function Music() {
           )}
         </div>
 
-        {isDesktop ? <MusicSidebar onUnavailable={notifyUnavailable} /> : null}
+        {isDesktop ? (
+          <MusicSidebar
+            playlists={music.library.playlists}
+            onOpenPlaylist={(pl) => setPlaylistDetail(pl)}
+          />
+        ) : null}
       </div>
 
       {playerVisible && currentTrack && !musicPageFullscreen ? (
