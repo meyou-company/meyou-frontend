@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, useNavigate, Navigate, useParams } from 'react-router-dom';
 
 import AppBottomNav from '../components/AppBottomNav/AppBottomNav';
@@ -10,8 +10,8 @@ import DocumentHeadSync from '../seo/DocumentHeadSync';
 import * as LazyPages from './lazyPages';
 
 import { UserProfileNavProvider } from '../context/UserProfileNavContext';
-import BurgerMenu from '../components/BurgerMenu/BurgerMenu';
 import LanguageSettings from '../components/Settings/LanguageSettings';
+import { lazyWidget } from '../utils/lazyWidget';
 import { useBurgerMenuStore } from '../zustand/useBurgerMenuStore';
 import { useLocaleStore } from '../zustand/useLocaleStore';
 import { useThemeStore } from '../zustand/useThemeStore';
@@ -25,6 +25,11 @@ import { StoriesSocketProvider } from '../providers/StoriesSocketProvider';
 import { CallsProvider } from '../providers/CallsProvider';
 import { GiftInboxProvider } from '../providers/GiftInboxProvider';
 import { resolveProfileUsername } from '../utils/profileUsername';
+
+const BurgerMenu = lazyWidget(
+  () => import('../components/BurgerMenu/BurgerMenu'),
+  { moduleId: 'burger-menu' },
+);
 
 function LegacyPostShareRedirect() {
   const { postId } = useParams();
@@ -53,17 +58,32 @@ function GlobalBurgerMenu() {
   const isLanguageSettingsOpen = useLocaleStore((s) => s.isLanguageSettingsOpen);
   const openLanguageSettings = useLocaleStore((s) => s.openLanguageSettings);
   const closeLanguageSettings = useLocaleStore((s) => s.closeLanguageSettings);
+  const [loadMenuChunk, setLoadMenuChunk] = useState(
+    () => useBurgerMenuStore.getState().isOpen,
+  );
+
+  useEffect(
+    () =>
+      useBurgerMenuStore.subscribe((state) => {
+        if (state.isOpen) setLoadMenuChunk(true);
+      }),
+    [],
+  );
 
   if (storiesOverlayActive) return null;
 
   return (
     <>
-      <BurgerMenu
-        isOpen={isOpen}
-        onClose={close}
-        toggleTheme={toggleTheme}
-        onOpenLanguageSettings={openLanguageSettings}
-      />
+      {loadMenuChunk ? (
+        <Suspense fallback={null}>
+          <BurgerMenu
+            isOpen={isOpen}
+            onClose={close}
+            toggleTheme={toggleTheme}
+            onOpenLanguageSettings={openLanguageSettings}
+          />
+        </Suspense>
+      ) : null}
       {isLanguageSettingsOpen && <LanguageSettings onClose={closeLanguageSettings} />}
     </>
   );
