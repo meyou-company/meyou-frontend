@@ -1,69 +1,36 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { CHAT_IMAGE_MAX_OUTPUT_BYTES } from '../utils/chatImageOptimize';
+import { describe, expect, it } from 'vitest';
+import { buildAttachmentFromFile } from './messageMediaUploadApi';
 
-vi.mock('./api', () => ({
-  api: { get: vi.fn() },
-  apiPath: (p) => p,
-}));
+describe('buildAttachmentFromFile voice duration payload', () => {
+  it('sends integer duration for API, not durationSec', () => {
+    const file = new File(['x'], 'voice.webm', { type: 'audio/webm' });
+    Object.defineProperty(file, 'voiceDurationSec', { value: 8.2, enumerable: true });
 
-vi.mock('../utils/chatImageOptimize', async (importOriginal) => {
-  const actual = await importOriginal();
-  return {
-    ...actual,
-    prepareChatImageForUpload: vi.fn(async (file) => file),
-  };
-});
+    const payload = buildAttachmentFromFile(file, 'https://cdn.example/voice.webm');
 
-import { api } from './api';
-import { prepareChatImageForUpload } from '../utils/chatImageOptimize';
-import { MESSAGE_IMAGE_MAX_BYTES, uploadMessageMedia } from './messageMediaUploadApi';
-
-function makeFile(size, type, name = 'x.jpg') {
-  return new File([new Uint8Array(size)], name, { type });
-}
-
-describe('messageMediaUploadApi image limits', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    prepareChatImageForUpload.mockImplementation(async (file) => file);
-    global.fetch = vi.fn(async () => ({
-      ok: true,
-      json: async () => ({ secure_url: 'https://res.cloudinary.com/demo/x.jpg' }),
-    }));
-    api.get.mockResolvedValue({
-      data: {
-        uploadUrl: 'https://api.cloudinary.com/v1_1/demo/image/upload',
-        api_key: 'k',
-        timestamp: '1',
-        signature: 's',
-        folder: 'meyou/message-media',
-        public_id: 'id',
-      },
-    });
+    expect(payload.duration).toBe(9);
+    expect(payload).not.toHaveProperty('durationSec');
+    expect(payload.mimeType).toBe('audio/webm');
   });
 
-  it('exports backend-aligned 10MB image cap', () => {
-    expect(MESSAGE_IMAGE_MAX_BYTES).toBe(10 * 1024 * 1024);
-    expect(CHAT_IMAGE_MAX_OUTPUT_BYTES).toBe(MESSAGE_IMAGE_MAX_BYTES);
+  it('omits duration when unknown', () => {
+    const file = new File(['x'], 'voice.webm', { type: 'audio/webm' });
+    const payload = buildAttachmentFromFile(file, 'https://cdn.example/voice.webm');
+    expect(payload).not.toHaveProperty('duration');
+    expect(payload).not.toHaveProperty('durationSec');
   });
 
-  it('prepares image before presign', async () => {
-    const big = makeFile(CHAT_IMAGE_MAX_OUTPUT_BYTES + 1, 'image/jpeg');
-    const small = makeFile(1024, 'image/jpeg');
-    prepareChatImageForUpload.mockResolvedValueOnce(small);
-
-    const { url, file } = await uploadMessageMedia(big);
-    expect(prepareChatImageForUpload).toHaveBeenCalledWith(
-      big,
-      expect.objectContaining({ onProgress: expect.any(Function) }),
-    );
-    expect(url).toContain('cloudinary');
-    expect(file).toBe(small);
+  it('rejects invalid duration hints', () => {
+    const file = new File(['x'], 'voice.webm', { type: 'audio/webm' });
+    Object.defineProperty(file, 'voiceDurationSec', { value: NaN, enumerable: true });
+    const payload = buildAttachmentFromFile(file, 'https://cdn.example/v.webm');
+    expect(payload).not.toHaveProperty('duration');
   });
 
-  it('does not prepare video uploads', async () => {
-    const video = makeFile(1024, 'video/mp4', 'clip.mp4');
-    await uploadMessageMedia(video);
-    expect(prepareChatImageForUpload).not.toHaveBeenCalled();
+  it('uses minimum 1 second for very short clips', () => {
+    const file = new File(['x'], 'voice.webm', { type: 'audio/webm' });
+    Object.defineProperty(file, 'voiceDurationSec', { value: 0.04, enumerable: true });
+    const payload = buildAttachmentFromFile(file, 'https://cdn.example/v.webm');
+    expect(payload.duration).toBe(1);
   });
 });

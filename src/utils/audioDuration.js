@@ -38,6 +38,16 @@ export function computeVoicePlaybackProgress(currentSec, durationSec) {
  * Parse attachment / API hints (seconds or ms).
  * @param {Record<string, unknown> | null | undefined} att
  */
+/**
+ * Maps recorded seconds to API `duration` (positive integer seconds).
+ */
+export function resolveVoiceAttachmentDurationForApi(seconds) {
+  if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds <= 0) {
+    return undefined;
+  }
+  return Math.max(1, Math.ceil(seconds));
+}
+
 export function pickAttachmentDurationSeconds(att) {
   if (!att) return null;
   const candidates = [

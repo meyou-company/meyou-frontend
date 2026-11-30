@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LuPause, LuPlay } from 'react-icons/lu';
-import { probeAudioElementDuration } from '../../utils/audioElementDurationProbe';
+import {
+  getCachedAudioProbeDuration,
+  probeAudioElementDuration,
+} from '../../utils/audioElementDurationProbe';
 import {
   computeVoicePlaybackProgress,
   formatVoiceTimeLabel,
@@ -32,6 +35,8 @@ export default function VoiceMessagePlayer({
   const trackRef = useRef(null);
   const scrubbingRef = useRef(false);
   const probeGenRef = useRef(0);
+  const probeAbortRef = useRef(null);
+  const playbackActiveRef = useRef(false);
   const durationRef = useRef(null);
 
   const metaDuration = pickAttachmentDurationSeconds(attachment);
@@ -70,13 +75,19 @@ export default function VoiceMessagePlayer({
       if (!durationRef.current) syncDurationFromElement();
     };
     const onPlay = () => {
+      playbackActiveRef.current = true;
+      probeAbortRef.current?.abort();
       setIsPlaying(true);
       setHasStarted(true);
     };
-    const onPause = () => setIsPlaying(false);
+    const onPause = () => {
+      playbackActiveRef.current = false;
+      setIsPlaying(false);
+    };
     const onEnded = () => {
       const finalPos = normalizeElementDuration(audio.currentTime);
       if (finalPos) applyDuration(finalPos);
+      playbackActiveRef.current = false;
       setIsPlaying(false);
       setHasStarted(false);
       setCurrentTime(0);
@@ -92,14 +103,34 @@ export default function VoiceMessagePlayer({
     audio.addEventListener('ended', onEnded);
     audio.addEventListener('error', onError);
 
+    const knownDuration = mergeDuration(metaDuration, getCachedAudioProbeDuration(src));
+    if (knownDuration) {
+      applyDuration(knownDuration);
+    }
+
     let cancelled = false;
-    void probeAudioElementDuration(audio).then((probed) => {
-      if (cancelled || probeGenRef.current !== generation) return;
-      if (probed) applyDuration(probed);
-    });
+    const shouldRunProbe = !knownDuration;
+    if (shouldRunProbe) {
+      probeAbortRef.current?.abort();
+      const controller = new AbortController();
+      probeAbortRef.current = controller;
+      void probeAudioElementDuration(audio, {
+        cacheKey: src,
+        signal: controller.signal,
+        mayRestorePosition: () =>
+          audio.paused && !playbackActiveRef.current && !cancelled,
+      }).then((probed) => {
+        if (cancelled || probeGenRef.current !== generation) return;
+        if (controller.signal.aborted) return;
+        if (probed) applyDuration(probed);
+      });
+    }
 
     return () => {
       cancelled = true;
+      playbackActiveRef.current = false;
+      probeAbortRef.current?.abort();
+      probeAbortRef.current = null;
       audio.removeEventListener('loadedmetadata', onLoadedMetadata);
       audio.removeEventListener('durationchange', onDurationChange);
       audio.removeEventListener('timeupdate', onTimeUpdate);
@@ -108,17 +139,20 @@ export default function VoiceMessagePlayer({
       audio.removeEventListener('ended', onEnded);
       audio.removeEventListener('error', onError);
     };
-  }, [applyDuration, onMediaError, src, syncDurationFromElement]);
+  }, [applyDuration, metaDuration, onMediaError, src, syncDurationFromElement]);
 
   useEffect(() => {
     applyDuration(metaDuration);
   }, [applyDuration, metaDuration]);
 
   useEffect(() => {
+    probeAbortRef.current?.abort();
+    probeAbortRef.current = null;
+    playbackActiveRef.current = false;
     setCurrentTime(0);
     setIsPlaying(false);
     setHasStarted(false);
-    setDuration(mergeDuration(metaDuration));
+    setDuration(mergeDuration(metaDuration, getCachedAudioProbeDuration(src)));
   }, [metaDuration, src]);
 
   const progress = computeVoicePlaybackProgress(currentTime, duration);

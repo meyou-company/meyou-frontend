@@ -1,5 +1,6 @@
 import { api, apiPath } from './api';
 import { resolveFileMime } from '../utils/messageAttachmentMedia';
+import { resolveVoiceAttachmentDurationForApi } from '../utils/audioDuration';
 import { throwCloudinaryUploadError } from '../utils/mediaUploadApiError.js';
 import {
   CHAT_IMAGE_MAX_OUTPUT_BYTES,
@@ -161,18 +162,19 @@ export async function uploadMessageMedia(file, options) {
 }
 
 export function buildAttachmentFromFile(file, url) {
-  const durationSec =
+  const rawDuration =
     typeof file?.voiceDurationSec === 'number'
       ? file.voiceDurationSec
       : typeof file?.durationSec === 'number'
         ? file.durationSec
         : undefined;
+  const duration = resolveVoiceAttachmentDurationForApi(rawDuration);
   return {
     url,
     mimeType: resolveFileMime(file),
     fileName: file.name || undefined,
     size: file.size,
-    ...(durationSec != null && durationSec > 0 ? { durationSec } : {}),
+    ...(duration != null ? { duration } : {}),
   };
 }
 

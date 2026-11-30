@@ -7,6 +7,7 @@ import {
   isVoiceWaveBarPlayed,
   normalizeElementDuration,
   pickAttachmentDurationSeconds,
+  resolveVoiceAttachmentDurationForApi,
 } from './audioDuration';
 
 describe('audioDuration', () => {
@@ -24,6 +25,19 @@ describe('audioDuration', () => {
     expect(formatAudioDuration(95)).toBe('1:35');
     expect(formatAudioDuration(765)).toBe('12:45');
     expect(formatAudioDuration(3665)).toBe('1:01:05');
+  });
+
+  it('maps attachment duration for API payload', () => {
+    expect(resolveVoiceAttachmentDurationForApi(8.2)).toBe(9);
+    expect(resolveVoiceAttachmentDurationForApi(0)).toBeUndefined();
+    expect(resolveVoiceAttachmentDurationForApi(NaN)).toBeUndefined();
+    expect(resolveVoiceAttachmentDurationForApi(Infinity)).toBeUndefined();
+  });
+
+  it('reads legacy attachments with duration only', () => {
+    expect(pickAttachmentDurationSeconds({ duration: 8 })).toBe(8);
+    expect(pickAttachmentDurationSeconds({ duration: 0 })).toBeNull();
+    expect(pickAttachmentDurationSeconds({ url: 'x' })).toBeNull();
   });
 
   it('picks duration hints from attachment metadata', () => {
