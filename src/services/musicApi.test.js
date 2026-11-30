@@ -6,7 +6,18 @@ vi.mock('./api', () => ({
   api: { get: (...args) => getMock(...args) },
   apiPath: (p) => `api/${String(p).replace(/^\//, '')}`,
   resolvedApiBaseUrl: '/api',
+  getSessionAccessToken: () => null,
 }));
+
+vi.mock('../music/musicStreamRedirect', async (importOriginal) => {
+  const actual = await importOriginal();
+  return {
+    ...actual,
+    fetchMusicStreamRedirectUrl: vi
+      .fn()
+      .mockResolvedValue('https://cn1.audius.co/v1/tracks/track-1/stream'),
+  };
+});
 
 const { musicApi } = await import('./musicApi');
 
@@ -39,13 +50,11 @@ describe('musicApi', () => {
     expect(params?.offset).toBeUndefined();
   });
 
-  it('resolves stream redirect location without following', async () => {
-    getMock.mockResolvedValue({
-      headers: { location: 'https://cdn.audius.example/stream.mp3' },
-    });
+  it('resolves stream URL without axios stream GET (CORS-safe path)', async () => {
+    const { fetchMusicStreamRedirectUrl } = await import('../music/musicStreamRedirect');
     const url = await musicApi.resolveStreamRedirectUrl('track-1');
-    expect(url).toContain('audius.example');
-    const config = getMock.mock.calls[0][1];
-    expect(config.maxRedirects).toBe(0);
+    expect(url).toContain('audius.co');
+    expect(getMock).not.toHaveBeenCalled();
+    expect(fetchMusicStreamRedirectUrl).toHaveBeenCalledWith('track-1', undefined);
   });
 });

@@ -1,3 +1,4 @@
+import { fetchMusicStreamRedirectUrl } from '../music/musicStreamRedirect';
 import { api, apiPath } from './api';
 
 /** @typedef {import('../components/Music/musicTypes').NormalizedTrackDto} NormalizedTrackDto */
@@ -108,27 +109,13 @@ export const musicApi = {
   },
 
   /**
-   * Resolve Audius CDN URL via authenticated backend redirect (no JWT in URL).
+   * Resolve Audius CDN URL via credentialed fetch (redirect: manual) — avoids axios following
+   * the 302 to Audius CDN with cookies (CORS + credentials failure).
    * @returns {Promise<string>}
    */
   async resolveStreamRedirectUrl(externalId, signal) {
     const id = String(externalId ?? '').trim();
     const key = `music:stream:${id}`;
-    return dedupeRequest(key, async () => {
-      const res = await musicGet(
-        `/music/tracks/${encodeURIComponent(id)}/stream`,
-        undefined,
-        signal,
-        {
-          maxRedirects: 0,
-          validateStatus: (status) => status === 302 || status === 301,
-        },
-      );
-      const location = res.headers?.location || res.headers?.Location;
-      if (typeof location !== 'string' || !location.trim()) {
-        throw new Error('MUSIC_STREAM_REDIRECT_MISSING');
-      }
-      return location.trim();
-    });
+    return dedupeRequest(key, async () => fetchMusicStreamRedirectUrl(id, signal));
   },
 };
