@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import { useCloudinaryImageSrc } from "../../hooks/useCloudinaryImageSrc";
 import { CLOUDINARY_DISPLAY_PROFILE } from "../../utils/cloudinaryDisplayProfiles";
 import {
@@ -73,13 +72,6 @@ export default function PostMediaGallery({
   narrowMainTile = false,
 }) {
 
-const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
-
-useEffect(() => {
-  const handleResize = () => setIsMobile(window.innerWidth < 768);
-  window.addEventListener("resize", handleResize);
-  return () => window.removeEventListener("resize", handleResize);
-}, []);
 
   const images = normalizeImages(mediaItems);
   if (!images.length) return null;
@@ -187,9 +179,7 @@ useEffect(() => {
   const hiddenDesktop = Math.max(0, total - 5);
   const hiddenMobile = Math.max(0, total - 5);
 
-const visible = isMobile
-  ? images.slice(1, 3)
-  : images.slice(1, 5);
+  const visible = images.slice(1, 5);
 
   return (
     <div className="pmg pmg--fivePlus">

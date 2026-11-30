@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useCloudinaryImageSrc } from '../../hooks/useCloudinaryImageSrc';
 import { CLOUDINARY_DISPLAY_PROFILE } from '../../utils/cloudinaryDisplayProfiles';
 import { resolveFeedVideoPosterUrl } from '../../utils/videoThumbnail';
@@ -12,7 +12,9 @@ export default function PostFeedVideo({
   prioritize = false,
   wrapperClassName = 'postMedia',
   videoClassName = 'postMediaImg',
+  paused = false,
 }) {
+  const videoRef = useRef(null);
   const posterCanonical = useMemo(
     () => resolveFeedVideoPosterUrl(url, thumbnailUrl, { prioritized: prioritize }),
     [url, thumbnailUrl, prioritize],
@@ -53,9 +55,22 @@ export default function PostFeedVideo({
   const canDeferVideo = prioritize && Boolean(effectivePoster);
   const preload = canDeferVideo ? 'none' : 'metadata';
 
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (paused) {
+      try {
+        el.pause();
+      } catch {
+        /* ignore */
+      }
+    }
+  }, [paused]);
+
   return (
     <div className={wrapperClassName}>
       <video
+        ref={videoRef}
         src={url}
         className={videoClassName}
         controls
