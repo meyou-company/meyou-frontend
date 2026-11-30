@@ -288,9 +288,6 @@ export const useMusicPlayerStore = create(
       });
 
       try {
-        await musicApi.preparePlayback(track.externalId, controller.signal);
-        if (generation !== playGeneration) return;
-
         const cdnUrl = await resolveMusicStreamUrl(track.externalId, {
           signal: controller.signal,
           forceRefresh: Boolean(opts.forceRefresh),

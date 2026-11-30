@@ -39,13 +39,19 @@ describe('musicApi', () => {
     expect(params?.offset).toBeUndefined();
   });
 
-  it('resolves stream redirect location without following', async () => {
+  it('preparePlayback returns gate JSON from /playback', async () => {
     getMock.mockResolvedValue({
-      headers: { location: 'https://cdn.audius.example/stream.mp3' },
+      data: {
+        streamUrl: 'https://cn1.audius.co/v1/tracks/track-1/stream',
+        streamPath: '/api/music/tracks/track-1/stream',
+        track: { provider: 'audius' },
+      },
     });
-    const url = await musicApi.resolveStreamRedirectUrl('track-1');
-    expect(url).toContain('audius.example');
-    const config = getMock.mock.calls[0][1];
-    expect(config.maxRedirects).toBe(0);
+    const gate = await musicApi.preparePlayback('track-1');
+    expect(gate.streamUrl).toContain('audius.co');
+    expect(getMock).toHaveBeenCalledWith(
+      expect.stringContaining('track-1/playback'),
+      expect.anything(),
+    );
   });
 });

@@ -1,4 +1,5 @@
 import { musicApi } from '../services/musicApi';
+import { assertSafeMusicStreamUrl } from './musicStreamRedirect';
 import {
   canRefreshMusicStreamUrl,
   getCachedMusicStreamUrl,
@@ -8,7 +9,7 @@ import {
 } from './musicStreamCache';
 
 /**
- * Resolve playable CDN URL via authenticated backend redirect (no JWT in URL).
+ * Resolve playable CDN URL via authorized GET /playback JSON (not /stream redirect).
  * @param {string} externalId
  * @param {{ signal?: AbortSignal, forceRefresh?: boolean }} [opts]
  */
@@ -23,7 +24,9 @@ export async function resolveMusicStreamUrl(externalId, opts = {}) {
     invalidateMusicStreamUrl(id);
   }
 
-  const url = await musicApi.resolveStreamRedirectUrl(id, opts.signal);
+  const gate = await musicApi.preparePlayback(id, opts.signal);
+  const provider = gate?.track?.provider ?? 'audius';
+  const url = assertSafeMusicStreamUrl(gate.streamUrl, { provider });
   setCachedMusicStreamUrl(id, url);
   return url;
 }
