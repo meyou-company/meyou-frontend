@@ -134,6 +134,31 @@ html.locale-ar .messagesPage__search {
   text-align: start;
 }
 
+html.locale-ar .music,
+html.locale-ar .musicContextMenu,
+html.locale-ar .musicUploadModal__panel {
+  direction: rtl;
+  text-align: start;
+}
+
+html.locale-ar .music__search {
+  direction: rtl;
+  text-align: start;
+}
+
+html.locale-ar .music__searchIcon {
+  left: auto;
+  right: 14px;
+}
+
+html.locale-ar .music__search {
+  padding: 12px 42px 12px 14px;
+}
+
+html.locale-ar .musicTrack__main {
+  text-align: start;
+}
+
 html.locale-ar .msgComposer__input,
 html.locale-ar .messagesPage__search {
   text-align: start;

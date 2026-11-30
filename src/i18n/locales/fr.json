@@ -2338,6 +2338,106 @@
     "chooseFile": "Choisissez un fichier vidéo",
     "added": "Vidéo ajoutée"
   },
+  "musicUi": {
+    "uploadCta": "Upload music",
+    "searchPlaceholder": "Search songs, artists, albums",
+    "loading": "Loading music…",
+    "showAll": "See all",
+    "actionNotAvailable": "This action will be available when music services are connected.",
+    "like": "Like",
+    "unlike": "Remove like",
+    "addToLibrary": "Add to library",
+    "removeFromLibrary": "Remove from library",
+    "tabs": {
+      "forYou": "For you",
+      "myMusic": "My music",
+      "playlists": "Playlists",
+      "myUploads": "My uploads"
+    },
+    "sections": {
+      "recommended": "Recommended tracks",
+      "popular": "Popular tracks",
+      "genres": "Genres",
+      "recent": "Recently played",
+      "favorites": "Favorite tracks",
+      "library": "Tracks"
+    },
+    "genres": {
+      "pop": "Pop",
+      "rock": "Rock",
+      "electronic": "Electronic",
+      "jazz": "Jazz",
+      "hiphop": "Hip-hop",
+      "indie": "Indie"
+    },
+    "playlists": {
+      "favorites": "Favorites",
+      "mood": "My mood",
+      "road": "On the road",
+      "trackCount": "{{count}} tracks"
+    },
+    "sidebar": {
+      "aria": "Music sidebar",
+      "playlists": "My playlists",
+      "artists": "Similar artists"
+    },
+    "menu": {
+      "open": "Track menu",
+      "addToPlaylist": "Add to playlist",
+      "share": "Share",
+      "goToArtist": "Go to artist",
+      "useInStories": "Use sound in Stories or video",
+      "reportCopyright": "Report copyright violation",
+      "edit": "Edit track",
+      "delete": "Delete track",
+      "deletedLocal": "Removed from demo list"
+    },
+    "empty": {
+      "default": "No tracks to show yet.",
+      "search": "No results for your search.",
+      "library": "Your library is empty. Add tracks with the + button.",
+      "uploads": "You have no uploaded tracks yet.",
+      "playlists": "No playlists yet.",
+      "error": "Could not load music. Try again."
+    },
+    "upload": {
+      "title": "Upload music",
+      "chooseAudio": "Choose audio file",
+      "audioFormats": "MP3, WAV, M4A · up to 50 MB",
+      "chooseCover": "Song cover",
+      "coverFormats": "JPG, PNG · up to 10 MB",
+      "songTitle": "Song title *",
+      "artistName": "Artist *",
+      "album": "Album (optional)",
+      "genre": "Genre *",
+      "copyrightTitle": "Copyright & responsibility",
+      "copyrightBody": "By uploading a track, you confirm that you own the rights or have permission to distribute it. You are responsible for the legality of uploaded content. LUNMEYO may remove tracks that violate copyright.",
+      "rightsCheckbox": "I confirm that I have the necessary rights and agree to the music usage terms.",
+      "rulesLink": "Music usage rules (coming soon)",
+      "rulesSoon": "Music usage rules will be published in a future update.",
+      "cancel": "Cancel",
+      "submit": "Upload track",
+      "notConnected": "Upload is not connected to the server yet — UI preview only.",
+      "validation": {
+        "audioRequired": "Select an audio file",
+        "titleRequired": "Enter the song title",
+        "artistRequired": "Enter the artist name",
+        "rightsRequired": "Confirm your copyright declaration"
+      }
+    },
+    "player": {
+      "aria": "Music player",
+      "play": "Play",
+      "pause": "Pause",
+      "prev": "Previous track",
+      "next": "Next track",
+      "shuffle": "Shuffle",
+      "repeat": "Repeat",
+      "progress": "Playback progress",
+      "volume": "Volume",
+      "close": "Close player"
+    }
+  },
   "storyUpload": {
     "followers": "Abonnés",
     "friends": "Amis",

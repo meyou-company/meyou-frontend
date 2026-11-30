@@ -1,0 +1,223 @@
+.musicUploadModal {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+@media (min-width: 768px) {
+  .musicUploadModal {
+    align-items: center;
+    padding: 16px;
+  }
+}
+
+.musicUploadModal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.musicUploadModal__panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-height: 96vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .musicUploadModal__panel {
+    width: min(560px, 100%);
+    max-height: calc(100vh - 32px);
+    border-radius: 20px;
+    padding: 24px;
+  }
+}
+
+html[data-theme='dark'] .musicUploadModal__panel,
+body.dark .musicUploadModal__panel {
+  background: #281a3d;
+  color: #f8f5ff;
+}
+
+.musicUploadModal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.musicUploadModal__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.musicUploadModal__close {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.musicUploadModal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.musicUploadModal__dropRow {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 520px) {
+  .musicUploadModal__dropRow {
+    grid-template-columns: 1fr 140px;
+    align-items: stretch;
+  }
+}
+
+.musicUploadModal__dropBtn,
+.musicUploadModal__coverBtn {
+  width: 100%;
+  min-height: 120px;
+  border: 2px dashed rgba(141, 117, 255, 0.55);
+  border-radius: 16px;
+  background: rgba(141, 117, 255, 0.06);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  font: inherit;
+  color: inherit;
+}
+
+.musicUploadModal__coverBtn {
+  min-height: 140px;
+}
+
+.musicUploadModal__dropTitle {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.musicUploadModal__dropHint,
+.musicUploadModal__fileName {
+  font-size: 12px;
+  opacity: 0.75;
+  text-align: center;
+}
+
+.musicUploadModal__coverImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.musicUploadModal__file {
+  display: none;
+}
+
+.musicUploadModal__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.musicUploadModal__label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.musicUploadModal__input {
+  width: 100%;
+  border: 1px solid rgba(121, 86, 175, 0.22);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  background: transparent;
+  color: inherit;
+}
+
+.musicUploadModal__legal {
+  border-radius: 14px;
+  border: 1px solid rgba(121, 86, 175, 0.22);
+  padding: 12px;
+  background: rgba(141, 117, 255, 0.06);
+}
+
+.musicUploadModal__legalTitle {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.musicUploadModal__legalBody {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  opacity: 0.85;
+}
+
+.musicUploadModal__check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.musicUploadModal__rulesNote {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.musicUploadModal__rulesLink {
+  border: none;
+  background: none;
+  padding: 0;
+  color: #8d75ff;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+
+.musicUploadModal__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.musicUploadModal__cancel,
+.musicUploadModal__submit {
+  border-radius: 999px;
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.musicUploadModal__cancel {
+  border: 1px solid rgba(121, 86, 175, 0.22);
+  background: transparent;
+  color: inherit;
+}
+
+.musicUploadModal__submit {
+  border: none;
+  color: #fff;
+  background: linear-gradient(90deg, #4f6bff, #ff4fb1);
+}

@@ -2252,6 +2252,106 @@
     "chooseFile": "اختر ملف فيديو",
     "added": "تمت إضافة الفيديو"
   },
+  "musicUi": {
+    "uploadCta": "رفع موسيقى",
+    "searchPlaceholder": "ابحث عن الأغاني والفنانين والألبومات",
+    "loading": "جارٍ تحميل الموسيقى…",
+    "showAll": "عرض الكل",
+    "actionNotAvailable": "ستكون هذه الميزة متاحة عند ربط خدمات الموسيقى.",
+    "like": "إعجاب",
+    "unlike": "إزالة الإعجاب",
+    "addToLibrary": "إضافة إلى المكتبة",
+    "removeFromLibrary": "إزالة من المكتبة",
+    "tabs": {
+      "forYou": "لك",
+      "myMusic": "موسيقاي",
+      "playlists": "قوائم التشغيل",
+      "myUploads": "تحميلاتي"
+    },
+    "sections": {
+      "recommended": "مقترح",
+      "popular": "الأكثر شعبية",
+      "genres": "الأنواع",
+      "recent": "مُستمع مؤخراً",
+      "favorites": "المفضلة",
+      "library": "المقاطع"
+    },
+    "genres": {
+      "pop": "بوب",
+      "rock": "روك",
+      "electronic": "إلكتروني",
+      "jazz": "جاز",
+      "hiphop": "هيب هوب",
+      "indie": "إيندي"
+    },
+    "playlists": {
+      "favorites": "المفضلة",
+      "mood": "مزاجي",
+      "road": "في الطريق",
+      "trackCount": "{{count}} مقطع"
+    },
+    "sidebar": {
+      "aria": "الشريط الجانبي للموسيقى",
+      "playlists": "قوائمي",
+      "artists": "فنانون مشابهون"
+    },
+    "menu": {
+      "open": "قائمة المقطع",
+      "addToPlaylist": "إضافة إلى قائمة",
+      "share": "مشاركة",
+      "goToArtist": "الانتقال إلى الفنان",
+      "useInStories": "استخدام في Stories أو فيديو",
+      "reportCopyright": "إبلاغ عن انتهاك حقوق",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "deletedLocal": "أُزيل من القائمة التجريبية"
+    },
+    "empty": {
+      "default": "لا توجد مقاطع بعد.",
+      "search": "لا نتائج لبحثك.",
+      "library": "مكتبتك فارغة. أضف مقاطع بزر +.",
+      "uploads": "لا تحميلات بعد.",
+      "playlists": "لا قوائم تشغيل بعد.",
+      "error": "تعذّر تحميل الموسيقى. حاول مجدداً."
+    },
+    "upload": {
+      "title": "رفع موسيقى",
+      "chooseAudio": "اختر ملف صوت",
+      "audioFormats": "MP3, WAV, M4A · حتى 50 ميغابايت",
+      "chooseCover": "غلاف الأغنية",
+      "coverFormats": "JPG, PNG · حتى 10 ميغابايت",
+      "songTitle": "عنوان المقطع *",
+      "artistName": "الفنان *",
+      "album": "الألبوم (اختياري)",
+      "genre": "النوع *",
+      "copyrightTitle": "حقوق النشر والمسؤولية",
+      "copyrightBody": "برفعك مقطعاً تؤكد أنك تملك الحقوق أو لديك إذن بنشره. أنت مسؤول عن قانونية المحتوى. يحق لـ LUNMEYO حذف المقاطع المخالفة.",
+      "rightsCheckbox": "أؤكد امتلاكي الحقوق وأوافق على شروط استخدام الموسيقى.",
+      "rulesLink": "قواعد الاستخدام (قريباً)",
+      "rulesSoon": "ستُنشر القواعد في تحديث لاحق.",
+      "cancel": "إلغاء",
+      "submit": "رفع المقطع",
+      "notConnected": "الرفع غير مربوط بالخادم بعد — واجهة فقط.",
+      "validation": {
+        "audioRequired": "اختر ملفاً صوتياً",
+        "titleRequired": "أدخل عنوان المقطع",
+        "artistRequired": "أدخل اسم الفنان",
+        "rightsRequired": "أكد إقرار حقوق النشر"
+      }
+    },
+    "player": {
+      "aria": "مشغّل الموسيقى",
+      "play": "تشغيل",
+      "pause": "إيقاف مؤقت",
+      "prev": "السابق",
+      "next": "التالي",
+      "shuffle": "عشوائي",
+      "repeat": "تكرار",
+      "progress": "تقدم التشغيل",
+      "volume": "الصوت",
+      "close": "إغلاق المشغّل"
+    }
+  },
   "storyUpload": {
     "followers": "المتابعون",
     "friends": "الأصدقاء",
