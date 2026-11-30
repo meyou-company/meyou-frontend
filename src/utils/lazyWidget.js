@@ -1,26 +1,11 @@
 import { lazy } from 'react';
-import {
-  isStaleChunkLoadError,
-  tryReloadOnceForStaleChunk,
-} from './chunkLoadRecovery';
 
 /**
- * Lazy component with one-shot stale-chunk reload (see lazyPage).
+ * Lazy widget import without full-page stale-chunk reload.
+ * Route chunks (lazyPage) and i18n bootstrap keep their own recovery.
+ *
  * @param {() => Promise<{ default: React.ComponentType }>} factory
- * @param {{ moduleId?: string }} [options]
  */
-export function lazyWidget(factory, options = {}) {
-  const { moduleId } = options;
-  return lazy(async () => {
-    try {
-      return await factory();
-    } catch (error) {
-      if (isStaleChunkLoadError(error) && moduleId) {
-        if (tryReloadOnceForStaleChunk(moduleId)) {
-          return new Promise(() => {});
-        }
-      }
-      throw error;
-    }
-  });
+export function lazyWidget(factory) {
+  return lazy(factory);
 }

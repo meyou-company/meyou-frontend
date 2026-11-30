@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, useNavigate, Navigate, useParams } from 'react-router-dom';
 
 import AppBottomNav from '../components/AppBottomNav/AppBottomNav';
@@ -11,6 +11,7 @@ import * as LazyPages from './lazyPages';
 
 import { UserProfileNavProvider } from '../context/UserProfileNavContext';
 import LanguageSettings from '../components/Settings/LanguageSettings';
+import { WidgetChunkErrorBoundary } from '../components/WidgetChunkErrorBoundary';
 import { lazyWidget } from '../utils/lazyWidget';
 import { useBurgerMenuStore } from '../zustand/useBurgerMenuStore';
 import { useLocaleStore } from '../zustand/useLocaleStore';
@@ -25,11 +26,6 @@ import { StoriesSocketProvider } from '../providers/StoriesSocketProvider';
 import { CallsProvider } from '../providers/CallsProvider';
 import { GiftInboxProvider } from '../providers/GiftInboxProvider';
 import { resolveProfileUsername } from '../utils/profileUsername';
-
-const BurgerMenu = lazyWidget(
-  () => import('../components/BurgerMenu/BurgerMenu'),
-  { moduleId: 'burger-menu' },
-);
 
 function LegacyPostShareRedirect() {
   const { postId } = useParams();
@@ -61,6 +57,11 @@ function GlobalBurgerMenu() {
   const [loadMenuChunk, setLoadMenuChunk] = useState(
     () => useBurgerMenuStore.getState().isOpen,
   );
+  const [menuImportAttempt, setMenuImportAttempt] = useState(0);
+  const BurgerMenu = useMemo(
+    () => lazyWidget(() => import('../components/BurgerMenu/BurgerMenu')),
+    [menuImportAttempt],
+  );
 
   useEffect(
     () =>
@@ -75,14 +76,19 @@ function GlobalBurgerMenu() {
   return (
     <>
       {loadMenuChunk ? (
-        <Suspense fallback={null}>
-          <BurgerMenu
-            isOpen={isOpen}
-            onClose={close}
-            toggleTheme={toggleTheme}
-            onOpenLanguageSettings={openLanguageSettings}
-          />
-        </Suspense>
+        <WidgetChunkErrorBoundary
+          resetKey={menuImportAttempt}
+          onRetry={() => setMenuImportAttempt((n) => n + 1)}
+        >
+          <Suspense fallback={null}>
+            <BurgerMenu
+              isOpen={isOpen}
+              onClose={close}
+              toggleTheme={toggleTheme}
+              onOpenLanguageSettings={openLanguageSettings}
+            />
+          </Suspense>
+        </WidgetChunkErrorBoundary>
       ) : null}
       {isLanguageSettingsOpen && <LanguageSettings onClose={closeLanguageSettings} />}
     </>

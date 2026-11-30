@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
@@ -11,13 +11,9 @@ import {
   prefersReducedMotion,
 } from "../../utils/lunaAssets";
 import { bindLunaTabSync } from "../../utils/lunaConversations";
+import { WidgetChunkErrorBoundary } from "../WidgetChunkErrorBoundary";
 import { lazyWidget } from "../../utils/lazyWidget";
 import "./LunaWidget.scss";
-
-const LunaWidgetPanel = lazyWidget(
-  () => import("./LunaWidgetPanel"),
-  { moduleId: "luna-widget-panel" },
-);
 
 const FAB_HELLO_KEY = "lunmeyo.luna.fabHello";
 const MOBILE_MQ = "(max-width: 768px)";
@@ -104,6 +100,11 @@ export default function LunaWidget() {
   const open = useLunaStore((s) => s.open);
   const close = useLunaStore((s) => s.close);
   const [loadPanelChunk, setLoadPanelChunk] = useState(isOpen);
+  const [panelImportAttempt, setPanelImportAttempt] = useState(0);
+  const LunaWidgetPanel = useMemo(
+    () => lazyWidget(() => import("./LunaWidgetPanel")),
+    [panelImportAttempt],
+  );
 
   const onOpen = useCallback(() => {
     setLoadPanelChunk(true);
@@ -135,9 +136,14 @@ export default function LunaWidget() {
       )}
       {isOpen && loadPanelChunk
         ? createPortal(
-            <Suspense fallback={null}>
-              <LunaWidgetPanel onClose={close} />
-            </Suspense>,
+            <WidgetChunkErrorBoundary
+              resetKey={panelImportAttempt}
+              onRetry={() => setPanelImportAttempt((n) => n + 1)}
+            >
+              <Suspense fallback={null}>
+                <LunaWidgetPanel onClose={close} />
+              </Suspense>
+            </WidgetChunkErrorBoundary>,
             document.body,
           )
         : null}

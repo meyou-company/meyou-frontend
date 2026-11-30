@@ -1,15 +1,17 @@
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useFeedbackStore } from '../../zustand/useFeedbackStore';
 import { lazyWidget } from '../../utils/lazyWidget';
-
-const FeedbackModal = lazyWidget(
-  () => import('./FeedbackModal'),
-  { moduleId: 'feedback-modal' },
-);
+import { WidgetChunkErrorBoundary } from '../WidgetChunkErrorBoundary';
 
 export default function FeedbackModalGate({ isOpen, onClose }) {
   const [loadChunk, setLoadChunk] = useState(
     () => useFeedbackStore.getState().isOpen,
+  );
+  const [importAttempt, setImportAttempt] = useState(0);
+
+  const FeedbackModal = useMemo(
+    () => lazyWidget(() => import('./FeedbackModal')),
+    [importAttempt],
   );
 
   useEffect(
@@ -20,11 +22,16 @@ export default function FeedbackModalGate({ isOpen, onClose }) {
     [],
   );
 
-  if (!loadChunk) return null;
+  if (!loadChunk || !isOpen) return null;
 
   return (
-    <Suspense fallback={null}>
-      <FeedbackModal isOpen={isOpen} onClose={onClose} />
-    </Suspense>
+    <WidgetChunkErrorBoundary
+      resetKey={importAttempt}
+      onRetry={() => setImportAttempt((n) => n + 1)}
+    >
+      <Suspense fallback={null}>
+        <FeedbackModal isOpen={isOpen} onClose={onClose} />
+      </Suspense>
+    </WidgetChunkErrorBoundary>
   );
 }

@@ -9,8 +9,9 @@ describe('non-critical global widgets — lazy gates', () => {
       'utf8',
     );
     expect(gate).toContain('lazyWidget');
-    expect(gate).toContain('feedback-modal');
+    expect(gate).toContain('WidgetChunkErrorBoundary');
     expect(gate).toContain('useFeedbackStore.subscribe');
+    expect(gate).toMatch(/!loadChunk \|\| !isOpen/);
     const widget = readFileSync(
       join(process.cwd(), 'src/components/Feedback/FeedbackWidget.jsx'),
       'utf8',
@@ -26,7 +27,7 @@ describe('non-critical global widgets — lazy gates', () => {
     );
     expect(shell).toContain('lunaFab');
     expect(shell).toContain('LunaWidgetPanel');
-    expect(shell).toContain('luna-widget-panel');
+    expect(shell).toContain('WidgetChunkErrorBoundary');
     expect(shell).not.toContain('EmojiPickerButton');
     const panel = readFileSync(
       join(process.cwd(), 'src/components/Luna/LunaWidgetPanel.jsx'),
@@ -40,7 +41,7 @@ describe('non-critical global widgets — lazy gates', () => {
       join(process.cwd(), 'src/router/AppRouter.jsx'),
       'utf8',
     );
-    expect(router).toContain('burger-menu');
+    expect(router).toContain('WidgetChunkErrorBoundary');
     expect(router).toContain('useBurgerMenuStore.subscribe');
     expect(router).toContain('LanguageSettings');
   });
