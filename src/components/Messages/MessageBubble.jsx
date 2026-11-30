@@ -13,9 +13,14 @@ import {
 import LunmeyoMedia from '../Lunmeyo/LunmeyoMedia';
 import MessageAttachments from './MessageAttachments';
 import MessageReactionBar from './MessageReactionBar';
+import {
+  playLongPressClickSound,
+  triggerLongPressHaptic,
+} from '../../utils/messageLongPressFeedback';
 import './MessageBubble.scss';
 
-const LONG_PRESS_MS = 500;
+const LONG_PRESS_MS = 450;
+const LONG_PRESS_MOVE_TOLERANCE_PX = 14;
 const REACTION_HIDE_DELAY_MS = 400;
 
 function ReadReceipt({ isSeen, pending, sendFailed, hideChecks, deliveryStatus, t }) {
@@ -236,6 +241,8 @@ export default function MessageBubble({
   const [showReactions, setShowReactions] = useState(false);
   const longPressTimerRef = useRef(null);
   const longPressTriggeredRef = useRef(false);
+  const longPressStartRef = useRef(null);
+  const [longPressVisual, setLongPressVisual] = useState(false);
   const hideReactionsTimerRef = useRef(null);
   const replyTo = message.replyTo;
   const storyPreview = getStoryReplyPreview(message);
@@ -274,13 +281,38 @@ export default function MessageBubble({
     }
   };
 
+  const cancelLongPress = () => {
+    clearLongPress();
+    longPressStartRef.current = null;
+    setLongPressVisual(false);
+  };
+
   const startLongPress = (e) => {
+    if (message.pending) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     longPressTriggeredRef.current = false;
     clearLongPress();
+    const point = e.touches?.[0] ?? e;
+    longPressStartRef.current = { x: point.clientX, y: point.clientY };
     longPressTimerRef.current = setTimeout(() => {
       longPressTriggeredRef.current = true;
+      setLongPressVisual(true);
+      triggerLongPressHaptic();
+      playLongPressClickSound();
       openMenu(e.currentTarget);
+      window.setTimeout(() => setLongPressVisual(false), 220);
     }, LONG_PRESS_MS);
+  };
+
+  const onLongPressMove = (e) => {
+    const start = longPressStartRef.current;
+    if (!start) return;
+    const point = e.touches?.[0] ?? e;
+    const dx = Math.abs(point.clientX - start.x);
+    const dy = Math.abs(point.clientY - start.y);
+    if (dx > LONG_PRESS_MOVE_TOLERANCE_PX || dy > LONG_PRESS_MOVE_TOLERANCE_PX) {
+      cancelLongPress();
+    }
   };
 
   const handleBubbleClick = (e) => {
@@ -368,14 +400,15 @@ export default function MessageBubble({
           ) : null}
 
           <div
-            className={`msgBubble${isMine ? ' msgBubble--mine' : ' msgBubble--theirs'}${stickerOnly ? ' msgBubble--sticker' : ''}${message.pending ? ' is-pending' : ''}${message.sendFailed ? ' is-failed' : ''}`}
+            className={`msgBubble${isMine ? ' msgBubble--mine' : ' msgBubble--theirs'}${stickerOnly ? ' msgBubble--sticker' : ''}${message.pending ? ' is-pending' : ''}${message.sendFailed ? ' is-failed' : ''}${longPressVisual ? ' is-long-press-active' : ''}`}
             onClick={handleBubbleClick}
             onMouseDown={startLongPress}
-            onMouseUp={clearLongPress}
-            onMouseLeave={clearLongPress}
+            onMouseUp={cancelLongPress}
+            onMouseLeave={cancelLongPress}
             onTouchStart={startLongPress}
-            onTouchEnd={clearLongPress}
-            onTouchMove={clearLongPress}
+            onTouchEnd={cancelLongPress}
+            onTouchMove={onLongPressMove}
+            onPointerMove={onLongPressMove}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
