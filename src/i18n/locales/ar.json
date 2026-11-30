@@ -711,6 +711,9 @@
     "voiceEmptyRecording": "التسجيل فارغ. حاول مرة أخرى.",
     "voiceRecordingFailed": "تعذّر تسجيل الصوت",
     "voicePermissionDenied": "تم رفض الوصول إلى الميكروفون",
+    "voicePlayAria": "تشغيل الرسالة الصوتية",
+    "voicePauseAria": "إيقاف الرسالة الصوتية مؤقتًا",
+    "voiceSeekAria": "تقدم الرسالة الصوتية",
     "forward": {
       "title": "إعادة توجيه إلى",
       "noChats": "لا دردشات أخرى متاحة",

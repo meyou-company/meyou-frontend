@@ -951,6 +951,9 @@
     "voiceEmptyRecording": "Запись пуста. Попробуйте снова.",
     "voiceRecordingFailed": "Не удалось записать голос",
     "voicePermissionDenied": "Нет доступа к микрофону",
+    "voicePlayAria": "Воспроизвести голосовое сообщение",
+    "voicePauseAria": "Приостановить голосовое сообщение",
+    "voiceSeekAria": "Прогресс голосового сообщения",
     "forward": {
       "title": "Переслать",
       "noChats": "Нет других чатов",

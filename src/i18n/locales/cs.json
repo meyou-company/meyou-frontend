@@ -728,6 +728,9 @@
     "voiceEmptyRecording": "Nahrávka je prázdná. Zkuste to znovu.",
     "voiceRecordingFailed": "Hlas se nepodařilo nahrát",
     "voicePermissionDenied": "Microphone access denied",
+    "voicePlayAria": "Přehrát hlasovou zprávu",
+    "voicePauseAria": "Pozastavit hlasovou zprávu",
+    "voiceSeekAria": "Průběh hlasové zprávy",
     "forward": {
       "title": "Forward to",
       "noChats": "No other chats available",
