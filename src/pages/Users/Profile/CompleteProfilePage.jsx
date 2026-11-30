@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import CompleteProfileForm from '../../../components/Users/Profile/CompleteProfileForm/CompleteProfileForm';
 import { profileApi } from '../../../services/profileApi';
 import { useAuthStore } from '../../../zustand/useAuthStore';
+import { resolvePostAuthDestination } from '../../../utils/pendingAppNavigation';
 
 export default function CompleteProfilePage() {
   const { t } = useTranslation();
@@ -16,7 +17,7 @@ export default function CompleteProfilePage() {
 
       toast.success(t('profile.completeForm.toast.profileSaved'));
       await useAuthStore.getState().refreshMe();
-      navigate('/profile', { replace: true });
+      navigate(resolvePostAuthDestination('/profile'), { replace: true });
     } catch (error) {
       console.log('[CompleteProfilePage] save error', error?.response?.data || error);
       throw error;

@@ -1,6 +1,11 @@
+import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import LoginForm from "../../../components/Auth/Login/LoginForm";
 import { useAuthStore } from "../../../zustand/useAuthStore";
+import {
+  resolvePostAuthDestination,
+  setPendingAppNavigation,
+} from "../../../utils/pendingAppNavigation";
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -9,6 +14,10 @@ export default function LoginPage() {
   const user = useAuthStore((s) => s.user);
 
   const redirectTo = location.state?.redirectTo;
+
+  useEffect(() => {
+    if (redirectTo) setPendingAppNavigation(redirectTo);
+  }, [redirectTo]);
 
   return (
     <LoginForm
@@ -37,8 +46,9 @@ export default function LoginPage() {
         }
 
         if (u?.profileCompleted) {
-          navigate(redirectTo || "/profile", { replace: true });
+          navigate(resolvePostAuthDestination("/profile"), { replace: true });
         } else {
+          if (redirectTo) setPendingAppNavigation(redirectTo);
           navigate("/users/profile/complete", { replace: true });
         }
       }}
