@@ -79,8 +79,15 @@ export default function Music() {
     el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   }, [music.activeTab]);
 
-  const notifyUnavailable = useCallback(() => {
-    toast.message(t('musicUi.actionNotAvailable'));
+  // Feature exists but is switched off on the server (MUSIC_SHARING_ENABLED).
+  const notifySharingDisabled = useCallback(() => {
+    toast.message(t('errors.MUSIC_SHARING_DISABLED'), { id: 'music-sharing-disabled' });
+  }, [t]);
+
+  // Not implemented yet in the client (go to artist, use in Stories, report, own-track edit/delete).
+  // The old "after connecting music services" text was a pre-Audius placeholder.
+  const notifyComingSoon = useCallback(() => {
+    toast.message(t('musicUi.actionComingSoon'), { id: 'music-coming-soon' });
   }, [t]);
 
   const handleOpenMenu = useCallback((e, track) => {
@@ -91,7 +98,7 @@ export default function Music() {
   const openShareTrack = useCallback(
     (track) => {
       if (!music.sharingEnabled) {
-        notifyUnavailable();
+        notifySharingDisabled();
         return;
       }
       setShareTarget({
@@ -102,7 +109,7 @@ export default function Music() {
       });
       setShareOpen(true);
     },
-    [music.sharingEnabled, notifyUnavailable],
+    [music.sharingEnabled, notifySharingDisabled],
   );
 
   const handleMenuAction = useCallback(
@@ -116,17 +123,10 @@ export default function Music() {
         setMenuState({ open: false, track: null, rect: null });
         return;
       }
-      if (actionId === 'delete' && track.isOwn) {
-        toast.message(t('musicUi.actionNotAvailable'));
-        return;
-      }
-      if (actionId === 'edit' && track.isOwn) {
-        toast.message(t('musicUi.actionNotAvailable'));
-        return;
-      }
-      notifyUnavailable();
+      // artist, stories, report, own edit/delete: not available in the client yet.
+      notifyComingSoon();
     },
-    [notifyUnavailable, openShareTrack, t],
+    [notifyComingSoon, openShareTrack],
   );
 
   const showForYouSections = music.showForYouSections;
@@ -351,6 +351,7 @@ export default function Music() {
         isOpen={Boolean(addToPlaylistTrack)}
         track={addToPlaylistTrack}
         onClose={() => setAddToPlaylistTrack(null)}
+        onPlaylistsChanged={() => void music.library.loadPlaylists()}
       />
 
       {playlistDetail ? (
@@ -361,9 +362,10 @@ export default function Music() {
           onPlayAll={music.handlePlayAll}
           onEnqueue={(pl) => void music.handleEnqueuePlaylist(pl)}
           onDeleted={() => void music.library.loadPlaylists()}
+          onUpdated={() => void music.library.loadPlaylists()}
           onSharePlaylist={(pl) => {
             if (!music.sharingEnabled) {
-              notifyUnavailable();
+              notifySharingDisabled();
               return;
             }
             setShareTarget({ kind: 'playlist', playlistId: pl.id, title: pl.title });

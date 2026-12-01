@@ -2468,7 +2468,29 @@
       },
       "total_one": "{{count}} playlist",
       "total_many": "{{count}} de playlists",
-      "total_other": "{{count}} playlists"
+      "total_other": "{{count}} playlists",
+      "nameField": "Nom de la playlist",
+      "namePlaceholder": "Saisissez un nom de playlist",
+      "saving": "Enregistrement…",
+      "createdWithTrack": "Playlist créée et titre ajouté",
+      "saveFailed": "Impossible d’enregistrer la playlist. Réessayez.",
+      "visibilityChoice": {
+        "PRIVATE": "Playlist privée",
+        "FRIENDS": "Amis uniquement",
+        "PUBLIC": "Playlist publique"
+      },
+      "visibilityDesc": {
+        "PRIVATE": "Visible uniquement par vous",
+        "FRIENDS": "Visible par vos amis",
+        "PUBLIC": "Visible par tous"
+      },
+      "cover": {
+        "add": "Ajouter une pochette",
+        "change": "Changer la pochette",
+        "remove": "Retirer la pochette",
+        "invalid": "Choisissez une image JPG, PNG ou WebP de 5 Mo maximum",
+        "uploadFailed": "Impossible d’importer la pochette. La playlist a été enregistrée sans elle."
+      }
     },
     "sidebar": {
       "aria": "Panneau latéral musique",
@@ -2599,7 +2621,8 @@
       "messagePreview": "Musique partagée",
       "playlistPreview": "Playlist : {{title}}",
       "profileSection": "Musique"
-    }
+    },
+    "actionComingSoon": "Cette fonctionnalité arrive bientôt."
   },
   "storyUpload": {
     "followers": "Abonnés",

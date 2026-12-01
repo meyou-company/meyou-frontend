@@ -231,7 +231,29 @@
       "total_one": "{{count}} плейлист",
       "total_few": "{{count}} плейлиста",
       "total_many": "{{count}} плейлистов",
-      "total_other": "{{count}} плейлиста"
+      "total_other": "{{count}} плейлиста",
+      "nameField": "Название плейлиста",
+      "namePlaceholder": "Введите название плейлиста",
+      "saving": "Сохранение…",
+      "createdWithTrack": "Плейлист создан, трек добавлен",
+      "saveFailed": "Не удалось сохранить плейлист. Попробуйте ещё раз.",
+      "visibilityChoice": {
+        "PRIVATE": "Личный плейлист",
+        "FRIENDS": "Только для друзей",
+        "PUBLIC": "Публичный плейлист"
+      },
+      "visibilityDesc": {
+        "PRIVATE": "Видите только вы",
+        "FRIENDS": "Видят ваши друзья",
+        "PUBLIC": "Доступен всем"
+      },
+      "cover": {
+        "add": "Добавить обложку",
+        "change": "Сменить обложку",
+        "remove": "Убрать обложку",
+        "invalid": "Выберите изображение JPG, PNG или WebP до 5 МБ",
+        "uploadFailed": "Не удалось загрузить обложку. Плейлист сохранён без неё."
+      }
     },
     "sidebar": {
       "aria": "Боковая панель музыки",
@@ -363,7 +385,8 @@
       "messagePreview": "Поделились музыкой",
       "playlistPreview": "Плейлист: {{title}}",
       "profileSection": "Музыка"
-    }
+    },
+    "actionComingSoon": "Эта функция скоро появится."
   },
   "storyUpload": {
     "followers": "Подписчики",

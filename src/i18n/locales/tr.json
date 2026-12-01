@@ -2466,7 +2466,29 @@
         "PUBLIC": "Herkese açık"
       },
       "total_one": "{{count}} çalma listesi",
-      "total_other": "{{count}} çalma listesi"
+      "total_other": "{{count}} çalma listesi",
+      "nameField": "Çalma listesi adı",
+      "namePlaceholder": "Bir çalma listesi adı gir",
+      "saving": "Kaydediliyor…",
+      "createdWithTrack": "Çalma listesi oluşturuldu ve parça eklendi",
+      "saveFailed": "Çalma listesi kaydedilemedi. Tekrar dene.",
+      "visibilityChoice": {
+        "PRIVATE": "Gizli çalma listesi",
+        "FRIENDS": "Yalnızca arkadaşlar",
+        "PUBLIC": "Herkese açık çalma listesi"
+      },
+      "visibilityDesc": {
+        "PRIVATE": "Yalnızca sen görebilirsin",
+        "FRIENDS": "Arkadaşların görebilir",
+        "PUBLIC": "Herkes görebilir"
+      },
+      "cover": {
+        "add": "Kapak ekle",
+        "change": "Kapağı değiştir",
+        "remove": "Kapağı kaldır",
+        "invalid": "En fazla 5 MB boyutunda JPG, PNG veya WebP görsel seç",
+        "uploadFailed": "Kapak yüklenemedi. Çalma listesi kapak olmadan kaydedildi."
+      }
     },
     "sidebar": {
       "aria": "Müzik kenar çubuğu",
@@ -2596,7 +2618,8 @@
       "messagePreview": "Paylaşılan müzik",
       "playlistPreview": "Çalma listesi: {{title}}",
       "profileSection": "Müzik"
-    }
+    },
+    "actionComingSoon": "Bu özellik yakında geliyor."
   },
   "storyUpload": {
     "followers": "Takipçi",

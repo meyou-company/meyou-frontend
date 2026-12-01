@@ -1,68 +1,129 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
+import { LuMusic, LuPlus, LuX } from 'react-icons/lu';
 import { musicLibraryApi } from '../../services/musicLibraryApi';
-import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
+import { getApiErrorCode } from '../../utils/getApiErrorMessage';
+import { musicErrorToastOptions } from '../../music/musicErrorToast';
+import MusicModalShell from './MusicModalShell';
 import MusicPlaylistEditorModal from './MusicPlaylistEditorModal';
 
-export default function MusicAddToPlaylistModal({ isOpen, track, onClose }) {
+/**
+ * Pick a playlist for a track, or create a new one: the new playlist gets the track
+ * right away (MusicPlaylistEditorModal `trackToAdd`) — no second request from here.
+ * `onPlaylistsChanged(playlist)` lets the page refresh its playlist list.
+ */
+export default function MusicAddToPlaylistModal({ isOpen, track, onClose, onPlaylistsChanged }) {
   const { t } = useTranslation();
+  const titleId = useId();
   const [playlists, setPlaylists] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [addingId, setAddingId] = useState(null);
   const [createOpen, setCreateOpen] = useState(false);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) return undefined;
+    let cancelled = false;
+    setCreateOpen(false);
     setLoading(true);
-    void musicLibraryApi
+    musicLibraryApi
       .listPlaylists({ limit: 50 })
-      .then((res) => setPlaylists(res.items ?? []))
-      .finally(() => setLoading(false));
+      .then((res) => {
+        if (!cancelled) setPlaylists(res.items ?? []);
+      })
+      .catch(() => {
+        if (!cancelled) setPlaylists([]);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [isOpen]);
 
   if (!isOpen || !track) return null;
 
-  const add = async (playlistId) => {
+  const add = async (playlist) => {
+    if (addingId) return;
+    setAddingId(playlist.id);
     try {
-      await musicLibraryApi.addTrackToPlaylist(playlistId, track.externalId);
+      await musicLibraryApi.addTrackToPlaylist(playlist.id, track.externalId);
       toast.success(t('musicUi.playlists.addedTrack'));
+      onPlaylistsChanged?.(playlist);
       onClose?.();
     } catch (err) {
-      toast.error(getApiErrorMessage(err));
+      const code = getApiErrorCode(err);
+      toast.error(
+        code && code.startsWith('MUSIC_') ? t(`errors.${code}`) : t('musicUi.playlists.saveFailed'),
+        musicErrorToastOptions(code),
+      );
+    } finally {
+      setAddingId(null);
     }
   };
 
   return (
-  <>
-      <div className="musicModal" role="dialog" aria-modal="true">
-        <button type="button" className="musicModal__backdrop" onClick={onClose} aria-label={t('common.close')} />
-        <div className="musicModal__panel">
-          <h2 className="musicModal__title">{t('musicUi.menu.addToPlaylist')}</h2>
-          {loading ? <p>{t('musicUi.loading')}</p> : null}
-          <ul className="musicModal__playlistList">
-            {playlists.map((pl) => (
-              <li key={pl.id}>
-                <button type="button" onClick={() => void add(pl.id)}>
-                  {pl.title}
-                </button>
-              </li>
-            ))}
-          </ul>
-          <button type="button" className="musicModal__link" onClick={() => setCreateOpen(true)}>
-            {t('musicUi.playlists.createNew')}
+    <>
+      <MusicModalShell isOpen={!createOpen} onClose={onClose} labelledBy={titleId}>
+        <header className="musicModal__head">
+          <h2 id={titleId} className="musicModal__title">
+            {t('musicUi.menu.addToPlaylist')}
+          </h2>
+          <button type="button" className="musicModal__close" onClick={onClose} aria-label={t('common.close')}>
+            <LuX aria-hidden="true" />
           </button>
-        </div>
-      </div>
+        </header>
+        {loading ? (
+          <p className="musicModal__state" role="status">
+            {t('musicUi.loading')}
+          </p>
+        ) : null}
+        {!loading && !playlists.length ? <p className="musicModal__state">{t('musicUi.empty.playlists')}</p> : null}
+        <ul className="musicPlaylistPickList">
+          {playlists.map((pl) => (
+            <li key={pl.id}>
+              <button
+                type="button"
+                className="musicPlaylistPick"
+                onClick={() => void add(pl)}
+                disabled={Boolean(addingId)}
+              >
+                <span
+                  className="musicPlaylistPick__cover"
+                  style={pl.coverUrl ? { backgroundImage: `url(${pl.coverUrl})` } : undefined}
+                  aria-hidden="true"
+                >
+                  {pl.coverUrl ? null : <LuMusic />}
+                </span>
+                <span className="musicPlaylistPick__text">
+                  <span className="musicPlaylistPick__title">{pl.title}</span>
+                  <span className="musicPlaylistPick__meta">
+                    {t('musicUi.playlists.trackCount', { count: pl.trackCount ?? 0 })}
+                  </span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          className="musicBtn musicBtn--soft musicBtn--block"
+          onClick={() => setCreateOpen(true)}
+          disabled={Boolean(addingId)}
+        >
+          <LuPlus aria-hidden="true" />
+          {t('musicUi.playlists.createNew')}
+        </button>
+      </MusicModalShell>
       <MusicPlaylistEditorModal
         isOpen={createOpen}
+        trackToAdd={track}
         onClose={() => setCreateOpen(false)}
-        onSaved={async () => {
+        onSaved={(playlist) => {
           setCreateOpen(false);
-          const res = await musicLibraryApi.listPlaylists({ limit: 50 });
-          const items = res.items ?? [];
-          setPlaylists(items);
-          const newest = items[0];
-          if (newest) await add(newest.id);
+          onPlaylistsChanged?.(playlist);
+          onClose?.();
         }}
       />
     </>

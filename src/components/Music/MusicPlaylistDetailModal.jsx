@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { musicLibraryApi } from '../../services/musicLibraryApi';
 import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import { mapPlaylistTracksToUi } from './musicPlaylistModel';
 import MusicSectionBlock from './MusicSectionBlock';
+import { LuArrowDown, LuArrowUp, LuX } from 'react-icons/lu';
 import MusicPlaylistEditorModal from './MusicPlaylistEditorModal';
+import MusicModalShell from './MusicModalShell';
 
 export default function MusicPlaylistDetailModal({
   playlist,
@@ -14,9 +16,11 @@ export default function MusicPlaylistDetailModal({
   onPlayAll,
   onEnqueue,
   onDeleted,
+  onUpdated,
   onSharePlaylist,
 }) {
   const { t } = useTranslation();
+  const titleId = useId();
   const [detail, setDetail] = useState(null);
   const [loading, setLoading] = useState(true);
   const [editOpen, setEditOpen] = useState(false);
@@ -74,12 +78,18 @@ export default function MusicPlaylistDetailModal({
   };
 
   return (
-    <div className="musicModal musicModal--playlist" role="dialog" aria-modal="true">
-      <PlaylistModalBackdrop onClose={onClose} />
-      <div className="musicModal__panel musicModal__panel--wide">
+    <>
+      <MusicModalShell
+        isOpen={!editOpen}
+        onClose={onClose}
+        labelledBy={titleId}
+        panelClassName="musicModal__panel--wide"
+      >
         <header className="musicModal__head">
           <div>
-            <h2 className="musicModal__title">{meta.title}</h2>
+            <h2 id={titleId} className="musicModal__title">
+              {meta.title}
+            </h2>
             {meta.description ? <p className="musicModal__desc">{meta.description}</p> : null}
             <p className="musicModal__meta">
               {t(`musicUi.playlists.visibility.${meta.visibility}`)} ·{' '}
@@ -87,7 +97,7 @@ export default function MusicPlaylistDetailModal({
             </p>
           </div>
           <button type="button" className="musicModal__close" onClick={onClose} aria-label={t('common.close')}>
-            ×
+            <LuX aria-hidden="true" />
           </button>
         </header>
         {loading ? (
@@ -109,7 +119,7 @@ export default function MusicPlaylistDetailModal({
                     onClick={() => void moveTrack(index, -1)}
                     aria-label={t('musicUi.playlists.moveUp')}
                   >
-                    ↑
+                    <LuArrowUp aria-hidden="true" />
                   </button>
                   <button
                     type="button"
@@ -117,7 +127,7 @@ export default function MusicPlaylistDetailModal({
                     onClick={() => void moveTrack(index, 1)}
                     aria-label={t('musicUi.playlists.moveDown')}
                   >
-                    ↓
+                    <LuArrowDown aria-hidden="true" />
                   </button>
                 </div>
               </li>
@@ -127,41 +137,40 @@ export default function MusicPlaylistDetailModal({
           </>
         )}
         <footer className="musicModal__actionsRow">
-          <button type="button" onClick={() => onPlayAll?.(tracks)} disabled={!tracks.length}>
+          <button
+            type="button"
+            className="musicBtn musicBtn--primary"
+            onClick={() => onPlayAll?.(tracks)}
+            disabled={!tracks.length}
+          >
             {t('musicUi.library.playAll')}
           </button>
-          <button type="button" onClick={() => onEnqueue?.(playlist)}>
+          <button type="button" className="musicBtn musicBtn--soft" onClick={() => onEnqueue?.(playlist)}>
             {t('musicUi.playlists.addToQueue')}
           </button>
           {onSharePlaylist ? (
-            <button type="button" onClick={() => onSharePlaylist(meta)}>
+            <button type="button" className="musicBtn musicBtn--soft" onClick={() => onSharePlaylist(meta)}>
               {t('musicUi.menu.share')}
             </button>
           ) : null}
-          <button type="button" onClick={() => setEditOpen(true)}>
+          <button type="button" className="musicBtn musicBtn--soft" onClick={() => setEditOpen(true)}>
             {t('musicUi.playlists.edit')}
           </button>
-          <button type="button" className="is-danger" onClick={() => void confirmDelete()}>
+          <button type="button" className="musicBtn musicBtn--danger" onClick={() => void confirmDelete()}>
             {t('musicUi.playlists.delete')}
           </button>
         </footer>
-      </div>
+      </MusicModalShell>
       <MusicPlaylistEditorModal
         isOpen={editOpen}
         playlist={meta}
         onClose={() => setEditOpen(false)}
         onSaved={() => {
           setEditOpen(false);
+          onUpdated?.();
           void musicLibraryApi.getPlaylist(playlist.id).then(setDetail);
         }}
       />
-    </div>
-  );
-}
-
-function PlaylistModalBackdrop({ onClose }) {
-  const { t } = useTranslation();
-  return (
-    <button type="button" className="musicModal__backdrop" onClick={onClose} aria-label={t('common.close')} />
+    </>
   );
 }
