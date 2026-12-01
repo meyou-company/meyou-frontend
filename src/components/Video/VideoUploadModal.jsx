@@ -319,7 +319,7 @@ export default function VideoUploadModal({ isOpen, onClose, onCreated }) {
           {ownerVipEnabled ? (
             <fieldset className="videoUploadModal__visibility" disabled={isPublishing}>
               <legend className="videoUploadModal__visibilityLegend">
-                {t("profile.photos.visibilityLabel", { defaultValue: "Хто бачить" })}
+                {t("profile.photos.visibilityLabel")}
               </legend>
               <label className="videoUploadModal__visibilityOption">
                 <input
@@ -330,7 +330,7 @@ export default function VideoUploadModal({ isOpen, onClose, onCreated }) {
                   onChange={() => setVisibility("PUBLIC")}
                 />
                 <span>
-                  {t("profile.photos.visibilityPublic", { defaultValue: "Публічне (превʼю)" })}
+                  {t("profile.photos.visibilityPublic")}
                 </span>
               </label>
               <label className="videoUploadModal__visibilityOption">
@@ -342,7 +342,7 @@ export default function VideoUploadModal({ isOpen, onClose, onCreated }) {
                   onChange={() => setVisibility("VIP")}
                 />
                 <span>
-                  {t("profile.photos.visibilityVip", { defaultValue: "Лише VIP" })}
+                  {t("profile.photos.visibilityVip")}
                 </span>
               </label>
             </fieldset>

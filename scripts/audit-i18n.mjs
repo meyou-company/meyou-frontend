@@ -1,54 +1,54 @@
-import assert from 'node:assert/strict';
+// i18n audit for all 8 locales: duplicate keys, missing keys, CLDR plural forms per
+// language, interpolation parameters, unresolved markers, keys used in code, legal packs.
+// Prints every problem, exits 1 on any error. Warnings never hide errors.
 import fs from 'node:fs/promises';
-import { parseExpression } from '@babel/parser';
+import { auditCodeKeys, auditLocales, loadLocales, LOCALES } from './i18n-audit-lib.mjs';
 
-const locales = ['cs', 'fr', 'es', 'tr'];
-const englishPath = 'src/i18n/locales/en.json';
+const root = process.cwd();
+const errors = [];
+const warnings = [];
 
-function assertUniqueKeys(node, file, parent = '') {
-  if (node?.type !== 'ObjectExpression') return;
-  const keys = new Set();
-  for (const property of node.properties) {
-    const key = property.key?.value ?? property.key?.name;
-    assert.ok(!keys.has(key), file + ': duplicate key ' + parent + key);
-    keys.add(key);
-    assertUniqueKeys(property.value, file, parent + key + '.');
-  }
-}
+const { data, errors: duplicateErrors } = loadLocales(root);
+errors.push(...duplicateErrors);
 
-async function loadJson(file) {
-  const source = await fs.readFile(file, 'utf8');
-  assertUniqueKeys(parseExpression(source), file);
-  return JSON.parse(source);
-}
+const locales = auditLocales(data);
+errors.push(...locales.errors);
+warnings.push(...locales.warnings);
 
-function flatten(value, prefix = '') {
-  if (!value || typeof value !== 'object') return [[prefix, value]];
-  return Object.entries(value).flatMap(([key, child]) => flatten(child, prefix ? prefix + '.' + key : key));
-}
+errors.push(...auditCodeKeys(root, data));
 
-const tokens = (value) => [...value.matchAll(/{{[\s\S]*?}}/g)].map((match) => match[0]).sort();
-const english = new Map(flatten(await loadJson(englishPath)));
-for (const locale of locales) {
-  const translated = new Map(flatten(await loadJson('src/i18n/locales/' + locale + '.json')));
-  for (const [key, value] of english) {
-    const result = translated.get(key);
-    assert.equal(typeof result, typeof value, locale + ': missing key ' + key);
-    if (typeof value === 'string') {
-      assert.ok(result.trim() || !value.trim(), locale + ': empty translation ' + key);
-      assert.deepEqual(tokens(result), tokens(value), locale + ': broken interpolation ' + key);
-      assert.ok(!/###\d+###|__P\d+__/.test(result), locale + ': unresolved marker ' + key);
-    }
-  }
-  const pack = (await import('../src/i18n/legal/' + locale + '.js')).default;
+// Legal documents: translated packs must exist and must not contain Ukrainian source text.
+for (const locale of ['cs', 'fr', 'es', 'tr']) {
+  const pack = (await import(`../src/i18n/legal/${locale}.js`)).default;
   for (const key of ['privacy', 'terms', 'communityGuidelines', 'deleteAccount']) {
-    assert.ok(pack.LEGAL_DOCUMENTS[key]?.sections.length, locale + ': missing legal document ' + key);
+    if (!pack.LEGAL_DOCUMENTS[key]?.sections.length) errors.push(`${locale}: missing legal document ${key}`);
   }
-  assert.ok(!/[А-Яа-яІіЇїЄє]/.test(JSON.stringify(pack)), locale + ': legal text was not translated');
-  console.log(locale + ': ' + english.size + ' UI strings and four legal documents validated');
+  if (/[А-Яа-яІіЇїЄє]/.test(JSON.stringify(pack))) errors.push(`${locale}: legal text was not translated`);
+}
+// Known gap (needs a legal review, not machine translation): en/ru/ar legal documents
+// fall back to the Ukrainian source text.
+const legalIndex = await fs.readFile('src/i18n/legal/index.js', 'utf8');
+for (const locale of ['en', 'ru', 'ar']) {
+  const own = new RegExp(`^import ${locale} from './${locale}\\.js'`, 'm').test(legalIndex);
+  if (!own) warnings.push(`${locale}: legal documents fall back to the Ukrainian text (no ${locale}.js pack)`);
 }
 
 const menu = await fs.readFile('src/hooks/useMenuItems.js', 'utf8');
 const gifts = await fs.readFile('src/components/MyGifts/MyGifts.jsx', 'utf8');
-assert.ok(!menu.includes("id: 'favorites'"), 'Favorites must not appear in the burger menu');
-assert.ok(!gifts.includes('t("gifts.viewAll")'), 'View all gifts button must not appear');
+if (menu.includes("id: 'favorites'")) errors.push('Favorites must not appear in the burger menu');
+if (gifts.includes('t("gifts.viewAll")')) errors.push('View all gifts button must not appear');
+
+for (const locale of LOCALES) {
+  const count = [...data[locale].values()].filter((v) => typeof v === 'string').length;
+  console.log(`${locale}: ${count} strings checked`);
+}
+if (warnings.length) {
+  console.log(`\nWarnings (${warnings.length}):`);
+  for (const w of warnings) console.log(`  ! ${w}`);
+}
+if (errors.length) {
+  console.error(`\ni18n audit FAILED with ${errors.length} error(s):`);
+  for (const e of errors) console.error(`  ✗ ${e}`);
+  process.exit(1);
+}
+console.log('\ni18n audit passed for all 8 locales.');

@@ -165,9 +165,9 @@ export default function FirstPageView({
       const file = await photoUrlToFile(currentLightboxUrl, 'avatar.jpg');
       await authApi.uploadAvatar(file);
       await refreshMe?.();
-      toast.success(t('profile.photos.profileUpdated', { defaultValue: 'Фото профиля обновлено' }));
+      toast.success(t('profile.photos.profileUpdated'));
     } catch (error) {
-      toast.error(getApiErrorMessage(error) || t('profile.photos.profileUpdateError', { defaultValue: 'Не удалось обновить фото профиля' }));
+      toast.error(getApiErrorMessage(error) || t('profile.photos.profileUpdateError'));
     }
   };
 
@@ -444,7 +444,7 @@ export default function FirstPageView({
       await downloadPhoto(sharedPostImageUrl, 'lunmeyo-post-photo.jpg');
     } catch (error) {
       console.error('[post share download] failed', error);
-      toast.error(t('profile.photos.downloadError', { defaultValue: 'Не удалось скачать фото' }));
+      toast.error(t('profile.photos.downloadError'));
     }
   };
 
@@ -671,9 +671,7 @@ export default function FirstPageView({
                 onRepostToFeed: feedActions.handleRepostToFeed,
                 isReposted: feedActions.sharePost?.viewerState?.isReposted === true,
                 onDownload: sharedPostImageUrl ? downloadSharedPostPhoto : undefined,
-                downloadLabel: t('profile.photos.download', {
-                  defaultValue: 'Сохранить на устройство',
-                }),
+                downloadLabel: t('profile.photos.download'),
               }}
               editProps={{
                 post: feedActions.editingPost,
@@ -943,7 +941,7 @@ export const FeedCard = ({ name, time, location, status, text }) => {
           <div className="flex items-center mt-[13px] mr-[19px]">
             <img
               src={profileIcons.location}
-              alt="location"
+              alt=""
               className="w-[4px] h-[5px] mr-1 mt-[1px] md:w-[10px] md:h-[13px]"
             />
             <span className="relative text-[10px] md:text-xs text-pink-500 font-[Montserrat] mr-[7px] inline-block">

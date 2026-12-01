@@ -181,7 +181,7 @@ export default function ProfilePhotosView({
       setPhotos(nextPhotos);
     } catch (err) {
       console.error("[profile photos] failed", err);
-      toast.error(getApiErrorMessage(err) || t("profile.photos.loadError", { defaultValue: "Не удалось загрузить фото" }));
+      toast.error(getApiErrorMessage(err) || t("profile.photos.loadError"));
       setPhotos(avatarPhoto);
     } finally {
       setLoading(false);
@@ -324,10 +324,10 @@ export default function ProfilePhotosView({
 
       setCropTarget(null);
       setViewerIndex(null);
-      toast.success(t("profile.photos.updated", { defaultValue: "Фото обновлено" }));
+      toast.success(t("profile.photos.updated"));
       await loadPhotos();
     } catch (err) {
-      toast.error(getApiErrorMessage(err) || t("profile.photos.updateError", { defaultValue: "Не удалось обновить фото" }));
+      toast.error(getApiErrorMessage(err) || t("profile.photos.updateError"));
     } finally {
       setIsSavingPhoto(false);
     }
@@ -356,11 +356,11 @@ export default function ProfilePhotosView({
         }
       }
 
-      toast.success(t("profile.photos.deleted", { defaultValue: "Фото удалено" }));
+      toast.success(t("profile.photos.deleted"));
       setViewerIndex(null);
     } catch (err) {
       await loadPhotos();
-      toast.error(getApiErrorMessage(err) || t("profile.photos.deleteError", { defaultValue: "Не удалось удалить фото" }));
+      toast.error(getApiErrorMessage(err) || t("profile.photos.deleteError"));
     }
   };
 
@@ -374,7 +374,7 @@ export default function ProfilePhotosView({
       );
     } catch (err) {
       console.error("[profile photos] save failed", err);
-      toast.error(t("profile.photos.downloadError", { defaultValue: "Не удалось скачать фото" }));
+      toast.error(t("profile.photos.downloadError"));
     } finally {
       setPhotoActionLoading(false);
     }
@@ -413,11 +413,11 @@ export default function ProfilePhotosView({
       await authApi.uploadAvatar(file);
       setHiddenAvatarUrl(null);
       await refreshMe?.();
-      toast.success(t("profile.editForm.toast.avatarUpdated", { defaultValue: "Фото профиля обновлено" }));
+      toast.success(t("profile.editForm.toast.avatarUpdated"));
       setViewerIndex(null);
       await loadPhotos();
     } catch (err) {
-      toast.error(getApiErrorMessage(err) || t("profile.toast.avatarSaveError", { defaultValue: "Не удалось сохранить фото профиля" }));
+      toast.error(getApiErrorMessage(err) || t("profile.toast.avatarSaveError"));
     } finally {
       setPhotoActionLoading(false);
     }
@@ -485,33 +485,33 @@ export default function ProfilePhotosView({
   const getPhotoActions = (photo) => [
     isOwner && {
       id: "edit",
-      label: t("profile.photos.edit", { defaultValue: "Редактировать" }),
+      label: t("profile.photos.edit"),
       icon: profileIcons.pencilBlack,
       onClick: () => openCrop(photo),
     },
     isOwner && {
       id: "delete",
-      label: t("profile.photos.delete", { defaultValue: "Удалить" }),
+      label: t("profile.photos.delete"),
       icon: profileIcons.storyDelete,
       onClick: () => handleDelete(photo),
     },
     {
       id: "share",
-      label: t("profile.photos.share", { defaultValue: "Поделиться" }),
+      label: t("profile.photos.share"),
       icon: profileIcons.savedShareBlack,
       onClick: () => openSharePhoto(photo),
     },
     isOwner && {
       id: "profile",
-      label: t("profile.photos.makeProfile", { defaultValue: "Сделать фото профиля" }),
+      label: t("profile.photos.makeProfile"),
       icon: profileIcons.profileBlack,
       onClick: () => handleMakeProfilePhoto(photo),
     },
     isOwner && ownerVipEnabled && photo.type !== "avatar" && {
       id: "visibility",
       label: photo.visibility === "VIP"
-        ? t("profile.photos.makePublic", { defaultValue: "Зробити публічним" })
-        : t("profile.photos.makeVipOnly", { defaultValue: "Лише для VIP" }),
+        ? t("profile.photos.makePublic")
+        : t("profile.photos.makeVipOnly"),
       icon: profileIcons.lockBlack,
       onClick: () => handleSetVisibility(photo, photo.visibility === "VIP" ? "PUBLIC" : "VIP"),
     },
@@ -571,7 +571,7 @@ export default function ProfilePhotosView({
         </button>
         <h1 className="profilePhotos__title">
           {isOwner
-            ? t("profile.photos.title", { defaultValue: "Мои фото" })
+            ? t("profile.photos.title")
             : t("profile.photos.userTitle", {
                 name: authorName,
                 defaultValue: `Фото ${authorName}`,
@@ -581,7 +581,7 @@ export default function ProfilePhotosView({
 
       <section
         className={`profilePhotos__grid${photos.length === 0 ? " profilePhotos__grid--empty" : ""}${showAllMobile ? " is-expanded" : ""}`}
-        aria-label={t("profile.photos.title", { defaultValue: "Мои фото" })}
+        aria-label={t("profile.photos.title")}
         aria-busy={loading}
       >
         {photos.length > 0 ? (
@@ -635,7 +635,7 @@ export default function ProfilePhotosView({
           </p>
         ) : (
           <p className="profilePhotos__empty">
-            {t("profile.photos.empty", { defaultValue: "Пока нет фото" })}
+            {t("profile.photos.empty")}
           </p>
         )}
       </section>
@@ -647,8 +647,8 @@ export default function ProfilePhotosView({
           onClick={() => setShowAllMobile((current) => !current)}
         >
           {showAllMobile
-            ? t("profile.photos.showLess", { defaultValue: "Показать меньше" })
-            : t("profile.photos.showAll", { defaultValue: "Показать все" })}
+            ? t("profile.photos.showLess")
+            : t("profile.photos.showAll")}
         </button>
       ) : null}
 
@@ -776,23 +776,23 @@ export default function ProfilePhotosView({
               {isOwner ? (
               <button type="button" onClick={() => openCrop(selectedPhoto)} disabled={photoActionLoading}>
                 <img src={profileIcons.pencilBlack} alt="" className="profilePhotosViewer__actionIcon" aria-hidden="true" />
-                <span>{t("profile.photos.edit", { defaultValue: "Редактировать" })}</span>
+                <span>{t("profile.photos.edit")}</span>
               </button>
               ) : null}
               {isOwner ? (
               <button type="button" onClick={() => handleDelete(selectedPhoto)} disabled={photoActionLoading}>
                 <img src={profileIcons.storyDelete} alt="" className="profilePhotosViewer__actionIcon" aria-hidden="true" />
-                <span>{t("profile.photos.delete", { defaultValue: "Удалить" })}</span>
+                <span>{t("profile.photos.delete")}</span>
               </button>
               ) : null}
               <button type="button" onClick={() => openSharePhoto(selectedPhoto)} disabled={photoActionLoading}>
                 <img src={profileIcons.savedShareBlack} alt="" className="profilePhotosViewer__actionIcon" aria-hidden="true" />
-                <span>{t("profile.photos.share", { defaultValue: "Поделиться" })}</span>
+                <span>{t("profile.photos.share")}</span>
               </button>
               {isOwner ? (
               <button type="button" onClick={() => handleMakeProfilePhoto(selectedPhoto)} disabled={photoActionLoading}>
                 <img src={profileIcons.profileBlack} alt="" className="profilePhotosViewer__actionIcon" aria-hidden="true" />
-                <span>{t("profile.photos.makeProfile", { defaultValue: "Сделать фото профиля" })}</span>
+                <span>{t("profile.photos.makeProfile")}</span>
               </button>
               ) : null}
               {isOwner && ownerVipEnabled && selectedPhoto.type !== "avatar" ? (
@@ -809,8 +809,8 @@ export default function ProfilePhotosView({
                 >
                   <img src={profileIcons.lockBlack} alt="" className="profilePhotosViewer__actionIcon" aria-hidden="true" />
                   {selectedPhoto.visibility === "VIP"
-                    ? t("profile.photos.makePublic", { defaultValue: "Зробити публічним" })
-                    : t("profile.photos.makeVipOnly", { defaultValue: "Лише для VIP" })}
+                    ? t("profile.photos.makePublic")
+                    : t("profile.photos.makeVipOnly")}
                 </button>
               ) : null}
             </div>
@@ -832,7 +832,7 @@ export default function ProfilePhotosView({
           defaultValue: `Фото ${authorName}`,
         })}
         onDownload={() => handleDownloadPhoto(sharePhoto)}
-        downloadLabel={t("profile.photos.download", { defaultValue: "Сохранить на устройство" })}
+        downloadLabel={t("profile.photos.download")}
       />
     </main>
   );

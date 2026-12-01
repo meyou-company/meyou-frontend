@@ -75,7 +75,7 @@ export default function ChatContextMenu({
       id: isUnread ? 'read' : 'unread',
       Icon: isUnread ? LuMailOpen : LuMail,
       label: isUnread
-        ? t('messenger.chatMenu.markRead', { defaultValue: 'Позначити як прочитаний' })
+        ? t('messenger.chatMenu.markRead')
         : t('messenger.chatMenu.markUnread'),
     },
     !isGroup && {

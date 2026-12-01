@@ -62,7 +62,8 @@
     "interested": "Цікаво",
     "notInterested": "Не цікаво",
     "reply": "Надіслати повідомлення",
-    "confirmBlock": "Ви впевнені, що хочете заблокувати цього користувача?"
+    "confirmBlock": "Ви впевнені, що хочете заблокувати цього користувача?",
+    "storyNumber": "Історія {{number}}"
   },
   "videoUi": {
     "title": "Відео",
@@ -386,8 +387,6 @@
     "friends": "Друзі",
     "everyone": "Усі",
     "onlyMe": "Лише я",
-    "processingMedia": "Обробка медіа…",
-    "creatingPost": "Створюємо допис…",
     "uploadingVideo": "Завантаження відео…",
     "uploadingPhoto": "Завантаження фото…",
     "processingVideo": "Обробка відео…",
@@ -516,10 +515,11 @@
     "user": "Користувач",
     "yes": "Так",
     "no": "Ні",
-    "on": "On",
-    "off": "Off",
+    "on": "Увімк.",
+    "off": "Вимк.",
     "appLoadError": "Не вдалося завантажити додаток. Спробуйте оновити сторінку.",
-    "refresh": "Оновити"
+    "refresh": "Оновити",
+    "delete": "Видалити"
   },
   "monitoring": {
     "crashTitle": "Щось пішло не так",
@@ -650,7 +650,7 @@
     "noAccount": "Немає акаунта?",
     "hasAccount": "Вже є акаунт?",
     "common": {
-      "logoAlt": "LunMeYo logo",
+      "logoAlt": "Логотип LunMeYo",
       "googleAlt": "Google",
       "showPassword": "Показати пароль",
       "hidePassword": "Сховати пароль",
@@ -915,7 +915,10 @@
       "visibilityVip": "Лише VIP",
       "makePublic": "Зробити публічним",
       "makeVipOnly": "Лише для VIP",
-      "visibilityUpdated": "Видимість оновлено"
+      "visibilityUpdated": "Видимість оновлено",
+      "profileUpdated": "Фото профілю оновлено",
+      "profileUpdateError": "Не вдалося оновити фото профілю",
+      "loadError": "Не вдалося завантажити фото"
     },
     "friendsPage": {
       "title": "Друзі {{name}}",
@@ -1411,7 +1414,12 @@
       "screenShareNotConnected": "Зачекайте підключення до дзвінка й спробуйте ще раз",
       "screenShareFailed": "Не вдалося почати демонстрацію екрана",
       "speaker": "Динамік"
-    }
+    },
+    "storyAuthorFallback": "Автор історії",
+    "storyUnavailable": "Історія більше недоступна",
+    "storyReply": "Відповідь на історію",
+    "openStoryReply": "Відкрити історію {{name}}",
+    "storyForwarded": "Історію переслано"
   },
   "notifications": {
     "title": "Сповіщення",
@@ -2148,6 +2156,8 @@
       "cancel": "Скасувати",
       "publish": "Опублікувати",
       "publishing": "Публікуємо…",
+      "processingMedia": "Обробка медіа…",
+      "creatingPost": "Створюємо допис…",
       "uploadingVideo": "Завантаження відео {{percent}}%",
       "privacy": "Тільки ваші друзі бачать ваше місцезнаходження"
     },
@@ -2249,7 +2259,10 @@
       "mediaUploadPartial": "Завантаження медіа тимчасово недоступне. Частина файлів не додана.",
       "mediaUploadFileFailed": "Не вдалося завантажити один із файлів. Пост опубліковано без нього.",
       "editMediaUploadDisabled": "Завантаження нових медіа тимчасово недоступне. Збережено лише текст і наявні файли.",
-      "editMediaUploadFileFailed": "Не вдалося завантажити один із файлів"
+      "editMediaUploadFileFailed": "Не вдалося завантажити один із файлів",
+      "imageRequired": "Оберіть файл зображення",
+      "videoRequired": "Оберіть відеофайл",
+      "mediaRequired": "Оберіть файл зображення або відео"
     },
     "lightbox": {
       "title": "Перегляд фото",
@@ -2293,6 +2306,7 @@
     "repliesCount_one": "{{count}} відповідь",
     "repliesCount_few": "{{count}} відповіді",
     "repliesCount_many": "{{count}} відповідей",
+    "repliesCount_other": "{{count}} відповіді",
     "menu": {
       "actionsAria": "Дії з коментарем",
       "edit": "Редагувати",
@@ -2508,10 +2522,10 @@
   },
   "admin": {
     "nav": {
-      "dashboard": "Dashboard",
+      "dashboard": "Панель керування",
       "feedback": "Пропозиції",
-      "reports": "Reports",
-      "users": "Users",
+      "reports": "Скарги",
+      "users": "Користувачі",
       "music": "Музика"
     },
     "feedback": {
@@ -2785,7 +2799,7 @@
         "body": "Публікуйте текстові дописи з фото або відео, реагуйте та коментуйте у стрічці."
       },
       "stories": {
-        "title": "Stories",
+        "title": "Історії",
         "body": "Діліться короткочасними stories для підписників і близьких друзів."
       },
       "chats": {
@@ -2813,5 +2827,64 @@
         "body": "Налаштування безпеки, блокування та приватності доступні в застосунку. Жоден продукт не гарантує абсолютної безпеки — користуйтеся інструментами й обережно ставтеся до персональних даних."
       }
     }
+  },
+  "uiText": {
+    "load_more": "Показати ще",
+    "active": "Активні",
+    "expired": "Завершені",
+    "story": "Історія",
+    "all": "Усі",
+    "open": "Відкриті",
+    "status_updated": "Статус змінено на {{status}}",
+    "social_placeholder": "@імʼя_користувача або {{url}}",
+    "legal_documents": "Юридичні документи",
+    "vip": "VIP",
+    "add_story": "додати історію",
+    "story_statistics": "Статистика історії",
+    "stories": "Історії",
+    "story_statistics_tabs": "Вкладки статистики історії",
+    "share_story": "Поділитися історією",
+    "toggle_theme": "Змінити тему",
+    "dashboard": "Панель керування",
+    "open_user_reports": "Відкриті скарги на користувачів",
+    "reviewed": "Розглянуто",
+    "closed": "Закрито",
+    "story_reports_pending": "Скарги на історії в очікуванні",
+    "message_reports_pending": "Скарги на повідомлення в очікуванні",
+    "new_feedback": "Нові відгуки",
+    "open_feedback": "Відкрити відгуки",
+    "admin_navigation": "Навігація адмінпанелі",
+    "admin": "Адмін",
+    "moderation_panel": "Панель модерації",
+    "back_to_app": "← Повернутися до застосунку",
+    "report_details": "Деталі скарги",
+    "close": "Закрити",
+    "status": "Статус",
+    "date": "Дата",
+    "reporter": "Автор скарги",
+    "reported_user": "Користувач, на якого поскаржилися",
+    "reason": "Причина",
+    "view_profile": "Переглянути профіль",
+    "mark_reviewed": "Позначити розглянутою",
+    "close_report": "Закрити скаргу",
+    "reports": "Скарги",
+    "user_reports_moderation_queue": "Черга модерації скарг на користувачів.",
+    "search_by_username": "Пошук за імʼям користувача",
+    "page": "Сторінка",
+    "total": "усього",
+    "previous": "Попередня",
+    "next": "Наступна",
+    "users": "Користувачі",
+    "coming_soon": "Незабаром",
+    "vip_chat_page": "Сторінка VIP-чату",
+    "views": "переглядів",
+    "reactions": "реакцій",
+    "replies": "відповідей",
+    "saves": "збережень",
+    "back": "Назад",
+    "stories_archive": "Архів історій",
+    "active_and_expired_stories_from_your_profile": "Активні та завершені історії з вашого профілю",
+    "loading": "Завантаження…",
+    "no_archived_stories_yet": "В архіві ще немає історій"
   }
 }

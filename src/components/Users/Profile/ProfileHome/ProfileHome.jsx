@@ -285,12 +285,8 @@ export default function ProfileHome({
     if (!accepted.length) {
       toast.error(
         preferKind === "video"
-          ? t("posts.toast.videoRequired", {
-              defaultValue: "Оберіть відеофайл",
-            })
-          : t("posts.toast.imageRequired", {
-              defaultValue: "Оберіть файл зображення",
-            })
+          ? t("posts.toast.videoRequired")
+          : t("posts.toast.imageRequired")
       );
       return;
     }
@@ -741,14 +737,14 @@ export default function ProfileHome({
                 className="actionBtn actionBtnDesktop"
                 type="button"
                 onClick={() => setIsStoryUploadOpen(true)}
-                aria-label="Stories"
+                aria-label={t("profile.tabs.stories")}
               >
                 <span className="actionBtnLeft">
                   <span className="actionRound">
                     <img src={actionIcons.plus} alt="" />
                   </span>
-                  <span className="actionLabel actionLabel--mobile">Stories</span>
-                  <span className="actionLabel actionLabel--desktop">Stories</span>
+                  <span className="actionLabel actionLabel--mobile">{t("profile.tabs.stories")}</span>
+                  <span className="actionLabel actionLabel--desktop">{t("profile.tabs.stories")}</span>
                 </span>
               </button>
 
@@ -756,14 +752,14 @@ export default function ProfileHome({
                 className="actionBtn actionBtnDesktop"
                 type="button"
                 onClick={() => navigate("/video")}
-                aria-label="Reels"
+                aria-label={t("profile.actions.reels")}
               >
                 <span className="actionBtnLeft">
                   <span className="actionRound">
                     <img src={actionIcons.video} alt="" />
                   </span>
-                  <span className="actionLabel actionLabel--mobile">Reels</span>
-                  <span className="actionLabel actionLabel--desktop">Reels</span>
+                  <span className="actionLabel actionLabel--mobile">{t("profile.actions.reels")}</span>
+                  <span className="actionLabel actionLabel--desktop">{t("profile.actions.reels")}</span>
                 </span>
               </button>
 

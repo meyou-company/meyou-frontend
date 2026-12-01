@@ -480,7 +480,7 @@ const Video = () => {
               className={`video__searchMobileBtn ${isSearchOpen ? 'hidden' : ''}`}
               onClick={() => setIsSearchOpen(true)}
             >
-              <img src={profileIcons.searchVideoPink} alt="search" />
+              <img src={profileIcons.searchVideoPink} alt={t('navigation.search')} />
             </button>
             {!loading && !error && !showAll && videos.length > 5 && (
               <button

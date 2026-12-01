@@ -95,9 +95,7 @@ export default function EditPostModal({
     });
     if (!accepted.length) {
       toast.error(
-        t("posts.toast.imageRequired", {
-          defaultValue: "Оберіть файл зображення або відео",
-        })
+        t("posts.toast.mediaRequired")
       );
       return;
     }
