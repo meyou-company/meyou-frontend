@@ -533,7 +533,7 @@ function StoryAnalyticsModal({
           }
           onSelectStory(index);
         }}
-        aria-label={`Story ${index + 1}`}
+        aria-label={translation.t("storyViewerUi.storyNumber", { number: index + 1 })}
       >
         {mediaType === "video" ? (
           <video src={mediaUrl} muted playsInline preload="metadata" />

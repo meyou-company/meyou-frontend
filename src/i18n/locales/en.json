@@ -121,7 +121,8 @@
     "interested": "Interested",
     "notInterested": "Not interested",
     "reply": "Send a message",
-    "confirmBlock": "Block this user?"
+    "confirmBlock": "Block this user?",
+    "storyNumber": "Story {{number}}"
   },
   "videoUi": {
     "title": "Video",
@@ -439,9 +440,7 @@
     "friends": "Friends",
     "everyone": "Everyone",
     "onlyMe": "Only me",
-    "processingMedia": "Processing media…",
-      "creatingPost": "Publishing post…",
-      "uploadingVideo": "Uploading video…",
+    "uploadingVideo": "Uploading video…",
     "uploadingPhoto": "Uploading photo…",
     "processingVideo": "Processing video…",
     "publishing": "Publishing…",
@@ -572,7 +571,8 @@
     "on": "On",
     "off": "Off",
     "appLoadError": "Failed to load the app. Please refresh the page.",
-    "refresh": "Refresh"
+    "refresh": "Refresh",
+    "delete": "Delete"
   },
   "monitoring": {
     "crashTitle": "Something went wrong",
@@ -968,7 +968,10 @@
       "visibilityVip": "VIP only",
       "makePublic": "Make public",
       "makeVipOnly": "VIP only",
-      "visibilityUpdated": "Visibility updated"
+      "visibilityUpdated": "Visibility updated",
+      "profileUpdated": "Profile photo updated",
+      "profileUpdateError": "Couldn’t update the profile photo",
+      "loadError": "Couldn’t load photos"
     },
     "friendsPage": {
       "title": "Friends {{name}}",
@@ -1464,7 +1467,12 @@
       "screenShareNotConnected": "Wait until you are in the call, then try again",
       "screenShareFailed": "Could not start screen sharing",
       "speaker": "Speaker"
-    }
+    },
+    "storyAuthorFallback": "Story author",
+    "storyUnavailable": "Story is no longer available",
+    "storyReply": "Story reply",
+    "openStoryReply": "Open story by {{name}}",
+    "storyForwarded": "Story forwarded"
   },
   "notifications": {
     "title": "Notifications",
@@ -2197,6 +2205,8 @@
       "cancel": "Cancel",
       "publish": "Publish",
       "publishing": "Publishing…",
+      "processingMedia": "Processing media…",
+      "creatingPost": "Publishing post…",
       "uploadingVideo": "Uploading video {{percent}}%",
       "privacy": "Only your friends see your location"
     },
@@ -2298,7 +2308,10 @@
       "mediaUploadPartial": "Media upload temporarily unavailable. Some files were not added.",
       "mediaUploadFileFailed": "Could not upload one of the files. Post published without it.",
       "editMediaUploadDisabled": "New media upload temporarily unavailable. Saved text and existing files only.",
-      "editMediaUploadFileFailed": "Could not upload one of the files"
+      "editMediaUploadFileFailed": "Could not upload one of the files",
+      "imageRequired": "Select an image file",
+      "videoRequired": "Select a video file",
+      "mediaRequired": "Select an image or video file"
     },
     "lightbox": {
       "title": "Photo viewer",

@@ -256,7 +256,7 @@ export default function CreatePostModal({
           {showVisibilityPicker ? (
             <fieldset className="createPostModal__visibility" disabled={isPublishing}>
               <legend className="createPostModal__visibilityLegend">
-                {t('profile.photos.visibilityLabel', { defaultValue: 'Хто бачить' })}
+                {t('profile.photos.visibilityLabel')}
               </legend>
               <label className="createPostModal__visibilityOption">
                 <input
@@ -266,7 +266,7 @@ export default function CreatePostModal({
                   checked={visibility === "PUBLIC"}
                   onChange={() => onVisibilityChange?.("PUBLIC")}
                 />
-                <span>{t('profile.photos.visibilityPublic', { defaultValue: 'Публічне (превʼю)' })}</span>
+                <span>{t('profile.photos.visibilityPublic')}</span>
               </label>
               <label className="createPostModal__visibilityOption">
                 <input
@@ -276,7 +276,7 @@ export default function CreatePostModal({
                   checked={visibility === "VIP"}
                   onChange={() => onVisibilityChange?.("VIP")}
                 />
-                <span>{t('profile.photos.visibilityVip', { defaultValue: 'Лише VIP' })}</span>
+                <span>{t('profile.photos.visibilityVip')}</span>
               </label>
             </fieldset>
           ) : null}

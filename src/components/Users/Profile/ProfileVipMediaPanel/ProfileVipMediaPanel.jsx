@@ -93,9 +93,9 @@ export default function ProfileVipMediaPanel({
 
   const emptyLabel = useMemo(() => {
     if (kind === 'video') {
-      return t('profile.vipMedia.emptyVideos', { defaultValue: 'Немає відео' });
+      return t('profile.vipMedia.emptyVideos');
     }
-    return t('profile.vipMedia.emptyPhotos', { defaultValue: 'Немає фото' });
+    return t('profile.vipMedia.emptyPhotos');
   }, [kind, t]);
 
   if (!isOpen) return null;
@@ -128,8 +128,8 @@ export default function ProfileVipMediaPanel({
               onClick={() => openItem(item)}
               aria-label={
                 item.locked
-                  ? t('profile.vipMedia.lockedAria', { defaultValue: 'VIP контент' })
-                  : t('profile.vipMedia.openAria', { defaultValue: 'Відкрити' })
+                  ? t('profile.vipMedia.lockedAria')
+                  : t('profile.vipMedia.openAria')
               }
             >
               {item.locked ? (
@@ -138,9 +138,7 @@ export default function ProfileVipMediaPanel({
                   <span>{t("uiText.vip")}</span>
                   {vipEnabled && !isVipMember ? (
                     <span className="profileVipMedia__cta">
-                      {t('profile.vipAccess.getVipAccess', {
-                        defaultValue: 'Отримати VIP-доступ',
-                      })}
+                      {t('profile.vipAccess.getVipAccess')}
                     </span>
                   ) : null}
                 </span>

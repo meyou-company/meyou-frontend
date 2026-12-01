@@ -138,9 +138,7 @@ function StoryReplyPreview({ preview, onOpenStory, authorFallback }) {
     authorFallback || t('messenger.storyAuthorFallback', { defaultValue: 'Story author' }),
   );
 
-  const unavailableLabel = t('messenger.storyUnavailable', {
-    defaultValue: 'Stories більше недоступна',
-  });
+  const unavailableLabel = t('messenger.storyUnavailable');
 
   if (!loading && serverPreview && !serverPreview.available) {
     return (

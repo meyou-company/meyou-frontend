@@ -16,7 +16,8 @@
     "on": "تشغيل",
     "off": "إيقاف",
     "appLoadError": "فشل تحميل التطبيق. يرجى تحديث الصفحة.",
-    "refresh": "تحديث"
+    "refresh": "تحديث",
+    "delete": "حذف"
   },
   "monitoring": {
     "crashTitle": "حدث خطأ ما",
@@ -533,7 +534,10 @@
       "visibilityVip": "VIP فقط",
       "makePublic": "جعله عاماً",
       "makeVipOnly": "VIP فقط",
-      "visibilityUpdated": "تم تحديث الظهور"
+      "visibilityUpdated": "تم تحديث الظهور",
+      "profileUpdated": "تم تحديث صورة الملف الشخصي",
+      "profileUpdateError": "تعذّر تحديث صورة الملف الشخصي",
+      "loadError": "تعذّر تحميل الصور"
     }
   },
   "savedPage": {
@@ -900,7 +904,12 @@
       "hideSuccess": "الدردشة مخفية",
       "unhide": "إظهار الدردشة",
       "unhideSuccess": "تمت إعادة الدردشة إلى القائمة"
-    }
+    },
+    "storyAuthorFallback": "صاحب القصة",
+    "storyUnavailable": "القصة لم تعد متاحة",
+    "storyReply": "رد على قصة",
+    "openStoryReply": "فتح قصة {{name}}",
+    "storyForwarded": "تمت إعادة توجيه القصة"
   },
   "notifications": {
     "title": "الإشعارات",
@@ -1393,10 +1402,18 @@
     "pickRecipients": "اختيار المستلمين",
     "toWhom": "إلى من تُرسل؟",
     "addMore": "إضافة",
+    "giftCount_zero": "لا توجد هدايا",
     "giftCount_one": "هدية واحدة",
-    "giftCount_other": "{{count}} هدايا",
+    "giftCount_two": "هديتان",
+    "giftCount_few": "{{count}} هدايا",
+    "giftCount_many": "{{count}} هدية",
+    "giftCount_other": "{{count}} هدية",
+    "recipientCount_zero": "لا يوجد مستلمون",
     "recipientCount_one": "مستلم واحد",
-    "recipientCount_other": "{{count}} مستلمين",
+    "recipientCount_two": "مستلمان",
+    "recipientCount_few": "{{count}} مستلمين",
+    "recipientCount_many": "{{count}} مستلمًا",
+    "recipientCount_other": "{{count}} مستلم",
     "sendAction": "إرسال",
     "sendPartialError": "تعذر إرسال بعض الهدايا.",
     "removeRecipient": "إزالة {{name}}",
@@ -1679,7 +1696,10 @@
       "mediaUploadPartial": "رفع الوسائط غير متاح مؤقتاً. لم تُضف بعض الملفات.",
       "mediaUploadFileFailed": "تعذّر رفع أحد الملفات. نُشر المنشور بدونه.",
       "editMediaUploadDisabled": "رفع الوسائط الجديد غير متاح مؤقتاً. النص المحفوظ والملفات الحالية فقط.",
-      "editMediaUploadFileFailed": "تعذّر رفع أحد الملفات"
+      "editMediaUploadFileFailed": "تعذّر رفع أحد الملفات",
+      "imageRequired": "اختر ملف صورة",
+      "videoRequired": "اختر ملف فيديو",
+      "mediaRequired": "اختر صورة أو فيديو"
     },
     "lightbox": {
       "title": "عارض الصور",
@@ -1733,8 +1753,12 @@
     "addEmoji": "إضافة رمز تعبيري",
     "like": "الإعجاب بالتعليق",
     "unlike": "إلغاء الإعجاب بالتعليق",
-    "repliesCount_one": "{{count}} رد",
-    "repliesCount_other": "{{count}} ردود",
+    "repliesCount_zero": "لا توجد ردود",
+    "repliesCount_one": "رد واحد",
+    "repliesCount_two": "ردّان",
+    "repliesCount_few": "{{count}} ردود",
+    "repliesCount_many": "{{count}} ردًا",
+    "repliesCount_other": "{{count}} رد",
     "menu": {
       "actionsAria": "إجراءات التعليق",
       "edit": "تعديل",
@@ -2222,7 +2246,8 @@
     "interested": "مهتم",
     "notInterested": "غير مهتم",
     "reply": "إرسال رسالة",
-    "confirmBlock": "حظر هذا المستخدم؟"
+    "confirmBlock": "حظر هذا المستخدم؟",
+    "storyNumber": "القصة {{number}}"
   },
   "videoUi": {
     "title": "فيديو",
@@ -2722,8 +2747,12 @@
     "filters": {
       "reset": "إعادة تعيين",
       "apply": "تطبيق",
-      "resultCount_one": "تم العثور على {{count}} مستخدم",
-      "resultCount_other": "تم العثور على {{count}} مستخدمين",
+      "resultCount_zero": "لم يتم العثور على مستخدمين",
+      "resultCount_one": "تم العثور على مستخدم واحد",
+      "resultCount_two": "تم العثور على مستخدمَين",
+      "resultCount_few": "تم العثور على {{count}} مستخدمين",
+      "resultCount_many": "تم العثور على {{count}} مستخدمًا",
+      "resultCount_other": "تم العثور على {{count}} مستخدم",
       "filterTitle": "البحث في الإعدادات",
       "near": "بالقرب مني",
       "useMyInterests": "استخدام اهتماماتي",

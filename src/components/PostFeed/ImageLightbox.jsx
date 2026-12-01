@@ -80,10 +80,10 @@ export default function ImageLightbox({
   };
 
   const actionItems = [
-    onEdit && { id: 'edit', icon: profileIcons.pencilBlack, label: t('profile.photos.edit', { defaultValue: 'Редактировать' }), onClick: onEdit },
-    onDelete && { id: 'delete', icon: profileIcons.storyDelete, label: t('profile.photos.delete', { defaultValue: 'Удалить' }), onClick: onDelete },
-    onSave && { id: 'save', icon: profileIcons.saved, label: t('profile.photos.save', { defaultValue: 'Сохранить' }), onClick: onSave },
-    onMakeProfile && { id: 'profile', icon: profileIcons.profileBlack, label: t('profile.photos.makeProfile', { defaultValue: 'Сделать фото профиля' }), onClick: onMakeProfile },
+    onEdit && { id: 'edit', icon: profileIcons.pencilBlack, label: t('profile.photos.edit'), onClick: onEdit },
+    onDelete && { id: 'delete', icon: profileIcons.storyDelete, label: t('profile.photos.delete'), onClick: onDelete },
+    onSave && { id: 'save', icon: profileIcons.saved, label: t('profile.photos.save'), onClick: onSave },
+    onMakeProfile && { id: 'profile', icon: profileIcons.profileBlack, label: t('profile.photos.makeProfile'), onClick: onMakeProfile },
   ].filter(Boolean);
 
   if (typeof document === 'undefined') return null;

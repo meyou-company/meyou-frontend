@@ -13,6 +13,17 @@ const makeIsActive =
     (path, end = false) =>
       !!matchPath({ path: path || '', end }, location.pathname);
 
+const NAV_ARIA_KEYS = {
+  home: 'navigation.home',
+  user: 'navigation.friends',
+  friends: 'navigation.friends',
+  notifications: 'navigation.notifications',
+  menu: 'navigation.menu',
+  balance: 'navigation.wallet',
+  add: 'navigation.add',
+  reels: 'navigation.reels',
+};
+
 export default function AppBottomNav() {
   const { t } = useTranslation();
   const location = useLocation();
@@ -78,8 +89,8 @@ export default function AppBottomNav() {
           return <NotificationBell key={item.key} onGoNotifications={onClick} />;
         }
 
-        const ariaLabel =
-          item.key === 'user' ? t('navigation.friends') : item.label;
+        // Constant labels are English: translate the accessible name per nav key.
+        const ariaLabel = NAV_ARIA_KEYS[item.key] ? t(NAV_ARIA_KEYS[item.key]) : item.label;
 
         return (
           <button

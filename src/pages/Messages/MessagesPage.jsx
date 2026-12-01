@@ -1961,9 +1961,7 @@ export default function MessagesPage() {
         if (actionId === 'read') {
           await markChatRead(chatId, { force: true });
           toast.success(
-            t('messenger.chatMenu.markReadSuccess', {
-              defaultValue: 'Чат позначено як прочитаний',
-            }),
+            t('messenger.chatMenu.markReadSuccess'),
           );
           return;
         }

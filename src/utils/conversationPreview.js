@@ -69,7 +69,7 @@ export function getConversationLastMessagePreview(lastMessage, t, viewerId) {
   const storyPreview = getStoryReplyPreview(lastMessage);
   if (storyPreview) {
     return storyPreview.kind === 'forward'
-      ? t('messenger.storyForwarded', { defaultValue: 'Сторис переслали' })
+      ? t('messenger.storyForwarded')
       : t('messenger.storyReply', { defaultValue: 'Story reply' });
   }
 
