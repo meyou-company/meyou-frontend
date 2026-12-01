@@ -82,6 +82,9 @@ export function useMusicPage() {
   const catalogHaltedRef = useRef(false);
   const prevDebouncedSearchRef = useRef('');
   const flagsGenRef = useRef(0);
+  const genresLoadedRef = useRef(false);
+  /** Last trending page (pre-flags) — restored when search is cleared instead of refetching. */
+  const catalogSnapshotRef = useRef(null);
 
   const syncTrackFlags = useCallback(async (list) => {
     if (!list.length) return list;
@@ -123,13 +126,14 @@ export function useMusicPage() {
         }
       }
 
+      // Genre list does not depend on the selected genre: fetch it once per page mount.
       const [trending, genreRows] = await Promise.all([
         musicApi.getTrending({
           limit: MUSIC_TRENDING_PAGE,
           genre: selectedGenre || undefined,
           signal: controller.signal,
         }),
-        musicApi.listGenres(controller.signal),
+        genresLoadedRef.current ? Promise.resolve(null) : musicApi.listGenres(controller.signal),
       ]);
 
       let mapped = mapApiTracksToUi(trending, {});
@@ -137,9 +141,13 @@ export function useMusicPage() {
         if (i < 6) tr.tags.push('recommended');
         if (i < 10) tr.tags.push('popular');
       });
+      catalogSnapshotRef.current = { genre: selectedGenre, tracks: mapped };
       mapped = await syncTrackFlags(mapped);
       setTracks(mapped);
-      setGenres(normalizeGenreList(genreRows));
+      if (genreRows) {
+        genresLoadedRef.current = true;
+        setGenres(normalizeGenreList(genreRows));
+      }
       setTrendingOffset(mapped.length);
       setHasMoreTrending(false);
       setCatalogReady(true);
@@ -236,10 +244,28 @@ export function useMusicPage() {
       !integrationDisabled &&
       !accessDenied
     ) {
-      void loadInitialCatalog();
+      const snapshot = catalogSnapshotRef.current;
+      if (snapshot && snapshot.genre === selectedGenre) {
+        // Search cleared: reuse the trending page already loaded for this genre.
+        // Like/library flags are re-applied from the local flags cache (no request
+        // unless new tracks appear).
+        void syncTrackFlags(snapshot.tracks).then((list) => {
+          if (catalogSnapshotRef.current === snapshot) setTracks(list);
+        });
+      } else {
+        void loadInitialCatalog();
+      }
     }
     prevDebouncedSearchRef.current = debouncedSearch;
-  }, [debouncedSearch, catalogReady, integrationDisabled, accessDenied, loadInitialCatalog]);
+  }, [
+    debouncedSearch,
+    catalogReady,
+    integrationDisabled,
+    accessDenied,
+    loadInitialCatalog,
+    selectedGenre,
+    syncTrackFlags,
+  ]);
 
   const tabTracks = useMemo(() => tracksForTab(tracks, activeTab), [tracks, activeTab]);
   const searched = useMemo(() => {
@@ -333,20 +359,38 @@ export function useMusicPage() {
     }
   }, [library]);
 
+  /** Keep the "Favorites" preview in sync locally (no extra request). */
+  const syncFavoritePreview = useCallback((track, patch) => {
+    if (!('isLiked' in patch)) return;
+    setFavoritePreview((prev) => {
+      const rest = prev.filter((tr) => tr.id !== track.id);
+      if (!patch.isLiked) return rest;
+      // Empty preview falls back to liked catalog tracks; keep that fallback.
+      if (!prev.length) return prev;
+      return [{ ...track, ...patch }, ...rest].slice(0, 6);
+    });
+  }, []);
+
   const toggleLike = useCallback(
     async (track) => {
       const patch = await library.toggleFavorite(track);
-      if (patch) patchTrack(track.id, patch);
+      if (patch) {
+        patchTrack(track.id, patch);
+        syncFavoritePreview(track, patch);
+      }
     },
-    [library, patchTrack],
+    [library, patchTrack, syncFavoritePreview],
   );
 
   const toggleLibrary = useCallback(
     async (track) => {
       const patch = await library.toggleLibrary(track);
-      if (patch) patchTrack(track.id, patch);
+      if (patch) {
+        patchTrack(track.id, patch);
+        syncFavoritePreview(track, patch);
+      }
     },
-    [library, patchTrack],
+    [library, patchTrack, syncFavoritePreview],
   );
 
   const loadMoreTrending = useCallback(async () => {

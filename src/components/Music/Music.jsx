@@ -133,11 +133,13 @@ export default function Music() {
   const isPlaylists = music.activeTab === 'playlists';
   const isMyUploads = music.activeTab === 'myUploads';
 
+  const loadUploads = uploads.loadUploads;
+  // `uploads` is a new object every render (player ticks); depend on the stable loader.
   useEffect(() => {
     if (isMyUploads && music.userUploadsEnabled) {
-      void uploads.loadUploads();
+      void loadUploads();
     }
-  }, [isMyUploads, music.userUploadsEnabled, uploads]);
+  }, [isMyUploads, music.userUploadsEnabled, loadUploads]);
   const hasList = music.searched.length > 0;
   const hasSectionContent =
     showForYouSections &&

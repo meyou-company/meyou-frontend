@@ -97,4 +97,68 @@ describe('useMusicPage catalog load', () => {
     expect(getTrending).not.toHaveBeenCalled();
     expect(listGenres).not.toHaveBeenCalled();
   });
+
+  it('genre change refetches trending only (genres list loaded once)', async () => {
+    const { result } = renderHook(() => useMusicPage());
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 50));
+    });
+    await act(async () => {
+      result.current.setSelectedGenre('rock');
+    });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 50));
+    });
+    expect(getTrending).toHaveBeenCalledTimes(2);
+    expect(getTrending).toHaveBeenLastCalledWith(expect.objectContaining({ genre: 'rock' }));
+    expect(listGenres).toHaveBeenCalledTimes(1);
+  });
+
+  it('clearing search restores loaded catalog without refetching trending', async () => {
+    const { result } = renderHook(() => useMusicPage());
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 50));
+    });
+    expect(getTrending).toHaveBeenCalledTimes(1);
+    await act(async () => {
+      result.current.setSearch('abc');
+    });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 600));
+    });
+    await act(async () => {
+      result.current.setSearch('');
+    });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 600));
+    });
+    expect(getTrending).toHaveBeenCalledTimes(1);
+    expect(result.current.tracks.map((tr) => tr.externalId)).toEqual(['1']);
+  });
+
+  it('player state changes (progress / play-pause) do not trigger catalog or library requests', async () => {
+    const { musicLibraryApi } = await import('../services/musicLibraryApi');
+    const { rerender } = renderHook(() => useMusicPage());
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 50));
+    });
+    const before = {
+      trending: getTrending.mock.calls.length,
+      history: musicLibraryApi.listHistory.mock.calls.length,
+      playlists: musicLibraryApi.listPlaylists.mock.calls.length,
+      library: musicLibraryApi.listLibrary.mock.calls.length,
+    };
+    for (let i = 0; i < 12; i += 1) {
+      playerState.playbackStatus = i % 2 ? 'playing' : 'paused';
+      rerender();
+    }
+    playerState.playbackStatus = 'idle';
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 50));
+    });
+    expect(getTrending.mock.calls.length).toBe(before.trending);
+    expect(musicLibraryApi.listHistory.mock.calls.length).toBe(before.history);
+    expect(musicLibraryApi.listPlaylists.mock.calls.length).toBe(before.playlists);
+    expect(musicLibraryApi.listLibrary.mock.calls.length).toBe(before.library);
+  });
 });

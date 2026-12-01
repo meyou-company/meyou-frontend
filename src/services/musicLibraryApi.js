@@ -10,6 +10,11 @@ function dedupeRequest(key, fn) {
   return promise;
 }
 
+/** Per-user data (flags): drop shared in-flight requests on logout / account switch. */
+export function clearMusicLibraryInFlight() {
+  inFlight.clear();
+}
+
 function musicGet(path, params, signal) {
   return api.get(apiPath(path), { params, signal });
 }

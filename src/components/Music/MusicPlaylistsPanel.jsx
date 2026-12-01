@@ -7,9 +7,12 @@ export default function MusicPlaylistsPanel({ library, onOpenPlaylist, onPlayPla
   const { t } = useTranslation();
   const [editorOpen, setEditorOpen] = useState(false);
 
+  const { loadPlaylists } = library;
+
+  // Depend on the stable callback, not on `library` (new object every parent render).
   useEffect(() => {
-    void library.loadPlaylists();
-  }, [library]);
+    void loadPlaylists();
+  }, [loadPlaylists]);
 
   return (
     <div className="musicPlaylists">
