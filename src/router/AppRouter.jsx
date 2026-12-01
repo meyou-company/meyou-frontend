@@ -102,7 +102,9 @@ function AppLayout() {
 
   const user = useAuthStore((s) => s.user);
   const isAuthed = useAuthStore((s) => s.isAuthed);
-  const hasGlobalMusic = useMusicPlayerStore((s) => Boolean(s.currentTrack));
+  const hasTrack = useMusicPlayerStore((s) => Boolean(s.currentTrack));
+  // Mini-player (and its layout padding) exists only for signed-in users.
+  const hasGlobalMusic = isAuthed && hasTrack;
   const onMusicRoute = location.pathname === '/music' || location.pathname.startsWith('/music/');
 
   const isAuthRoute =

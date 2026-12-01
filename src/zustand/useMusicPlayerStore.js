@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
 import { i18n } from '../i18n';
 import { toast } from 'sonner';
+import { musicErrorToastOptions } from '../music/musicErrorToast';
 import { canStreamUiTrack, mapApiTrackToUi } from '../components/Music/musicTrackModel';
 import { clearMusicApiInFlight, musicApi } from '../services/musicApi';
 import { clearMusicLibraryInFlight } from '../services/musicLibraryApi';
@@ -26,8 +27,12 @@ import { refreshMusicStreamUrlAfterError, resolveMusicStreamUrl } from '../music
 import { mediaSoundForceReset } from '../music/mediaSoundCoordinator';
 import { maybeRecordMusicPlayHistory, resetMusicHistoryUserState } from '../music/musicPlaybackHistory';
 import { useAuthStore } from './useAuthStore';
+import { AUTH_LOGOUT_STARTED_EVENT } from '../utils/authEvents';
+import { broadcastMusicSessionReset, subscribeMusicSessionReset } from '../music/musicSessionSync';
 
 let playGeneration = 0;
+/** Bumped by stopAndClear (logout / account switch): async results of an older session are dropped. */
+let sessionEpoch = 0;
 let playbackAbort = null;
 
 function toastMusicError(error) {
@@ -36,11 +41,15 @@ function toastMusicError(error) {
     code && code.startsWith('MUSIC_')
       ? i18n.t(`errors.${code}`, { defaultValue: getApiErrorMessage(error) })
       : getApiErrorMessage(error);
-  toast.error(localized || i18n.t('musicUi.errors.generic'));
+  toast.error(localized || i18n.t('musicUi.errors.generic'), musicErrorToastOptions(code));
 }
 
 function ownerUserId() {
   return useAuthStore.getState().user?.id ?? null;
+}
+
+function isSignedIn() {
+  return Boolean(useAuthStore.getState().isAuthed);
 }
 
 const prefs = readMusicPlayerPrefs();
@@ -150,14 +159,21 @@ export const useMusicPlayerStore = create(
 
     async hydrateLastTrack() {
       if (get().hydrated) return;
+      // Only for a signed-in user. The engine may call this before auth bootstrap ends;
+      // that early call must not consume `hydrated`, so the post-login call still runs.
+      const uid = ownerUserId();
+      if (!uid || !isSignedIn()) return;
       const { lastTrackExternalId, lastPositionSec, lastOwnerUserId } = readMusicPlayerPrefs();
       set({ hydrated: true });
-      const uid = ownerUserId();
-      if (!lastTrackExternalId || (lastOwnerUserId && uid && lastOwnerUserId !== uid)) {
+      if (!lastTrackExternalId || (lastOwnerUserId && lastOwnerUserId !== uid)) {
         return;
       }
+      const epoch = sessionEpoch;
+      // Late responses must not restore a track after logout / account switch.
+      const stale = () => epoch !== sessionEpoch || !isSignedIn() || ownerUserId() !== uid;
       try {
         const raw = await musicApi.getTrack(lastTrackExternalId);
+        if (stale()) return;
         const track = mapApiTrackToUi(raw);
         set({
           currentTrack: track,
@@ -168,7 +184,7 @@ export const useMusicPlayerStore = create(
           isPlaying: false,
         });
       } catch {
-        clearMusicLastTrackPrefs();
+        if (!stale()) clearMusicLastTrackPrefs();
       }
     },
 
@@ -195,9 +211,17 @@ export const useMusicPlayerStore = create(
       set({ wasPlayingBeforeSuppression: false });
     },
 
-    stopAndClear() {
+    /**
+     * Stops audio and wipes all per-user player state (logout, account switch, session
+     * cleared). Server-side library, playlists, favorites and history are not touched.
+     * @param {{ broadcast?: boolean }} [opts] `broadcast: false` when the reset came from
+     *   another tab (avoids echoing the signal back).
+     */
+    stopAndClear({ broadcast = true } = {}) {
       playbackAbort?.abort();
+      playbackAbort = null;
       playGeneration += 1;
+      sessionEpoch += 1;
       const audio = getGlobalMusicAudio();
       if (audio) {
         audio.pause();
@@ -227,8 +251,10 @@ export const useMusicPlayerStore = create(
         wasPlayingBeforeSuppression: false,
         userPausedManually: false,
         pendingSeekSec: null,
+        hydrated: false,
       });
       syncMusicMediaSession(null, false);
+      if (broadcast) broadcastMusicSessionReset();
     },
 
     dismissPlayer() {
@@ -258,6 +284,8 @@ export const useMusicPlayerStore = create(
     },
 
     async playTrack(track, queue, opts = {}) {
+      // Signed-out users never get a player (also blocks plays racing a logout).
+      if (!isSignedIn()) return;
       if (!canStreamUiTrack(track)) {
         toast.error(i18n.t('musicUi.errors.rightsBlocked'));
         set({ playbackError: 'rights' });
@@ -491,6 +519,14 @@ export const useMusicPlayerStore = create(
 if (typeof window !== 'undefined') {
   window.addEventListener(AUTH_SESSION_CLEARED_EVENT, () => {
     useMusicPlayerStore.getState().stopAndClear();
+  });
+  // Stop immediately when logout starts (do not wait for the logout API round-trip).
+  window.addEventListener(AUTH_LOGOUT_STARTED_EVENT, () => {
+    useMusicPlayerStore.getState().stopAndClear();
+  });
+  // Logout / account switch in another tab ends this tab's session too (shared cookies).
+  subscribeMusicSessionReset(() => {
+    useMusicPlayerStore.getState().stopAndClear({ broadcast: false });
   });
 }
 

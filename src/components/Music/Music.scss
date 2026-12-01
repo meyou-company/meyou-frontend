@@ -1,17 +1,11 @@
+@use './musicTokens' as tokens;
+
 .app-container:has(.music) {
   padding-top: 0;
 }
 
 .music {
-  --music-text: rgba(74, 50, 106, 0.94);
-  --music-muted: rgba(74, 50, 106, 0.68);
-  --music-surface: rgba(255, 255, 255, 0.9);
-  --music-surface-strong: rgba(255, 255, 255, 0.96);
-  --music-border: rgba(121, 86, 175, 0.28);
-  --music-icon: rgba(74, 50, 106, 0.72);
-  --music-accent: #8d75ff;
-  --music-player-h: 92px;
-  --music-player-h-mobile: 68px;
+  @include tokens.music-tokens-light;
 
   padding: 0 12px 20px;
   color: var(--music-text);
@@ -47,12 +41,7 @@
 
 html[data-theme='dark'] .music,
 body.dark .music {
-  --music-text: rgba(255, 255, 255, 0.94);
-  --music-muted: rgba(255, 255, 255, 0.68);
-  --music-surface: rgba(42, 32, 62, 0.88);
-  --music-surface-strong: rgba(48, 36, 72, 0.94);
-  --music-border: rgba(255, 255, 255, 0.16);
-  --music-icon: rgba(255, 255, 255, 0.82);
+  @include tokens.music-tokens-dark;
 }
 
 .music__top {
@@ -762,7 +751,9 @@ body.dark .music .music__searchIcon {
 }
 
 .musicPlayer__like,
-.musicPlayer__close {
+.musicPlayer__close,
+.musicPlayer__muteBtn,
+.musicPlayer__mobileMute {
   border: none;
   background: transparent;
   cursor: pointer;
@@ -772,6 +763,43 @@ body.dark .music .music__searchIcon {
   width: 36px;
   height: 36px;
   flex-shrink: 0;
+}
+
+/* Mute: same icon-button look as like/close; round hover + visible keyboard focus. */
+.musicPlayer__muteBtn,
+.musicPlayer__mobileMute {
+  padding: 0;
+  border-radius: 50%;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  .musicPlayer__volumeIcon {
+    color: inherit;
+  }
+}
+
+.musicPlayer__muteBtn[aria-pressed='true'],
+.musicPlayer__mobileMute[aria-pressed='true'] {
+  color: var(--music-accent);
+}
+
+.musicPlayer__muteBtn:focus-visible,
+.musicPlayer__mobileMute:focus-visible {
+  outline: 2px solid var(--music-accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .musicPlayer__muteBtn:hover,
+  .musicPlayer__mobileMute:hover {
+    background: var(--music-surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .musicPlayer__muteBtn,
+  .musicPlayer__mobileMute {
+    transition: none;
+  }
 }
 
 .musicPlayer__like.is-on {

@@ -1,0 +1,23 @@
+// Shared music design tokens. Used by the /music page (.music) and by the global
+// mini-player, which renders outside .music on every other page.
+
+@mixin music-tokens-light {
+  --music-text: rgba(74, 50, 106, 0.94);
+  --music-muted: rgba(74, 50, 106, 0.68);
+  --music-surface: rgba(255, 255, 255, 0.9);
+  --music-surface-strong: rgba(255, 255, 255, 0.96);
+  --music-border: rgba(121, 86, 175, 0.28);
+  --music-icon: rgba(74, 50, 106, 0.72);
+  --music-accent: #8d75ff;
+  --music-player-h: 92px;
+  --music-player-h-mobile: 68px;
+}
+
+@mixin music-tokens-dark {
+  --music-text: rgba(255, 255, 255, 0.94);
+  --music-muted: rgba(255, 255, 255, 0.68);
+  --music-surface: rgba(42, 32, 62, 0.88);
+  --music-surface-strong: rgba(48, 36, 72, 0.94);
+  --music-border: rgba(255, 255, 255, 0.16);
+  --music-icon: rgba(255, 255, 255, 0.82);
+}

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
+import { musicErrorToastOptions } from '../music/musicErrorToast';
 import {
   canStreamUiTrack,
   mapApiTracksToUi,
@@ -26,7 +27,7 @@ function toastMusicError(error, t) {
     code && code.startsWith('MUSIC_')
       ? t(`errors.${code}`, { defaultValue: getApiErrorMessage(error) })
       : getApiErrorMessage(error);
-  toast.error(localized || t('musicUi.errors.generic'));
+  toast.error(localized || t('musicUi.errors.generic'), musicErrorToastOptions(code));
 }
 
 function isRequestCanceled(err) {
@@ -120,6 +121,7 @@ export function useMusicPage() {
           catalogHaltedRef.current = true;
           setIntegrationDisabled(true);
           setCatalogReady(false);
+          setHasMoreTrending(false);
           setTracks([]);
           setLoading(false);
           return;
@@ -166,6 +168,7 @@ export function useMusicPage() {
           setIntegrationDisabled(true);
         }
         setCatalogReady(false);
+        setHasMoreTrending(false);
         setTracks([]);
         return;
       }
@@ -393,8 +396,13 @@ export function useMusicPage() {
     [library, patchTrack, syncFavoritePreview],
   );
 
+  const loadMoreTrendingInFlightRef = useRef(false);
+
   const loadMoreTrending = useCallback(async () => {
-    if (!hasMoreTrending || debouncedSearch) return;
+    // No catalog (access denied / integration off / fatal error) → never request more.
+    if (!catalogReady || catalogHaltedRef.current) return;
+    if (!hasMoreTrending || debouncedSearch || loadMoreTrendingInFlightRef.current) return;
+    loadMoreTrendingInFlightRef.current = true;
     try {
       const rows = await musicApi.getTrending({
         limit: MUSIC_TRENDING_PAGE,
@@ -406,9 +414,12 @@ export function useMusicPage() {
       setTrendingOffset((o) => o + mapped.length);
       setHasMoreTrending(mapped.length >= MUSIC_TRENDING_PAGE);
     } catch (err) {
+      if (isFatalCatalogError(err)) setHasMoreTrending(false);
       toastMusicError(err, t);
+    } finally {
+      loadMoreTrendingInFlightRef.current = false;
     }
-  }, [debouncedSearch, hasMoreTrending, selectedGenre, syncTrackFlags, t, trendingOffset]);
+  }, [catalogReady, debouncedSearch, hasMoreTrending, selectedGenre, syncTrackFlags, t, trendingOffset]);
 
   const emptyVariant = useMemo(() => {
     if (loadError) return 'error';

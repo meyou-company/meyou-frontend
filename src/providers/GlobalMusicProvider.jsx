@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { initMusicPlayerEngine, useMusicPlayerStore } from '../zustand/useMusicPlayerStore';
 import { useCallsStore } from '../zustand/useCallsStore';
@@ -8,7 +8,9 @@ import {
   mediaSoundAcquire,
   mediaSoundRelease,
 } from '../music/mediaSoundCoordinator';
-import GlobalMusicMiniPlayer from '../components/Music/GlobalMusicMiniPlayer';
+// Lazy: the mini-player chunk carries the player styles (Music.scss), so it is only
+// fetched for signed-in users who actually have a track — never on public pages.
+const GlobalMusicMiniPlayer = lazy(() => import('../components/Music/GlobalMusicMiniPlayer'));
 
 const CALL_PHASES = new Set(['outgoing', 'incoming', 'connecting', 'active']);
 const CALL_SOUND_ID = 'call-active';
@@ -17,6 +19,9 @@ const LIVE_ROUTE_SOUND_ID = 'live-route';
 export default function GlobalMusicProvider() {
   const location = useLocation();
   const userId = useAuthStore((s) => s.user?.id);
+  const isAuthed = useAuthStore((s) => s.isAuthed);
+  const isAuthLoading = useAuthStore((s) => s.isAuthLoading);
+  const hasTrack = useMusicPlayerStore((s) => Boolean(s.currentTrack));
 
   useEffect(() => initMusicPlayerEngine(), []);
 
@@ -53,9 +58,24 @@ export default function GlobalMusicProvider() {
   }, []);
 
   useEffect(() => {
-    if (!userId) return;
+    if (!userId || !isAuthed) return;
     void useMusicPlayerStore.getState().hydrateLastTrack();
-  }, [userId]);
+  }, [userId, isAuthed]);
 
-  return <GlobalMusicMiniPlayer pathname={location.pathname} />;
+  // Safety net: a signed-out session must never keep a player (e.g. state restored by a
+  // late response). Waits for auth bootstrap so a reload does not wipe saved prefs.
+  useEffect(() => {
+    if (!isAuthLoading && !isAuthed && hasTrack) {
+      // Local repair only: the logout transition itself already notified other tabs.
+      useMusicPlayerStore.getState().stopAndClear({ broadcast: false });
+    }
+  }, [isAuthLoading, isAuthed, hasTrack]);
+
+  if (!isAuthed || !hasTrack) return null;
+
+  return (
+    <Suspense fallback={null}>
+      <GlobalMusicMiniPlayer pathname={location.pathname} />
+    </Suspense>
+  );
 }

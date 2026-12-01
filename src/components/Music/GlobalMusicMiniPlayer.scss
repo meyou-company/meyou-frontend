@@ -1,4 +1,9 @@
+@use './musicTokens' as tokens;
+
 .globalMusicMini {
+  // Rendered outside .music: provide the same tokens the player bar uses.
+  @include tokens.music-tokens-light;
+
   position: fixed;
   left: 0;
   right: 0;
@@ -43,4 +48,8 @@ html[data-theme='dark'] .globalMusicMini--mobile .musicPlayer--mobile {
   .app-container--has-global-music {
     padding-bottom: 92px;
   }
+}
+html[data-theme='dark'] .globalMusicMini,
+body.dark .globalMusicMini {
+  @include tokens.music-tokens-dark;
 }
