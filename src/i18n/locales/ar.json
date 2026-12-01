@@ -2388,7 +2388,29 @@
       "total_two": "قائمتا تشغيل",
       "total_few": "{{count}} قوائم تشغيل",
       "total_many": "{{count}} قائمة تشغيل",
-      "total_other": "{{count}} قائمة تشغيل"
+      "total_other": "{{count}} قائمة تشغيل",
+      "nameField": "اسم قائمة التشغيل",
+      "namePlaceholder": "أدخل اسم قائمة التشغيل",
+      "saving": "جارٍ الحفظ…",
+      "createdWithTrack": "تم إنشاء قائمة التشغيل وإضافة المقطع",
+      "saveFailed": "تعذّر حفظ قائمة التشغيل. حاول مرة أخرى.",
+      "visibilityChoice": {
+        "PRIVATE": "قائمة تشغيل خاصة",
+        "FRIENDS": "للأصدقاء فقط",
+        "PUBLIC": "قائمة تشغيل عامة"
+      },
+      "visibilityDesc": {
+        "PRIVATE": "أنت فقط من يراها",
+        "FRIENDS": "يراها أصدقاؤك",
+        "PUBLIC": "متاحة للجميع"
+      },
+      "cover": {
+        "add": "إضافة غلاف",
+        "change": "تغيير الغلاف",
+        "remove": "إزالة الغلاف",
+        "invalid": "اختر صورة JPG أو PNG أو WebP بحجم 5 ميغابايت كحد أقصى",
+        "uploadFailed": "تعذّر رفع الغلاف. تم حفظ قائمة التشغيل بدونه."
+      }
     },
     "sidebar": {
       "aria": "الشريط الجانبي للموسيقى",
@@ -2522,7 +2544,8 @@
       "messagePreview": "موسيقى مُشارَكة",
       "playlistPreview": "قائمة تشغيل: {{title}}",
       "profileSection": "الموسيقى"
-    }
+    },
+    "actionComingSoon": "ستتوفر هذه الميزة قريبًا."
   },
   "storyUpload": {
     "followers": "المتابعون",

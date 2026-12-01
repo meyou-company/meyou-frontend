@@ -296,6 +296,28 @@
         "PRIVATE": "Private",
         "FRIENDS": "Friends only",
         "PUBLIC": "Public"
+      },
+      "nameField": "Playlist name",
+      "namePlaceholder": "Enter a playlist name",
+      "saving": "Saving…",
+      "createdWithTrack": "Playlist created and track added",
+      "saveFailed": "Couldn’t save the playlist. Please try again.",
+      "visibilityChoice": {
+        "PRIVATE": "Private playlist",
+        "FRIENDS": "Friends only",
+        "PUBLIC": "Public playlist"
+      },
+      "visibilityDesc": {
+        "PRIVATE": "Only you can see it",
+        "FRIENDS": "Your friends can see it",
+        "PUBLIC": "Anyone can see it"
+      },
+      "cover": {
+        "add": "Add cover",
+        "change": "Change cover",
+        "remove": "Remove cover",
+        "invalid": "Choose a JPG, PNG or WebP image up to 5 MB",
+        "uploadFailed": "Couldn’t upload the cover. The playlist was saved without it."
       }
     },
     "sidebar": {
@@ -409,7 +431,8 @@
       "close": "Close player",
       "fullscreen": "Fullscreen player",
       "collapse": "Minimize player"
-    }
+    },
+    "actionComingSoon": "This feature is coming soon."
   },
   "storyUpload": {
     "followers": "Followers",

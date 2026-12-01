@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useCallOverlayScrollLock } from '../../hooks/useCallOverlayScrollLock';
+import './MusicModals.scss';
 
 function computePosition(anchorRect, menuSize) {
   const pad = 12;
@@ -30,6 +32,8 @@ export default function MusicTrackContextMenu({
   const menuRef = useRef(null);
   const [position, setPosition] = useState({ top: 0, left: 0 });
   const [ready, setReady] = useState(false);
+  // Background page must not scroll under the open menu (music keeps playing).
+  useCallOverlayScrollLock(Boolean(isOpen && track));
 
   const baseItems = [
     { id: 'playlist', label: t('musicUi.menu.addToPlaylist') },
@@ -79,7 +83,10 @@ export default function MusicTrackContextMenu({
   const isMobile = window.innerWidth < 768;
 
   return (
-    <div className="musicContextMenuOverlay" role="presentation">
+    <div
+      className={`musicContextMenuOverlay${isMobile ? ' musicContextMenuOverlay--sheet' : ''}`}
+      role="presentation"
+    >
       <div
         ref={menuRef}
         className={`musicContextMenu${ready ? ' is-ready' : ''}${isMobile ? ' musicContextMenu--sheet' : ''}`}

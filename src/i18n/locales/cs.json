@@ -2473,7 +2473,29 @@
       "total_one": "{{count}} playlist",
       "total_few": "{{count}} playlisty",
       "total_many": "{{count}} playlistu",
-      "total_other": "{{count}} playlistů"
+      "total_other": "{{count}} playlistů",
+      "nameField": "Název playlistu",
+      "namePlaceholder": "Zadejte název playlistu",
+      "saving": "Ukládání…",
+      "createdWithTrack": "Playlist byl vytvořen a skladba přidána",
+      "saveFailed": "Playlist se nepodařilo uložit. Zkuste to znovu.",
+      "visibilityChoice": {
+        "PRIVATE": "Soukromý playlist",
+        "FRIENDS": "Jen pro přátele",
+        "PUBLIC": "Veřejný playlist"
+      },
+      "visibilityDesc": {
+        "PRIVATE": "Vidíte ho jen vy",
+        "FRIENDS": "Uvidí ho vaši přátelé",
+        "PUBLIC": "Uvidí ho kdokoli"
+      },
+      "cover": {
+        "add": "Přidat obal",
+        "change": "Změnit obal",
+        "remove": "Odebrat obal",
+        "invalid": "Vyberte obrázek JPG, PNG nebo WebP do 5 MB",
+        "uploadFailed": "Obal se nepodařilo nahrát. Playlist byl uložen bez něj."
+      }
     },
     "sidebar": {
       "aria": "Postranní panel hudby",
@@ -2605,7 +2627,8 @@
       "messagePreview": "Sdílená hudba",
       "playlistPreview": "Playlist: {{title}}",
       "profileSection": "Hudba"
-    }
+    },
+    "actionComingSoon": "Tato funkce bude brzy k dispozici."
   },
   "storyUpload": {
     "followers": "Následovníci",

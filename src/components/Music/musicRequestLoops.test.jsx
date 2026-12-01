@@ -2,8 +2,15 @@
  * Regression: music tabs must not refetch library/playlists/uploads on every
  * parent re-render (e.g. player `currentTime` ticks re-render <Music />).
  */
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, render } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, render } from '@testing-library/react';
+
+// Vitest runs without `globals`, so Testing Library's auto-cleanup is not registered:
+// unmount after every test, otherwise mounted components keep debounce timers alive and
+// they can fire after the jsdom environment is torn down ("window is not defined").
+afterEach(() => {
+  cleanup();
+});
 import { StrictMode, useState } from 'react';
 import { renderHook } from '@testing-library/react';
 

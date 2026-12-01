@@ -2468,7 +2468,29 @@
       },
       "total_one": "{{count}} lista",
       "total_many": "{{count}} de listas",
-      "total_other": "{{count}} listas"
+      "total_other": "{{count}} listas",
+      "nameField": "Nombre de la lista",
+      "namePlaceholder": "Escribe un nombre para la lista",
+      "saving": "Guardando…",
+      "createdWithTrack": "Lista creada y tema añadido",
+      "saveFailed": "No se pudo guardar la lista. Inténtalo de nuevo.",
+      "visibilityChoice": {
+        "PRIVATE": "Lista privada",
+        "FRIENDS": "Solo amigos",
+        "PUBLIC": "Lista pública"
+      },
+      "visibilityDesc": {
+        "PRIVATE": "Solo tú puedes verla",
+        "FRIENDS": "La ven tus amigos",
+        "PUBLIC": "La puede ver cualquiera"
+      },
+      "cover": {
+        "add": "Añadir portada",
+        "change": "Cambiar portada",
+        "remove": "Quitar portada",
+        "invalid": "Elige una imagen JPG, PNG o WebP de hasta 5 MB",
+        "uploadFailed": "No se pudo subir la portada. La lista se guardó sin ella."
+      }
     },
     "sidebar": {
       "aria": "Panel lateral de música",
@@ -2599,7 +2621,8 @@
       "messagePreview": "Música compartida",
       "playlistPreview": "Lista: {{title}}",
       "profileSection": "Música"
-    }
+    },
+    "actionComingSoon": "Esta función llegará pronto."
   },
   "storyUpload": {
     "followers": "Seguidores",
