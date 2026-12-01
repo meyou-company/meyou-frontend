@@ -2,8 +2,15 @@
  * Regression: "My uploads" tab must not refetch uploads on every <Music /> re-render
  * (player `currentTime` ticks re-render the page ~4×/s while playing).
  */
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, render } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, render } from '@testing-library/react';
+
+// Vitest runs without `globals`, so Testing Library's auto-cleanup is not registered:
+// unmount after every test, otherwise mounted components keep debounce timers alive and
+// they can fire after the jsdom environment is torn down ("window is not defined").
+afterEach(() => {
+  cleanup();
+});
 
 const listUploads = vi.hoisted(() => vi.fn());
 vi.mock('../../services/musicUploadApi', () => ({

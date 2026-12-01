@@ -1,5 +1,12 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { renderHook, act } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { renderHook, act, cleanup } from '@testing-library/react';
+
+// Vitest runs without `globals`, so Testing Library's auto-cleanup is not registered:
+// unmount after every test, otherwise mounted components keep debounce timers alive and
+// they can fire after the jsdom environment is torn down ("window is not defined").
+afterEach(() => {
+  cleanup();
+});
 
 const getIntegrationStatus = vi.fn();
 const getTrending = vi.fn();
