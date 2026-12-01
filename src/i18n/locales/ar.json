@@ -15,7 +15,8 @@
     "no": "لا",
     "on": "تشغيل",
     "off": "إيقاف",
-    "appLoadError": "فشل تحميل التطبيق. يرجى تحديث الصفحة."
+    "appLoadError": "فشل تحميل التطبيق. يرجى تحديث الصفحة.",
+    "refresh": "تحديث"
   },
   "monitoring": {
     "crashTitle": "حدث خطأ ما",
@@ -1377,7 +1378,10 @@
     "MUSIC_UPLOAD_NOT_FOUND": "لم يتم العثور على التحميل.",
     "MUSIC_UPLOAD_INVALID": "تحميل غير صالح. تحقق من الملف والبيانات الوصفية.",
     "MUSIC_UPLOAD_STATE": "لا يمكن تعديل هذا التحميل في حالته الحالية.",
-    "MUSIC_MODERATION_FORBIDDEN": "ليست لديك صلاحية إشراف على الموسيقى."
+    "MUSIC_MODERATION_FORBIDDEN": "ليست لديك صلاحية إشراف على الموسيقى.",
+    "MUSIC_SHARE_FORBIDDEN": "لا يمكنك مشاركة هذه الموسيقى.",
+    "MUSIC_SHARE_NOT_FOUND": "لم يتم العثور على الموسيقى.",
+    "MUSIC_SHARING_DISABLED": "مشاركة الموسيقى غير متاحة بعد."
   },
   "gifts": {
     "title": "الهدايا",
@@ -1802,7 +1806,8 @@
       "dashboard": "لوحة التحكم",
       "feedback": "الاقتراحات",
       "reports": "بلاغات",
-      "users": "مستخدمون"
+      "users": "مستخدمون",
+      "music": "الموسيقى"
     },
     "feedback": {
       "title": "الاقتراحات / Feedback",
@@ -1943,6 +1948,15 @@
         "SUSPEND_INDEFINITE": "حظر بلا أمد",
         "UNSUSPEND": "تم استعادة الوصول"
       }
+    },
+    "music": {
+      "title": "الإشراف على الموسيقى",
+      "search": "ابحث بالعنوان أو الفنان",
+      "allStatuses": "كل الحالات",
+      "approve": "موافقة",
+      "reject": "رفض",
+      "block": "حظر",
+      "reasonPrompt": "السبب (اختياري)"
     }
   },
   "luna": {
@@ -2291,7 +2305,8 @@
       "genres": "الأنواع",
       "recent": "مُستمع مؤخراً",
       "favorites": "المفضلة",
-      "library": "المقاطع"
+      "library": "المقاطع",
+      "playlist": "مقاطع قائمة التشغيل"
     },
     "genres": {
       "pop": "بوب",
@@ -2332,7 +2347,48 @@
       "favorites": "المفضلة",
       "mood": "مزاجي",
       "road": "في الطريق",
-      "trackCount": "{{count}} مقطع"
+      "trackCount_zero": "لا توجد مقاطع",
+      "trackCount_one": "مقطع واحد",
+      "trackCount_two": "مقطعان",
+      "trackCount_few": "{{count}} مقاطع",
+      "trackCount_many": "{{count}} مقطعًا",
+      "trackCount_other": "{{count}} مقطع",
+      "create": "إنشاء قائمة تشغيل",
+      "createNew": "قائمة تشغيل جديدة",
+      "edit": "تعديل قائمة التشغيل",
+      "created": "تم إنشاء قائمة التشغيل",
+      "updated": "تم تحديث قائمة التشغيل",
+      "deleted": "تم حذف قائمة التشغيل",
+      "deleteConfirm": "هل تريد حذف قائمة التشغيل هذه؟ ستبقى مقاطعك المحفوظة في «موسيقاي».",
+      "delete": "حذف قائمة التشغيل",
+      "addedTrack": "تمت الإضافة إلى قائمة التشغيل",
+      "addedToQueue": "تمت إضافة قائمة التشغيل إلى قائمة الانتظار",
+      "addToQueue": "إضافة إلى قائمة الانتظار",
+      "nameLabel": "الاسم",
+      "descriptionLabel": "الوصف",
+      "visibilityLabel": "الظهور",
+      "visibilityHint": "خاصة: أنت فقط من يراها. للأصدقاء فقط: يراها أصدقاؤك. عامة: يراها الجميع، بما في ذلك في ملفك الشخصي.",
+      "titleRequired": "أدخل اسم قائمة التشغيل",
+      "coverModeLabel": "الغلاف",
+      "coverMode": {
+        "DEFAULT": "افتراضي",
+        "AUTO": "من أول مقطع",
+        "CUSTOM": "صورة مخصصة"
+      },
+      "reorderAria": "إعادة ترتيب مقاطع قائمة التشغيل",
+      "moveUp": "نقل لأعلى",
+      "moveDown": "نقل لأسفل",
+      "visibility": {
+        "PRIVATE": "خاصة",
+        "FRIENDS": "للأصدقاء فقط",
+        "PUBLIC": "عامة"
+      },
+      "total_zero": "لا توجد قوائم تشغيل",
+      "total_one": "قائمة تشغيل واحدة",
+      "total_two": "قائمتا تشغيل",
+      "total_few": "{{count}} قوائم تشغيل",
+      "total_many": "{{count}} قائمة تشغيل",
+      "total_other": "{{count}} قائمة تشغيل"
     },
     "sidebar": {
       "aria": "الشريط الجانبي للموسيقى",
@@ -2438,6 +2494,34 @@
       "rightsBlocked": "التشغيل غير مسموح حتى يتم تأكيد حقوق المقطع.",
       "playbackFailed": "تعذر تشغيل المقطع. حاول لاحقًا.",
       "coverFailed": "تعذر تحميل الغلاف."
+    },
+    "library": {
+      "sort": "ترتيب المكتبة",
+      "sortAdded": "تاريخ الإضافة",
+      "sortTitle": "العنوان",
+      "sortArtist": "الفنان",
+      "searchPlaceholder": "ابحث في مكتبتك",
+      "playAll": "تشغيل الكل",
+      "saved": "تمت الإضافة إلى مكتبتك",
+      "removed": "تمت الإزالة من مكتبتك",
+      "count_zero": "لا توجد مقاطع محفوظة",
+      "count_one": "مقطع محفوظ واحد",
+      "count_two": "مقطعان محفوظان",
+      "count_few": "{{count}} مقاطع محفوظة",
+      "count_many": "{{count}} مقطعًا محفوظًا",
+      "count_other": "{{count}} مقطع محفوظ"
+    },
+    "history": {
+      "clear": "مسح السجل",
+      "cleared": "تم مسح سجل الاستماع"
+    },
+    "share": {
+      "openMusic": "فتح في الموسيقى",
+      "backToMusic": "العودة إلى الموسيقى",
+      "unavailable": "هذه الموسيقى لم تعد متاحة.",
+      "messagePreview": "موسيقى مُشارَكة",
+      "playlistPreview": "قائمة تشغيل: {{title}}",
+      "profileSection": "الموسيقى"
     }
   },
   "storyUpload": {

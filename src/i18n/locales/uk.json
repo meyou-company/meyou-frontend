@@ -145,7 +145,8 @@
       "genres": "Музичні жанри",
       "recent": "Нещодавно прослухані",
       "favorites": "Улюблені композиції",
-      "library": "Композиції"
+      "library": "Композиції",
+      "playlist": "Треки плейлиста"
     },
     "genres": {
       "pop": "Поп",
@@ -183,7 +184,10 @@
       "moreLabel": "Інші жанри"
     },
     "library": {
-      "count": "{{count}} збережених треків",
+      "count_one": "{{count}} збережений трек",
+      "count_few": "{{count}} збережені треки",
+      "count_many": "{{count}} збережених треків",
+      "count_other": "{{count}} збереженого трека",
       "sort": "Сортування",
       "sortAdded": "Дата додавання",
       "sortTitle": "Назва",
@@ -201,7 +205,10 @@
       "favorites": "Обране",
       "mood": "Мій настрій",
       "road": "В дорогу",
-      "trackCount": "{{count}} треків",
+      "trackCount_one": "{{count}} трек",
+      "trackCount_few": "{{count}} треки",
+      "trackCount_many": "{{count}} треків",
+      "trackCount_other": "{{count}} трека",
       "create": "Створити плейлист",
       "createNew": "Новий плейлист",
       "edit": "Редагувати плейлист",
@@ -213,17 +220,29 @@
       "addedTrack": "Додано до плейлиста",
       "addedToQueue": "Плейлист додано до черги",
       "addToQueue": "Додати до черги",
-      "total": "{{count}} плейлистів",
+      "total_one": "{{count}} плейлист",
+      "total_few": "{{count}} плейлисти",
+      "total_many": "{{count}} плейлистів",
+      "total_other": "{{count}} плейлиста",
       "nameLabel": "Назва",
       "descriptionLabel": "Опис",
       "visibilityLabel": "Видимість",
-      "visibilityHint": "Публічний доступ з’явиться в наступних релізах.",
+      "visibilityHint": "Приватний — бачите лише ви. Для друзів — бачать ваші друзі. Публічний — бачать усі, зокрема у вашому профілі.",
       "titleRequired": "Введіть назву плейлиста",
       "visibility": {
         "PRIVATE": "Приватний",
         "FRIENDS": "Для друзів",
         "PUBLIC": "Публічний"
-      }
+      },
+      "coverModeLabel": "Обкладинка",
+      "coverMode": {
+        "DEFAULT": "Стандартна",
+        "AUTO": "З першого треку",
+        "CUSTOM": "Власне зображення"
+      },
+      "reorderAria": "Змінити порядок треків у плейлисті",
+      "moveUp": "Перемістити вище",
+      "moveDown": "Перемістити нижче"
     },
     "sidebar": {
       "aria": "Бічна панель музики",
@@ -329,6 +348,14 @@
       "rightsBlocked": "Відтворення недоступне, доки права на трек не підтверджено.",
       "playbackFailed": "Не вдалося відтворити трек. Спробуйте пізніше.",
       "coverFailed": "Не вдалося завантажити обкладинку."
+    },
+    "share": {
+      "openMusic": "Відкрити в Музиці",
+      "backToMusic": "Назад до Музики",
+      "unavailable": "Ця музика більше недоступна.",
+      "messagePreview": "Поділилися музикою",
+      "playlistPreview": "Плейлист: {{title}}",
+      "profileSection": "Музика"
     }
   },
   "storyUpload": {
@@ -468,7 +495,8 @@
     "no": "Ні",
     "on": "On",
     "off": "Off",
-    "appLoadError": "Не вдалося завантажити додаток. Спробуйте оновити сторінку."
+    "appLoadError": "Не вдалося завантажити додаток. Спробуйте оновити сторінку.",
+    "refresh": "Оновити"
   },
   "monitoring": {
     "crashTitle": "Щось пішло не так",
@@ -1851,7 +1879,10 @@
     "MUSIC_UPLOAD_NOT_FOUND": "Завантаження не знайдено.",
     "MUSIC_UPLOAD_INVALID": "Некоректне завантаження. Перевірте файл і метадані.",
     "MUSIC_UPLOAD_STATE": "Це завантаження не можна змінити в поточному стані.",
-    "MUSIC_MODERATION_FORBIDDEN": "У вас немає прав модерувати музику."
+    "MUSIC_MODERATION_FORBIDDEN": "У вас немає прав модерувати музику.",
+    "MUSIC_SHARE_FORBIDDEN": "Ви не можете поширити цю музику.",
+    "MUSIC_SHARE_NOT_FOUND": "Музику не знайдено.",
+    "MUSIC_SHARING_DISABLED": "Поширення музики поки що недоступне."
   },
   "gifts": {
     "title": "Подарунки",
@@ -2457,7 +2488,8 @@
       "dashboard": "Dashboard",
       "feedback": "Пропозиції",
       "reports": "Reports",
-      "users": "Users"
+      "users": "Users",
+      "music": "Музика"
     },
     "feedback": {
       "title": "Пропозиції / Feedback",
@@ -2598,6 +2630,15 @@
       "openFeedback": "Відкрити звернення",
       "viewAllReports": "Усі скарги щодо користувача",
       "viewAllFeedback": "Усі звернення користувача"
+    },
+    "music": {
+      "title": "Модерація музики",
+      "search": "Пошук за назвою або виконавцем",
+      "allStatuses": "Усі статуси",
+      "approve": "Схвалити",
+      "reject": "Відхилити",
+      "block": "Заблокувати",
+      "reasonPrompt": "Причина (необов’язково)"
     }
   },
   "luna": {

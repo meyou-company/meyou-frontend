@@ -205,7 +205,8 @@
       "genres": "Genres",
       "recent": "Recently played",
       "favorites": "Favorite tracks",
-      "library": "Tracks"
+      "library": "Tracks",
+      "playlist": "Playlist tracks"
     },
     "genres": {
       "pop": "Pop",
@@ -243,7 +244,8 @@
       "moreLabel": "More genres"
     },
     "library": {
-      "count": "{{count}} saved tracks",
+      "count_one": "{{count}} saved track",
+      "count_other": "{{count}} saved tracks",
       "sort": "Sort library",
       "sortAdded": "Date added",
       "sortTitle": "Title",
@@ -261,7 +263,8 @@
       "favorites": "Favorites",
       "mood": "My mood",
       "road": "On the road",
-      "trackCount": "{{count}} tracks",
+      "trackCount_one": "{{count}} track",
+      "trackCount_other": "{{count}} tracks",
       "create": "Create playlist",
       "createNew": "Create new playlist",
       "edit": "Edit playlist",
@@ -273,11 +276,12 @@
       "addedTrack": "Added to playlist",
       "addedToQueue": "Playlist added to queue",
       "addToQueue": "Add to queue",
-      "total": "{{count}} playlists",
+      "total_one": "{{count}} playlist",
+      "total_other": "{{count}} playlists",
       "nameLabel": "Name",
       "descriptionLabel": "Description",
       "visibilityLabel": "Visibility",
-      "visibilityHint": "Sharing and profile display arrive in a future release.",
+      "visibilityHint": "Private: only you can see it. Friends only: your friends can see it. Public: anyone can see it, including on your profile.",
       "titleRequired": "Enter a playlist name",
       "coverModeLabel": "Cover",
       "coverMode": {
@@ -544,7 +548,8 @@
     "no": "No",
     "on": "On",
     "off": "Off",
-    "appLoadError": "Failed to load the app. Please refresh the page."
+    "appLoadError": "Failed to load the app. Please refresh the page.",
+    "refresh": "Refresh"
   },
   "monitoring": {
     "crashTitle": "Something went wrong",

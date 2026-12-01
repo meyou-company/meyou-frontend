@@ -2,11 +2,14 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { adminApi } from '../../services/adminApi';
 import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
+import { MUSIC_UPLOAD_STATUS_KEY } from '../../components/Music/musicTypes';
 
 const STATUS_FILTERS = ['', 'PENDING_REVIEW', 'APPROVED', 'REJECTED', 'BLOCKED'];
 
 export default function AdminMusicModerationPage() {
   const { t } = useTranslation();
+  const statusLabel = (value) =>
+    MUSIC_UPLOAD_STATUS_KEY[value] ? t(`musicUi.upload.status.${MUSIC_UPLOAD_STATUS_KEY[value]}`) : value;
   const [status, setStatus] = useState('PENDING_REVIEW');
   const [q, setQ] = useState('');
   const [items, setItems] = useState([]);
@@ -53,7 +56,7 @@ export default function AdminMusicModerationPage() {
         <select value={status} onChange={(e) => setStatus(e.target.value)}>
           {STATUS_FILTERS.map((s) => (
             <option key={s || 'all'} value={s}>
-              {s || t('admin.music.allStatuses', { defaultValue: 'All' })}
+              {s ? statusLabel(s) : t('admin.music.allStatuses', { defaultValue: 'All' })}
             </option>
           ))}
         </select>
@@ -76,7 +79,7 @@ export default function AdminMusicModerationPage() {
               <strong>{row.title}</strong> — {row.artistName}
               <br />
               <small>
-                {row.moderationStatus} · {row.rightsStatus} · {row.owner?.username || row.ownerId}
+                {statusLabel(row.moderationStatus)} · {row.rightsStatus} · {row.owner?.username || row.ownerId}
               </small>
               {row.rejectionReason ? <p>{row.rejectionReason}</p> : null}
             </div>

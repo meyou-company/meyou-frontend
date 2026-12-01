@@ -160,5 +160,8 @@ export default function MusicPlaylistDetailModal({
 }
 
 function PlaylistModalBackdrop({ onClose }) {
-  return <button type="button" className="musicModal__backdrop" onClick={onClose} aria-label="Close" />;
+  const { t } = useTranslation();
+  return (
+    <button type="button" className="musicModal__backdrop" onClick={onClose} aria-label={t('common.close')} />
+  );
 }

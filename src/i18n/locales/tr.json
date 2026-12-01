@@ -24,7 +24,8 @@
     "no": "No",
     "on": "On",
     "off": "Off",
-    "appLoadError": "Failed to load the app. Please refresh the page."
+    "appLoadError": "Failed to load the app. Please refresh the page.",
+    "refresh": "Yenile"
   },
   "monitoring": {
     "crashTitle": "Bir şeyler ters gitti",
@@ -1407,7 +1408,10 @@
     "MUSIC_UPLOAD_NOT_FOUND": "Yükleme bulunamadı.",
     "MUSIC_UPLOAD_INVALID": "Geçersiz yükleme. Dosyayı ve metadata'yı kontrol edin.",
     "MUSIC_UPLOAD_STATE": "Bu yükleme mevcut durumda değiştirilemez.",
-    "MUSIC_MODERATION_FORBIDDEN": "Müziği moderasyon yapma izniniz yok."
+    "MUSIC_MODERATION_FORBIDDEN": "Müziği moderasyon yapma izniniz yok.",
+    "MUSIC_SHARE_FORBIDDEN": "Bu müziği paylaşamazsın.",
+    "MUSIC_SHARE_NOT_FOUND": "Müzik bulunamadı.",
+    "MUSIC_SHARING_DISABLED": "Müzik paylaşımı henüz kullanılamıyor."
   },
   "gifts": {
     "loadMore": "Daha fazla yükle",
@@ -2008,7 +2012,8 @@
       "dashboard": "Dashboard",
       "feedback": "Öneriler",
       "reports": "Reports",
-      "users": "Users"
+      "users": "Users",
+      "music": "Müzik"
     },
     "feedback": {
       "title": "Öneriler / Feedback",
@@ -2149,6 +2154,15 @@
         "SUSPEND_INDEFINITE": "Süresiz engel",
         "UNSUSPEND": "Erişim geri verildi"
       }
+    },
+    "music": {
+      "title": "Müzik moderasyonu",
+      "search": "Başlık veya sanatçıya göre ara",
+      "allStatuses": "Tüm durumlar",
+      "approve": "Onayla",
+      "reject": "Reddet",
+      "block": "Engelle",
+      "reasonPrompt": "Sebep (isteğe bağlı)"
     }
   },
   "luna": {
@@ -2377,7 +2391,8 @@
       "genres": "Müzik türleri",
       "recent": "Son dinlenenler",
       "favorites": "Favori parçalar",
-      "library": "Parçalar"
+      "library": "Parçalar",
+      "playlist": "Çalma listesindeki parçalar"
     },
     "genres": {
       "pop": "Pop",
@@ -2418,7 +2433,40 @@
       "favorites": "Favoriler",
       "mood": "Ruh halim",
       "road": "Yolda",
-      "trackCount": "{{count}} parça"
+      "trackCount_one": "{{count}} parça",
+      "trackCount_other": "{{count}} parça",
+      "create": "Çalma listesi oluştur",
+      "createNew": "Yeni çalma listesi",
+      "edit": "Çalma listesini düzenle",
+      "created": "Çalma listesi oluşturuldu",
+      "updated": "Çalma listesi güncellendi",
+      "deleted": "Çalma listesi silindi",
+      "deleteConfirm": "Bu çalma listesi silinsin mi? Kayıtlı parçaların Müziğim’de kalır.",
+      "delete": "Çalma listesini sil",
+      "addedTrack": "Çalma listesine eklendi",
+      "addedToQueue": "Çalma listesi sıraya eklendi",
+      "addToQueue": "Sıraya ekle",
+      "nameLabel": "Ad",
+      "descriptionLabel": "Açıklama",
+      "visibilityLabel": "Görünürlük",
+      "visibilityHint": "Gizli: yalnızca sen görebilirsin. Yalnızca arkadaşlar: arkadaşların görebilir. Herkese açık: herkes görebilir, profilinde de görünür.",
+      "titleRequired": "Bir çalma listesi adı gir",
+      "coverModeLabel": "Kapak",
+      "coverMode": {
+        "DEFAULT": "Varsayılan",
+        "AUTO": "İlk parçadan",
+        "CUSTOM": "Kendi görselin"
+      },
+      "reorderAria": "Çalma listesindeki parçaları yeniden sırala",
+      "moveUp": "Yukarı taşı",
+      "moveDown": "Aşağı taşı",
+      "visibility": {
+        "PRIVATE": "Gizli",
+        "FRIENDS": "Yalnızca arkadaşlar",
+        "PUBLIC": "Herkese açık"
+      },
+      "total_one": "{{count}} çalma listesi",
+      "total_other": "{{count}} çalma listesi"
     },
     "sidebar": {
       "aria": "Müzik kenar çubuğu",
@@ -2524,6 +2572,30 @@
       "rightsBlocked": "Parça hakları onaylanmadan oynatma yapılamaz.",
       "playbackFailed": "Parça oynatılamadı. Daha sonra tekrar deneyin.",
       "coverFailed": "Kapak görseli yüklenemedi."
+    },
+    "library": {
+      "sort": "Kitaplığı sırala",
+      "sortAdded": "Eklenme tarihi",
+      "sortTitle": "Başlık",
+      "sortArtist": "Sanatçı",
+      "searchPlaceholder": "Kitaplığında ara",
+      "playAll": "Tümünü çal",
+      "saved": "Kitaplığına eklendi",
+      "removed": "Kitaplığından kaldırıldı",
+      "count_one": "{{count}} kayıtlı parça",
+      "count_other": "{{count}} kayıtlı parça"
+    },
+    "history": {
+      "clear": "Geçmişi temizle",
+      "cleared": "Dinleme geçmişi temizlendi"
+    },
+    "share": {
+      "openMusic": "Müzik’te aç",
+      "backToMusic": "Müzik’e dön",
+      "unavailable": "Bu müzik artık kullanılamıyor.",
+      "messagePreview": "Paylaşılan müzik",
+      "playlistPreview": "Çalma listesi: {{title}}",
+      "profileSection": "Müzik"
     }
   },
   "storyUpload": {
