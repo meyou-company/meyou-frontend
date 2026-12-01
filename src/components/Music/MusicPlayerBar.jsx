@@ -69,6 +69,7 @@ export default function MusicPlayerBar({
             className="musicPlayer__mobileMute"
             onClick={onToggleMute}
             aria-label={isMuted ? t('musicUi.player.unmute') : t('musicUi.player.mute')}
+            aria-pressed={isMuted}
           >
             <MusicIconVolume className="musicPlayer__volumeIcon" muted={isMuted} />
           </button>

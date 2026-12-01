@@ -279,7 +279,7 @@ export default function Music() {
                 <MusicEmptyState variant={music.emptyVariant} />
               ) : null}
 
-              {music.hasMoreTrending && showForYouSections && !music.debouncedSearch ? (
+              {music.catalogReady && music.hasMoreTrending && showForYouSections && !music.debouncedSearch ? (
                 <button
                   type="button"
                   className="music__loadMore"

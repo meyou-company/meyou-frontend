@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
+import { musicErrorToastOptions } from '../music/musicErrorToast';
 import { musicUploadApi } from '../services/musicUploadApi';
 import { getApiErrorCode, getApiErrorMessage } from '../utils/getApiErrorMessage';
 
@@ -10,7 +11,7 @@ function toastErr(err, t) {
     code && code.startsWith('MUSIC_')
       ? t(`errors.${code}`, { defaultValue: getApiErrorMessage(err) })
       : getApiErrorMessage(err);
-  toast.error(localized || t('musicUi.errors.generic'));
+  toast.error(localized || t('musicUi.errors.generic'), musicErrorToastOptions(code));
 }
 
 export function useMusicUploads({ enabled = true } = {}) {

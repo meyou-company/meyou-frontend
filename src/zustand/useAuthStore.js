@@ -8,6 +8,7 @@ import {
 } from '../services/api';
 import { authApi } from '../services/auth';
 import { ensureAccessTokenInStore, pickAccessToken } from '../services/authSession';
+import { dispatchAuthLogoutStarted } from '../utils/authEvents';
 import { passwordApi } from '../services/passwordApi';
 import { disconnectSocket } from '../services/socket';
 import { useMessagesStore } from './useMessagesStore';
@@ -379,6 +380,8 @@ export const useAuthStore = create((set) => ({
   },
 
   logout: async () => {
+    // Per-user media (music) stops right away, not after the logout request returns.
+    dispatchAuthLogoutStarted();
     try {
       await authApi.logout();
     } finally {

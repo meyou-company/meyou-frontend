@@ -161,4 +161,56 @@ describe('useMusicPage catalog load', () => {
     expect(musicLibraryApi.listPlaylists.mock.calls.length).toBe(before.playlists);
     expect(musicLibraryApi.listLibrary.mock.calls.length).toBe(before.library);
   });
+
+  describe('catalog access denied (403 MUSIC_CATALOG_UNAVAILABLE)', () => {
+    const denied = () =>
+      Object.assign(new Error('forbidden'), {
+        response: { status: 403, data: { code: 'MUSIC_CATALOG_UNAVAILABLE', message: 'restricted' } },
+      });
+
+    it('no "load more" state and no further catalog requests or toasts', async () => {
+      const { toast } = await import('sonner');
+      getTrending.mockRejectedValue(denied());
+      const { result } = renderHook(() => useMusicPage());
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 50));
+      });
+      expect(result.current.emptyVariant).toBe('accessDenied');
+      expect(result.current.catalogReady).toBe(false);
+      expect(result.current.hasMoreTrending).toBe(false);
+      await act(async () => {
+        await Promise.all([result.current.loadMoreTrending(), result.current.loadMoreTrending()]);
+        await result.current.loadMoreTrending();
+      });
+      expect(getTrending).toHaveBeenCalledTimes(1);
+      expect(toast.error).not.toHaveBeenCalled();
+    });
+
+    it('successful catalog: no extra pages to request; music error toasts carry a stable id', async () => {
+      const { toast } = await import('sonner');
+      const { musicApi } = await import('../services/musicApi');
+      const { result } = renderHook(() => useMusicPage());
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 50));
+      });
+      expect(result.current.catalogReady).toBe(true);
+      expect(result.current.hasMoreTrending).toBe(false);
+      await act(async () => {
+        await result.current.loadMoreTrending();
+      });
+      expect(getTrending).toHaveBeenCalledTimes(1);
+
+      musicApi.searchTracks.mockRejectedValue(denied());
+      await act(async () => {
+        result.current.setSearch('rock');
+      });
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 600));
+      });
+      expect(toast.error).toHaveBeenCalledWith('errors.MUSIC_CATALOG_UNAVAILABLE', {
+        id: 'music-error:MUSIC_CATALOG_UNAVAILABLE',
+      });
+      musicApi.searchTracks.mockResolvedValue([]);
+    });
+  });
 });

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
+import { musicErrorToastOptions } from '../music/musicErrorToast';
 import { mapLibraryItemToUi } from '../components/Music/musicLibraryModel';
 import { musicLibraryApi } from '../services/musicLibraryApi';
 import { getApiErrorCode, getApiErrorMessage } from '../utils/getApiErrorMessage';
@@ -11,7 +12,7 @@ function toastErr(err, t) {
     code && (code.startsWith('MUSIC_') || code === 'VALIDATION_ERROR')
       ? t(`errors.${code}`, { defaultValue: getApiErrorMessage(err) })
       : getApiErrorMessage(err);
-  toast.error(localized || t('musicUi.errors.generic'));
+  toast.error(localized || t('musicUi.errors.generic'), musicErrorToastOptions(code));
 }
 
 function isCanceled(err) {

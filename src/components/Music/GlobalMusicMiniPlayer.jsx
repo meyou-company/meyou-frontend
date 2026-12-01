@@ -4,6 +4,9 @@ import { useNavigate } from 'react-router-dom';
 import { useMusicPlayerStore } from '../../zustand/useMusicPlayerStore';
 import { useMusicFavoriteToggle } from '../../hooks/useMusicFavoriteToggle';
 import MusicPlayerBar from './MusicPlayerBar';
+// Player bar styles live in Music.scss; import them here so the mini-player is styled
+// on every page, not only after the /music chunk happened to load.
+import './Music.scss';
 import './GlobalMusicMiniPlayer.scss';
 
 export default function GlobalMusicMiniPlayer({ pathname }) {
