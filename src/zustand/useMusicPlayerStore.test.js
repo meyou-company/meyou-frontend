@@ -16,7 +16,7 @@ vi.mock('../music/globalAudioElement', () => ({
   }),
 }));
 
-vi.mock('../services/musicApi', () => ({ musicApi: {} }));
+vi.mock('../services/musicApi', () => ({ musicApi: {}, clearMusicApiInFlight: vi.fn() }));
 vi.mock('../music/musicMediaSession', () => ({
   bindMusicMediaSessionHandlers: () => () => {},
   syncMusicMediaSession: vi.fn(),

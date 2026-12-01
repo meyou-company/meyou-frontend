@@ -3,7 +3,8 @@ import { subscribeWithSelector } from 'zustand/middleware';
 import { i18n } from '../i18n';
 import { toast } from 'sonner';
 import { canStreamUiTrack, mapApiTrackToUi } from '../components/Music/musicTrackModel';
-import { musicApi } from '../services/musicApi';
+import { clearMusicApiInFlight, musicApi } from '../services/musicApi';
+import { clearMusicLibraryInFlight } from '../services/musicLibraryApi';
 import { getApiErrorCode, getApiErrorMessage } from '../utils/getApiErrorMessage';
 import { getGlobalMusicAudio } from '../music/globalAudioElement';
 import {
@@ -23,7 +24,7 @@ import { AUTH_SESSION_CLEARED_EVENT } from '../services/api';
 import { clearMusicStreamCache } from '../music/musicStreamCache';
 import { refreshMusicStreamUrlAfterError, resolveMusicStreamUrl } from '../music/resolveMusicStreamUrl';
 import { mediaSoundForceReset } from '../music/mediaSoundCoordinator';
-import { maybeRecordMusicPlayHistory } from '../music/musicPlaybackHistory';
+import { maybeRecordMusicPlayHistory, resetMusicHistoryUserState } from '../music/musicPlaybackHistory';
 import { useAuthStore } from './useAuthStore';
 
 let playGeneration = 0;
@@ -204,6 +205,11 @@ export const useMusicPlayerStore = create(
         audio.load();
       }
       clearMusicStreamCache();
+      // stopAndClear runs on logout / account switch / session cleared:
+      // drop every per-user music cache so accounts never share data.
+      clearMusicApiInFlight();
+      clearMusicLibraryInFlight();
+      resetMusicHistoryUserState();
       mediaSoundForceReset();
       clearMusicPlayerPrefs();
       set({
@@ -461,7 +467,10 @@ export const useMusicPlayerStore = create(
       const t = audio.currentTime || 0;
       const d = Number.isFinite(audio.duration) ? audio.duration : get().duration;
       set({ currentTime: t, duration: d > 0 ? d : get().duration });
-      if (get().isPlaying) {
+      // Only while the *current* track is actually playing: during a track switch
+      // (`playbackStatus: 'loading'`) the element still plays the previous track, and its
+      // position must not be saved / recorded as history for the new one.
+      if (get().isPlaying && get().playbackStatus === 'playing') {
         const max = d > 0 ? d : t;
         writeMusicPlayerPrefs({
           lastTrackExternalId: get().currentTrack.externalId,

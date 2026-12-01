@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { MUSIC_SEARCH_DEBOUNCE_MS } from '../../config/musicCatalog';
 import MusicEmptyState from './MusicEmptyState';
 import MusicSectionBlock from './MusicSectionBlock';
 
@@ -9,15 +10,25 @@ export default function MusicMyMusicPanel({
   onPlayAll,
 }) {
   const { t } = useTranslation();
+  // `library` is a new object on every parent render (player ticks re-render <Music />),
+  // so effects must depend on the stable callbacks / primitive params only.
+  const { loadLibrary, loadHistory, sort, libraryQuery } = library;
+  const [debouncedQuery, setDebouncedQuery] = useState(() => libraryQuery.trim());
 
   useEffect(() => {
-    void library.loadLibrary();
-    void library.loadHistory();
-  }, [library]);
+    const timer = window.setTimeout(() => {
+      setDebouncedQuery(libraryQuery.trim());
+    }, MUSIC_SEARCH_DEBOUNCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [libraryQuery]);
 
   useEffect(() => {
-    void library.loadLibrary({ sort: library.sort, q: library.libraryQuery });
-  }, [library, library.sort, library.libraryQuery]);
+    void loadHistory();
+  }, [loadHistory]);
+
+  useEffect(() => {
+    void loadLibrary({ sort, q: debouncedQuery, offset: 0 });
+  }, [loadLibrary, sort, debouncedQuery]);
 
   const sortControl = (
     <div className="musicLibrary__toolbar">
