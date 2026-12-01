@@ -8,6 +8,7 @@ import { useMusicPlayerStore } from '../../zustand/useMusicPlayerStore';
 import MusicEmptyState from './MusicEmptyState';
 import MusicSectionBlock from './MusicSectionBlock';
 import MusicSidebar from './MusicSidebar';
+import MusicGenreFilter from './MusicGenreFilter';
 import MusicPlayerBar from './MusicPlayerBar';
 import MusicFullscreenPlayer from './MusicFullscreenPlayer';
 import MusicTrackContextMenu from './MusicTrackContextMenu';
@@ -159,10 +160,6 @@ export default function Music() {
     compact: isPlayerMobile,
   };
 
-  const handleGenreClick = (genreId) => {
-    music.setSelectedGenre((prev) => (prev === genreId ? '' : genreId));
-  };
-
   return (
     <div
       className={`music${playerVisible ? ' music--hasPlayer' : ''}${playerVisible && isPlayerMobile ? ' music--hasPlayerMobile' : ''}${musicPageFullscreen ? ' music--playerFullscreen' : ''}`}
@@ -209,22 +206,11 @@ export default function Music() {
       </nav>
 
       {showForYouSections ? (
-        <div className="musicGenres">
-          <h2 className="musicGenres__title">{t('musicUi.sections.genres')}</h2>
-          <ul className="musicGenres__list">
-            {music.genres.map((genre) => (
-              <li key={genre.id}>
-                <button
-                  type="button"
-                  className={`musicGenres__chip${music.selectedGenre === genre.id ? ' is-active' : ''}`}
-                  onClick={() => handleGenreClick(genre.id)}
-                >
-                  {t(`musicUi.genres.${genre.id}`, { defaultValue: genre.name })}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <MusicGenreFilter
+          genres={music.genres}
+          selectedGenre={music.selectedGenre}
+          onSelect={music.setSelectedGenre}
+        />
       ) : null}
 
       <div className={`music__layout${isDesktop ? ' music__layout--desktop' : ''}`}>
