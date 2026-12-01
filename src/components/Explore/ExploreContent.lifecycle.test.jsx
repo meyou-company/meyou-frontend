@@ -32,28 +32,35 @@ vi.mock('./SearchFilterModal', () => ({
   default: () => null,
 }));
 
+/**
+ * API responses are deferred and resolved by the test (not by real timers), so no
+ * timer or pending request outlives the test: late responses after unmount are
+ * delivered explicitly and the rest are settled in afterEach.
+ */
+const pendingResponses = [];
+const deferredResponse = (value) =>
+  new Promise((resolve) => {
+    pendingResponses.push(() => resolve(value));
+  });
+const resolvePendingResponses = async () => {
+  pendingResponses.splice(0).forEach((resolve) => resolve());
+  await new Promise((r) => setTimeout(r, 0));
+};
+
 describe('ExploreContent lifecycle (015)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    meDeferred.mockImplementation(
-      () =>
-        new Promise((resolve) => {
-          setTimeout(() => resolve({ data: { id: 'me', city: 'Kyiv' } }), 50);
-        }),
-    );
-    followingDeferred.mockImplementation(
-      () =>
-        new Promise((resolve) => {
-          setTimeout(() => resolve({ data: { items: [{ id: 'u1' }] } }), 50);
-        }),
-    );
+    meDeferred.mockImplementation(() => deferredResponse({ data: { id: 'me', city: 'Kyiv' } }));
+    followingDeferred.mockImplementation(() => deferredResponse({ data: { items: [{ id: 'u1' }] } }));
   });
 
-  afterEach(() => {
+  afterEach(async () => {
     cleanup();
+    await resolvePendingResponses();
   });
 
   it('does not throw after unmount when loadCurrentUser resolves late', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const { unmount } = render(
       <MemoryRouter>
         <ExploreContent />
@@ -62,11 +69,11 @@ describe('ExploreContent lifecycle (015)', () => {
 
     unmount();
 
-    await expect(
-      new Promise((r) => setTimeout(r, 80)),
-    ).resolves.toBeUndefined();
+    await expect(resolvePendingResponses()).resolves.toBeUndefined();
 
     expect(meDeferred).toHaveBeenCalledTimes(1);
+    expect(errorSpy).not.toHaveBeenCalled();
+    errorSpy.mockRestore();
   });
 
   it('loads following list on mount', async () => {

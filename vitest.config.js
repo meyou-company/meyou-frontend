@@ -10,6 +10,7 @@ export default defineConfig({
   root,
   test: {
     environment: "jsdom",
+    setupFiles: ["./src/test/setupTests.js"],
     exclude: ["node_modules/**", "dist/**", "scripts/**", ...vitestExcludeFromJs],
   },
 });
