@@ -1,17 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { MusicIconUpload } from './MusicIcons';
+import { MUSIC_UPLOAD_STATUS_KEY } from './musicTypes';
 import './MusicMyUploadsPanel.scss';
-
-const STATUS_KEY = {
-  UPLOADING: 'uploading',
-  PROCESSING: 'processing',
-  PENDING_REVIEW: 'pendingReview',
-  APPROVED: 'approved',
-  REJECTED: 'rejected',
-  BLOCKED: 'blocked',
-  REMOVED: 'removed',
-  FAILED: 'failed',
-};
 
 export default function MusicMyUploadsPanel({
   items,
@@ -44,7 +34,7 @@ export default function MusicMyUploadsPanel({
     <div className="musicMyUploads">
       <ul className="musicMyUploads__list">
         {items.map((row) => {
-          const statusKey = STATUS_KEY[row.moderationStatus] ?? 'processing';
+          const statusKey = MUSIC_UPLOAD_STATUS_KEY[row.moderationStatus] ?? 'processing';
           return (
             <li key={row.id} className="musicMyUploads__row">
               <div

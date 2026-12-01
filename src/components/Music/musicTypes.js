@@ -42,3 +42,14 @@ export const MUSIC_FALLBACK_GENRE_IDS = [
   'hiphop',
   'indie',
 ];
+/** Upload moderation status (API enum) → `musicUi.upload.status.*` i18n key. */
+export const MUSIC_UPLOAD_STATUS_KEY = {
+  UPLOADING: 'uploading',
+  PROCESSING: 'processing',
+  PENDING_REVIEW: 'pendingReview',
+  APPROVED: 'approved',
+  REJECTED: 'rejected',
+  BLOCKED: 'blocked',
+  REMOVED: 'removed',
+  FAILED: 'failed',
+};

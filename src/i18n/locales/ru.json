@@ -152,7 +152,8 @@
       "genres": "Жанры",
       "recent": "Недавно прослушанные",
       "favorites": "Любимые композиции",
-      "library": "Композиции"
+      "library": "Композиции",
+      "playlist": "Треки плейлиста"
     },
     "genres": {
       "pop": "Поп",
@@ -193,7 +194,44 @@
       "favorites": "Избранное",
       "mood": "Моё настроение",
       "road": "В дорогу",
-      "trackCount": "{{count}} треков"
+      "trackCount_one": "{{count}} трек",
+      "trackCount_few": "{{count}} трека",
+      "trackCount_many": "{{count}} треков",
+      "trackCount_other": "{{count}} трека",
+      "create": "Создать плейлист",
+      "createNew": "Новый плейлист",
+      "edit": "Редактировать плейлист",
+      "created": "Плейлист создан",
+      "updated": "Плейлист обновлён",
+      "deleted": "Плейлист удалён",
+      "deleteConfirm": "Удалить плейлист? Треки останутся в «Моей музыке».",
+      "delete": "Удалить плейлист",
+      "addedTrack": "Добавлено в плейлист",
+      "addedToQueue": "Плейлист добавлен в очередь",
+      "addToQueue": "Добавить в очередь",
+      "nameLabel": "Название",
+      "descriptionLabel": "Описание",
+      "visibilityLabel": "Видимость",
+      "visibilityHint": "Личный — видите только вы. Только для друзей — видят ваши друзья. Публичный — видят все, в том числе в вашем профиле.",
+      "titleRequired": "Введите название плейлиста",
+      "coverModeLabel": "Обложка",
+      "coverMode": {
+        "DEFAULT": "Стандартная",
+        "AUTO": "Из первого трека",
+        "CUSTOM": "Своё изображение"
+      },
+      "reorderAria": "Изменить порядок треков в плейлисте",
+      "moveUp": "Переместить выше",
+      "moveDown": "Переместить ниже",
+      "visibility": {
+        "PRIVATE": "Личный",
+        "FRIENDS": "Только для друзей",
+        "PUBLIC": "Публичный"
+      },
+      "total_one": "{{count}} плейлист",
+      "total_few": "{{count}} плейлиста",
+      "total_many": "{{count}} плейлистов",
+      "total_other": "{{count}} плейлиста"
     },
     "sidebar": {
       "aria": "Боковая панель музыки",
@@ -299,6 +337,32 @@
       "rightsBlocked": "Воспроизведение недоступно, пока права на трек не подтверждены.",
       "playbackFailed": "Не удалось воспроизвести трек. Попробуйте позже.",
       "coverFailed": "Не удалось загрузить обложку."
+    },
+    "library": {
+      "sort": "Сортировка",
+      "sortAdded": "Дата добавления",
+      "sortTitle": "Название",
+      "sortArtist": "Исполнитель",
+      "searchPlaceholder": "Поиск в библиотеке",
+      "playAll": "Слушать всё",
+      "saved": "Добавлено в библиотеку",
+      "removed": "Удалено из библиотеки",
+      "count_one": "{{count}} сохранённый трек",
+      "count_few": "{{count}} сохранённых трека",
+      "count_many": "{{count}} сохранённых треков",
+      "count_other": "{{count}} сохранённого трека"
+    },
+    "history": {
+      "clear": "Очистить историю",
+      "cleared": "История прослушивания очищена"
+    },
+    "share": {
+      "openMusic": "Открыть в Музыке",
+      "backToMusic": "Назад к Музыке",
+      "unavailable": "Эта музыка больше недоступна.",
+      "messagePreview": "Поделились музыкой",
+      "playlistPreview": "Плейлист: {{title}}",
+      "profileSection": "Музыка"
     }
   },
   "storyUpload": {
@@ -421,7 +485,8 @@
     "no": "Нет",
     "on": "On",
     "off": "Off",
-    "appLoadError": "Не удалось загрузить приложение. Обновите страницу."
+    "appLoadError": "Не удалось загрузить приложение. Обновите страницу.",
+    "refresh": "Обновить"
   },
   "monitoring": {
     "crashTitle": "Что-то пошло не так",
@@ -1766,7 +1831,10 @@
     "MUSIC_UPLOAD_NOT_FOUND": "Загрузка не найдена.",
     "MUSIC_UPLOAD_INVALID": "Некорректная загрузка. Проверьте файл и метаданные.",
     "MUSIC_UPLOAD_STATE": "Эту загрузку нельзя изменить в текущем состоянии.",
-    "MUSIC_MODERATION_FORBIDDEN": "У вас нет прав модерировать музыку."
+    "MUSIC_MODERATION_FORBIDDEN": "У вас нет прав модерировать музыку.",
+    "MUSIC_SHARE_FORBIDDEN": "Вы не можете поделиться этой музыкой.",
+    "MUSIC_SHARE_NOT_FOUND": "Музыка не найдена.",
+    "MUSIC_SHARING_DISABLED": "Делиться музыкой пока нельзя."
   },
   "gifts": {
     "title": "Подарки",
@@ -2368,7 +2436,8 @@
       "dashboard": "Dashboard",
       "feedback": "Предложения",
       "reports": "Reports",
-      "users": "Users"
+      "users": "Users",
+      "music": "Музыка"
     },
     "feedback": {
       "title": "Предложения / Feedback",
@@ -2509,6 +2578,15 @@
         "SUSPEND_INDEFINITE": "Блокировка без срока",
         "UNSUSPEND": "Доступ восстановлен"
       }
+    },
+    "music": {
+      "title": "Модерация музыки",
+      "search": "Поиск по названию или исполнителю",
+      "allStatuses": "Все статусы",
+      "approve": "Одобрить",
+      "reject": "Отклонить",
+      "block": "Заблокировать",
+      "reasonPrompt": "Причина (необязательно)"
     }
   },
   "luna": {

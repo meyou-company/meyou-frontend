@@ -24,7 +24,8 @@
     "no": "No",
     "on": "On",
     "off": "Off",
-    "appLoadError": "Failed to load the app. Please refresh the page."
+    "appLoadError": "Failed to load the app. Please refresh the page.",
+    "refresh": "Actualizar"
   },
   "monitoring": {
     "crashTitle": "Algo salió mal",
@@ -1407,7 +1408,10 @@
     "MUSIC_UPLOAD_NOT_FOUND": "Subida no encontrada.",
     "MUSIC_UPLOAD_INVALID": "Subida no válida. Revisa el archivo y los metadatos.",
     "MUSIC_UPLOAD_STATE": "No se puede modificar esta subida en su estado actual.",
-    "MUSIC_MODERATION_FORBIDDEN": "No tienes permiso para moderar música."
+    "MUSIC_MODERATION_FORBIDDEN": "No tienes permiso para moderar música.",
+    "MUSIC_SHARE_FORBIDDEN": "No puedes compartir esta música.",
+    "MUSIC_SHARE_NOT_FOUND": "No se encontró la música.",
+    "MUSIC_SHARING_DISABLED": "Compartir música aún no está disponible."
   },
   "gifts": {
     "loadMore": "Cargar más",
@@ -2008,7 +2012,8 @@
       "dashboard": "Dashboard",
       "feedback": "Sugerencias",
       "reports": "Reports",
-      "users": "Users"
+      "users": "Users",
+      "music": "Música"
     },
     "feedback": {
       "title": "Sugerencias / Feedback",
@@ -2149,6 +2154,15 @@
         "SUSPEND_INDEFINITE": "Bloqueo indefinido",
         "UNSUSPEND": "Acceso restaurado"
       }
+    },
+    "music": {
+      "title": "Moderación de música",
+      "search": "Buscar por título o artista",
+      "allStatuses": "Todos los estados",
+      "approve": "Aprobar",
+      "reject": "Rechazar",
+      "block": "Bloquear",
+      "reasonPrompt": "Motivo (opcional)"
     }
   },
   "luna": {
@@ -2377,7 +2391,8 @@
       "genres": "Géneros musicales",
       "recent": "Escuchados recientemente",
       "favorites": "Temas favoritos",
-      "library": "Temas"
+      "library": "Temas",
+      "playlist": "Temas de la lista"
     },
     "genres": {
       "pop": "Pop",
@@ -2418,7 +2433,42 @@
       "favorites": "Favoritos",
       "mood": "Mi estado de ánimo",
       "road": "En el camino",
-      "trackCount": "{{count}} temas"
+      "trackCount_one": "{{count}} tema",
+      "trackCount_many": "{{count}} de temas",
+      "trackCount_other": "{{count}} temas",
+      "create": "Crear lista",
+      "createNew": "Nueva lista",
+      "edit": "Editar lista",
+      "created": "Lista creada",
+      "updated": "Lista actualizada",
+      "deleted": "Lista eliminada",
+      "deleteConfirm": "¿Eliminar esta lista? Tus temas seguirán en Mi música.",
+      "delete": "Eliminar lista",
+      "addedTrack": "Añadido a la lista",
+      "addedToQueue": "Lista añadida a la cola",
+      "addToQueue": "Añadir a la cola",
+      "nameLabel": "Nombre",
+      "descriptionLabel": "Descripción",
+      "visibilityLabel": "Visibilidad",
+      "visibilityHint": "Privada: solo tú puedes verla. Solo amigos: la ven tus amigos. Pública: la ve cualquiera, también en tu perfil.",
+      "titleRequired": "Escribe un nombre para la lista",
+      "coverModeLabel": "Portada",
+      "coverMode": {
+        "DEFAULT": "Predeterminada",
+        "AUTO": "Del primer tema",
+        "CUSTOM": "Imagen propia"
+      },
+      "reorderAria": "Reordenar los temas de la lista",
+      "moveUp": "Subir",
+      "moveDown": "Bajar",
+      "visibility": {
+        "PRIVATE": "Privada",
+        "FRIENDS": "Solo amigos",
+        "PUBLIC": "Pública"
+      },
+      "total_one": "{{count}} lista",
+      "total_many": "{{count}} de listas",
+      "total_other": "{{count}} listas"
     },
     "sidebar": {
       "aria": "Panel lateral de música",
@@ -2524,6 +2574,31 @@
       "rightsBlocked": "La reproducción no está permitida hasta confirmar los derechos de la pista.",
       "playbackFailed": "No se pudo reproducir la pista. Inténtalo más tarde.",
       "coverFailed": "No se pudo cargar la portada."
+    },
+    "library": {
+      "sort": "Ordenar biblioteca",
+      "sortAdded": "Fecha de adición",
+      "sortTitle": "Título",
+      "sortArtist": "Artista",
+      "searchPlaceholder": "Buscar en tu biblioteca",
+      "playAll": "Reproducir todo",
+      "saved": "Añadido a tu biblioteca",
+      "removed": "Eliminado de tu biblioteca",
+      "count_one": "{{count}} tema guardado",
+      "count_many": "{{count}} de temas guardados",
+      "count_other": "{{count}} temas guardados"
+    },
+    "history": {
+      "clear": "Borrar historial",
+      "cleared": "Historial de reproducción borrado"
+    },
+    "share": {
+      "openMusic": "Abrir en Música",
+      "backToMusic": "Volver a Música",
+      "unavailable": "Esta música ya no está disponible.",
+      "messagePreview": "Música compartida",
+      "playlistPreview": "Lista: {{title}}",
+      "profileSection": "Música"
     }
   },
   "storyUpload": {

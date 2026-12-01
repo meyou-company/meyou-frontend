@@ -24,7 +24,8 @@
     "no": "No",
     "on": "On",
     "off": "Off",
-    "appLoadError": "Failed to load the app. Please refresh the page."
+    "appLoadError": "Failed to load the app. Please refresh the page.",
+    "refresh": "Actualiser"
   },
   "monitoring": {
     "crashTitle": "Une erreur est survenue",
@@ -1407,7 +1408,10 @@
     "MUSIC_UPLOAD_NOT_FOUND": "Import introuvable.",
     "MUSIC_UPLOAD_INVALID": "Import invalide. Vérifiez le fichier et les métadonnées.",
     "MUSIC_UPLOAD_STATE": "Cet import ne peut pas être modifié dans son état actuel.",
-    "MUSIC_MODERATION_FORBIDDEN": "Vous n'avez pas l'autorisation de modérer la musique."
+    "MUSIC_MODERATION_FORBIDDEN": "Vous n'avez pas l'autorisation de modérer la musique.",
+    "MUSIC_SHARE_FORBIDDEN": "Vous ne pouvez pas partager cette musique.",
+    "MUSIC_SHARE_NOT_FOUND": "Musique introuvable.",
+    "MUSIC_SHARING_DISABLED": "Le partage de musique n’est pas encore disponible."
   },
   "gifts": {
     "loadMore": "Afficher plus",
@@ -2008,7 +2012,8 @@
       "dashboard": "Dashboard",
       "feedback": "Suggestions",
       "reports": "Reports",
-      "users": "Users"
+      "users": "Users",
+      "music": "Musique"
     },
     "feedback": {
       "title": "Suggestions / Feedback",
@@ -2149,6 +2154,15 @@
         "SUSPEND_INDEFINITE": "Blocage indéfini",
         "UNSUSPEND": "Accès rétabli"
       }
+    },
+    "music": {
+      "title": "Modération de la musique",
+      "search": "Rechercher par titre ou artiste",
+      "allStatuses": "Tous les statuts",
+      "approve": "Approuver",
+      "reject": "Refuser",
+      "block": "Bloquer",
+      "reasonPrompt": "Motif (facultatif)"
     }
   },
   "luna": {
@@ -2377,7 +2391,8 @@
       "genres": "Genres musicaux",
       "recent": "Écoutés récemment",
       "favorites": "Titres favoris",
-      "library": "Titres"
+      "library": "Titres",
+      "playlist": "Titres de la playlist"
     },
     "genres": {
       "pop": "Pop",
@@ -2418,7 +2433,42 @@
       "favorites": "Favoris",
       "mood": "Mon humeur",
       "road": "En route",
-      "trackCount": "{{count}} titres"
+      "trackCount_one": "{{count}} titre",
+      "trackCount_many": "{{count}} de titres",
+      "trackCount_other": "{{count}} titres",
+      "create": "Créer une playlist",
+      "createNew": "Nouvelle playlist",
+      "edit": "Modifier la playlist",
+      "created": "Playlist créée",
+      "updated": "Playlist mise à jour",
+      "deleted": "Playlist supprimée",
+      "deleteConfirm": "Supprimer cette playlist ? Vos titres resteront dans Ma musique.",
+      "delete": "Supprimer la playlist",
+      "addedTrack": "Ajouté à la playlist",
+      "addedToQueue": "Playlist ajoutée à la file d’attente",
+      "addToQueue": "Ajouter à la file d’attente",
+      "nameLabel": "Nom",
+      "descriptionLabel": "Description",
+      "visibilityLabel": "Visibilité",
+      "visibilityHint": "Privée : visible uniquement par vous. Amis uniquement : visible par vos amis. Publique : visible par tous, y compris sur votre profil.",
+      "titleRequired": "Saisissez un nom de playlist",
+      "coverModeLabel": "Pochette",
+      "coverMode": {
+        "DEFAULT": "Par défaut",
+        "AUTO": "Celle du premier titre",
+        "CUSTOM": "Image personnalisée"
+      },
+      "reorderAria": "Réorganiser les titres de la playlist",
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
+      "visibility": {
+        "PRIVATE": "Privée",
+        "FRIENDS": "Amis uniquement",
+        "PUBLIC": "Publique"
+      },
+      "total_one": "{{count}} playlist",
+      "total_many": "{{count}} de playlists",
+      "total_other": "{{count}} playlists"
     },
     "sidebar": {
       "aria": "Panneau latéral musique",
@@ -2524,6 +2574,31 @@
       "rightsBlocked": "La lecture n’est pas autorisée tant que les droits du titre ne sont pas confirmés.",
       "playbackFailed": "Impossible de lire ce titre. Réessayez plus tard.",
       "coverFailed": "Impossible de charger la pochette."
+    },
+    "library": {
+      "sort": "Trier la bibliothèque",
+      "sortAdded": "Date d’ajout",
+      "sortTitle": "Titre",
+      "sortArtist": "Artiste",
+      "searchPlaceholder": "Rechercher dans ma bibliothèque",
+      "playAll": "Tout lire",
+      "saved": "Ajouté à votre bibliothèque",
+      "removed": "Retiré de votre bibliothèque",
+      "count_one": "{{count}} titre enregistré",
+      "count_many": "{{count}} de titres enregistrés",
+      "count_other": "{{count}} titres enregistrés"
+    },
+    "history": {
+      "clear": "Effacer l’historique",
+      "cleared": "Historique d’écoute effacé"
+    },
+    "share": {
+      "openMusic": "Ouvrir dans Musique",
+      "backToMusic": "Retour à Musique",
+      "unavailable": "Cette musique n’est plus disponible.",
+      "messagePreview": "Musique partagée",
+      "playlistPreview": "Playlist : {{title}}",
+      "profileSection": "Musique"
     }
   },
   "storyUpload": {

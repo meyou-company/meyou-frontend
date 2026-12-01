@@ -24,7 +24,8 @@
     "no": "No",
     "on": "On",
     "off": "Off",
-    "appLoadError": "Failed to load the app. Please refresh the page."
+    "appLoadError": "Failed to load the app. Please refresh the page.",
+    "refresh": "Obnovit"
   },
   "monitoring": {
     "crashTitle": "Něco se pokazilo",
@@ -1407,7 +1408,10 @@
     "MUSIC_UPLOAD_NOT_FOUND": "Nahrávka nenalezena.",
     "MUSIC_UPLOAD_INVALID": "Neplatné nahrání. Zkontrolujte soubor a metadata.",
     "MUSIC_UPLOAD_STATE": "Toto nahrání nelze v aktuálním stavu změnit.",
-    "MUSIC_MODERATION_FORBIDDEN": "Nemáte oprávnění moderovat hudbu."
+    "MUSIC_MODERATION_FORBIDDEN": "Nemáte oprávnění moderovat hudbu.",
+    "MUSIC_SHARE_FORBIDDEN": "Tuto hudbu nemůžete sdílet.",
+    "MUSIC_SHARE_NOT_FOUND": "Hudba nebyla nalezena.",
+    "MUSIC_SHARING_DISABLED": "Sdílení hudby zatím není k dispozici."
   },
   "gifts": {
     "loadMore": "Načíst další",
@@ -2011,7 +2015,8 @@
       "dashboard": "Dashboard",
       "feedback": "Návrhy",
       "reports": "Reports",
-      "users": "Users"
+      "users": "Users",
+      "music": "Hudba"
     },
     "feedback": {
       "title": "Návrhy / Feedback",
@@ -2152,6 +2157,15 @@
         "SUSPEND_INDEFINITE": "Neurčitý blok",
         "UNSUSPEND": "Přístup obnoven"
       }
+    },
+    "music": {
+      "title": "Moderování hudby",
+      "search": "Hledat podle názvu nebo interpreta",
+      "allStatuses": "Všechny stavy",
+      "approve": "Schválit",
+      "reject": "Zamítnout",
+      "block": "Zablokovat",
+      "reasonPrompt": "Důvod (nepovinné)"
     }
   },
   "luna": {
@@ -2380,7 +2394,8 @@
       "genres": "Hudební žánry",
       "recent": "Nedávno přehrané",
       "favorites": "Oblíbené skladby",
-      "library": "Skladby"
+      "library": "Skladby",
+      "playlist": "Skladby v playlistu"
     },
     "genres": {
       "pop": "Pop",
@@ -2421,7 +2436,44 @@
       "favorites": "Oblíbené",
       "mood": "Moje nálada",
       "road": "Na cestu",
-      "trackCount": "{{count}} skladeb"
+      "trackCount_one": "{{count}} skladba",
+      "trackCount_few": "{{count}} skladby",
+      "trackCount_many": "{{count}} skladby",
+      "trackCount_other": "{{count}} skladeb",
+      "create": "Vytvořit playlist",
+      "createNew": "Nový playlist",
+      "edit": "Upravit playlist",
+      "created": "Playlist byl vytvořen",
+      "updated": "Playlist byl upraven",
+      "deleted": "Playlist byl smazán",
+      "deleteConfirm": "Smazat tento playlist? Skladby zůstanou v sekci Moje hudba.",
+      "delete": "Smazat playlist",
+      "addedTrack": "Přidáno do playlistu",
+      "addedToQueue": "Playlist byl přidán do fronty",
+      "addToQueue": "Přidat do fronty",
+      "nameLabel": "Název",
+      "descriptionLabel": "Popis",
+      "visibilityLabel": "Viditelnost",
+      "visibilityHint": "Soukromý – vidíte ho jen vy. Jen pro přátele – uvidí ho vaši přátelé. Veřejný – uvidí ho kdokoli, i ve vašem profilu.",
+      "titleRequired": "Zadejte název playlistu",
+      "coverModeLabel": "Obal",
+      "coverMode": {
+        "DEFAULT": "Výchozí",
+        "AUTO": "Z první skladby",
+        "CUSTOM": "Vlastní obrázek"
+      },
+      "reorderAria": "Změnit pořadí skladeb v playlistu",
+      "moveUp": "Posunout nahoru",
+      "moveDown": "Posunout dolů",
+      "visibility": {
+        "PRIVATE": "Soukromý",
+        "FRIENDS": "Jen pro přátele",
+        "PUBLIC": "Veřejný"
+      },
+      "total_one": "{{count}} playlist",
+      "total_few": "{{count}} playlisty",
+      "total_many": "{{count}} playlistu",
+      "total_other": "{{count}} playlistů"
     },
     "sidebar": {
       "aria": "Postranní panel hudby",
@@ -2527,6 +2579,32 @@
       "rightsBlocked": "Přehrávání není povoleno, dokud nejsou potvrzena práva ke skladbě.",
       "playbackFailed": "Skladbu se nepodařilo přehrát. Zkuste to později.",
       "coverFailed": "Obal se nepodařilo načíst."
+    },
+    "library": {
+      "sort": "Řadit knihovnu",
+      "sortAdded": "Datum přidání",
+      "sortTitle": "Název",
+      "sortArtist": "Interpret",
+      "searchPlaceholder": "Hledat v knihovně",
+      "playAll": "Přehrát vše",
+      "saved": "Přidáno do knihovny",
+      "removed": "Odebráno z knihovny",
+      "count_one": "{{count}} uložená skladba",
+      "count_few": "{{count}} uložené skladby",
+      "count_many": "{{count}} uložené skladby",
+      "count_other": "{{count}} uložených skladeb"
+    },
+    "history": {
+      "clear": "Vymazat historii",
+      "cleared": "Historie poslechu byla vymazána"
+    },
+    "share": {
+      "openMusic": "Otevřít v Hudbě",
+      "backToMusic": "Zpět do Hudby",
+      "unavailable": "Tato hudba už není k dispozici.",
+      "messagePreview": "Sdílená hudba",
+      "playlistPreview": "Playlist: {{title}}",
+      "profileSection": "Hudba"
     }
   },
   "storyUpload": {
