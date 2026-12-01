@@ -26,7 +26,7 @@
     "@sentry/react": "^9.47.2",
     "axios": "^1.13.2",
     "emoji-picker-react": "^4.19.1",
-    "i18next": "^26.3.1",
+    "i18next": "^26.3.4",
     "livekit-client": "^2.21.0",
     "qrcode.react": "^4.2.0",
     "react": "^19.2.0",
