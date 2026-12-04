@@ -34,6 +34,7 @@ export function resolveProfileGuardState({
   isAuthLoading,
   isAuthed,
   user,
+  isSessionRecovering = false,
 }) {
   const isPublicPage = isPublicPath(pathname);
 
@@ -48,6 +49,12 @@ export function resolveProfileGuardState({
       return { phase: 'loading-public', renderChildren: true, redirect: null };
     }
     return { phase: 'loading', renderChildren: false, redirect: null };
+  }
+
+  // Session restore hit a temporary failure (offline / 5xx / 429 …): not a guest yet — wait, no login redirect.
+  // Nothing protected is rendered, so this never grants access without a valid session.
+  if (isSessionRecovering && (!isAuthed || !user) && !isPublicPage) {
+    return { phase: 'recovering', renderChildren: false, redirect: null };
   }
 
   if ((!isAuthed || !user) && !isPublicPage) {

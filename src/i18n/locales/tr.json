@@ -25,6 +25,10 @@
     "on": "Açık",
     "off": "Kapalı",
     "appLoadError": "Uygulama yüklenemedi. Lütfen sayfayı yenile.",
+    "sessionRecovery": {
+      "offline": "Sunucuyla bağlantı yok. Oturumun açık kalıyor — otomatik olarak yeniden deneyeceğiz.",
+      "restored": "Bağlantı yeniden kuruldu"
+    },
     "refresh": "Yenile",
     "delete": "Sil"
   },

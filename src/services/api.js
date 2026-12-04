@@ -3,9 +3,12 @@ import { captureApiServerError } from "../monitoring/sentry.js";
 import { pathWithoutQuery } from "../monitoring/sentry-sanitize.js";
 import { logApiError, logApiRequest, logApiResponse } from "../utils/apiRequestLog";
 import {
+  classifyRefreshFailure,
+  createRefreshBackoff,
   dedupedSessionRefresh,
   withRefreshParallelRetry,
 } from "./sessionRefresh";
+import { dedupeAsync } from "../utils/dedupeAsync";
 import {
   clearStoredSessionId,
   getClientDeviceId,
@@ -77,6 +80,37 @@ export function apiPath(path) {
 const SESSION_ACCESS_KEY = "meyou_session_access_token";
 const SESSION_REFRESH_KEY = "meyou_session_refresh_token";
 export const AUTH_ACCESS_TOKEN_UPDATED_EVENT = "meyou:access-token-updated";
+/**
+ * Non-secret marker "this browser had a signed-in session" (no token, no user data). sessionStorage is
+ * per tab and gone after a browser restart, so without it a new tab / reopened browser would skip the
+ * cookie-based restore and show the login page. Access still requires the httpOnly refresh cookie.
+ * Removed only when the session is confirmed over (401 from refresh) or on explicit logout.
+ */
+const SESSION_HINT_KEY = "lunmeyo_session_hint";
+
+function markSessionHint() {
+  try {
+    localStorage.setItem(SESSION_HINT_KEY, "1");
+  } catch {
+    /* ignore */
+  }
+}
+
+export function clearSessionHint() {
+  try {
+    localStorage.removeItem(SESSION_HINT_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+function hasSessionHint() {
+  try {
+    return localStorage.getItem(SESSION_HINT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Persist access JWT for Bearer + Socket.IO (cross-origin).
@@ -87,7 +121,10 @@ export function persistOAuthSessionTokens(accessToken, _ignoredRefresh) {
   try {
     sessionStorage.removeItem(SESSION_REFRESH_KEY);
     const previousAccessToken = sessionStorage.getItem(SESSION_ACCESS_KEY);
-    if (accessToken) sessionStorage.setItem(SESSION_ACCESS_KEY, accessToken);
+    if (accessToken) {
+      sessionStorage.setItem(SESSION_ACCESS_KEY, accessToken);
+      markSessionHint();
+    }
     if (
       accessToken &&
       accessToken !== previousAccessToken &&
@@ -128,12 +165,19 @@ export function getSessionRefreshToken() {
   return readSessionRefresh();
 }
 
-/** Чи є JWT у sessionStorage (httpOnly cookies з JS не читаються). */
+/**
+ * Чи варто пробувати відновити сесію: JWT у sessionStorage або маркер попереднього входу в цьому
+ * браузері (httpOnly cookies з JS не читаються).
+ */
 export function hasStoredAuthCredentials() {
-  return Boolean(readSessionAccess() || readSessionRefresh());
+  return Boolean(readSessionAccess() || readSessionRefresh() || hasSessionHint());
 }
 
 export const AUTH_SESSION_CLEARED_EVENT = 'meyou:auth-session-cleared';
+/** Refresh failed transiently (offline / 5xx / 503 / 429 / CSRF / 409): session kept, retry scheduled. */
+export const AUTH_REFRESH_DEFERRED_EVENT = 'meyou:auth-refresh-deferred';
+/** A refresh succeeded after one or more transient failures. */
+export const AUTH_REFRESH_RECOVERED_EVENT = 'meyou:auth-refresh-recovered';
 
 function readSessionAccess() {
   try {
@@ -201,25 +245,81 @@ api.interceptors.request.use((config) => {
   }
   config.headers = headers;
 
-  if (!config.headers?.Authorization) {
-    if (!isRefreshEndpoint(config)) {
-      const at = readSessionAccess();
-      if (at) {
-        config.headers.Authorization = `Bearer ${at}`;
-      }
+  // Bearer attached here is re-read on every attempt: a request retried after a silent refresh must
+  // carry the NEW access token, not the one that just got 401. Explicit caller headers are kept.
+  if (!isRefreshEndpoint(config) && (!config.headers?.Authorization || config.__autoBearer)) {
+    const at = readSessionAccess();
+    if (at) {
+      config.headers.Authorization = `Bearer ${at}`;
+      config.__autoBearer = true;
+    } else if (config.__autoBearer) {
+      delete config.headers.Authorization;
     }
   }
 
   return config;
 });
 
-let isRefreshing = false;
-let queue = [];
+/** Shared by every caller in this tab: no network refresh while it is closed (no refresh loops). */
+export const refreshBackoff = createRefreshBackoff();
 
-const resolveQueue = (error, token = null) => {
-  queue.forEach((p) => (error ? p.reject(error) : p.resolve(token)));
-  queue = [];
-};
+function dispatchAuthEvent(name, detail) {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent(name, detail ? { detail } : undefined));
+}
+
+/** Error for a refresh skipped because the backoff gate is closed (behaves like a network error). */
+function refreshDeferredError() {
+  const err = new Error("Session refresh deferred after a temporary failure");
+  err.isTransientAuthError = true;
+  err.isRefreshDeferred = true;
+  err.retryInMs = refreshBackoff.msUntilNextAttempt();
+  return err;
+}
+
+/** Local auth is cleared ONLY here (confirmed invalid session) or by an explicit logout. */
+function handleConfirmedInvalidSession() {
+  refreshBackoff.reset();
+  clearOAuthSessionTokens();
+  clearSessionHint();
+  dispatchAuthEvent(AUTH_SESSION_CLEARED_EVENT);
+}
+
+/**
+ * Refresh the access token (one in-flight call per tab; 409 REFRESH_PARALLEL retried inside).
+ * - success → new access token persisted (socket/store follow via AUTH_ACCESS_TOKEN_UPDATED_EVENT);
+ * - 401 → confirmed invalid session → local auth cleared (unless `clearOnInvalid: false`);
+ * - anything else → transient: nothing cleared, backoff advanced, AUTH_REFRESH_DEFERRED_EVENT.
+ * While backing off it rejects immediately without a request.
+ */
+export function refreshAccessToken({ clearOnInvalid = true } = {}) {
+  return dedupeAsync("auth:refresh-access-token", async () => {
+    if (!refreshBackoff.canAttemptNow()) {
+      throw refreshDeferredError();
+    }
+    const wasBackingOff = refreshBackoff.isBackingOff();
+    try {
+      const res = await postSessionRefresh();
+      persistTokensFromResponseBody(res?.data);
+      refreshBackoff.noteSuccess();
+      if (wasBackingOff) dispatchAuthEvent(AUTH_REFRESH_RECOVERED_EVENT);
+      return res;
+    } catch (err) {
+      if (classifyRefreshFailure(err) === "invalid") {
+        if (clearOnInvalid) handleConfirmedInvalidSession();
+        else refreshBackoff.reset();
+      } else {
+        const retryInMs = refreshBackoff.noteTransientFailure(err);
+        if (err && typeof err === "object") err.isTransientAuthError = true;
+        dispatchAuthEvent(AUTH_REFRESH_DEFERRED_EVENT, {
+          retryInMs,
+          status: err?.response?.status ?? null,
+        });
+      }
+      throw err;
+    }
+  });
+}
 
 api.interceptors.response.use(
   (res) => {
@@ -260,35 +360,15 @@ api.interceptors.response.use(
       return Promise.reject(err);
     }
 
-    if (err.response?.status === 401 && !original?._retry) {
+    if (err.response?.status === 401 && original && !original._retry) {
+      // One refresh per original request (`_retry`); parallel 401s share the same refresh.
       original._retry = true;
-
-      if (isRefreshing) {
-        return new Promise((resolve, reject) => {
-          queue.push({
-            resolve: () => resolve(api(original)),
-            reject,
-          });
-        });
-      }
-
-      isRefreshing = true;
-
       try {
-        const refreshRes = await postSessionRefresh();
-        persistTokensFromResponseBody(refreshRes?.data);
-        resolveQueue(null, true);
-        return api(original);
+        await refreshAccessToken();
       } catch (refreshErr) {
-        clearOAuthSessionTokens();
-        if (typeof window !== 'undefined') {
-          window.dispatchEvent(new CustomEvent(AUTH_SESSION_CLEARED_EVENT));
-        }
-        resolveQueue(refreshErr, null);
         return Promise.reject(refreshErr);
-      } finally {
-        isRefreshing = false;
       }
+      return api(original);
     }
 
     return Promise.reject(err);

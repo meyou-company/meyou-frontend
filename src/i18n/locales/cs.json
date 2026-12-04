@@ -25,6 +25,10 @@
     "on": "Zapnuto",
     "off": "Vypnuto",
     "appLoadError": "Aplikaci se nepodařilo načíst. Obnovte prosím stránku.",
+    "sessionRecovery": {
+      "offline": "Žádné spojení se serverem. Zůstáváte přihlášeni — zkusíme to automaticky znovu.",
+      "restored": "Spojení obnoveno"
+    },
     "refresh": "Obnovit",
     "delete": "Smazat"
   },

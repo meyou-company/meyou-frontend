@@ -5,7 +5,7 @@ import { useAuthStore } from '../zustand/useAuthStore';
 import { resolveProfileGuardState } from './profileGuardState';
 
 export default function ProfileGuard({ children }) {
-  const { user, isAuthed, isAuthLoading } = useAuthStore();
+  const { user, isAuthed, isAuthLoading, isSessionRecovering } = useAuthStore();
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
@@ -14,6 +14,7 @@ export default function ProfileGuard({ children }) {
     isAuthLoading,
     isAuthed,
     user,
+    isSessionRecovering,
   });
 
   useEffect(() => {

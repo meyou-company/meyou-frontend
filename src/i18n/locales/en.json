@@ -571,6 +571,10 @@
     "on": "On",
     "off": "Off",
     "appLoadError": "Failed to load the app. Please refresh the page.",
+    "sessionRecovery": {
+      "offline": "No connection to the server. You're still signed in — we'll retry automatically.",
+      "restored": "Connection restored"
+    },
     "refresh": "Refresh",
     "delete": "Delete"
   },
