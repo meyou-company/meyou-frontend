@@ -25,6 +25,10 @@
     "on": "Activado",
     "off": "Desactivado",
     "appLoadError": "No se pudo cargar la aplicación. Actualiza la página.",
+    "sessionRecovery": {
+      "offline": "Sin conexión con el servidor. Sigues con la sesión iniciada: lo reintentaremos automáticamente.",
+      "restored": "Conexión restablecida"
+    },
     "refresh": "Actualizar",
     "delete": "Eliminar"
   },

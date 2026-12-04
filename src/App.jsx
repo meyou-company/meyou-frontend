@@ -7,6 +7,7 @@ import AppRouter from './router/AppRouter';
 import RootErrorBoundary from './components/RootErrorBoundary/RootErrorBoundary';
 import { GlobalLoaderProvider } from './context/GlobalLoaderContext';
 import GlobalLoader from './components/GlobalLoader/GlobalLoader';
+import SessionRecoveryNotice from './components/SessionRecoveryNotice/SessionRecoveryNotice';
 
 function AppBootstrap() {
   const didInitRef = useRef(false);
@@ -23,6 +24,7 @@ function AppBootstrap() {
   return (
     <GlobalLoaderProvider>
       <Toaster position="top-center" richColors closeButton />
+      <SessionRecoveryNotice />
       <GlobalLoader />
       <AppRouter />
     </GlobalLoaderProvider>

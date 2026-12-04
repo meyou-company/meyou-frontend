@@ -1,16 +1,23 @@
 import { create } from 'zustand';
 import {
+  AUTH_ACCESS_TOKEN_UPDATED_EVENT,
+  AUTH_REFRESH_DEFERRED_EVENT,
+  AUTH_REFRESH_RECOVERED_EVENT,
   AUTH_SESSION_CLEARED_EVENT,
   clearOAuthSessionTokens,
   clearSessionAccessToken,
+  clearSessionHint,
   getSessionAccessToken,
   persistOAuthSessionTokens,
+  refreshAccessToken,
+  refreshBackoff,
 } from '../services/api';
+import { classifyRefreshFailure } from '../services/sessionRefresh';
 import { authApi } from '../services/auth';
 import { ensureAccessTokenInStore, pickAccessToken } from '../services/authSession';
 import { dispatchAuthLogoutStarted } from '../utils/authEvents';
 import { passwordApi } from '../services/passwordApi';
-import { disconnectSocket } from '../services/socket';
+import { disconnectSocket, setSocketReauthHandler } from '../services/socket';
 import { useMessagesStore } from './useMessagesStore';
 import { useLunaStore } from './useLunaStore';
 import { useMessengerCacheStore } from './useMessengerCacheStore';
@@ -50,7 +57,39 @@ function isOAuthCallbackPath() {
   return OAUTH_CALLBACK_PATHS.has(path);
 }
 
+/**
+ * Session recovery after TRANSIENT failures (offline, timeout, 5xx, 503, 429, 403 CSRF, 409):
+ * local auth is kept, a retry runs on a backoff timer, `online` or tab focus. The backoff gate in
+ * api.js prevents any request storm; nothing here can call the network more often than it allows.
+ */
+const RECOVERY_MIN_DELAY_MS = 1000;
+let recoveryTimer = null;
+
+function cancelSessionRecovery() {
+  if (recoveryTimer) {
+    clearTimeout(recoveryTimer);
+    recoveryTimer = null;
+  }
+}
+
+function scheduleSessionRecovery() {
+  cancelSessionRecovery();
+  const delay = Math.max(RECOVERY_MIN_DELAY_MS, refreshBackoff.msUntilNextAttempt());
+  recoveryTimer = setTimeout(() => {
+    recoveryTimer = null;
+    void useAuthStore.getState().recoverSession();
+  }, delay);
+}
+
+function isTransientError(err) {
+  if (err?.isTransientAuthError) return true;
+  return err?.response?.status !== 401;
+}
+
 function clearAuthSession(set) {
+  cancelSessionRecovery();
+  refreshBackoff.reset();
+  clearSessionHint();
   disconnectSocket();
   clearOAuthSessionTokens();
   clearAllPostFeedCaches();
@@ -70,12 +109,13 @@ function clearAuthSession(set) {
   useGuestPreviewStore.getState().setEnabled(false);
   resetInitState();
   clearPendingAppNavigation();
-  set({ user: null, token: null, isAuthed: false });
+  set({ user: null, token: null, isAuthed: false, isSessionRecovering: false });
 }
 
 function setGuestSession(set) {
+  cancelSessionRecovery();
   clearOAuthSessionTokens();
-  set({ user: null, token: null, isAuthed: false });
+  set({ user: null, token: null, isAuthed: false, isSessionRecovering: false });
   markInitDone();
 }
 
@@ -95,11 +135,13 @@ async function loadMeWithRetry(retries = 2, delayMs = 200) {
   throw lastErr;
 }
 
-export const useAuthStore = create((set) => ({
+export const useAuthStore = create((set, get) => ({
   user: null,
   token: null,
   isAuthLoading: true,
   isAuthed: false,
+  /** Session kept after a temporary failure; a retry is scheduled. Never grants API access by itself. */
+  isSessionRecovering: false,
 
   setUserPatch: (patch) =>
     set((s) => ({
@@ -150,11 +192,12 @@ export const useAuthStore = create((set) => ({
           );
           if (token) {
             markInitDone();
+            set({ isSessionRecovering: false });
             return;
           }
         } catch (e) {
-          const status = e?.response?.status;
-          if (status === 401) {
+          // A 401 that already went through a TRANSIENT refresh failure is not a dead session.
+          if (e?.response?.status === 401 && !e?.isTransientAuthError) {
             clearSessionAccessToken();
             set({ token: null });
           } else {
@@ -163,20 +206,22 @@ export const useAuthStore = create((set) => ({
         }
 
         try {
-          const refreshData = await authApi.refresh();
+          const refreshRes = await refreshAccessToken({ clearOnInvalid: false });
           const user = await authApi.me({ force: true });
           const token = await ensureAccessTokenInStore(
             set,
             user,
-            pickAccessToken(refreshData) ?? getSessionAccessToken(),
+            pickAccessToken(refreshRes?.data) ?? getSessionAccessToken(),
           );
           if (token) {
             markInitDone();
+            set({ isSessionRecovering: false });
             return;
           }
         } catch (e) {
-          const status = e?.response?.status;
-          if (status === 401 || status === 403) {
+          // Only a confirmed invalid session (401 from /auth/refresh) makes this tab a guest.
+          if (!isTransientError(e)) {
+            clearSessionHint();
             setGuestSession(set);
             return;
           }
@@ -185,15 +230,16 @@ export const useAuthStore = create((set) => ({
 
         setGuestSession(set);
       } catch (err) {
-        const status = err?.response?.status;
-        if (status !== 401 && status !== 403) {
+        if (isTransientError(err)) {
+          // Offline / API or Redis down / 429 / CSRF misconfig: keep the (cookie) session, no login
+          // redirect; retry with backoff. Protected data still needs a valid access token.
           console.log(
-            '[init] session restore failed:',
-            status,
-            err?.response?.data ?? err?.message,
+            '[init] session restore deferred:',
+            err?.response?.status ?? err?.code ?? err?.message,
           );
-        }
-        if (status === 401 || status === 403) {
+          set({ isSessionRecovering: true });
+          scheduleSessionRecovery();
+        } else {
           setGuestSession(set);
         }
       } finally {
@@ -356,14 +402,13 @@ export const useAuthStore = create((set) => ({
     } catch (e) {
       const status = e?.response?.status;
       if (status === 401) {
-        clearSessionAccessToken();
         try {
-          const refreshData = await authApi.refresh();
+          const refreshRes = await refreshAccessToken();
           const user = await authApi.me({ force: true });
           const token = await ensureAccessTokenInStore(
             set,
             user,
-            pickAccessToken(refreshData) ?? getSessionAccessToken(),
+            pickAccessToken(refreshRes?.data) ?? getSessionAccessToken(),
           );
           if (!token) {
             clearAuthSession(set);
@@ -371,11 +416,37 @@ export const useAuthStore = create((set) => ({
           }
           return user;
         } catch (e2) {
-          clearAuthSession(set);
+          // Temporary failures keep the session (retry is scheduled); only 401 from refresh ends it.
+          if (classifyRefreshFailure(e2) === 'invalid' && !e2?.isTransientAuthError) {
+            clearAuthSession(set);
+          }
           throw e2;
         }
       }
       throw e;
+    }
+  },
+
+  /** Retry after a transient failure (timer / `online` / tab focus). Bounded by the refresh backoff gate. */
+  recoverSession: async ({ manual = false } = {}) => {
+    if (!get().isSessionRecovering) return;
+    // Manual "Try again" may skip the wait (one request per click; refresh stays single-flight).
+    if (manual) refreshBackoff.reset();
+    if (!refreshBackoff.canAttemptNow()) {
+      scheduleSessionRecovery();
+      return;
+    }
+    if (!get().isAuthed) {
+      // Bootstrap never completed: run it again (loading state → no login flicker).
+      resetInitState();
+      await get().init();
+      return;
+    }
+    try {
+      await refreshAccessToken();
+      set({ isSessionRecovering: false });
+    } catch (err) {
+      if (isTransientError(err)) scheduleSessionRecovery();
     }
   },
 
@@ -395,4 +466,49 @@ if (typeof window !== 'undefined') {
     useAuthStore.getState().clearSession();
   });
 
+  // Silent refresh rotated the access token: keep store (and socket providers) on the newest one.
+  window.addEventListener(AUTH_ACCESS_TOKEN_UPDATED_EVENT, (event) => {
+    const accessToken = event?.detail?.accessToken;
+    const state = useAuthStore.getState();
+    if (accessToken && state.isAuthed && state.token !== accessToken) {
+      useAuthStore.setState({ token: accessToken });
+    }
+  });
+
+  window.addEventListener(AUTH_REFRESH_DEFERRED_EVENT, () => {
+    const state = useAuthStore.getState();
+    if (!state.isAuthed && !state.isSessionRecovering) return; // guests / bootstrap handle their own
+    useAuthStore.setState({ isSessionRecovering: true });
+    scheduleSessionRecovery();
+  });
+
+  window.addEventListener(AUTH_REFRESH_RECOVERED_EVENT, () => {
+    if (useAuthStore.getState().isAuthed) {
+      cancelSessionRecovery();
+      useAuthStore.setState({ isSessionRecovering: false });
+    }
+  });
+
+  const recoverNow = () => {
+    if (useAuthStore.getState().isSessionRecovering) {
+      void useAuthStore.getState().recoverSession();
+    }
+  };
+  window.addEventListener('online', recoverNow);
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') recoverNow();
+    });
+  }
+
+  // Socket dropped by the server (expired access token on the handshake / revoked session).
+  setSocketReauthHandler(async () => {
+    if (!useAuthStore.getState().isAuthed) return false;
+    try {
+      await refreshAccessToken();
+      return true;
+    } catch {
+      return false;
+    }
+  });
 }
