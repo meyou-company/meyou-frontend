@@ -1670,7 +1670,9 @@
       "processingMedia": "Zpracování médií…",
       "creatingPost": "Publikujeme příspěvek…",
       "uploadingVideo": "Nahrávání videa {{percent}} %",
-      "privacy": "Vaši polohu uvidí jen přátelé"
+      "privacy": "Vaši polohu uvidí jen přátelé",
+      "optimizingPhoto": "Optimalizace fotky {{current}} z {{total}}…",
+      "uploadingPhoto": "Nahrávání fotky {{current}} z {{total}}…"
     },
     "edit": {
       "title": "Upravit příspěvek",
@@ -1773,7 +1775,8 @@
       "editMediaUploadFileFailed": "Jeden ze souborů se nepodařilo nahrát",
       "imageRequired": "Vyberte obrázek",
       "videoRequired": "Vyberte video",
-      "mediaRequired": "Vyberte obrázek nebo video"
+      "mediaRequired": "Vyberte obrázek nebo video",
+      "draftKept": "Text a soubory zůstaly zachovány. Můžete to zkusit znovu."
     },
     "lightbox": {
       "title": "Prohlížeč fotografií",
@@ -1788,6 +1791,18 @@
       "back": "Zpět",
       "account": "Profil",
       "showComments": "Zobrazit komentáře"
+    },
+    "imageErrors": {
+      "POST_IMAGE_INVALID": "Tento soubor není podporovaný obrázek.",
+      "POST_IMAGE_TOO_LARGE_INPUT": "Fotka může mít nejvýše 15 MB.",
+      "POST_IMAGE_UNSUPPORTED_FORMAT": "Tento prohlížeč neumí zpracovat fotky HEIC/HEIF. Převeďte fotku do JPEG nebo vyberte jinou.",
+      "POST_IMAGE_FORMAT_NOT_SUPPORTED": "Tento formát obrázku nelze v tomto prohlížeči zpracovat. Uložte obrázek jako JPEG nebo PNG a zkuste to znovu.",
+      "POST_IMAGE_DECODE_FAILED": "Fotku se nepodařilo načíst. Soubor může být poškozený — vyberte jinou.",
+      "POST_IMAGE_DIMENSIONS_TOO_LARGE": "Rozlišení fotky je příliš vysoké. Vyberte fotku do 120 megapixelů.",
+      "POST_IMAGE_OUT_OF_MEMORY": "Zařízení nemá dost paměti na zpracování tak velké fotky. Vyberte menší fotku nebo to zkuste na počítači.",
+      "POST_IMAGE_GIF_TOO_LARGE": "Animovaný GIF může mít nejvýše 5 MB.",
+      "POST_IMAGE_TOO_LARGE_OUTPUT": "Fotku se nepodařilo zmenšit na 5 MB. Vyberte jinou fotku.",
+      "POST_IMAGE_OPTIMIZE_FAILED": "Fotku se nepodařilo připravit. Zkuste to znovu nebo vyberte jinou."
     }
   },
   "comments": {

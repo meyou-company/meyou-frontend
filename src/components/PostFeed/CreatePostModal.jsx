@@ -86,7 +86,9 @@ export default function CreatePostModal({
   isDetectingLocation = false,
   isPublishing = false,
   uploadProgress = null,
-  /** @type {'upload' | 'create' | null} */
+  /** @type {{ current: number, total: number } | null} photo counter while optimising / uploading */
+  photoProgress = null,
+  /** @type {'optimize' | 'upload' | 'create' | null} */
   publishPhase = null,
   onPublish,
   onClose,
@@ -141,6 +143,12 @@ export default function CreatePostModal({
     if (!isPublishing) return null;
     if (publishPhase === "create") {
       return t("posts.create.creatingPost");
+    }
+    if (publishPhase === "optimize" && photoProgress) {
+      return t("posts.create.optimizingPhoto", photoProgress);
+    }
+    if (publishPhase === "upload" && photoProgress && typeof uploadProgress !== "number") {
+      return t("posts.create.uploadingPhoto", photoProgress);
     }
     if (typeof uploadProgress === "number") {
       if (uploadProgress >= 100) {

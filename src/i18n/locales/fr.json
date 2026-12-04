@@ -1668,7 +1668,9 @@
       "processingMedia": "Traitement du média…",
       "creatingPost": "Publication du post…",
       "uploadingVideo": "Téléversement de la vidéo {{percent}} %",
-      "privacy": "Seuls vos amis voient votre position"
+      "privacy": "Seuls vos amis voient votre position",
+      "optimizingPhoto": "Optimisation de la photo {{current}} sur {{total}}…",
+      "uploadingPhoto": "Envoi de la photo {{current}} sur {{total}}…"
     },
     "edit": {
       "title": "Modifier la publication",
@@ -1771,7 +1773,8 @@
       "editMediaUploadFileFailed": "Impossible de téléverser l’un des fichiers",
       "imageRequired": "Sélectionnez une image",
       "videoRequired": "Sélectionnez une vidéo",
-      "mediaRequired": "Sélectionnez une image ou une vidéo"
+      "mediaRequired": "Sélectionnez une image ou une vidéo",
+      "draftKept": "Votre texte et vos fichiers sont conservés. Vous pouvez réessayer."
     },
     "lightbox": {
       "title": "Visionneuse de photos",
@@ -1786,6 +1789,18 @@
       "back": "Retour",
       "account": "Profil",
       "showComments": "Afficher les commentaires"
+    },
+    "imageErrors": {
+      "POST_IMAGE_INVALID": "Ce fichier n’est pas une image prise en charge.",
+      "POST_IMAGE_TOO_LARGE_INPUT": "La photo ne doit pas dépasser 15 Mo.",
+      "POST_IMAGE_UNSUPPORTED_FORMAT": "Ce navigateur ne peut pas traiter les photos HEIC/HEIF. Convertissez la photo en JPEG ou choisissez-en une autre.",
+      "POST_IMAGE_FORMAT_NOT_SUPPORTED": "Ce format d'image ne peut pas être traité dans ce navigateur. Enregistrez l'image en JPEG ou PNG et réessayez.",
+      "POST_IMAGE_DECODE_FAILED": "Impossible de lire la photo. Le fichier est peut-être endommagé — choisissez-en une autre.",
+      "POST_IMAGE_DIMENSIONS_TOO_LARGE": "La résolution de la photo est trop élevée. Choisissez une photo de 120 mégapixels maximum.",
+      "POST_IMAGE_OUT_OF_MEMORY": "Mémoire insuffisante sur cet appareil pour traiter une photo aussi grande. Choisissez une photo plus petite ou réessayez sur un ordinateur.",
+      "POST_IMAGE_GIF_TOO_LARGE": "Le GIF animé ne doit pas dépasser 5 Mo.",
+      "POST_IMAGE_TOO_LARGE_OUTPUT": "Impossible de réduire la photo à 5 Mo. Choisissez une autre photo.",
+      "POST_IMAGE_OPTIMIZE_FAILED": "Impossible de préparer la photo. Réessayez ou choisissez-en une autre."
     }
   },
   "comments": {
