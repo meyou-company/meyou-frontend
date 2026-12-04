@@ -1666,7 +1666,9 @@
       "processingMedia": "Medya işleniyor…",
       "creatingPost": "Gönderi yayınlanıyor…",
       "uploadingVideo": "Video yükleniyor %{{percent}}",
-      "privacy": "Konumunu yalnızca arkadaşların görür"
+      "privacy": "Konumunu yalnızca arkadaşların görür",
+      "optimizingPhoto": "Fotoğraf optimize ediliyor {{current}}/{{total}}…",
+      "uploadingPhoto": "Fotoğraf yükleniyor {{current}}/{{total}}…"
     },
     "edit": {
       "title": "Gönderiyi düzenle",
@@ -1769,7 +1771,8 @@
       "editMediaUploadFileFailed": "Dosyalardan biri yüklenemedi",
       "imageRequired": "Bir görsel dosyası seç",
       "videoRequired": "Bir video dosyası seç",
-      "mediaRequired": "Bir görsel veya video seç"
+      "mediaRequired": "Bir görsel veya video seç",
+      "draftKept": "Metniniz ve dosyalarınız korundu. Tekrar deneyebilirsiniz."
     },
     "lightbox": {
       "title": "Fotoğraf görüntüleyici",
@@ -1784,6 +1787,18 @@
       "back": "Geri",
       "account": "Profil",
       "showComments": "Yorumları göster"
+    },
+    "imageErrors": {
+      "POST_IMAGE_INVALID": "Bu dosya desteklenen bir görsel değil.",
+      "POST_IMAGE_TOO_LARGE_INPUT": "Fotoğraf en fazla 15 MB olabilir.",
+      "POST_IMAGE_UNSUPPORTED_FORMAT": "Bu tarayıcı HEIC/HEIF fotoğraflarını işleyemiyor. Fotoğrafı JPEG'e dönüştürün veya başka bir fotoğraf seçin.",
+      "POST_IMAGE_FORMAT_NOT_SUPPORTED": "Bu görsel biçimi bu tarayıcıda işlenemiyor. Görseli JPEG veya PNG olarak kaydedip tekrar deneyin.",
+      "POST_IMAGE_DECODE_FAILED": "Fotoğraf okunamadı. Dosya bozuk olabilir — başka bir fotoğraf seçin.",
+      "POST_IMAGE_DIMENSIONS_TOO_LARGE": "Fotoğraf çözünürlüğü çok yüksek. En fazla 120 megapiksel bir fotoğraf seçin.",
+      "POST_IMAGE_OUT_OF_MEMORY": "Bu cihazda bu kadar büyük bir fotoğrafı işlemek için yeterli bellek yok. Daha küçük bir fotoğraf seçin veya bilgisayarda deneyin.",
+      "POST_IMAGE_GIF_TOO_LARGE": "Hareketli GIF en fazla 5 MB olabilir.",
+      "POST_IMAGE_TOO_LARGE_OUTPUT": "Fotoğraf 5 MB'a küçültülemedi. Başka bir fotoğraf seçin.",
+      "POST_IMAGE_OPTIMIZE_FAILED": "Fotoğraf hazırlanamadı. Tekrar deneyin veya başka bir fotoğraf seçin."
     }
   },
   "comments": {

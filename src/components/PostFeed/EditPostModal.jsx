@@ -21,6 +21,15 @@ import {
   isRegularVideoFile,
 } from "../../utils/regularVideoUpload.js";
 import {
+  getPostMediaErrorMessage,
+  isPostImageOverInputLimit,
+  preparePostImageForUpload,
+} from "../../utils/postImageOptimize.js";
+import {
+  getDraftUploadedMedia,
+  rememberDraftUploadedMedia,
+} from "../../utils/postDraftUploadCache.js";
+import {
   countPostChars,
   formatPostCharCounter,
   isPostFullTextTooLong,
@@ -47,7 +56,12 @@ export default function EditPostModal({
   const [location, setLocation] = useState("");
   const [existingMedia, setExistingMedia] = useState([]);
   const [newMediaFiles, setNewMediaFiles] = useState([]);
+  const newMediaFilesRef = useRef(newMediaFiles);
   const [uploadProgress, setUploadProgress] = useState(null);
+  /** { phase: 'optimize' | 'upload', current, total } while new photos are prepared / uploaded */
+  const [photoStatus, setPhotoStatus] = useState(null);
+  const mediaBusy = uploadProgress != null || photoStatus != null;
+  const locked = saving || photoStatus != null;
 
   useEffect(() => {
     if (!isOpen || !post) return;
@@ -63,32 +77,47 @@ export default function EditPostModal({
           }))
         : []
     );
+    // Opening the modal for a post starts a new draft: release previews of the previous one.
+    newMediaFilesRef.current.forEach((f) => {
+      if (f?.previewUrl) URL.revokeObjectURL(f.previewUrl);
+    });
+    newMediaFilesRef.current = [];
     setNewMediaFiles([]);
   }, [isOpen, post]);
 
+  // Preview URLs are revoked on removal, new draft and unmount — not on every list change
+  // (that broke previews of files still in the draft).
+  useEffect(() => {
+    newMediaFilesRef.current = newMediaFiles;
+  }, [newMediaFiles]);
   useEffect(() => {
     return () => {
-      newMediaFiles.forEach((f) => {
+      newMediaFilesRef.current.forEach((f) => {
         if (f?.previewUrl) URL.revokeObjectURL(f.previewUrl);
       });
     };
-  }, [newMediaFiles]);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return undefined;
     const onKey = (e) => {
-      if (e.key === "Escape" && !saving) onClose?.();
+      if (e.key === "Escape" && !locked) onClose?.();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [isOpen, saving, onClose]);
+  }, [isOpen, locked, onClose]);
 
   if (!isOpen || !post) return null;
 
   const onPickMedia = (e) => {
-    const files = Array.from(e.target.files ?? []);
+    let files = Array.from(e.target.files ?? []);
     e.target.value = "";
     if (!files.length) return;
+    if (files.some(isPostImageOverInputLimit)) {
+      toast.error(t("posts.imageErrors.POST_IMAGE_TOO_LARGE_INPUT"));
+      files = files.filter((file) => !isPostImageOverInputLimit(file));
+      if (!files.length) return;
+    }
     const accepted = files.filter((file) => {
       const mime = resolvePostMediaMime(file);
       return mime.startsWith("image/") || isRegularVideoFile(file);
@@ -149,15 +178,36 @@ export default function EditPostModal({
           toast.error(t('posts.toast.editMediaUploadDisabled'));
           return;
         }
+        const photoTotal = newMediaFiles.filter(
+          (item) => item?.file && !isRegularVideoFile(item.file)
+        ).length;
+        let photoIndex = 0;
         for (const item of newMediaFiles) {
           if (!item?.file) {
             throw new Error(t('posts.toast.editMediaUploadFileFailed'));
           }
-          const isVideo = isRegularVideoFile(item.file);
-          if (isVideo) setUploadProgress(0);
-          const { url, mediaType } = await uploadPostMedia(item.file, {
+          let file = item.file;
+          const isVideo = isRegularVideoFile(file);
+          if (!isVideo) photoIndex += 1;
+          // Retry after a failure: files that already reached Cloudinary are not uploaded again.
+          const alreadyUploaded = getDraftUploadedMedia(item.file);
+          if (alreadyUploaded) {
+            media.push({ url: alreadyUploaded.url, type: alreadyUploaded.mediaType, order: media.length });
+            continue;
+          }
+          if (isVideo) {
+            setPhotoStatus(null);
+            setUploadProgress(0);
+          } else {
+            // Optimise one photo at a time right before upload (≤ 15 MB in, ≤ 5 MB out).
+            setPhotoStatus({ phase: "optimize", current: photoIndex, total: photoTotal });
+            file = await preparePostImageForUpload(file);
+            setPhotoStatus({ phase: "upload", current: photoIndex, total: photoTotal });
+          }
+          const { url, mediaType } = await uploadPostMedia(file, {
             onProgress: isVideo ? setUploadProgress : undefined,
           });
+          rememberDraftUploadedMedia(item.file, { url, mediaType });
           if (isVideo) setUploadProgress(100);
           media.push({
             url,
@@ -167,6 +217,7 @@ export default function EditPostModal({
         }
       }
 
+      setPhotoStatus(null);
       await onSave?.({
         text: trimmed || "\u200B",
         location: (location ?? "").trim(),
@@ -174,22 +225,33 @@ export default function EditPostModal({
       });
     } catch (err) {
       toast.error(
-        getRegularVideoErrorMessage(err, t) ||
+        getPostMediaErrorMessage(err, t) ||
+          getRegularVideoErrorMessage(err, t) ||
           getApiErrorMessage(err) ||
-          t('posts.toast.editMediaUploadFileFailed')
+          t('posts.toast.editMediaUploadFileFailed'),
+        { description: t("posts.toast.draftKept") }
       );
     } finally {
       setUploadProgress(null);
+      setPhotoStatus(null);
     }
   };
 
   const { displayText, stickerIds } = parseLunmeyoComposer(text);
+  const photoStatusLabel = photoStatus
+    ? t(
+        photoStatus.phase === "optimize"
+          ? "posts.create.optimizingPhoto"
+          : "posts.create.uploadingPhoto",
+        { current: photoStatus.current, total: photoStatus.total }
+      )
+    : null;
 
   return (
     <div
       className="editPostModalOverlay"
       role="presentation"
-      onClick={() => !saving && onClose?.()}
+      onClick={() => !locked && onClose?.()}
     >
       <div
         className="editPostModal"
@@ -206,7 +268,7 @@ export default function EditPostModal({
             type="button"
             className="editPostModal__close"
             aria-label={t('posts.edit.close')}
-            disabled={saving}
+            disabled={locked}
             onClick={onClose}
           >
             ×
@@ -316,12 +378,17 @@ export default function EditPostModal({
             {t("posts.create.uploadingVideo", { percent: uploadProgress })}
           </p>
         )}
+        {photoStatus && (
+          <p className="editPostModal__progress" aria-live="polite">
+            {photoStatusLabel}
+          </p>
+        )}
 
         <div className="editPostModal__footer">
           <button
             type="button"
             className="editPostModal__addMediaBtn"
-            disabled={saving || uploadProgress != null}
+            disabled={saving || mediaBusy}
             onClick={() => fileInputRef.current?.click()}
           >
             <img src={profileIcons.live} alt="" aria-hidden="true" />
@@ -330,12 +397,14 @@ export default function EditPostModal({
           <button
             type="button"
             className="editPostModal__saveBtn"
-            disabled={saving || uploadProgress != null || isPostFullTextTooLong(text)}
+            disabled={saving || mediaBusy || isPostFullTextTooLong(text)}
             onClick={handleSave}
           >
             {typeof uploadProgress === "number"
               ? t("posts.create.uploadingVideo", { percent: uploadProgress })
-              : saving
+              : photoStatus
+                ? photoStatusLabel
+                : saving
                 ? t('posts.edit.saving')
                 : t('posts.edit.save')}
           </button>

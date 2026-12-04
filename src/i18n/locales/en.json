@@ -2212,7 +2212,9 @@
       "processingMedia": "Processing media…",
       "creatingPost": "Publishing post…",
       "uploadingVideo": "Uploading video {{percent}}%",
-      "privacy": "Only your friends see your location"
+      "privacy": "Only your friends see your location",
+      "optimizingPhoto": "Optimizing photo {{current}} of {{total}}…",
+      "uploadingPhoto": "Uploading photo {{current}} of {{total}}…"
     },
     "edit": {
       "title": "Edit post",
@@ -2315,7 +2317,8 @@
       "editMediaUploadFileFailed": "Could not upload one of the files",
       "imageRequired": "Select an image file",
       "videoRequired": "Select a video file",
-      "mediaRequired": "Select an image or video file"
+      "mediaRequired": "Select an image or video file",
+      "draftKept": "Your text and files are kept. You can try again."
     },
     "lightbox": {
       "title": "Photo viewer",
@@ -2330,6 +2333,18 @@
       "back": "Back",
       "account": "Profile",
       "showComments": "Show comments"
+    },
+    "imageErrors": {
+      "POST_IMAGE_INVALID": "This file is not a supported image.",
+      "POST_IMAGE_TOO_LARGE_INPUT": "Photo must be 15 MB or less.",
+      "POST_IMAGE_UNSUPPORTED_FORMAT": "This browser can't process HEIC/HEIF photos. Convert the photo to JPEG or choose another one.",
+      "POST_IMAGE_FORMAT_NOT_SUPPORTED": "This image format can't be processed in this browser. Save the image as JPEG or PNG and try again.",
+      "POST_IMAGE_DECODE_FAILED": "Could not read the photo. The file may be damaged — choose another one.",
+      "POST_IMAGE_DIMENSIONS_TOO_LARGE": "Photo resolution is too high. Choose a photo up to 120 megapixels.",
+      "POST_IMAGE_OUT_OF_MEMORY": "Not enough memory on this device to process such a large photo. Choose a smaller photo or try on a computer.",
+      "POST_IMAGE_GIF_TOO_LARGE": "Animated GIF must be 5 MB or less.",
+      "POST_IMAGE_TOO_LARGE_OUTPUT": "Could not reduce the photo to 5 MB. Choose another photo.",
+      "POST_IMAGE_OPTIMIZE_FAILED": "Could not prepare the photo. Try again or choose another one."
     }
   },
   "comments": {

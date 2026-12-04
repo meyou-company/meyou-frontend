@@ -1668,7 +1668,9 @@
       "processingMedia": "Procesando multimedia…",
       "creatingPost": "Publicando la entrada…",
       "uploadingVideo": "Subiendo vídeo {{percent}} %",
-      "privacy": "Solo tus amigos ven tu ubicación"
+      "privacy": "Solo tus amigos ven tu ubicación",
+      "optimizingPhoto": "Optimizando foto {{current}} de {{total}}…",
+      "uploadingPhoto": "Subiendo foto {{current}} de {{total}}…"
     },
     "edit": {
       "title": "Editar publicación",
@@ -1771,7 +1773,8 @@
       "editMediaUploadFileFailed": "No se pudo subir uno de los archivos",
       "imageRequired": "Selecciona una imagen",
       "videoRequired": "Selecciona un vídeo",
-      "mediaRequired": "Selecciona una imagen o un vídeo"
+      "mediaRequired": "Selecciona una imagen o un vídeo",
+      "draftKept": "Tu texto y tus archivos se han conservado. Puedes volver a intentarlo."
     },
     "lightbox": {
       "title": "Visor de fotos",
@@ -1786,6 +1789,18 @@
       "back": "Atrás",
       "account": "Perfil",
       "showComments": "Mostrar comentarios"
+    },
+    "imageErrors": {
+      "POST_IMAGE_INVALID": "Este archivo no es una imagen compatible.",
+      "POST_IMAGE_TOO_LARGE_INPUT": "La foto debe pesar 15 MB o menos.",
+      "POST_IMAGE_UNSUPPORTED_FORMAT": "Este navegador no puede procesar fotos HEIC/HEIF. Convierte la foto a JPEG o elige otra.",
+      "POST_IMAGE_FORMAT_NOT_SUPPORTED": "Este formato de imagen no se puede procesar en este navegador. Guarda la imagen como JPEG o PNG e inténtalo de nuevo.",
+      "POST_IMAGE_DECODE_FAILED": "No se pudo leer la foto. Es posible que el archivo esté dañado: elige otra.",
+      "POST_IMAGE_DIMENSIONS_TOO_LARGE": "La resolución de la foto es demasiado alta. Elige una foto de hasta 120 megapíxeles.",
+      "POST_IMAGE_OUT_OF_MEMORY": "Este dispositivo no tiene memoria suficiente para procesar una foto tan grande. Elige una foto más pequeña o inténtalo en un ordenador.",
+      "POST_IMAGE_GIF_TOO_LARGE": "El GIF animado debe pesar 5 MB o menos.",
+      "POST_IMAGE_TOO_LARGE_OUTPUT": "No se pudo reducir la foto a 5 MB. Elige otra foto.",
+      "POST_IMAGE_OPTIMIZE_FAILED": "No se pudo preparar la foto. Inténtalo de nuevo o elige otra."
     }
   },
   "comments": {

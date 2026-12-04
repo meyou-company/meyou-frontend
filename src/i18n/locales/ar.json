@@ -1600,7 +1600,9 @@
       "processingMedia": "جارٍ معالجة الوسائط…",
       "creatingPost": "جارٍ نشر المنشور…",
       "uploadingVideo": "جارٍ رفع الفيديو {{percent}}%",
-      "privacy": "أصدقاؤك فقط يرون موقعك"
+      "privacy": "أصدقاؤك فقط يرون موقعك",
+      "optimizingPhoto": "جارٍ تحسين الصورة {{current}} من {{total}}…",
+      "uploadingPhoto": "جارٍ رفع الصورة {{current}} من {{total}}…"
     },
     "edit": {
       "title": "تعديل المنشور",
@@ -1703,7 +1705,8 @@
       "editMediaUploadFileFailed": "تعذّر رفع أحد الملفات",
       "imageRequired": "اختر ملف صورة",
       "videoRequired": "اختر ملف فيديو",
-      "mediaRequired": "اختر صورة أو فيديو"
+      "mediaRequired": "اختر صورة أو فيديو",
+      "draftKept": "تم الاحتفاظ بالنص والملفات. يمكنك المحاولة مرة أخرى."
     },
     "lightbox": {
       "title": "عارض الصور",
@@ -1718,6 +1721,18 @@
       "back": "رجوع",
       "account": "الملف الشخصي",
       "showComments": "إظهار التعليقات"
+    },
+    "imageErrors": {
+      "POST_IMAGE_INVALID": "هذا الملف ليس صورة مدعومة.",
+      "POST_IMAGE_TOO_LARGE_INPUT": "يجب ألا يتجاوز حجم الصورة 15 ميغابايت.",
+      "POST_IMAGE_UNSUPPORTED_FORMAT": "لا يستطيع هذا المتصفح معالجة صور HEIC/HEIF. حوّل الصورة إلى JPEG أو اختر صورة أخرى.",
+      "POST_IMAGE_FORMAT_NOT_SUPPORTED": "لا يمكن معالجة تنسيق الصورة هذا في هذا المتصفح. احفظ الصورة بتنسيق JPEG أو PNG وحاول مرة أخرى.",
+      "POST_IMAGE_DECODE_FAILED": "تعذّرت قراءة الصورة. قد يكون الملف تالفًا — اختر صورة أخرى.",
+      "POST_IMAGE_DIMENSIONS_TOO_LARGE": "دقة الصورة عالية جدًا. اختر صورة لا تتجاوز 120 ميغابكسل.",
+      "POST_IMAGE_OUT_OF_MEMORY": "لا تتوفر ذاكرة كافية على هذا الجهاز لمعالجة صورة بهذا الحجم. اختر صورة أصغر أو حاول من جهاز كمبيوتر.",
+      "POST_IMAGE_GIF_TOO_LARGE": "يجب ألا يتجاوز حجم صورة GIF المتحركة 5 ميغابايت.",
+      "POST_IMAGE_TOO_LARGE_OUTPUT": "تعذّر تصغير الصورة إلى 5 ميغابايت. اختر صورة أخرى.",
+      "POST_IMAGE_OPTIMIZE_FAILED": "تعذّر تجهيز الصورة. حاول مرة أخرى أو اختر صورة أخرى."
     }
   },
   "liveNotifications": {

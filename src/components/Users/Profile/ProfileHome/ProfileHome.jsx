@@ -12,6 +12,7 @@ import { getApiErrorCode, getApiErrorMessage } from "../../../../utils/getApiErr
 import { isPostFullTextTooLong } from "../../../../utils/postText";
 import { authApi } from "../../../../services/auth";
 import { postsApi } from "../../../../services/postsApi";
+import { createPostOnce, snapshotMyPostIds } from "../../../../utils/postCreateRecovery";
 import { storiesApi } from "../../../../services/storiesApi";
 import {
   isPostImageUploadEnabled,
@@ -22,6 +23,15 @@ import {
   getRegularVideoErrorMessage,
   isRegularVideoFile,
 } from "../../../../utils/regularVideoUpload.js";
+import {
+  getPostMediaErrorMessage,
+  isPostImageOverInputLimit,
+  preparePostImageForUpload,
+} from "../../../../utils/postImageOptimize.js";
+import {
+  getDraftUploadedMedia,
+  rememberDraftUploadedMedia,
+} from "../../../../utils/postDraftUploadCache.js";
 
 import MessagesNavBadge from "../../../Messages/MessagesNavBadge";
 import GiftInboxBadge from "../../../Gifts/GiftInboxBadge";
@@ -100,6 +110,8 @@ export default function ProfileHome({
   const [isPublishingPost, setIsPublishingPost] = useState(false);
   const [postVideoUploadProgress, setPostVideoUploadProgress] = useState(null);
   const [postPublishPhase, setPostPublishPhase] = useState(null);
+  /** { current, total } photo counter for optimise / upload status */
+  const [postPhotoProgress, setPostPhotoProgress] = useState(null);
   const [cropModalSrc, setCropModalSrc] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
   /** URL фото для перегляду в повному розмірі (null = закрито) */
@@ -133,13 +145,19 @@ export default function ProfileHome({
     return () => window.removeEventListener("keydown", onEscape);
   }, [viewImageUrl]);
 
+  // Preview URLs are revoked when an item is removed, after publishing, and on unmount — not on
+  // every list change (that broke previews of files still in the draft, e.g. after reopening it).
+  const postMediaFilesRef = useRef(postMediaFiles);
+  useEffect(() => {
+    postMediaFilesRef.current = postMediaFiles;
+  }, [postMediaFiles]);
   useEffect(() => {
     return () => {
-      postMediaFiles.forEach((f) => {
+      postMediaFilesRef.current.forEach((f) => {
         if (f?.previewUrl) URL.revokeObjectURL(f.previewUrl);
       });
     };
-  }, [postMediaFiles]);
+  }, []);
 
   const myPhotosSectionRef = useRef(null);
 
@@ -276,6 +294,12 @@ export default function ProfileHome({
   };
 
   const appendPostMediaFiles = (files, { preferKind } = {}) => {
+    const oversizedPhotos = files.filter(isPostImageOverInputLimit);
+    if (oversizedPhotos.length) {
+      toast.error(t("posts.imageErrors.POST_IMAGE_TOO_LARGE_INPUT"));
+      files = files.filter((file) => !isPostImageOverInputLimit(file));
+      if (!files.length) return;
+    }
     const accepted = files.filter((file) => {
       const mime = resolvePostMediaMime(file);
       if (preferKind === "image") return mime.startsWith("image/");
@@ -363,10 +387,13 @@ export default function ProfileHome({
     }
 
     let publishPhase = "upload";
+    // IDs of my newest posts before anything is sent (duplicate guard, started with the uploads).
+    const myPostsSnapshot = profileUserId ? snapshotMyPostIds(profileUserId) : Promise.resolve(null);
     try {
       setIsPublishingPost(true);
       setPostPublishPhase("upload");
       setPostVideoUploadProgress(null);
+      setPostPhotoProgress(null);
 
       // Upload all selected media first. If any file fails — do NOT create the post.
       let media = [];
@@ -377,12 +404,16 @@ export default function ProfileHome({
         }
 
         const uploaded = [];
+        const photoTotal = postMediaFiles.filter(
+          (item) => item?.file && !isRegularVideoFile(item.file)
+        ).length;
+        let photoIndex = 0;
         for (const [index, item] of postMediaFiles.entries()) {
           if (!item?.file) {
             throw new Error(t('posts.toast.mediaUploadFileFailed'));
           }
 
-          const file = item.file;
+          let file = item.file;
           console.info("[post-media-upload] selected", {
             name: file.name,
             type: file.type,
@@ -391,10 +422,27 @@ export default function ProfileHome({
           });
 
           const isVideo = isRegularVideoFile(file);
-          if (isVideo) setPostVideoUploadProgress(0);
+          if (!isVideo) photoIndex += 1;
+          // Retry after a failure: files that already reached Cloudinary are not uploaded again.
+          const alreadyUploaded = getDraftUploadedMedia(item.file);
+          if (alreadyUploaded) {
+            uploaded.push({ url: alreadyUploaded.url, type: alreadyUploaded.mediaType, order: index });
+            continue;
+          }
+          if (isVideo) {
+            setPostPhotoProgress(null);
+            setPostVideoUploadProgress(0);
+          } else {
+            // Photos are optimised one at a time right before upload (≤ 15 MB in, ≤ 5 MB out).
+            setPostPhotoProgress({ current: photoIndex, total: photoTotal });
+            setPostPublishPhase("optimize");
+            file = await preparePostImageForUpload(file);
+            setPostPublishPhase("upload");
+          }
           const { url, mediaType } = await uploadPostMedia(file, {
             onProgress: isVideo ? setPostVideoUploadProgress : undefined,
           });
+          rememberDraftUploadedMedia(item.file, { url, mediaType });
           if (isVideo) setPostVideoUploadProgress(100);
           uploaded.push({
             url,
@@ -406,14 +454,22 @@ export default function ProfileHome({
       }
 
       publishPhase = "create";
+      setPostPhotoProgress(null);
       setPostPublishPhase("create");
       const locationName = postLocation.trim();
-      const created = await postsApi.create({
+      const createPayload = {
         fullText: trimmedText || "\u200B",
         media,
         location: locationName || undefined,
         visibility: "PUBLIC",
-      });
+      };
+      // Duplicate guard after a lost response (best effort, not idempotency): postCreateRecovery.js.
+      const created = profileUserId
+        ? await createPostOnce(profileUserId, createPayload, {
+            snapshot: myPostsSnapshot,
+            create: () => postsApi.create(createPayload),
+          })
+        : await postsApi.create(createPayload);
 
       const feedItem = mapApiPostToFeedItem(created);
       const createdAuthorId = created?.author?.id;
@@ -466,19 +522,22 @@ export default function ProfileHome({
         })),
       });
       toast.error(
-        getPostPublishFailureToast({
-          phase: publishPhase,
-          details,
-          errorCode: getApiErrorCode(err),
-          videoMessage: getRegularVideoErrorMessage(err, t),
-          t,
-        })
+        getPostMediaErrorMessage(err, t) ||
+          getPostPublishFailureToast({
+            phase: publishPhase,
+            details,
+            errorCode: getApiErrorCode(err),
+            videoMessage: getRegularVideoErrorMessage(err, t),
+            t,
+          }),
+        { description: t("posts.toast.draftKept") }
       );
       // Keep modal open and preserve text / selected media.
     } finally {
       setIsPublishingPost(false);
       setPostPublishPhase(null);
       setPostVideoUploadProgress(null);
+      setPostPhotoProgress(null);
     }
   };
 
@@ -988,6 +1047,7 @@ export default function ProfileHome({
           isDetectingLocation={isDetectingLocation}
           isPublishing={isPublishingPost}
           uploadProgress={postVideoUploadProgress}
+          photoProgress={postPhotoProgress}
           publishPhase={postPublishPhase}
           onPublish={handlePublishPost}
           onClose={closeComposer}
