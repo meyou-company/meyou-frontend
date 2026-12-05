@@ -12,20 +12,15 @@ import { CLOUDINARY_DISPLAY_PROFILE } from '../../utils/cloudinaryDisplayProfile
 
 function NotificationListImage({ url, profile, alt = '' }) {
   const { src, onError } = useCloudinaryImageSrc(url, profile);
-  return (
-    <img
-      src={src}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      onError={onError}
-    />
-  );
+  return <img src={src} alt={alt} loading="lazy" decoding="async" onError={onError} />;
 }
 
 export default function NotificationItem({ item, onRead }) {
   const navigate = useNavigate();
   const { t } = useTranslation();
+
+  const previewText = item.metadata?.previewText ?? item.previewText;
+  const previewImage = item.metadata?.previewImage ?? item.previewImage;
 
   const isFollowing = useFollowingStore((s) => s.isFollowing);
   const follow = useFollowingStore((s) => s.follow);
@@ -38,25 +33,24 @@ export default function NotificationItem({ item, onRead }) {
   const handleClick = () => {
     if (!item.readAt) onRead(item.id);
     if (item.target?.type === 'feedback') {
-      useFeedbackStore.getState().open(
-        item.target.feedbackId
-          ? { feedbackId: item.target.feedbackId }
-          : { view: 'list' },
-      );
+      useFeedbackStore
+        .getState()
+        .open(item.target.feedbackId ? { feedbackId: item.target.feedbackId } : { view: 'list' });
     }
-    const navigationOptions = item.target.type === 'live'
-      ? {
-          state: {
-            mode: 'viewer',
-            host: {
-              id: item.actor.id,
-              username: item.actor.username,
-              name: item.actor.name,
-              avatarUrl: item.actor.avatar,
+    const navigationOptions =
+      item.target.type === 'live'
+        ? {
+            state: {
+              mode: 'viewer',
+              host: {
+                id: item.actor.id,
+                username: item.actor.username,
+                name: item.actor.name,
+                avatarUrl: item.actor.avatar,
+              },
             },
-          },
-        }
-      : undefined;
+          }
+        : undefined;
     navigate(buildLink(item), navigationOptions);
   };
 
@@ -82,23 +76,22 @@ export default function NotificationItem({ item, onRead }) {
 
   const action = renderAction(item, isSubscribed, handleFollow, loadingFollow, t);
   const actorName = item.actor.username || item.actor.name;
-  const translatedMessage = item.type === 'liveStarted'
-    ? t('liveNotifications.started', {
-        name: actorName,
-        defaultValue: `${actorName} started a live stream`,
-      })
-    : item.type === 'groupCallStarted'
-      ? t(
-          item.metadata?.mediaType === 'AUDIO'
-            ? 'messenger.calls.groupAudioStarted'
-            : 'messenger.calls.groupVideoStarted',
-        )
-    : t(`notifications.messages.${item.type}`, {
-        name: `${actorName} `,
-      });
-  const message = item.type === 'system' && item.body
-    ? item.body
-    : translatedMessage;
+  const translatedMessage =
+    item.type === 'liveStarted'
+      ? t('liveNotifications.started', {
+          name: actorName,
+          defaultValue: `${actorName} started a live stream`,
+        })
+      : item.type === 'groupCallStarted'
+        ? t(
+            item.metadata?.mediaType === 'AUDIO'
+              ? 'messenger.calls.groupAudioStarted'
+              : 'messenger.calls.groupVideoStarted'
+          )
+        : t(`notifications.messages.${item.type}`, {
+            name: `${actorName} `,
+          });
+  const message = item.type === 'system' && item.body ? item.body : translatedMessage;
   return (
     <div className={`notification ${!item.readAt ? 'unread' : ''}`}>
       <div className="notification__avatar" onClick={handleClick}>
@@ -113,19 +106,14 @@ export default function NotificationItem({ item, onRead }) {
       <div className="notification__content">
         <div className="notification__main" onClick={handleClick}>
           <div className="notification__texts">
-            <p className="notification__text">
-              {' '}
-              {message}
-            </p>
+            <p className="notification__text"> {message}</p>
           </div>
 
           {item.type === 'feedbackReply' ? (
+            <p className="notification__comment">{t('notifications.messages.feedbackReplyBody')}</p>
+          ) : previewText ? (
             <p className="notification__comment">
-              {t('notifications.messages.feedbackReplyBody')}
-            </p>
-          ) : item.previewText ? (
-            <p className="notification__comment">
-              “{replaceLunmeyoTokensForPreview(item.previewText, t('lunmeyo.sticker')) || item.previewText}”
+              “{replaceLunmeyoTokensForPreview(previewText, t('lunmeyo.sticker')) || previewText}”
             </p>
           ) : null}
 
@@ -135,13 +123,13 @@ export default function NotificationItem({ item, onRead }) {
         <div className="notification__right">
           {action && <div className="notification__actions">{action}</div>}
 
-          {item.previewImage && (
+          {previewImage && (
             <div
               className="notification__preview"
               onClick={item.type !== 'newFollower' ? handleClick : undefined}
             >
               <NotificationListImage
-                url={item.previewImage}
+                url={previewImage}
                 profile={CLOUDINARY_DISPLAY_PROFILE.THUMB}
               />
               {renderOverlayIcon(item)}

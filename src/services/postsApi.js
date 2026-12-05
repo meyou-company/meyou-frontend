@@ -55,7 +55,7 @@ export const postsApi = {
         if (![400, 404, 405].includes(legacyError?.response?.status)) throw legacyError;
         const posts = await this.list({ page, limit });
         return posts.filter(
-          (post) => post?.viewerState?.isSaved === true || post?.isSavedByMe === true,
+          (post) => post?.viewerState?.isSaved === true || post?.isSavedByMe === true
         );
       }
     }
@@ -71,7 +71,7 @@ export const postsApi = {
 
   async getSavedCollection(collectionId) {
     const { data } = await api.get(
-      `/posts/me/saved/collections/${encodeURIComponent(collectionId)}`,
+      `/posts/me/saved/collections/${encodeURIComponent(collectionId)}`
     );
     return data;
   },
@@ -84,14 +84,14 @@ export const postsApi = {
   async renameSavedCollection(collectionId, name) {
     const { data } = await api.patch(
       `/posts/me/saved/collections/${encodeURIComponent(collectionId)}`,
-      { name },
+      { name }
     );
     return data;
   },
 
   async deleteSavedCollection(collectionId) {
     const { data } = await api.delete(
-      `/posts/me/saved/collections/${encodeURIComponent(collectionId)}`,
+      `/posts/me/saved/collections/${encodeURIComponent(collectionId)}`
     );
     return data;
   },
@@ -99,14 +99,14 @@ export const postsApi = {
   async addPostToSavedCollection(collectionId, postId) {
     const { data } = await api.post(
       `/posts/me/saved/collections/${encodeURIComponent(collectionId)}/posts`,
-      { postId },
+      { postId }
     );
     return data;
   },
 
   async removePostFromSavedCollection(collectionId, postId) {
     const { data } = await api.delete(
-      `/posts/me/saved/collections/${encodeURIComponent(collectionId)}/posts/${encodeURIComponent(postId)}`,
+      `/posts/me/saved/collections/${encodeURIComponent(collectionId)}/posts/${encodeURIComponent(postId)}`
     );
     return data;
   },
@@ -288,17 +288,16 @@ export const postsApi = {
   },
 
   /** POST /posts/:id/repost */
-  async repost(postId) {
-    const { data } = await api.post(`/posts/${encodeURIComponent(postId)}/repost`);
+  async repost(postId, fullText = '') {
+    const body = fullText ? { fullText } : {};
+
+    const { data } = await api.post(`/posts/${encodeURIComponent(postId)}/repost`, body);
     return data;
   },
 
-    /** POST /posts/:id/send — share/send post to user(s) */
+  /** POST /posts/:id/send — share/send post to user(s) */
   async send(postId, payload = {}) {
-    const { data } = await api.post(
-      `/posts/${encodeURIComponent(postId)}/send`,
-      payload
-    );
+    const { data } = await api.post(`/posts/${encodeURIComponent(postId)}/send`, payload);
     return data;
   },
 
@@ -306,7 +305,7 @@ export const postsApi = {
   async update(postId, payload = {}) {
     const body = {};
     if (payload.fullText !== undefined) {
-      body.fullText = payload.fullText?.trim() ?? "";
+      body.fullText = payload.fullText?.trim() ?? '';
     }
     if (payload.media !== undefined) {
       body.media = Array.isArray(payload.media) ? payload.media : [];
@@ -334,12 +333,12 @@ export const postsApi = {
   },
 
   async save(postId) {
-  const { data } = await api.post(`/posts/${encodeURIComponent(postId)}/save`);
-  return data;
+    const { data } = await api.post(`/posts/${encodeURIComponent(postId)}/save`);
+    return data;
   },
 
   async unsave(postId) {
-  const { data } = await api.delete(`/posts/${encodeURIComponent(postId)}/save`);
-  return data;
-},
+    const { data } = await api.delete(`/posts/${encodeURIComponent(postId)}/save`);
+    return data;
+  },
 };

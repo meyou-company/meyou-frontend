@@ -400,50 +400,69 @@
 }
 
 body.dark .share-post-modal,
-html[data-theme="dark"] .share-post-modal {
+html[data-theme='dark'] .share-post-modal {
   background: rgba(24, 25, 26, 0.98);
 }
 
 body.dark .share-post-modal__title,
-html[data-theme="dark"] .share-post-modal__title,
+html[data-theme='dark'] .share-post-modal__title,
 body.dark .share-post-modal__userName,
-html[data-theme="dark"] .share-post-modal__userName {
+html[data-theme='dark'] .share-post-modal__userName {
   color: rgba(255, 255, 255, 0.92);
 }
 
 body.dark .share-post-modal__header,
-html[data-theme="dark"] .share-post-modal__header {
+html[data-theme='dark'] .share-post-modal__header {
   border-bottom-color: rgba(255, 255, 255, 0.12);
 }
 
 body.dark .share-post-modal__search,
 body.dark .share-post-modal__message,
-html[data-theme="dark"] .share-post-modal__search,
-html[data-theme="dark"] .share-post-modal__message {
+html[data-theme='dark'] .share-post-modal__search,
+html[data-theme='dark'] .share-post-modal__message {
   background: rgba(58, 59, 60, 0.95);
   border-color: rgba(255, 255, 255, 0.15);
   color: rgba(255, 255, 255, 0.92);
 }
 
 body.dark .share-post-modal__userList,
-html[data-theme="dark"] .share-post-modal__userList {
+html[data-theme='dark'] .share-post-modal__userList {
   border-color: rgba(255, 255, 255, 0.12);
 }
 
 body.dark .share-post-modal__userRow,
-html[data-theme="dark"] .share-post-modal__userRow {
+html[data-theme='dark'] .share-post-modal__userRow {
   background: rgba(36, 37, 38, 0.98);
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
 body.dark .shareExternalLabel,
-html[data-theme="dark"] .shareExternalLabel {
+html[data-theme='dark'] .shareExternalLabel {
   color: rgba(255, 255, 255, 0.65);
 }
 
 body.dark .shareExternalIcon--copy,
-html[data-theme="dark"] .shareExternalIcon--copy {
+html[data-theme='dark'] .shareExternalIcon--copy {
   background: rgba(58, 59, 60, 0.95);
   color: rgba(255, 255, 255, 0.92);
   border-color: rgba(255, 255, 255, 0.15);
+}
+
+.share-post-modal {
+  &__message-wrapper {
+    position: relative;
+  }
+
+  &__message {
+    width: 100%;
+    padding-right: 45px;
+    padding-bottom: 35px;
+  }
+
+  &__emojiBtn {
+    position: absolute;
+    right: 12px;
+    bottom: 22px;
+    z-index: 1;
+  }
 }

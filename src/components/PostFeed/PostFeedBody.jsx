@@ -1,27 +1,24 @@
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
-import PostFeedMedia from "./PostFeedMedia";
-import { RepostEmbedLabel } from "./RepostUi";
-import { isRepostCard, postAuthorDisplayName } from "../../utils/postShareContext";
-import { resolveFeedPostText } from "../../utils/resolveFeedPostText";
-import {
-  getPostTextPreview,
-  shouldExpandPostText,
-} from "../../utils/postText";
-import { clipLunmeyoSafe } from "../../utils/lunmeyoToken";
-import LunmeyoRichText from "../Lunmeyo/LunmeyoRichText";
-import PostFeedMusicEmbed from "./PostFeedMusicEmbed";
-import "./PostFeedBody.scss";
-import "./RepostUi.scss";
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import PostFeedMedia from './PostFeedMedia';
+import { RepostEmbedLabel } from './RepostUi';
+import { isRepostCard, postAuthorDisplayName } from '../../utils/postShareContext';
+import { resolveFeedPostText } from '../../utils/resolveFeedPostText';
+import { getPostTextPreview, shouldExpandPostText } from '../../utils/postText';
+import { clipLunmeyoSafe } from '../../utils/lunmeyoToken';
+import LunmeyoRichText from '../Lunmeyo/LunmeyoRichText';
+import PostFeedMusicEmbed from './PostFeedMusicEmbed';
+import './PostFeedBody.scss';
+import './RepostUi.scss';
 
 /**
  * Feed/profile preview: ≤200 chars shown in full; longer posts expand in place.
  * Does not use the card ⋮ menu.
  */
-export function PostExpandableText({ text, className = "postText" }) {
+export function PostExpandableText({ text, className = 'postText' }) {
   const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
-  const raw = text ?? "";
+  const raw = text ?? '';
   if (!raw.trim()) return null;
 
   const canExpand = shouldExpandPostText(raw);
@@ -38,7 +35,7 @@ export function PostExpandableText({ text, className = "postText" }) {
           className="postTextExpand__toggle"
           onClick={() => setExpanded((open) => !open)}
         >
-          {expanded ? t("posts.collapse") : t("posts.readMore")}
+          {expanded ? t('posts.collapse') : t('posts.readMore')}
         </button>
       ) : null}
     </div>
@@ -60,10 +57,10 @@ export default function PostFeedBody({
     return (
       <div className="postShare">
         <RepostEmbedLabel author={post.author} />
+        <PostExpandableText text={post?.text} className="postText postShare__comment" />
         <div className="postShare__embed">
-          <p className="postShare__embedAuthor">
-            {postAuthorDisplayName(original?.author)}
-          </p>
+          <p className="postShare__embedAuthor">{postAuthorDisplayName(original?.author)}</p>
+
           <PostExpandableText
             text={resolveFeedPostText(original)}
             className="postText postShare__embedText"
