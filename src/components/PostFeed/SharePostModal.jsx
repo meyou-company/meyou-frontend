@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
-import { subscriptionsApi } from "../../services/subscriptionsApi";
-import { usersApi } from "../../services/usersApi";
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
+import { subscriptionsApi } from '../../services/subscriptionsApi';
+import { usersApi } from '../../services/usersApi';
 import {
   buildFacebookShareUrl,
   buildTelegramShareUrl,
@@ -12,17 +12,18 @@ import {
   canUseSystemShare,
   openExternalShareUrl,
   shareViaSystem,
-} from "../../utils/externalShareLinks";
-import { buildPostShareUrl, getPostShareText } from "../../utils/postShareUrl";
-import ShareExternalSheet from "./ShareExternalSheet";
+} from '../../utils/externalShareLinks';
+import { buildPostShareUrl, getPostShareText } from '../../utils/postShareUrl';
+import ShareExternalSheet from './ShareExternalSheet';
 import {
   extractFollowingFromResponse,
   extractUsersFromSearchResponse,
   recipientDisplayName,
-} from "../../utils/shareRecipients";
-import "./SharePostModal.scss";
+} from '../../utils/shareRecipients';
+import './SharePostModal.scss';
+import EmojiPickerButton from '../EmojiPicker/EmojiPickerButton';
 
-const DEFAULT_AVATAR = "/icon1/image0.png";
+const DEFAULT_AVATAR = '/icon1/image0.png';
 
 export default function SharePostModal({
   post,
@@ -38,30 +39,28 @@ export default function SharePostModal({
 }) {
   const { t } = useTranslation();
   const postId = post?.id;
-  const canSendInApp = typeof onSendToUsers === "function";
-  const resolvedShareUrl = useMemo(
-    () => shareUrl || buildPostShareUrl(postId),
-    [postId, shareUrl],
-  );
+  const canSendInApp = typeof onSendToUsers === 'function';
+  const resolvedShareUrl = useMemo(() => shareUrl || buildPostShareUrl(postId), [postId, shareUrl]);
 
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState('');
   const [suggestions, setSuggestions] = useState([]);
   const [searchResults, setSearchResults] = useState([]);
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
   const [loadingSearch, setLoadingSearch] = useState(false);
   const [selectedById, setSelectedById] = useState(() => new Map());
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
   const [reposting, setReposting] = useState(false);
   const [status, setStatus] = useState(null);
 
   const searchReqId = useRef(0);
+  const textareaRef = useRef(null);
 
   const resetState = useCallback(() => {
-    setSearchQuery("");
+    setSearchQuery('');
     setSearchResults([]);
     setSelectedById(new Map());
-    setMessage("");
+    setMessage('');
     setSending(false);
     setReposting(false);
     setStatus(null);
@@ -126,13 +125,13 @@ export default function SharePostModal({
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e) => {
-      if (e.key === "Escape") onClose?.();
+      if (e.key === 'Escape') onClose?.();
     };
-    document.addEventListener("keydown", onKey);
+    document.addEventListener('keydown', onKey);
     const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow = 'hidden';
     return () => {
-      document.removeEventListener("keydown", onKey);
+      document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prevOverflow;
     };
   }, [isOpen, onClose]);
@@ -171,12 +170,12 @@ export default function SharePostModal({
         message: message.trim(),
         shareUrl: resolvedShareUrl,
       });
-      setStatus({ type: "success", text: t('posts.toast.sendSuccess') });
+      setStatus({ type: 'success', text: t('posts.toast.sendSuccess') });
       toast.success(t('posts.toast.sendSuccess'));
       onClose?.();
     } catch (e) {
       const text = e?.message || t('posts.toast.sendFailed');
-      setStatus({ type: "error", text });
+      setStatus({ type: 'error', text });
       toast.error(text);
     } finally {
       setSending(false);
@@ -188,12 +187,13 @@ export default function SharePostModal({
     setReposting(true);
     setStatus(null);
     try {
-      await onRepostToFeed?.(post);
-      setStatus({ type: "success", text: t('posts.toast.repostSuccess') });
+      await onRepostToFeed?.(post, message.trim());
+      setStatus({ type: 'success', text: t('posts.toast.repostSuccess') });
       toast.success(t('posts.toast.repostDone'));
+      onClose?.();
     } catch (e) {
       const text = e?.message || t('posts.toast.repostFailed');
-      setStatus({ type: "error", text });
+      setStatus({ type: 'error', text });
       toast.error(text);
     } finally {
       setReposting(false);
@@ -208,7 +208,7 @@ export default function SharePostModal({
     try {
       await shareViaSystem({ postUrl: resolvedShareUrl, text: shareText });
     } catch (e) {
-      if (e?.name === "AbortError") return;
+      if (e?.name === 'AbortError') return;
       toast.error(t('posts.share.systemShareFailed'));
     }
   };
@@ -216,19 +216,19 @@ export default function SharePostModal({
   const handleExternalProvider = (provider) => {
     if (!resolvedShareUrl) return;
     switch (provider) {
-      case "telegram":
+      case 'telegram':
         openExternalShareUrl(buildTelegramShareUrl(resolvedShareUrl, shareText));
         break;
-      case "whatsapp":
+      case 'whatsapp':
         openExternalShareUrl(buildWhatsAppShareUrl(resolvedShareUrl, shareText));
         break;
-      case "facebook":
+      case 'facebook':
         openExternalShareUrl(buildFacebookShareUrl(resolvedShareUrl));
         break;
-      case "twitter":
+      case 'twitter':
         openExternalShareUrl(buildTwitterShareUrl(resolvedShareUrl, shareText));
         break;
-      case "tiktok":
+      case 'tiktok':
         handleCopyPostLink(t('posts.share.linkCopiedTiktok'));
         break;
       default:
@@ -242,28 +242,24 @@ export default function SharePostModal({
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(resolvedShareUrl);
       } else {
-        throw new Error("clipboard unavailable");
+        throw new Error('clipboard unavailable');
       }
       const msg = successMessage || t('posts.share.linkCopied');
       toast.success(msg);
-      setStatus({ type: "success", text: msg });
+      setStatus({ type: 'success', text: msg });
     } catch {
       toast.error(t('posts.share.copyFailed'));
-      setStatus({ type: "error", text: t('posts.share.copyFailed') });
+      setStatus({ type: 'error', text: t('posts.share.copyFailed') });
     }
   };
 
-  if (!isOpen || !resolvedShareUrl || typeof document === "undefined") return null;
+  if (!isOpen || !resolvedShareUrl || typeof document === 'undefined') return null;
 
   const listLoading = searchQuery.trim() ? loadingSearch : loadingSuggestions;
   const canSend = selectedUsers.length > 0 && !sending;
 
-  return createPortal((
-    <div
-      className="share-post-overlay"
-      role="presentation"
-      onClick={onClose}
-    >
+  return createPortal(
+    <div className="share-post-overlay" role="presentation" onClick={onClose}>
       <div
         className="share-post-modal"
         role="dialog"
@@ -287,121 +283,134 @@ export default function SharePostModal({
 
         <div className="share-post-modal__body">
           {canSendInApp ? (
-          <section className="share-post-modal__section" aria-labelledby="share-meyou-title">
-            <h3 id="share-meyou-title" className="share-post-modal__sectionTitle">
-              {t('posts.share.sendInApp')}
-            </h3>
+            <section className="share-post-modal__section" aria-labelledby="share-meyou-title">
+              <h3 id="share-meyou-title" className="share-post-modal__sectionTitle">
+                {t('posts.share.sendInApp')}
+              </h3>
 
-            <input
-              type="search"
-              className="share-post-modal__search"
-              placeholder={t('posts.share.searchPlaceholder')}
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              aria-label={t('posts.share.searchAria')}
-            />
+              <input
+                type="search"
+                className="share-post-modal__search"
+                placeholder={t('posts.share.searchPlaceholder')}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label={t('posts.share.searchAria')}
+              />
 
-            {selectedUsers.length > 0 && (
-              <div className="share-post-modal__chips">
-                {selectedUsers.map((u) => (
-                  <span key={u.id} className="share-post-modal__chip">
-                    {recipientDisplayName(u)}
-                    <button
-                      type="button"
-                      className="share-post-modal__chipRemove"
-                      aria-label={t('posts.share.removeRecipient', {
-                        name: recipientDisplayName(u),
-                      })}
-                      onClick={() => toggleUser(u)}
-                    >
-                      ×
-                    </button>
-                  </span>
-                ))}
-              </div>
-            )}
-
-            {listLoading ? (
-              <p className="share-post-modal__hint">{t('posts.share.loading')}</p>
-            ) : visibleUsers.length === 0 ? (
-              <p className="share-post-modal__empty">
-                {searchQuery.trim()
-                  ? t('posts.share.emptySearch')
-                  : t('posts.share.emptyFollowing')}
-              </p>
-            ) : (
-              <ul className="share-post-modal__userList">
-                {visibleUsers.map((user) => {
-                  const selected = selectedById.has(user.id);
-                  const handle = user.username ? `@${user.username}` : "";
-                  return (
-                    <li key={user.id}>
+              {selectedUsers.length > 0 && (
+                <div className="share-post-modal__chips">
+                  {selectedUsers.map((u) => (
+                    <span key={u.id} className="share-post-modal__chip">
+                      {recipientDisplayName(u)}
                       <button
                         type="button"
-                        className={[
-                          "share-post-modal__userRow",
-                          selected ? "share-post-modal__userRow--selected" : "",
-                        ]
-                          .filter(Boolean)
-                          .join(" ")}
-                        onClick={() => toggleUser(user)}
+                        className="share-post-modal__chipRemove"
+                        aria-label={t('posts.share.removeRecipient', {
+                          name: recipientDisplayName(u),
+                        })}
+                        onClick={() => toggleUser(u)}
                       >
-                        <img
-                          className="share-post-modal__avatar"
-                          src={user.avatarUrl || DEFAULT_AVATAR}
-                          alt=""
-                        />
-                        <span className="share-post-modal__userMeta">
-                          <span className="share-post-modal__userName">
-                            {recipientDisplayName(user)}
-                          </span>
-                          {handle ? (
-                            <span className="share-post-modal__userHandle">{handle}</span>
-                          ) : null}
-                        </span>
-                        <span className="share-post-modal__check" aria-hidden="true">
-                          {selected ? "✓" : ""}
-                        </span>
+                        ×
                       </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
+                    </span>
+                  ))}
+                </div>
+              )}
 
-            <textarea
-              className="share-post-modal__message"
-              rows={3}
-              placeholder={t('posts.share.messagePlaceholder')}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              aria-label={t('posts.share.messageAria')}
-            />
+              {listLoading ? (
+                <p className="share-post-modal__hint">{t('posts.share.loading')}</p>
+              ) : visibleUsers.length === 0 ? (
+                <p className="share-post-modal__empty">
+                  {searchQuery.trim()
+                    ? t('posts.share.emptySearch')
+                    : t('posts.share.emptyFollowing')}
+                </p>
+              ) : (
+                <ul className="share-post-modal__userList">
+                  {visibleUsers.map((user) => {
+                    const selected = selectedById.has(user.id);
+                    const handle = user.username ? `@${user.username}` : '';
+                    return (
+                      <li key={user.id}>
+                        <button
+                          type="button"
+                          className={[
+                            'share-post-modal__userRow',
+                            selected ? 'share-post-modal__userRow--selected' : '',
+                          ]
+                            .filter(Boolean)
+                            .join(' ')}
+                          onClick={() => toggleUser(user)}
+                        >
+                          <img
+                            className="share-post-modal__avatar"
+                            src={user.avatarUrl || DEFAULT_AVATAR}
+                            alt=""
+                          />
+                          <span className="share-post-modal__userMeta">
+                            <span className="share-post-modal__userName">
+                              {recipientDisplayName(user)}
+                            </span>
+                            {handle ? (
+                              <span className="share-post-modal__userHandle">{handle}</span>
+                            ) : null}
+                          </span>
+                          <span className="share-post-modal__check" aria-hidden="true">
+                            {selected ? '✓' : ''}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
 
-            <button
-              type="button"
-              className="share-post-modal__sendBtn"
-              disabled={!canSend}
-              onClick={handleSend}
-            >
-              {sending ? t('posts.share.sending') : t('posts.share.send')}
-            </button>
+              <div className="share-post-modal__message-wrapper">
+                <textarea
+                  ref={textareaRef}
+                  className="share-post-modal__message"
+                  rows={3}
+                  placeholder={t('posts.share.messagePlaceholder')}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  aria-label={t('posts.share.messageAria')}
+                />
 
-            {onRepostToFeed ? (
-            <button
-              type="button"
-              className="share-post-modal__repostBtn"
-              disabled={reposting || isReposted}
-              onClick={handleRepost}
-            >
-              {isReposted
-                ? t('posts.share.reposted')
-                : reposting
-                  ? t('posts.share.reposting')
-                  : t('posts.share.repost')}
-            </button>
-            ) : null}
-          </section>
+                <EmojiPickerButton
+                  inputRef={textareaRef}
+                  value={message}
+                  onChange={setMessage}
+                  layout="post"
+                  enableLunmeyo={false}
+                  className="share-post-modal__emojiBtn"
+                  ariaLabel={t('posts.create.addEmoji')}
+                />
+              </div>
+
+              <button
+                type="button"
+                className="share-post-modal__sendBtn"
+                disabled={!canSend}
+                onClick={handleSend}
+              >
+                {sending ? t('posts.share.sending') : t('posts.share.send')}
+              </button>
+
+              {onRepostToFeed ? (
+                <button
+                  type="button"
+                  className="share-post-modal__repostBtn"
+                  disabled={reposting || isReposted}
+                  onClick={handleRepost}
+                >
+                  {isReposted
+                    ? t('posts.share.reposted')
+                    : reposting
+                      ? t('posts.share.reposting')
+                      : t('posts.share.repost')}
+                </button>
+              ) : null}
+            </section>
           ) : null}
 
           <section className="share-post-modal__section" aria-labelledby="share-external-title">
@@ -428,6 +437,7 @@ export default function SharePostModal({
           )}
         </div>
       </div>
-    </div>
-  ), document.body);
+    </div>,
+    document.body
+  );
 }

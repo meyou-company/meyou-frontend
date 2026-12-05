@@ -1,46 +1,37 @@
-import { useCallback, useRef, useState } from "react";
-import { toast } from "sonner";
-import { i18n } from "../i18n";
-import { postsApi } from "../services/postsApi";
-import { getApiErrorMessage } from "../utils/getApiErrorMessage";
-import {
-  mergeCommentResponse,
-  mergeLikeResponse,
-} from "../utils/mergePostActionResponse";
-import {
-  extractCreatedRepostFromResponse,
-  mergeRepostIntoFeedList,
-} from "../utils/repostFeed";
+import { useCallback, useRef, useState } from 'react';
+import { toast } from 'sonner';
+import { i18n } from '../i18n';
+import { postsApi } from '../services/postsApi';
+import { getApiErrorMessage } from '../utils/getApiErrorMessage';
+import { mergeCommentResponse, mergeLikeResponse } from '../utils/mergePostActionResponse';
+import { extractCreatedRepostFromResponse, mergeRepostIntoFeedList } from '../utils/repostFeed';
 import {
   normalizeComment,
   organizeComments,
   countPostReplies,
-} from "../utils/mapApiPostToFeedItem";
-import { clearPostLikeOverride, persistPostLike } from "../utils/postLikePersistence";
+} from '../utils/mapApiPostToFeedItem';
+import { clearPostLikeOverride, persistPostLike } from '../utils/postLikePersistence';
 import {
   getDeleteTargetPostId,
   getOriginalPostIdFromRepost,
   isMyRepost,
   resolvePostMenuPermissions,
-} from "../utils/postMenuPermissions";
-import { findCommentInTree, updateCommentInTree } from "../utils/commentTree";
+} from '../utils/postMenuPermissions';
+import { findCommentInTree, updateCommentInTree } from '../utils/commentTree';
 import {
   applyCommentLikeToggle,
   mergeCommentLikeResponse,
-} from "../utils/mergeCommentLikeResponse";
-import {
-  getCommentBackendId,
-  stringifyCommentId,
-} from "../utils/mapApiPostToFeedItem";
+} from '../utils/mergeCommentLikeResponse';
+import { getCommentBackendId, stringifyCommentId } from '../utils/mapApiPostToFeedItem';
 import {
   FIRST_PAGE_FEED_CACHE_KEY,
   listFeedCacheKeys,
   parseFirstPageFeedCacheRaw,
   writeFirstPageFeedCache,
-} from "../utils/feedCache";
+} from '../utils/feedCache';
 
 function removeDeletedPostFromCaches(postId) {
-  if (typeof window === "undefined" || !postId) return;
+  if (typeof window === 'undefined' || !postId) return;
   const targetId = String(postId);
   try {
     listFeedCacheKeys().forEach((key) => {
@@ -67,7 +58,7 @@ function removeDeletedPostFromCaches(postId) {
 }
 
 function syncPostInCaches(postId, updater) {
-  if (typeof window === "undefined" || !postId || typeof updater !== "function") return;
+  if (typeof window === 'undefined' || !postId || typeof updater !== 'function') return;
   const targetId = String(postId);
   try {
     listFeedCacheKeys().forEach((key) => {
@@ -75,17 +66,13 @@ function syncPostInCaches(postId, updater) {
       if (!raw) return;
       if (key === FIRST_PAGE_FEED_CACHE_KEY) {
         const { viewerId, posts } = parseFirstPageFeedCacheRaw(raw);
-        const next = posts.map((p) =>
-          String(p?.id) === targetId ? updater(p) : p
-        );
+        const next = posts.map((p) => (String(p?.id) === targetId ? updater(p) : p));
         writeFirstPageFeedCache(next, viewerId);
         return;
       }
       const parsed = JSON.parse(raw);
       if (!Array.isArray(parsed)) return;
-      const next = parsed.map((p) =>
-        String(p?.id) === targetId ? updater(p) : p
-      );
+      const next = parsed.map((p) => (String(p?.id) === targetId ? updater(p) : p));
       window.localStorage.setItem(key, JSON.stringify(next));
     });
   } catch {
@@ -95,8 +82,8 @@ function syncPostInCaches(postId, updater) {
 
 function isPostNotFoundError(error) {
   const status = error?.response?.status;
-  const msg = String(getApiErrorMessage(error) || "").toLowerCase();
-  return status === 404 || msg.includes("post not found");
+  const msg = String(getApiErrorMessage(error) || '').toLowerCase();
+  return status === 404 || msg.includes('post not found');
 }
 
 function applyFeedAfterRepostRemoved(prev, repostPostId, originalPostId) {
@@ -131,9 +118,9 @@ export function usePostFeedActions(
 ) {
   /** Який пост має відкриту секцію коментарів (toggle по іконці comments). */
   const [commentsOpenPostId, setCommentsOpenPostId] = useState(null);
-  const [commentDraft, setCommentDraft] = useState("");
+  const [commentDraft, setCommentDraft] = useState('');
   const [replyOpenCommentId, setReplyOpenCommentId] = useState(null);
-  const [replyDraft, setReplyDraft] = useState("");
+  const [replyDraft, setReplyDraft] = useState('');
   const [sharePost, setSharePost] = useState(null);
   const [editingPost, setEditingPost] = useState(null);
   const [deleteConfirmPost, setDeleteConfirmPost] = useState(null);
@@ -141,16 +128,14 @@ export function usePostFeedActions(
   const [isSavingEditPost, setIsSavingEditPost] = useState(false);
   const [likingCommentId, setLikingCommentId] = useState(null);
   const replyDraftsRef = useRef({});
-  const replyDraftSyncRef = useRef("");
+  const replyDraftSyncRef = useRef('');
   const inflight = useRef({});
 
   const patchPost = useCallback(
     (postId, updater) => {
-      if (!postId || typeof updater !== "function") return;
+      if (!postId || typeof updater !== 'function') return;
       const targetId = String(postId);
-      setFeedPosts((prev) =>
-        prev.map((p) => (String(p.id) === targetId ? updater(p) : p))
-      );
+      setFeedPosts((prev) => prev.map((p) => (String(p.id) === targetId ? updater(p) : p)));
       syncPostInCaches(postId, updater);
     },
     [setFeedPosts]
@@ -173,7 +158,7 @@ export function usePostFeedActions(
       removeDeletedPostFromCaches(postId);
       setCommentsOpenPostId((openId) => {
         if (openId != null && String(openId) === String(postId)) {
-          setCommentDraft("");
+          setCommentDraft('');
           return null;
         }
         return openId;
@@ -207,14 +192,14 @@ export function usePostFeedActions(
   );
 
   const handleRepostToFeed = useCallback(
-    async (post) => {
+    async (post, fullText) => {
       if (readOnly) return null;
-      if (!post?.id) throw new Error("post required");
+      if (!post?.id) throw new Error('post required');
       if (post.viewerState?.isReposted) {
         return null;
       }
       try {
-        const data = await postsApi.repost(post.id);
+        const data = await postsApi.repost(post.id, fullText);
         const created = extractCreatedRepostFromResponse(data, post);
 
         setFeedPosts((prev) =>
@@ -224,11 +209,9 @@ export function usePostFeedActions(
           })
         );
 
-        if (!created && typeof refetchFeed === "function") {
+        if (!created && typeof refetchFeed === 'function') {
           const shouldRefetch =
-            !feedOwnerId ||
-            (currentUserId &&
-              String(feedOwnerId) === String(currentUserId));
+            !feedOwnerId || (currentUserId && String(feedOwnerId) === String(currentUserId));
           if (shouldRefetch) {
             await refetchFeed();
           }
@@ -243,20 +226,11 @@ export function usePostFeedActions(
         throw new Error(msg);
       }
     },
-    [
-      setFeedPosts,
-      currentUserId,
-      feedOwnerId,
-      refetchFeed,
-      dropPostEverywhere,
-      readOnly,
-    ]
+    [setFeedPosts, currentUserId, feedOwnerId, refetchFeed, dropPostEverywhere, readOnly]
   );
 
   const isCommentsOpen = useCallback(
-    (postId) =>
-      commentsOpenPostId != null &&
-      String(commentsOpenPostId) === String(postId),
+    (postId) => commentsOpenPostId != null && String(commentsOpenPostId) === String(postId),
     [commentsOpenPostId]
   );
 
@@ -266,9 +240,7 @@ export function usePostFeedActions(
       run(`comments-load-${postId}`, async () => {
         try {
           const list = await postsApi.listComments(postId, { page: 1, limit: 50 });
-          const organized = organizeComments(
-            Array.isArray(list) ? list : []
-          );
+          const organized = organizeComments(Array.isArray(list) ? list : []);
           patchPost(postId, (p) => ({
             ...p,
             comments: organized,
@@ -290,14 +262,14 @@ export function usePostFeedActions(
   const submitComment = useCallback(
     (post, text) => {
       if (readOnly) return;
-      const t = (text || "").trim();
+      const t = (text || '').trim();
       if (!t) return;
       run(`comment-${post.id}`, async () => {
         try {
           const data = await postsApi.addComment(post.id, t);
           patchPost(post.id, (p) => mergeCommentResponse(p, data, t));
           loadComments(post.id);
-          setCommentDraft("");
+          setCommentDraft('');
         } catch (e) {
           if (isPostNotFoundError(e)) {
             dropPostEverywhere(post.id);
@@ -315,9 +287,7 @@ export function usePostFeedActions(
     (postId, commentId, updater) => {
       patchPost(postId, (p) => {
         const prev = Array.isArray(p.comments) ? p.comments : [];
-        const next = prev.map((c) =>
-          String(c?.id) === String(commentId) ? updater(c) : c
-        );
+        const next = prev.map((c) => (String(c?.id) === String(commentId) ? updater(c) : c));
         return {
           ...p,
           comments: next,
@@ -363,19 +333,13 @@ export function usePostFeedActions(
         if (prev != null && String(prev) !== String(commentId)) {
           replyDraftsRef.current[String(prev)] = replyDraftSyncRef.current;
         }
-        const nextDraft = replyDraftsRef.current[String(commentId)] ?? "";
+        const nextDraft = replyDraftsRef.current[String(commentId)] ?? '';
         replyDraftSyncRef.current = nextDraft;
         setReplyDraft(nextDraft);
         return commentId;
       });
-      const comment = (post?.comments ?? []).find(
-        (c) => String(c?.id) === String(commentId)
-      );
-      if (
-        comment &&
-        (comment.repliesCount ?? 0) > 0 &&
-        !comment.repliesLoaded
-      ) {
+      const comment = (post?.comments ?? []).find((c) => String(c?.id) === String(commentId));
+      if (comment && (comment.repliesCount ?? 0) > 0 && !comment.repliesLoaded) {
         loadReplies(post.id, commentId, { limit: 50 });
       }
     },
@@ -401,7 +365,7 @@ export function usePostFeedActions(
   const submitReply = useCallback(
     (post, parentCommentId, text) => {
       if (readOnly) return;
-      const t = (text || "").trim();
+      const t = (text || '').trim();
       if (!t || !post?.id || !parentCommentId) return;
       run(`reply-${parentCommentId}`, async () => {
         try {
@@ -411,8 +375,8 @@ export function usePostFeedActions(
             ...c,
             repliesExpanded: true,
           }));
-          replyDraftsRef.current[String(parentCommentId)] = "";
-          setReplyDraft("");
+          replyDraftsRef.current[String(parentCommentId)] = '';
+          setReplyDraft('');
           setReplyOpenCommentId(null);
         } catch (e) {
           if (isPostNotFoundError(e)) {
@@ -430,9 +394,7 @@ export function usePostFeedActions(
   const showMoreReplies = useCallback(
     (post, commentId) => {
       if (!post?.id || !commentId) return;
-      const comment = (post.comments ?? []).find(
-        (c) => String(c?.id) === String(commentId)
-      );
+      const comment = (post.comments ?? []).find((c) => String(c?.id) === String(commentId));
       if (!comment) return;
       patchCommentOnPost(post.id, commentId, (c) => ({
         ...c,
@@ -448,7 +410,7 @@ export function usePostFeedActions(
   const onEditComment = useCallback(
     (post, commentId, text, { parentId, isReply } = {}) => {
       if (readOnly) return;
-      const t = (text || "").trim();
+      const t = (text || '').trim();
       if (!t || !post?.id || !commentId) return;
       patchPost(post.id, (p) => {
         const prevComments = Array.isArray(p.comments) ? p.comments : [];
@@ -485,7 +447,7 @@ export function usePostFeedActions(
       if (!post?.id || likingCommentId) return;
 
       const id =
-        typeof commentId === "object" && commentId !== null
+        typeof commentId === 'object' && commentId !== null
           ? getCommentBackendId(commentId)
           : stringifyCommentId(commentId);
 
@@ -559,9 +521,7 @@ export function usePostFeedActions(
                 };
               });
             } else {
-              nextComments = prevComments.filter(
-                (c) => String(c?.id) !== String(commentId)
-              );
+              nextComments = prevComments.filter((c) => String(c?.id) !== String(commentId));
             }
             return {
               ...p,
@@ -569,11 +529,8 @@ export function usePostFeedActions(
               counts: {
                 ...p.counts,
                 comments: isReply
-                  ? p.counts?.comments ?? prevComments.length
-                  : Math.max(
-                      0,
-                      (p.counts?.comments ?? prevComments.length) - 1
-                    ),
+                  ? (p.counts?.comments ?? prevComments.length)
+                  : Math.max(0, (p.counts?.comments ?? prevComments.length) - 1),
                 replies: countPostReplies(nextComments),
               },
             };
@@ -594,14 +551,14 @@ export function usePostFeedActions(
       setCommentsOpenPostId((id) => {
         const willOpen = !(id != null && String(id) === String(postId));
         if (!willOpen) {
-          setCommentDraft("");
+          setCommentDraft('');
           setReplyOpenCommentId(null);
-          setReplyDraft("");
+          setReplyDraft('');
           return null;
         }
-        setCommentDraft("");
+        setCommentDraft('');
         setReplyOpenCommentId(null);
-        setReplyDraft("");
+        setReplyDraft('');
         loadComments(postId);
         return postId;
       });
@@ -619,9 +576,7 @@ export function usePostFeedActions(
       if (!deleteId) return;
 
       const removingMyRepost = isMyRepost(post, currentUserId);
-      const originalPostId = removingMyRepost
-        ? getOriginalPostIdFromRepost(post)
-        : null;
+      const originalPostId = removingMyRepost ? getOriginalPostIdFromRepost(post) : null;
 
       run(`delete-${deleteId}`, async () => {
         setIsDeletingPost(true);
@@ -650,16 +605,14 @@ export function usePostFeedActions(
 
           setCommentsOpenPostId((openId) => {
             if (openId != null && String(openId) === deleteId) {
-              setCommentDraft("");
+              setCommentDraft('');
               return null;
             }
             return openId;
           });
           setDeleteConfirmPost(null);
           toast.success(
-            removingMyRepost
-              ? i18n.t('posts.toast.removedFromFeed')
-              : i18n.t('posts.toast.deleted')
+            removingMyRepost ? i18n.t('posts.toast.removedFromFeed') : i18n.t('posts.toast.deleted')
           );
         } catch (e) {
           if (isPostNotFoundError(e)) {
@@ -750,51 +703,52 @@ export function usePostFeedActions(
   );
 
   const onSave = useCallback(
-  (post) => {
-    if (readOnly) return;
-    if (!post?.id) return;
+    (post) => {
+      if (readOnly) return;
+      if (!post?.id) return;
 
-    run(`save-${post.id}`, async () => {
-      const wasSaved = post.viewerState?.isSaved === true;
+      run(`save-${post.id}`, async () => {
+        const wasSaved = post.viewerState?.isSaved === true;
 
-      try {
-        if (wasSaved) {
-          await postsApi.unsave(post.id);
-        } else {
-          await postsApi.save(post.id);
+        try {
+          if (wasSaved) {
+            await postsApi.unsave(post.id);
+          } else {
+            await postsApi.save(post.id);
+          }
+
+          patchPost(post.id, (p) => ({
+            ...p,
+            viewerState: {
+              ...p.viewerState,
+              isSaved: !wasSaved,
+            },
+            counts: {
+              ...p.counts,
+              saves: wasSaved
+                ? Math.max((p.counts?.saves ?? 1) - 1, 0)
+                : (p.counts?.saves ?? 0) + 1,
+            },
+          }));
+        } catch (e) {
+          const msg =
+            getApiErrorMessage(e) ||
+            (wasSaved ? i18n.t('posts.toast.unsaveFailed') : i18n.t('posts.toast.saveFailed'));
+
+          toast.error(msg);
         }
+      });
+    },
+    [patchPost, run, readOnly]
+  );
 
-        patchPost(post.id, (p) => ({
-          ...p,
-          viewerState: {
-            ...p.viewerState,
-            isSaved: !wasSaved,
-          },
-          counts: {
-            ...p.counts,
-            saves: wasSaved
-              ? Math.max((p.counts?.saves ?? 1) - 1, 0)
-              : (p.counts?.saves ?? 0) + 1,
-          },
-        }));
-      } catch (e) {
-        const msg =
-          getApiErrorMessage(e) ||
-          (wasSaved
-            ? i18n.t('posts.toast.unsaveFailed')
-            : i18n.t('posts.toast.saveFailed'));
-
-        toast.error(msg);
-      }
-    });
-  },
-  [patchPost, run, readOnly]
-); 
-
-  const openSharePost = useCallback((post) => {
-    if (readOnly) return;
-    if (post?.id) setSharePost(post);
-  }, [readOnly]);
+  const openSharePost = useCallback(
+    (post) => {
+      if (readOnly) return;
+      if (post?.id) setSharePost(post);
+    },
+    [readOnly]
+  );
 
   const closeSharePost = useCallback(() => {
     setSharePost(null);
@@ -809,7 +763,7 @@ export function usePostFeedActions(
       try {
         return await postsApi.send(postId, {
           recipientUserIds,
-          message: String(message ?? "").trim(),
+          message: String(message ?? '').trim(),
         });
       } catch (e) {
         if (isPostNotFoundError(e)) {
@@ -850,9 +804,7 @@ export function usePostFeedActions(
     cancelDeletePost,
     confirmDeletePost,
     deleteConfirmPost,
-    deleteConfirmIsRepost: deleteConfirmPost
-      ? isMyRepost(deleteConfirmPost, currentUserId)
-      : false,
+    deleteConfirmIsRepost: deleteConfirmPost ? isMyRepost(deleteConfirmPost, currentUserId) : false,
     isDeletingPost,
     openEditPost,
     closeEditPost,
