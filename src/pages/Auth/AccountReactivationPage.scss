@@ -1,0 +1,102 @@
+// Account reactivation screen: reuses the auth / MFA card (MfaVerifyPage.scss); only the extras live here.
+
+.account-reactivation__note {
+  margin: -8px 0 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.account-reactivation__links {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.72);
+
+  a {
+    color: #ff9fd4;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.account-reactivation__list {
+  margin: 0 0 20px;
+  padding-inline-start: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.account-reactivation__danger {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 118, 159, 0.55);
+  background: transparent;
+  color: #ffb3c8;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background: rgba(255, 118, 159, 0.12);
+    border-color: rgba(255, 118, 159, 0.8);
+    outline: none;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.account-reactivation__danger--solid {
+  border-color: transparent;
+  background: linear-gradient(90deg, #ff4f7b 0%, #d6337a 100%);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(255, 79, 123, 0.25);
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background: linear-gradient(90deg, #ff6a8f 0%, #e0458a 100%);
+  }
+}
+
+.account-reactivation__error {
+  margin-top: 16px;
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+}
+
+[data-theme='light'] {
+  .account-reactivation__note,
+  .account-reactivation__links {
+    color: rgba(30, 20, 50, 0.7);
+  }
+
+  .account-reactivation__links a {
+    color: #b0307a;
+  }
+
+  .account-reactivation__list {
+    color: rgba(20, 12, 40, 0.82);
+  }
+
+  .account-reactivation__danger:not(.account-reactivation__danger--solid) {
+    color: #c2285c;
+  }
+}

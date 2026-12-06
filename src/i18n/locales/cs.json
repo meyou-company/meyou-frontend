@@ -264,6 +264,73 @@
       "totpHint": "Kódy se v aplikaci obnovují každých 30 sekund.",
       "backupHint": "Zadejte jednorázový záložní kód.",
       "troubleSignIn": "Potíže s přihlášením?"
+    },
+    "reactivation": {
+      "deactivated": {
+        "title": "Účet je deaktivován",
+        "lead": "Váš profil je skrytý a všechny relace byly ukončeny. Obnovte účet a vraťte se do LUNMEYO: profil, přátelé i zprávy zůstaly zachovány."
+      },
+      "pendingDeletion": {
+        "title": "Účet čeká na smazání",
+        "lead": "Účet bude trvale smazán {{date}}. Do tohoto data můžete smazání zrušit a účet obnovit."
+      },
+      "suspended": {
+        "title": "Přístup je omezen",
+        "deleteOnly": "Omezení moderace zůstává v platnosti. Přístup zde obnovit nelze, ale můžete požádat o smazání účtu."
+      },
+      "restore": "Obnovit účet",
+      "restoring": "Obnovujeme…",
+      "cancelDeletion": "Zrušit smazání a obnovit",
+      "deleteInstead": "Smazat účet",
+      "validityHint": "Z bezpečnostních důvodů je tento krok platný 10 minut. Poté se přihlaste znovu.",
+      "backToLogin": "Zpět na přihlášení",
+      "confirmDelete": {
+        "title": "Smazat účet?",
+        "lead": "Žádáte o smazání svého účtu LUNMEYO.",
+        "pointHidden": "Profil bude okamžitě neviditelný pro ostatní a všechny relace skončí.",
+        "pointGrace": "Trvalé smazání proběhne za 30 dní.",
+        "pointCancel": "Do té doby můžete smazání zrušit pouhým přihlášením.",
+        "submit": "Ano, smazat účet",
+        "submitting": "Odesíláme žádost…",
+        "cancel": "Zrušit"
+      },
+      "emailCode": {
+        "title": "Potvrďte smazání",
+        "lead": "Váš účet nemá heslo, proto smazání potvrďte kódem, který vám pošleme e-mailem.",
+        "send": "Poslat kód",
+        "resend": "Poslat kód znovu",
+        "resendIn": "Znovu odeslat za {{seconds}} s",
+        "sent": "Kód byl odeslán na váš e-mail. Platí 10 minut.",
+        "label": "Kód z e-mailu",
+        "required": "Zadejte 6místný kód z e-mailu.",
+        "submit": "Potvrdit smazání"
+      },
+      "scheduled": {
+        "title": "Žádost o smazání přijata",
+        "lead": "Účet bude trvale smazán {{date}}. Chcete-li smazání zrušit, přihlaste se před tímto datem.",
+        "leadNoDate": "Účet bude trvale smazán za 30 dní. Chcete-li smazání zrušit, přihlaste se před tímto datem.",
+        "home": "Na hlavní stránku"
+      },
+      "expired": {
+        "title": "Platnost tohoto kroku vypršela",
+        "lead": "Z bezpečnostních důvodů se pro pokračování přihlaste znovu.",
+        "stateChanged": "Stav účtu se změnil. Pro pokračování se přihlaste znovu."
+      },
+      "maybeRestored": {
+        "title": "Váš účet už může být obnoven",
+        "lead": "Na předchozí požadavek jsme nedostali odpověď, ale server váš účet nejspíš už obnovil. Zkuste se přihlásit jako obvykle."
+      },
+      "restoreGone": {
+        "title": "Obnovení není možné",
+        "lead": "Lhůta pro obnovení uplynula a účet byl smazán."
+      },
+      "success": {
+        "restored": "Účet byl obnoven. Vítejte zpět!",
+        "deletionCancelled": "Smazání bylo zrušeno, účet je obnoven."
+      },
+      "errors": {
+        "generic": "Akci se nepodařilo provést. Zkuste to znovu."
+      }
     }
   },
   "profile": {
@@ -1424,7 +1491,18 @@
     "MUSIC_MODERATION_FORBIDDEN": "Nemáte oprávnění moderovat hudbu.",
     "MUSIC_SHARE_FORBIDDEN": "Tuto hudbu nemůžete sdílet.",
     "MUSIC_SHARE_NOT_FOUND": "Hudba nebyla nalezena.",
-    "MUSIC_SHARING_DISABLED": "Sdílení hudby zatím není k dispozici."
+    "MUSIC_SHARING_DISABLED": "Sdílení hudby zatím není k dispozici.",
+    "ACCOUNT_DEACTIVATED": "Účet je deaktivován.",
+    "ACCOUNT_DELETION_PENDING": "Účet čeká na smazání.",
+    "REACTIVATION_TOKEN_INVALID": "Platnost tohoto kroku vypršela. Přihlaste se znovu.",
+    "ACCOUNT_RESTORE_WINDOW_EXPIRED": "Lhůta pro obnovení účtu uplynula.",
+    "ACCOUNT_STATE_CHANGED": "Stav účtu se změnil. Obnovte stránku a zkuste to znovu.",
+    "REAUTH_REQUIRED": "Je nutné ověřit vaši totožnost.",
+    "REAUTH_PASSWORD_REQUIRED": "Tento účet potvrzuje akce heslem.",
+    "REAUTH_RATE_LIMITED": "Příliš mnoho pokusů. Zkuste to později.",
+    "ACCOUNT_LIFECYCLE_UNAVAILABLE": "Služba je dočasně nedostupná. Nic nebylo změněno — zkuste to později.",
+    "ACCOUNT_DELETION_UNAVAILABLE": "Smazání účtu nyní není k dispozici.",
+    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "Deaktivace účtu nyní není k dispozici."
   },
   "gifts": {
     "loadMore": "Načíst další",

@@ -18,6 +18,10 @@ import BrandLogo from '../../components/BrandLogo/BrandLogo';
 import MfaCodeField from '../../components/Auth/MfaCodeField';
 import { hasAcceptedTerms } from '../../utils/authTerms';
 import { resolvePostAuthDestination } from '../../utils/pendingAppNavigation';
+import {
+  captureReactivationFromError,
+  REACTIVATION_ROUTE,
+} from '../../utils/reactivationSession';
 import '../../components/Auth/Login/LoginForm.scss';
 import './MfaVerifyPage.scss';
 
@@ -121,6 +125,13 @@ export default function MfaVerifyPage() {
       toast.success(t('auth.mfa.success'));
       navigate(postAuthPath(result.user), { replace: true });
     } catch (err) {
+      // Account lifecycle: the second factor passed, but the account is deactivated / pending deletion /
+      // suspended → reactivation screen (the challenge is spent; no session was issued).
+      if (captureReactivationFromError(err, { source: 'mfa' })) {
+        clearMfaChallenge();
+        navigate(REACTIVATION_ROUTE, { replace: true });
+        return;
+      }
       const msg = resolveMfaErrorMessage(err, t);
       setFieldError(msg);
       if (getApiErrorCode(err) === 'MFA_CHALLENGE_EXPIRED') {

@@ -247,7 +247,10 @@ api.interceptors.request.use((config) => {
 
   // Bearer attached here is re-read on every attempt: a request retried after a silent refresh must
   // carry the NEW access token, not the one that just got 401. Explicit caller headers are kept.
-  if (!isRefreshEndpoint(config) && (!config.headers?.Authorization || config.__autoBearer)) {
+  // `skipBearer`: unauthenticated steps carrying their own one-time credential (account reactivation).
+  if (config.skipBearer) {
+    if (config.__autoBearer) delete config.headers.Authorization;
+  } else if (!isRefreshEndpoint(config) && (!config.headers?.Authorization || config.__autoBearer)) {
     const at = readSessionAccess();
     if (at) {
       config.headers.Authorization = `Bearer ${at}`;

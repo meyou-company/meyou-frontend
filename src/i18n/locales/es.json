@@ -264,6 +264,73 @@
       "totpHint": "Los códigos se renuevan cada 30 segundos en la app.",
       "backupHint": "Introduce uno de tus códigos de respaldo de un solo uso.",
       "troubleSignIn": "¿Problemas para entrar?"
+    },
+    "reactivation": {
+      "deactivated": {
+        "title": "Cuenta desactivada",
+        "lead": "Tu perfil está oculto y todas las sesiones se han cerrado. Restaura tu cuenta para volver a LUNMEYO: tu perfil, amigos y mensajes se conservan."
+      },
+      "pendingDeletion": {
+        "title": "Cuenta pendiente de eliminación",
+        "lead": "Tu cuenta se eliminará definitivamente el {{date}}. Hasta entonces puedes cancelar la eliminación y restaurar tu cuenta."
+      },
+      "suspended": {
+        "title": "Acceso restringido",
+        "deleteOnly": "La restricción de moderación sigue vigente. Aquí no se puede restablecer el acceso, pero puedes solicitar la eliminación de tu cuenta."
+      },
+      "restore": "Restaurar cuenta",
+      "restoring": "Restaurando…",
+      "cancelDeletion": "Cancelar eliminación y restaurar",
+      "deleteInstead": "Eliminar cuenta",
+      "validityHint": "Por tu seguridad, este paso es válido durante 10 minutos. Después, vuelve a iniciar sesión.",
+      "backToLogin": "Volver a iniciar sesión",
+      "confirmDelete": {
+        "title": "¿Eliminar la cuenta?",
+        "lead": "Estás solicitando la eliminación de tu cuenta de LUNMEYO.",
+        "pointHidden": "Tu perfil deja de ser visible para los demás de inmediato y todas las sesiones se cierran.",
+        "pointGrace": "La eliminación definitiva se realiza en 30 días.",
+        "pointCancel": "Hasta entonces puedes cancelar la eliminación simplemente iniciando sesión.",
+        "submit": "Sí, eliminar la cuenta",
+        "submitting": "Enviando solicitud…",
+        "cancel": "Cancelar"
+      },
+      "emailCode": {
+        "title": "Confirma la eliminación",
+        "lead": "Tu cuenta no tiene contraseña, así que confirma la eliminación con un código que enviaremos a tu correo.",
+        "send": "Enviar código",
+        "resend": "Enviar el código de nuevo",
+        "resendIn": "Reenviar en {{seconds}} s",
+        "sent": "Hemos enviado el código a tu correo. Es válido durante 10 minutos.",
+        "label": "Código del correo",
+        "required": "Introduce el código de 6 dígitos del correo.",
+        "submit": "Confirmar eliminación"
+      },
+      "scheduled": {
+        "title": "Solicitud de eliminación recibida",
+        "lead": "Tu cuenta se eliminará definitivamente el {{date}}. Para cancelarlo, inicia sesión antes de esa fecha.",
+        "leadNoDate": "Tu cuenta se eliminará definitivamente en 30 días. Para cancelarlo, inicia sesión antes de esa fecha.",
+        "home": "Ir al inicio"
+      },
+      "expired": {
+        "title": "Este paso ha caducado",
+        "lead": "Por tu seguridad, vuelve a iniciar sesión para continuar.",
+        "stateChanged": "El estado de tu cuenta ha cambiado. Vuelve a iniciar sesión para continuar."
+      },
+      "maybeRestored": {
+        "title": "Es posible que tu cuenta ya esté restaurada",
+        "lead": "No recibimos respuesta a la solicitud anterior, pero lo más probable es que el servidor ya haya restaurado tu cuenta. Intenta iniciar sesión como de costumbre."
+      },
+      "restoreGone": {
+        "title": "No es posible restaurar",
+        "lead": "El periodo de restauración ha terminado y la cuenta se ha eliminado."
+      },
+      "success": {
+        "restored": "Cuenta restaurada. ¡Bienvenido de nuevo!",
+        "deletionCancelled": "Eliminación cancelada, tu cuenta está restaurada."
+      },
+      "errors": {
+        "generic": "No se pudo completar la acción. Inténtalo de nuevo."
+      }
     }
   },
   "profile": {
@@ -1424,7 +1491,18 @@
     "MUSIC_MODERATION_FORBIDDEN": "No tienes permiso para moderar música.",
     "MUSIC_SHARE_FORBIDDEN": "No puedes compartir esta música.",
     "MUSIC_SHARE_NOT_FOUND": "No se encontró la música.",
-    "MUSIC_SHARING_DISABLED": "Compartir música aún no está disponible."
+    "MUSIC_SHARING_DISABLED": "Compartir música aún no está disponible.",
+    "ACCOUNT_DEACTIVATED": "Esta cuenta está desactivada.",
+    "ACCOUNT_DELETION_PENDING": "Esta cuenta está pendiente de eliminación.",
+    "REACTIVATION_TOKEN_INVALID": "Este paso ha caducado. Vuelve a iniciar sesión.",
+    "ACCOUNT_RESTORE_WINDOW_EXPIRED": "El periodo de restauración de la cuenta ha terminado.",
+    "ACCOUNT_STATE_CHANGED": "El estado de tu cuenta ha cambiado. Recarga la página e inténtalo de nuevo.",
+    "REAUTH_REQUIRED": "Confirma tu identidad.",
+    "REAUTH_PASSWORD_REQUIRED": "Esta cuenta confirma las acciones con su contraseña.",
+    "REAUTH_RATE_LIMITED": "Demasiados intentos. Inténtalo más tarde.",
+    "ACCOUNT_LIFECYCLE_UNAVAILABLE": "El servicio no está disponible temporalmente. No se ha cambiado nada; inténtalo más tarde.",
+    "ACCOUNT_DELETION_UNAVAILABLE": "La eliminación de la cuenta no está disponible ahora.",
+    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "La desactivación de la cuenta no está disponible ahora."
   },
   "gifts": {
     "loadMore": "Cargar más",
