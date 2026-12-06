@@ -6,6 +6,15 @@ import { useAuthStore } from '../../zustand/useAuthStore';
 import AuthLoadingScreen from '../../components/Auth/AuthLoadingScreen';
 import { hasAcceptedTerms } from '../../utils/authTerms';
 import { resolvePostAuthDestination } from '../../utils/pendingAppNavigation';
+import { getApiErrorCode } from '../../utils/getApiErrorMessage';
+import {
+  captureReactivationFromError,
+  describeAuthError,
+  REACTIVATION_ROUTE,
+} from '../../utils/reactivationSession';
+
+/** Google refusals worth explaining on the login screen (no body / token is passed along, only the code). */
+const OAUTH_LOGIN_NOTICE_CODES = new Set(['ACCOUNT_DELETED', 'ACCOUNT_SUSPENDED']);
 
 function postAuthPath(user) {
   const needsTerms = !hasAcceptedTerms(user);
@@ -50,10 +59,20 @@ export default function GoogleOAuthSuccess() {
         }
         navigate(postAuthPath(session), { replace: true });
       } catch (err) {
-        console.error('[google oauth] session failed:', err?.response?.data ?? err?.message);
+        console.error('[google oauth] session failed:', describeAuthError(err));
         if (cancelled) return;
         useAuthStore.getState().clearSession();
-        navigate('/auth/login', { replace: true });
+        // Account lifecycle: `kind: reactivation_required` from /auth/oauth/exchange (Google identity verified,
+        // account deactivated / pending deletion / suspended). No session exists; token kept in memory only.
+        if (captureReactivationFromError(err, { source: 'google' })) {
+          navigate(REACTIVATION_ROUTE, { replace: true });
+          return;
+        }
+        const code = getApiErrorCode(err);
+        navigate('/auth/login', {
+          replace: true,
+          state: OAUTH_LOGIN_NOTICE_CODES.has(code) ? { authErrorCode: code } : undefined,
+        });
       } finally {
         if (!cancelled) setAuth({ isAuthLoading: false });
       }

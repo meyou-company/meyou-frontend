@@ -264,6 +264,73 @@
       "totpHint": "Kodlar uygulamada her 30 saniyede yenilenir.",
       "backupHint": "Tek kullanımlık yedek kodlardan birini girin.",
       "troubleSignIn": "Girişte sorun mu var?"
+    },
+    "reactivation": {
+      "deactivated": {
+        "title": "Hesap devre dışı bırakıldı",
+        "lead": "Profiliniz gizlendi ve tüm oturumlar sonlandırıldı. LUNMEYO’ya dönmek için hesabınızı geri yükleyin: profiliniz, arkadaşlarınız ve mesajlarınız korunuyor."
+      },
+      "pendingDeletion": {
+        "title": "Hesap silinmeyi bekliyor",
+        "lead": "Hesabınız {{date}} tarihinde kalıcı olarak silinecek. Bu tarihe kadar silme işlemini iptal edip hesabınızı geri yükleyebilirsiniz."
+      },
+      "suspended": {
+        "title": "Erişim kısıtlandı",
+        "deleteOnly": "Moderasyon kısıtlaması geçerliliğini koruyor. Erişim burada geri yüklenemez, ancak hesabınızın silinmesini talep edebilirsiniz."
+      },
+      "restore": "Hesabı geri yükle",
+      "restoring": "Geri yükleniyor…",
+      "cancelDeletion": "Silmeyi iptal et ve geri yükle",
+      "deleteInstead": "Hesabı sil",
+      "validityHint": "Güvenliğiniz için bu adım 10 dakika geçerlidir. Sonrasında yeniden giriş yapın.",
+      "backToLogin": "Girişe dön",
+      "confirmDelete": {
+        "title": "Hesap silinsin mi?",
+        "lead": "LUNMEYO hesabınızın silinmesini talep ediyorsunuz.",
+        "pointHidden": "Profiliniz hemen diğerlerine görünmez olur ve tüm oturumlar sonlandırılır.",
+        "pointGrace": "Kalıcı silme 30 gün sonra gerçekleşir.",
+        "pointCancel": "O zamana kadar yalnızca giriş yaparak silme işlemini iptal edebilirsiniz.",
+        "submit": "Evet, hesabı sil",
+        "submitting": "Talep gönderiliyor…",
+        "cancel": "İptal"
+      },
+      "emailCode": {
+        "title": "Silmeyi onaylayın",
+        "lead": "Hesabınızın şifresi yok; bu nedenle silme işlemini e-postanıza göndereceğimiz kodla onaylayın.",
+        "send": "Kod gönder",
+        "resend": "Kodu yeniden gönder",
+        "resendIn": "{{seconds}} sn sonra yeniden gönder",
+        "sent": "Kod e-postanıza gönderildi. 10 dakika geçerlidir.",
+        "label": "E-postadaki kod",
+        "required": "E-postadaki 6 haneli kodu girin.",
+        "submit": "Silmeyi onayla"
+      },
+      "scheduled": {
+        "title": "Silme talebi alındı",
+        "lead": "Hesabınız {{date}} tarihinde kalıcı olarak silinecek. İptal etmek için bu tarihten önce giriş yapın.",
+        "leadNoDate": "Hesabınız 30 gün içinde kalıcı olarak silinecek. İptal etmek için bu tarihten önce giriş yapın.",
+        "home": "Ana sayfaya git"
+      },
+      "expired": {
+        "title": "Bu adımın süresi doldu",
+        "lead": "Güvenliğiniz için devam etmek üzere yeniden giriş yapın.",
+        "stateChanged": "Hesabınızın durumu değişti. Devam etmek için yeniden giriş yapın."
+      },
+      "maybeRestored": {
+        "title": "Hesabınız zaten geri yüklenmiş olabilir",
+        "lead": "Önceki isteğe yanıt alamadık, ancak sunucu büyük olasılıkla hesabınızı zaten geri yükledi. Her zamanki gibi giriş yapmayı deneyin."
+      },
+      "restoreGone": {
+        "title": "Geri yükleme mümkün değil",
+        "lead": "Geri yükleme süresi sona erdi ve hesap silindi."
+      },
+      "success": {
+        "restored": "Hesap geri yüklendi. Tekrar hoş geldiniz!",
+        "deletionCancelled": "Silme iptal edildi, hesabınız geri yüklendi."
+      },
+      "errors": {
+        "generic": "İşlem gerçekleştirilemedi. Lütfen tekrar deneyin."
+      }
     }
   },
   "profile": {
@@ -1424,7 +1491,18 @@
     "MUSIC_MODERATION_FORBIDDEN": "Müziği moderasyon yapma izniniz yok.",
     "MUSIC_SHARE_FORBIDDEN": "Bu müziği paylaşamazsın.",
     "MUSIC_SHARE_NOT_FOUND": "Müzik bulunamadı.",
-    "MUSIC_SHARING_DISABLED": "Müzik paylaşımı henüz kullanılamıyor."
+    "MUSIC_SHARING_DISABLED": "Müzik paylaşımı henüz kullanılamıyor.",
+    "ACCOUNT_DEACTIVATED": "Bu hesap devre dışı bırakıldı.",
+    "ACCOUNT_DELETION_PENDING": "Bu hesap silinmeyi bekliyor.",
+    "REACTIVATION_TOKEN_INVALID": "Bu adımın süresi doldu. Lütfen yeniden giriş yapın.",
+    "ACCOUNT_RESTORE_WINDOW_EXPIRED": "Hesap geri yükleme süresi sona erdi.",
+    "ACCOUNT_STATE_CHANGED": "Hesabınızın durumu değişti. Sayfayı yenileyip tekrar deneyin.",
+    "REAUTH_REQUIRED": "Lütfen kimliğinizi doğrulayın.",
+    "REAUTH_PASSWORD_REQUIRED": "Bu hesap işlemleri şifresiyle onaylar.",
+    "REAUTH_RATE_LIMITED": "Çok fazla deneme. Lütfen daha sonra tekrar deneyin.",
+    "ACCOUNT_LIFECYCLE_UNAVAILABLE": "Hizmet geçici olarak kullanılamıyor. Hiçbir şey değiştirilmedi — lütfen daha sonra tekrar deneyin.",
+    "ACCOUNT_DELETION_UNAVAILABLE": "Hesap silme şu anda kullanılamıyor.",
+    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "Hesabı devre dışı bırakma şu anda kullanılamıyor."
   },
   "gifts": {
     "loadMore": "Daha fazla yükle",

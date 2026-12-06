@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { useAuthStore } from "../../../zustand/useAuthStore";
@@ -13,11 +13,19 @@ import {
 } from "../../../constants/supportContact";
 import BrandLogo from "../../BrandLogo/BrandLogo";
 import { EMAIL_REGEX } from "../../../utils/validationRegister";
+import { REACTIVATION_ROUTE } from "../../../utils/reactivationSession";
 import "./LoginForm.scss";
+
+/** Account state refusals: explain them instead of "invalid credentials" (the password was right). */
+const ACCOUNT_STATE_CODES = new Set(["ACCOUNT_DELETED", "ACCOUNT_SUSPENDED"]);
 
 function getLoginErrorMessage(error, t) {
   const status = error?.response?.status || error?.status;
   const code = getApiErrorCode(error);
+
+  if (ACCOUNT_STATE_CODES.has(code)) {
+    return getApiErrorMessage(error) || t("auth.login.errors.loginFailed");
+  }
 
   if (status === 401 || code === "UNAUTHORIZED") {
     return t("errors.INVALID_CREDENTIALS", {
@@ -32,12 +40,22 @@ export default function LoginForm({ onBack, onForgot, onSuccess }) {
   useForceDarkTheme();
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
   const login = useAuthStore((s) => s.login);
+
+  // Google sign-in refused for an account state (code only, from GoogleOAuthSuccess).
+  const oauthErrorCode = ACCOUNT_STATE_CODES.has(location.state?.authErrorCode)
+    ? location.state.authErrorCode
+    : "";
 
   const [form, setForm] = useState({ email: "", password: "" });
   const [touched, setTouched] = useState({ email: false, password: false });
-  const [submitError, setSubmitError] = useState("");
-  const [suspendedNotice, setSuspendedNotice] = useState(false);
+  const [submitError, setSubmitError] = useState(() =>
+    oauthErrorCode ? t(`errors.${oauthErrorCode}`) : "",
+  );
+  const [suspendedNotice, setSuspendedNotice] = useState(
+    oauthErrorCode === "ACCOUNT_SUSPENDED",
+  );
 
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -84,6 +102,11 @@ export default function LoginForm({ onBack, onForgot, onSuccess }) {
 
       if (res?.ok && res?.mfaRequired) {
         navigate("/auth/mfa", { replace: true });
+        return;
+      }
+
+      if (res?.reactivationRequired) {
+        navigate(REACTIVATION_ROUTE, { replace: true });
         return;
       }
 

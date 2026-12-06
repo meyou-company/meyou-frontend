@@ -3,6 +3,8 @@ import { dedupeAsync } from "../utils/dedupeAsync";
 
 const ME_DEDUPE_KEY = "auth:me";
 
+const REACTIVATION_REQUEST_CONFIG = Object.freeze({ skipAuth: true, skipBearer: true });
+
 export const authApi = {
   // ===== AUTH =====
   async register(payload) {
@@ -60,6 +62,40 @@ export const authApi = {
       "/auth/oauth/exchange",
       { code },
       { skipAuth: true },
+    );
+    return data;
+  },
+
+  // ===== ACCOUNT LIFECYCLE (reactivation screen, no session) =====
+  // One-time token from a refused login. No Bearer (no session exists) and no refresh-on-401.
+
+  /** Restore a deactivated account / cancel a scheduled deletion → new session (cookies + access token). */
+  async reactivate(reactivationToken) {
+    const { data } = await api.post(
+      "/auth/reactivate",
+      { reactivationToken },
+      REACTIVATION_REQUEST_CONFIG,
+    );
+    return data;
+  },
+
+  /** Email code for deletion from the reactivation screen (accounts without a password). */
+  async requestReactivationEmailCode(reactivationToken) {
+    const { data } = await api.post(
+      "/auth/reactivation/email-code",
+      { reactivationToken },
+      REACTIVATION_REQUEST_CONFIG,
+    );
+    return data;
+  },
+
+  /** Request deletion without restoring the account (no session is issued). */
+  async requestDeletionFromReactivation({ reactivationToken, emailCode }) {
+    const body = emailCode ? { reactivationToken, emailCode } : { reactivationToken };
+    const { data } = await api.post(
+      "/auth/reactivation/delete",
+      body,
+      REACTIVATION_REQUEST_CONFIG,
     );
     return data;
   },

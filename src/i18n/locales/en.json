@@ -810,6 +810,73 @@
       "confirmRequired": "Confirm your password",
       "confirmMismatch": "Passwords do not match",
       "acceptPolicy": "You must accept the terms and privacy policy"
+    },
+    "reactivation": {
+      "deactivated": {
+        "title": "Account deactivated",
+        "lead": "Your profile is hidden and all sessions have ended. Restore your account to return to LUNMEYO: your profile, friends and messages are kept."
+      },
+      "pendingDeletion": {
+        "title": "Account scheduled for deletion",
+        "lead": "Your account will be permanently deleted on {{date}}. Until then you can cancel the deletion and restore your account."
+      },
+      "suspended": {
+        "title": "Access restricted",
+        "deleteOnly": "The moderation restriction stays in place. Access cannot be restored here, but you can request deletion of your account."
+      },
+      "restore": "Restore account",
+      "restoring": "Restoring…",
+      "cancelDeletion": "Cancel deletion and restore",
+      "deleteInstead": "Delete account",
+      "validityHint": "For your security this step is valid for 10 minutes. After that, sign in again.",
+      "backToLogin": "Back to sign in",
+      "confirmDelete": {
+        "title": "Delete account?",
+        "lead": "You are requesting deletion of your LUNMEYO account.",
+        "pointHidden": "Your profile becomes invisible to others right away and all sessions end.",
+        "pointGrace": "Final deletion happens in 30 days.",
+        "pointCancel": "Until then you can cancel the deletion simply by signing in.",
+        "submit": "Yes, delete account",
+        "submitting": "Sending request…",
+        "cancel": "Cancel"
+      },
+      "emailCode": {
+        "title": "Confirm deletion",
+        "lead": "Your account has no password, so confirm the deletion with a code we will send to your email.",
+        "send": "Send code",
+        "resend": "Send code again",
+        "resendIn": "Resend in {{seconds}} s",
+        "sent": "The code has been sent to your email. It is valid for 10 minutes.",
+        "label": "Code from the email",
+        "required": "Enter the 6-digit code from the email.",
+        "submit": "Confirm deletion"
+      },
+      "scheduled": {
+        "title": "Deletion request received",
+        "lead": "Your account will be permanently deleted on {{date}}. To cancel, sign in before that date.",
+        "leadNoDate": "Your account will be permanently deleted in 30 days. To cancel, sign in before that date.",
+        "home": "Go to home page"
+      },
+      "expired": {
+        "title": "This step has expired",
+        "lead": "For your security, sign in again to continue.",
+        "stateChanged": "Your account state has changed. Sign in again to continue."
+      },
+      "maybeRestored": {
+        "title": "Your account may already be restored",
+        "lead": "We did not receive a reply to the previous request, but the server has most likely already restored your account. Try signing in as usual."
+      },
+      "restoreGone": {
+        "title": "Restore is not possible",
+        "lead": "The restore period has ended and the account has been deleted."
+      },
+      "success": {
+        "restored": "Account restored. Welcome back!",
+        "deletionCancelled": "Deletion cancelled, your account is restored."
+      },
+      "errors": {
+        "generic": "Something went wrong. Please try again."
+      }
     }
   },
   "profile": {
@@ -1970,7 +2037,18 @@
     "ACCOUNT_SUSPENDED_SUPPORT": "Contact support",
     "ACCOUNT_SUSPENDED_GUIDELINES": "Community guidelines",
     "ACCOUNT_SUSPENDED_SUPPORT_PAGE": "About LunMeYo",
-    "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "Account access appeal"
+    "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "Account access appeal",
+    "ACCOUNT_DEACTIVATED": "This account is deactivated.",
+    "ACCOUNT_DELETION_PENDING": "This account is scheduled for deletion.",
+    "REACTIVATION_TOKEN_INVALID": "This step has expired. Please sign in again.",
+    "ACCOUNT_RESTORE_WINDOW_EXPIRED": "The account restore period has ended.",
+    "ACCOUNT_STATE_CHANGED": "Your account state has changed. Reload the page and try again.",
+    "REAUTH_REQUIRED": "Please confirm your identity.",
+    "REAUTH_PASSWORD_REQUIRED": "This account confirms actions with its password.",
+    "REAUTH_RATE_LIMITED": "Too many attempts. Please try again later.",
+    "ACCOUNT_LIFECYCLE_UNAVAILABLE": "The service is temporarily unavailable. Nothing was changed — please try again later.",
+    "ACCOUNT_DELETION_UNAVAILABLE": "Account deletion is not available right now.",
+    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "Account deactivation is not available right now."
   },
   "gifts": {
     "title": "Gifts",

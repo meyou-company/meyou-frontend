@@ -6,6 +6,7 @@ import { authApi } from './auth';
 import { clearFirstPageFeedCache } from '../utils/feedCache';
 import { setChatMediaDeliveryScope } from '../utils/chatMediaDeliveryCache';
 import { saveMfaChallenge } from '../utils/mfaChallengeStorage';
+import { describeAuthError } from '../utils/reactivationSession';
 
 export function pickAccessToken(source) {
   return source?.accessToken ?? source?.access_token ?? null;
@@ -108,10 +109,8 @@ export async function restoreOAuthSession(setAuth) {
       return { mfaRequired: true };
     }
   } catch (exchangeErr) {
-    console.error(
-      '[auth] oauth exchange failed:',
-      exchangeErr?.response?.data ?? exchangeErr?.message,
-    );
+    // Status + code only: the body of a lifecycle refusal carries the one-time reactivation token.
+    console.error('[auth] oauth exchange failed:', describeAuthError(exchangeErr));
     throw exchangeErr;
   }
 
