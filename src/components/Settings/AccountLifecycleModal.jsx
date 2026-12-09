@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import MfaCodeField from '../Auth/MfaCodeField';
+import SettingsPasswordInput from './SettingsPasswordInput';
 import { accountLifecycleApi, ACCOUNT_OPERATIONS } from '../../services/accountLifecycleApi';
 import {
   getApiErrorCode,
@@ -47,7 +48,6 @@ export default function AccountLifecycleModal({ operation, isOpen, onClose, onCo
   const [step, setStep] = useState('explain');
   const [required, setRequired] = useState([]);
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const [emailCode, setEmailCode] = useState('');
   const [codeSent, setCodeSent] = useState(false);
   const [cooldown, setCooldown] = useState(0);
@@ -63,7 +63,6 @@ export default function AccountLifecycleModal({ operation, isOpen, onClose, onCo
     setStep('explain');
     setRequired([]);
     setPassword('');
-    setShowPassword(false);
     setEmailCode('');
     setCodeSent(false);
     setCooldown(0);
@@ -238,32 +237,17 @@ export default function AccountLifecycleModal({ operation, isOpen, onClose, onCo
           <label className="accountLifecycleModal__label" htmlFor={passwordId}>
             {t(`${PREFIX}.identity.passwordLabel`)}
           </label>
-          <div className="accountLifecycleModal__passwordWrap">
-            <input
-              id={passwordId}
-              type={showPassword ? 'text' : 'password'}
-              className="accountLifecycleModal__input accountLifecycleModal__input--password"
-              value={password}
-              onChange={(ev) => {
-                setPassword(ev.target.value);
-                setError('');
-              }}
-              autoComplete="current-password"
-              disabled={busy}
-              autoFocus
-            />
-            <button
-              type="button"
-              className={`accountLifecycleModal__eye${showPassword ? ' is-visible' : ''}`}
-              aria-label={showPassword ? t('auth.common.hidePassword') : t('auth.common.showPassword')}
-              aria-pressed={showPassword}
-              aria-controls={passwordId}
-              onClick={() => setShowPassword((v) => !v)}
-              disabled={busy}
-            >
-              <span className="accountLifecycleModal__eyeIcon" aria-hidden="true" />
-            </button>
-          </div>
+          <SettingsPasswordInput
+            id={passwordId}
+            className="accountLifecycleModal__input"
+            value={password}
+            onChange={(ev) => {
+              setPassword(ev.target.value);
+              setError('');
+            }}
+            disabled={busy}
+            autoFocus
+          />
         </div>
       ) : null}
 

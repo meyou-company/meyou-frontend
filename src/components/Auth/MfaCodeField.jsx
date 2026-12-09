@@ -1,5 +1,6 @@
 import { useCallback, useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import './MfaCodeField.scss';
 
 const CELL_COUNT = 6;
 
@@ -29,8 +30,33 @@ function OtpCells({ id, value, onChange, disabled, autoFocus, invalid }) {
     [onChange, focusCell],
   );
 
+  /** Several digits landed in one cell at once (fast typing, autofill, IME, paste fallback): spread them. */
+  const spreadFrom = (index, inserted) => {
+    const next = [...digits];
+    inserted
+      .slice(0, CELL_COUNT - index)
+      .split('')
+      .forEach((ch, k) => {
+        next[index + k] = ch;
+      });
+    onChange(next.join('').slice(0, CELL_COUNT));
+    focusCell(Math.min(index + inserted.length, CELL_COUNT - 1));
+  };
+
   const handleCellChange = (index, raw) => {
-    const char = raw.replace(/\D/g, '').slice(-1);
+    const typed = raw.replace(/\D/g, '');
+    const old = digits[index];
+    let inserted = typed;
+    if (old && typed.length > 1) {
+      // The cell's previous digit is still in the value (caret not over it): keep only what was added.
+      if (typed.startsWith(old)) inserted = typed.slice(old.length);
+      else if (typed.endsWith(old)) inserted = typed.slice(0, -old.length);
+    }
+    if (inserted.length > 1) {
+      spreadFrom(index, inserted);
+      return;
+    }
+    const char = inserted.slice(-1);
     const next = [...digits];
     next[index] = char;
     if (char && index < CELL_COUNT - 1) {
@@ -65,12 +91,19 @@ function OtpCells({ id, value, onChange, disabled, autoFocus, invalid }) {
     }
   };
 
-  const handlePaste = (ev) => {
+  const handlePaste = (index, ev) => {
     ev.preventDefault();
     const text = ev.clipboardData?.getData('text') ?? '';
-    const joined = text.replace(/\D/g, '').slice(0, CELL_COUNT);
-    onChange(joined);
-    focusCell(Math.min(joined.length, CELL_COUNT - 1));
+    const pasted = text.replace(/\D/g, '');
+    if (!pasted) return;
+    if (pasted.length >= CELL_COUNT || index === 0) {
+      // A whole code (e.g. "123 456" copied from an app) replaces what was there.
+      const joined = pasted.slice(0, CELL_COUNT);
+      onChange(joined);
+      focusCell(Math.min(joined.length, CELL_COUNT - 1));
+      return;
+    }
+    spreadFrom(index, pasted);
   };
 
   const handleAutofill = (ev) => {
@@ -100,7 +133,7 @@ function OtpCells({ id, value, onChange, disabled, autoFocus, invalid }) {
             type="text"
             inputMode="numeric"
             pattern="[0-9]*"
-            maxLength={1}
+            autoComplete={index === 0 ? 'one-time-code' : 'off'}
             value={digit}
             disabled={disabled}
             autoFocus={autoFocus && index === 0}
@@ -108,7 +141,7 @@ function OtpCells({ id, value, onChange, disabled, autoFocus, invalid }) {
             aria-label={`${index + 1} / ${CELL_COUNT}`}
             onChange={(ev) => handleCellChange(index, ev.target.value)}
             onKeyDown={(ev) => handleKeyDown(index, ev)}
-            onPaste={handlePaste}
+            onPaste={(ev) => handlePaste(index, ev)}
             onFocus={(ev) => ev.target.select()}
           />
         ))}

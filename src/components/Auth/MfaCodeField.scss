@@ -1,0 +1,155 @@
+/*
+ * MfaCodeField — styles shipped with the component, so the field looks right on every page that renders it
+ * (MFA sign-in, account reactivation, 2FA settings, account management dialog), not only after the MFA sign-in
+ * page stylesheet happens to be loaded. Defaults below are the sign-in (auth) look; `.settings-page` re-tints
+ * the same metrics with the settings tokens (light / dark).
+ */
+
+.mfa-code-field__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.mfa-code-field__control.authField__control::before {
+  background: var(--field-inner, rgba(18, 10, 34, 0.6));
+}
+
+.mfa-code-field__input.authField__input {
+  padding: 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: var(--field-text, rgba(255, 255, 255, 0.92));
+}
+
+.mfa-otp-cells {
+  position: relative;
+}
+
+.mfa-otp-cells__autofill {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.mfa-otp-cells__row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mfa-otp-cells__cell {
+  width: 100%;
+  aspect-ratio: 1;
+  max-height: 52px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(8, 4, 18, 0.55);
+  color: rgba(255, 255, 255, 0.95);
+  font: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+  padding: 0;
+  box-sizing: border-box;
+  caret-color: #ff4fb1;
+}
+
+.mfa-otp-cells__cell:focus {
+  outline: none;
+  border-color: rgba(255, 79, 177, 0.75);
+  box-shadow: 0 0 0 2px rgba(79, 107, 255, 0.35);
+}
+
+.mfa-otp-cells__cell:disabled {
+  opacity: 0.55;
+}
+
+.mfa-code-field__hint {
+  text-align: center;
+}
+
+.mfa-code-field__error {
+  text-align: center;
+  color: #ffb3b3 !important;
+}
+
+[data-theme='light'] .mfa-code-field__label {
+  color: rgba(30, 20, 50, 0.88);
+}
+
+[data-theme='light'] .mfa-otp-cells__cell {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(79, 107, 255, 0.22);
+  color: rgba(20, 12, 40, 0.92);
+}
+
+/* Codes are digits/latin: keep their order left-to-right in every locale (incl. Arabic). */
+.mfa-otp-cells__row,
+.mfa-code-field__input {
+  direction: ltr;
+}
+
+/* Settings pages: same metrics, settings tokens. */
+.settings-page {
+  .mfa-code-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mfa-code-field__label {
+    margin-bottom: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--settings-text-secondary);
+  }
+
+  /* Wide settings cards: keep the cells square (52px max) instead of stretching them. */
+  .mfa-otp-cells__row {
+    max-width: calc(6 * 52px + 5 * 8px);
+  }
+
+  .mfa-otp-cells__cell {
+    border-color: var(--settings-input-border);
+    background: var(--settings-input-bg);
+    color: var(--settings-text);
+    font-size: 1.25rem;
+    caret-color: var(--settings-accent);
+
+    &:focus {
+      border-color: var(--settings-accent);
+      box-shadow: none;
+      outline: 2px solid var(--settings-accent);
+      outline-offset: 1px;
+    }
+  }
+
+  .mfa-code-field__control.authField__control::before {
+    background: var(--settings-input-bg);
+  }
+
+  .mfa-code-field__input.authField__input {
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    color: var(--settings-text);
+  }
+
+  .mfa-code-field__hint {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--settings-text-secondary);
+  }
+
+  .mfa-code-field__error {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--settings-danger) !important;
+  }
+}
