@@ -1290,18 +1290,59 @@
           "unknown": "Bezpečnostní událost"
         }
       },
-      "deleteAccount": {
-        "dangerZoneTitle": "Nebezpečná zóna",
-        "dangerZoneDesc": "Trvale smazat účet. Tuto akci nelze vrátit zpět.",
-        "deleteButton": "Smazat účet",
-        "modalTitle": "Smazat účet?",
-        "modalWarning": "Tuto akci nelze vrátit zpět. Vaše osobní údaje budou odstraněny a k účtu ztratíte přístup.",
-        "modalInputLabel": "Pro potvrzení napište DELETE",
-        "modalConfirm": "Smazat účet",
-        "modalConfirming": "Mazání…",
-        "modalCancel": "Zrušit",
-        "success": "Účet byl smazán",
-        "error": "Účet se nepodařilo smazat"
+      "accountManagement": {
+        "title": "Správa účtu",
+        "desc": "Dočasně skryjte svůj účet nebo požádejte o jeho smazání.",
+        "cancel": "Zrušit",
+        "continue": "Pokračovat",
+        "checking": "Ověřujeme…",
+        "deactivate": {
+          "title": "Deaktivovat účet",
+          "desc": "Dočasně skrýt profil. Obnovit ho můžete jednoduše přihlášením.",
+          "modalTitle": "Deaktivovat účet?",
+          "modalLead": "Deaktivace je dočasná — vaše data se nemažou.",
+          "pointHidden": "Váš profil a příspěvky přestanou být pro ostatní viditelné.",
+          "pointSessions": "Všechny relace na všech zařízeních budou ukončeny.",
+          "pointRestore": "Chcete-li účet obnovit, stačí se přihlásit: profil, přátelé i zprávy zůstanou zachovány.",
+          "submit": "Deaktivovat",
+          "submitting": "Deaktivujeme…",
+          "success": "Účet je deaktivován. Chcete-li ho obnovit, stačí se přihlásit."
+        },
+        "deletion": {
+          "title": "Smazat účet",
+          "desc": "Definitivní smazání po 30 dnech. Do té doby ho lze zrušit.",
+          "modalTitle": "Smazat účet?",
+          "modalLead": "Žádáte o smazání svého účtu LUNMEYO.",
+          "pointHidden": "Profil bude okamžitě pro ostatní neviditelný a všechny relace skončí.",
+          "pointGrace": "Definitivní smazání proběhne za 30 dní.",
+          "pointCancel": "Do té doby můžete smazání zrušit jednoduše přihlášením.",
+          "pointFinal": "Po definitivním smazání nebude možné účet ani data obnovit.",
+          "submit": "Smazat účet",
+          "submitting": "Odesíláme žádost…",
+          "success": "Žádost přijata. Účet bude definitivně smazán {{date}}. Chcete-li to zrušit, přihlaste se do tohoto data.",
+          "successNoDate": "Žádost přijata. Účet bude definitivně smazán za 30 dní. Chcete-li to zrušit, přihlaste se do tohoto data."
+        },
+        "identity": {
+          "lead": "Potvrďte, že jste to vy.",
+          "passwordLabel": "Heslo",
+          "emailCodeLead": "Váš účet nemá heslo, proto vám na e-mail pošleme ověřovací kód.",
+          "sendCode": "Poslat kód",
+          "resendCode": "Poslat kód znovu",
+          "resendIn": "Znovu za {{seconds}} s",
+          "codeSent": "Kód byl odeslán na váš e-mail. Platí 10 minut.",
+          "emailCodeLabel": "Kód z e-mailu",
+          "mfaLead": "Je zapnuto dvoufázové ověření: zadejte kód z ověřovací aplikace nebo záložní kód.",
+          "mfaMethodTotp": "Aplikace",
+          "mfaMethodBackup": "Záložní kód",
+          "mfaCodeLabel": "Kód z aplikace",
+          "backupCodeLabel": "Záložní kód",
+          "fillAll": "Pro potvrzení vyplňte všechna pole."
+        },
+        "errors": {
+          "wrongPassword": "Nesprávné heslo.",
+          "wrongMfaCode": "Nesprávný kód dvoufázového ověření.",
+          "generic": "Akci se nepodařilo dokončit. Zkuste to znovu."
+        }
       }
     },
     "blocked": {

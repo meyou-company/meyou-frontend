@@ -1290,18 +1290,59 @@
           "unknown": "Événement de sécurité"
         }
       },
-      "deleteAccount": {
-        "dangerZoneTitle": "Zone de danger",
-        "dangerZoneDesc": "Supprimer définitivement votre compte. Cette action est irréversible.",
-        "deleteButton": "Supprimer le compte",
-        "modalTitle": "Supprimer le compte ?",
-        "modalWarning": "Cette action est irréversible. Vos données personnelles seront supprimées et vous perdrez l’accès à ce compte.",
-        "modalInputLabel": "Tapez DELETE pour confirmer",
-        "modalConfirm": "Supprimer le compte",
-        "modalConfirming": "Suppression…",
-        "modalCancel": "Annuler",
-        "success": "Compte supprimé",
-        "error": "Impossible de supprimer le compte"
+      "accountManagement": {
+        "title": "Gestion du compte",
+        "desc": "Masquez temporairement votre compte ou demandez sa suppression.",
+        "cancel": "Annuler",
+        "continue": "Continuer",
+        "checking": "Vérification…",
+        "deactivate": {
+          "title": "Désactiver le compte",
+          "desc": "Masquer temporairement votre profil. Il suffit de vous reconnecter pour le restaurer.",
+          "modalTitle": "Désactiver le compte ?",
+          "modalLead": "La désactivation est temporaire — vos données ne sont pas supprimées.",
+          "pointHidden": "Votre profil et vos publications deviennent invisibles pour les autres.",
+          "pointSessions": "Toutes les sessions sur tous les appareils seront fermées.",
+          "pointRestore": "Pour restaurer votre compte, il suffit de vous connecter : profil, amis et messages sont conservés.",
+          "submit": "Désactiver",
+          "submitting": "Désactivation…",
+          "success": "Compte désactivé. Pour le restaurer, il suffit de vous connecter."
+        },
+        "deletion": {
+          "title": "Supprimer le compte",
+          "desc": "Suppression définitive après 30 jours. D'ici là, vous pouvez l'annuler.",
+          "modalTitle": "Supprimer le compte ?",
+          "modalLead": "Vous demandez la suppression de votre compte LUNMEYO.",
+          "pointHidden": "Votre profil devient immédiatement invisible pour les autres et toutes les sessions sont fermées.",
+          "pointGrace": "La suppression définitive aura lieu dans 30 jours.",
+          "pointCancel": "D'ici là, vous pouvez annuler la suppression simplement en vous connectant.",
+          "pointFinal": "Après la suppression définitive, le compte et ses données ne pourront plus être restaurés.",
+          "submit": "Supprimer le compte",
+          "submitting": "Envoi de la demande…",
+          "success": "Demande reçue. Votre compte sera définitivement supprimé le {{date}}. Pour annuler, connectez-vous avant cette date.",
+          "successNoDate": "Demande reçue. Votre compte sera définitivement supprimé dans 30 jours. Pour annuler, connectez-vous avant cette date."
+        },
+        "identity": {
+          "lead": "Confirmez qu'il s'agit bien de vous.",
+          "passwordLabel": "Mot de passe",
+          "emailCodeLead": "Votre compte n'a pas de mot de passe : nous enverrons un code de confirmation à votre adresse e-mail.",
+          "sendCode": "Envoyer le code",
+          "resendCode": "Renvoyer le code",
+          "resendIn": "Renvoyer dans {{seconds}} s",
+          "codeSent": "Le code a été envoyé à votre adresse e-mail. Il est valable 10 minutes.",
+          "emailCodeLabel": "Code reçu par e-mail",
+          "mfaLead": "La validation en deux étapes est activée : saisissez un code de votre application d'authentification ou un code de secours.",
+          "mfaMethodTotp": "Application",
+          "mfaMethodBackup": "Code de secours",
+          "mfaCodeLabel": "Code de l'application",
+          "backupCodeLabel": "Code de secours",
+          "fillAll": "Remplissez tous les champs pour confirmer."
+        },
+        "errors": {
+          "wrongPassword": "Mot de passe incorrect.",
+          "wrongMfaCode": "Code de validation en deux étapes incorrect.",
+          "generic": "Impossible d'effectuer l'action. Veuillez réessayer."
+        }
       }
     },
     "blocked": {

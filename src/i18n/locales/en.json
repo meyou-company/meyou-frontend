@@ -1836,18 +1836,59 @@
           "unknown": "Security event"
         }
       },
-      "deleteAccount": {
-        "dangerZoneTitle": "Danger zone",
-        "dangerZoneDesc": "Permanently delete your account. This cannot be undone.",
-        "deleteButton": "Delete account",
-        "modalTitle": "Delete account?",
-        "modalWarning": "This action cannot be undone. Your personal data will be removed and you will lose access to this account.",
-        "modalInputLabel": "Type DELETE to confirm",
-        "modalConfirm": "Delete account",
-        "modalConfirming": "Deleting…",
-        "modalCancel": "Cancel",
-        "success": "Account deleted",
-        "error": "Could not delete account"
+      "accountManagement": {
+        "title": "Account management",
+        "desc": "Temporarily hide your account or request its deletion.",
+        "cancel": "Cancel",
+        "continue": "Continue",
+        "checking": "Checking…",
+        "deactivate": {
+          "title": "Deactivate account",
+          "desc": "Temporarily hide your profile. Restore it simply by signing in.",
+          "modalTitle": "Deactivate account?",
+          "modalLead": "Deactivation is temporary — your data is not deleted.",
+          "pointHidden": "Your profile and posts become invisible to others.",
+          "pointSessions": "All sessions on all devices will end.",
+          "pointRestore": "To restore your account, just sign in: your profile, friends and messages are kept.",
+          "submit": "Deactivate",
+          "submitting": "Deactivating…",
+          "success": "Account deactivated. To restore it, just sign in."
+        },
+        "deletion": {
+          "title": "Delete account",
+          "desc": "Final deletion after 30 days. Until then you can cancel it.",
+          "modalTitle": "Delete account?",
+          "modalLead": "You are requesting deletion of your LUNMEYO account.",
+          "pointHidden": "Your profile becomes invisible to others right away and all sessions end.",
+          "pointGrace": "Final deletion happens in 30 days.",
+          "pointCancel": "Until then you can cancel the deletion simply by signing in.",
+          "pointFinal": "After final deletion the account and its data cannot be restored.",
+          "submit": "Delete account",
+          "submitting": "Sending request…",
+          "success": "Request received. Your account will be permanently deleted on {{date}}. To cancel, sign in before that date.",
+          "successNoDate": "Request received. Your account will be permanently deleted in 30 days. To cancel, sign in before that date."
+        },
+        "identity": {
+          "lead": "Confirm it's you.",
+          "passwordLabel": "Password",
+          "emailCodeLead": "Your account has no password, so we will send a confirmation code to your email.",
+          "sendCode": "Send code",
+          "resendCode": "Send code again",
+          "resendIn": "Resend in {{seconds}} s",
+          "codeSent": "The code has been sent to your email. It is valid for 10 minutes.",
+          "emailCodeLabel": "Code from the email",
+          "mfaLead": "Two-step verification is on: enter a code from your authenticator app or a backup code.",
+          "mfaMethodTotp": "App",
+          "mfaMethodBackup": "Backup code",
+          "mfaCodeLabel": "Code from the app",
+          "backupCodeLabel": "Backup code",
+          "fillAll": "Fill in all fields to confirm."
+        },
+        "errors": {
+          "wrongPassword": "Wrong password.",
+          "wrongMfaCode": "Wrong two-step verification code.",
+          "generic": "Could not complete the action. Please try again."
+        }
       }
     },
     "blocked": {

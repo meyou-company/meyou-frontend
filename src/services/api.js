@@ -363,6 +363,16 @@ api.interceptors.response.use(
       return Promise.reject(err);
     }
 
+    // A 401 with one of these codes is an answer about the request itself (wrong password / code), not an
+    // expired session: refreshing and repeating it would only count a second failed attempt on the server.
+    if (
+      err.response?.status === 401 &&
+      Array.isArray(original?.noRefreshOn401Codes) &&
+      original.noRefreshOn401Codes.includes(err.response?.data?.code)
+    ) {
+      return Promise.reject(err);
+    }
+
     if (err.response?.status === 401 && original && !original._retry) {
       // One refresh per original request (`_retry`); parallel 401s share the same refresh.
       original._retry = true;
