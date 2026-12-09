@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import profileIcons from '../../constants/profileIcons';
-import DeleteAccountConfirmModal from '../../components/Settings/DeleteAccountConfirmModal';
+import AccountLifecycleModal from '../../components/Settings/AccountLifecycleModal';
 import { authApi } from '../../services/auth';
-import { profileApi } from '../../services/profileApi';
+import { ACCOUNT_OPERATIONS } from '../../services/accountLifecycleApi';
 import { useAuthStore } from '../../zustand/useAuthStore';
 import { useNotificationsStore } from '../../zustand/useNotificationsStore';
 import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
@@ -13,13 +13,30 @@ import ActiveSessionsPanel from '../../components/Settings/ActiveSessionsPanel';
 import SecurityEventLogPanel from '../../components/Settings/SecurityEventLogPanel';
 import SettingsPageShell from '../../components/Settings/SettingsPageShell';
 import '../../components/Settings/SettingsPageShell.scss';
-import '../../components/Settings/DeleteAccountConfirmModal.scss';
+import '../../components/Settings/AccountLifecycleModal.scss';
 
-function SettingsNavRow({ label, desc, badge, onClick, disabled = false }) {
+const ACCOUNT_MANAGEMENT = 'settings.security.accountManagement';
+
+/** `?manage=` deep link (e.g. from the public "delete account" page) → which dialog to open. */
+const MANAGE_PARAM_OPERATIONS = {
+  deactivate: ACCOUNT_OPERATIONS.DEACTIVATE,
+  delete: ACCOUNT_OPERATIONS.REQUEST_DELETION,
+};
+
+function formatDate(iso, language) {
+  if (!iso) return '';
+  try {
+    return new Intl.DateTimeFormat(language || undefined, { dateStyle: 'long' }).format(new Date(iso));
+  } catch {
+    return '';
+  }
+}
+
+function SettingsNavRow({ label, desc, badge, onClick, disabled = false, className = '' }) {
   return (
     <button
       type="button"
-      className="settings-card__row"
+      className={`settings-card__row${className ? ` ${className}` : ''}`}
       onClick={onClick}
       disabled={disabled}
     >
@@ -41,13 +58,13 @@ function SettingsNavRow({ label, desc, badge, onClick, disabled = false }) {
 }
 
 export default function SecuritySettingsPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const logout = useAuthStore((s) => s.logout);
+  const [searchParams, setSearchParams] = useSearchParams();
   const clearSession = useAuthStore((s) => s.clearSession);
   const resetNotifications = useNotificationsStore.getState().reset;
-  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
-  const [isDeleting, setIsDeleting] = useState(false);
+  /** DEACTIVATE | REQUEST_DELETION | null */
+  const [lifecycleOperation, setLifecycleOperation] = useState(null);
   const [sessionsOpen, setSessionsOpen] = useState(false);
   const [securityLogOpen, setSecurityLogOpen] = useState(false);
 
@@ -74,27 +91,37 @@ export default function SecuritySettingsPage() {
     }
   };
 
-  const handleDeleteAccount = async () => {
-    try {
-      setIsDeleting(true);
-      await profileApi.deleteAccount();
-      try {
-        await logout();
-      } catch {
-        /* session may already be invalid after delete */
-      }
-      clearSession();
-      resetNotifications();
-      setDeleteModalOpen(false);
-      toast.success(t('settings.security.deleteAccount.success'));
-      navigate('/', { replace: true });
-    } catch (error) {
-      toast.error(
-        getApiErrorMessage(error) || t('settings.security.deleteAccount.error'),
+  // Deep link from the public account deletion page: open the matching dialog once, then drop the param.
+  const manageParam = searchParams.get('manage');
+  useEffect(() => {
+    if (!manageParam) return;
+    const operation = MANAGE_PARAM_OPERATIONS[manageParam];
+    if (operation) setLifecycleOperation(operation);
+    const next = new URLSearchParams(searchParams);
+    next.delete('manage');
+    setSearchParams(next, { replace: true });
+  }, [manageParam, searchParams, setSearchParams]);
+
+  /**
+   * Called only after a 2xx answer. The server has already ended every session of the account and cleared the
+   * auth cookies, so only local data is dropped here (no logout request: it would be refused anyway).
+   */
+  const handleLifecycleCompleted = (operation, result) => {
+    setLifecycleOperation(null);
+    clearSession();
+    resetNotifications();
+    if (operation === ACCOUNT_OPERATIONS.DEACTIVATE) {
+      toast.success(t(`${ACCOUNT_MANAGEMENT}.deactivate.success`), { duration: 10000 });
+    } else {
+      const date = formatDate(result?.scheduledDeletionAt, i18n?.language);
+      toast.success(
+        date
+          ? t(`${ACCOUNT_MANAGEMENT}.deletion.success`, { date })
+          : t(`${ACCOUNT_MANAGEMENT}.deletion.successNoDate`),
+        { duration: 10000 },
       );
-    } finally {
-      setIsDeleting(false);
     }
+    navigate('/auth/login', { replace: true });
   };
 
   return (
@@ -144,30 +171,30 @@ export default function SecuritySettingsPage() {
         </button>
       </div>
 
-      <div className="settings-card settings-danger-zone">
-        <h2 className="settings-danger-zone__title">
-          {t('settings.security.deleteAccount.dangerZoneTitle')}
+      <section className="settings-card settings-account-management" aria-labelledby="settings-account-management-title">
+        <h2 id="settings-account-management-title" className="settings-account-management__title">
+          {t(`${ACCOUNT_MANAGEMENT}.title`)}
         </h2>
-        <p className="settings-danger-zone__desc">
-          {t('settings.security.deleteAccount.dangerZoneDesc')}
-        </p>
-        <button
-          type="button"
-          className="settings-danger-zone__btn"
-          onClick={() => setDeleteModalOpen(true)}
-          disabled={isDeleting}
-        >
-          {t('settings.security.deleteAccount.deleteButton')}
-        </button>
-      </div>
+        <p className="settings-account-management__desc">{t(`${ACCOUNT_MANAGEMENT}.desc`)}</p>
+        <SettingsNavRow
+          label={t(`${ACCOUNT_MANAGEMENT}.deactivate.title`)}
+          desc={t(`${ACCOUNT_MANAGEMENT}.deactivate.desc`)}
+          onClick={() => setLifecycleOperation(ACCOUNT_OPERATIONS.DEACTIVATE)}
+        />
+        <SettingsNavRow
+          className="settings-account-management__row--danger"
+          label={t(`${ACCOUNT_MANAGEMENT}.deletion.title`)}
+          desc={t(`${ACCOUNT_MANAGEMENT}.deletion.desc`)}
+          onClick={() => setLifecycleOperation(ACCOUNT_OPERATIONS.REQUEST_DELETION)}
+        />
+      </section>
 
-      <DeleteAccountConfirmModal
-        isOpen={deleteModalOpen}
-        confirming={isDeleting}
-        onCancel={() => {
-          if (!isDeleting) setDeleteModalOpen(false);
-        }}
-        onConfirm={handleDeleteAccount}
+      <AccountLifecycleModal
+        key={lifecycleOperation ?? 'closed'}
+        operation={lifecycleOperation}
+        isOpen={Boolean(lifecycleOperation)}
+        onClose={() => setLifecycleOperation(null)}
+        onCompleted={handleLifecycleCompleted}
       />
     </SettingsPageShell>
   );

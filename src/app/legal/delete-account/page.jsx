@@ -1,49 +1,18 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { toast } from 'sonner';
 import LegalLayout from '../layout';
 import LegalDocumentView from '../LegalDocumentView';
 import { getLegalUi } from '../../../i18n/legal';
-import { authApi } from '../../../services/auth';
-import { profileApi } from '../../../services/profileApi';
 import { useAuthStore } from '../../../zustand/useAuthStore';
-import { getApiErrorMessage } from '../../../utils/getApiErrorMessage';
+
+/** Deletion itself happens in Settings → Security → Account management (identity confirmation, 30-day grace). */
+const ACCOUNT_DELETION_SETTINGS_PATH = '/settings/security?manage=delete';
 
 export default function LegalDeleteAccountPage() {
   const { i18n } = useTranslation();
   const ui = getLegalUi(i18n.language);
   const navigate = useNavigate();
   const isAuthed = useAuthStore((s) => s.isAuthed);
-  const clearSession = useAuthStore((s) => s.clearSession);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  const handleDeleteAccount = async () => {
-    if (!isAuthed) {
-      navigate('/auth/login');
-      return;
-    }
-
-    const confirmed = window.confirm(ui.deleteAccountConfirm);
-    if (!confirmed) return;
-
-    try {
-      setIsDeleting(true);
-      await profileApi.deleteAccount();
-      try {
-        await authApi.logout();
-      } catch {
-        /* session may already be invalid */
-      }
-      await clearSession();
-      toast.success(ui.deleteAccountSuccess);
-      navigate('/', { replace: true });
-    } catch (error) {
-      toast.error(getApiErrorMessage(error) || ui.deleteAccountConfirm);
-    } finally {
-      setIsDeleting(false);
-    }
-  };
 
   return (
     <LegalLayout>
@@ -53,10 +22,9 @@ export default function LegalDeleteAccountPage() {
           <button
             type="button"
             className="legalDeleteAction__btn"
-            onClick={handleDeleteAccount}
-            disabled={isDeleting}
+            onClick={() => navigate(ACCOUNT_DELETION_SETTINGS_PATH)}
           >
-            {isDeleting ? '…' : ui.deleteAccountAction}
+            {ui.deleteAccountAction}
           </button>
         </div>
       ) : null}

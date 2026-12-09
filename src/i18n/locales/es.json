@@ -1290,18 +1290,59 @@
           "unknown": "Evento de seguridad"
         }
       },
-      "deleteAccount": {
-        "dangerZoneTitle": "Zona de peligro",
-        "dangerZoneDesc": "Elimina tu cuenta de forma permanente. No se puede deshacer.",
-        "deleteButton": "Eliminar cuenta",
-        "modalTitle": "¿Eliminar la cuenta?",
-        "modalWarning": "Esta acción no se puede deshacer. Se eliminarán tus datos personales y perderás el acceso a esta cuenta.",
-        "modalInputLabel": "Escribe DELETE para confirmar",
-        "modalConfirm": "Eliminar cuenta",
-        "modalConfirming": "Eliminando…",
-        "modalCancel": "Cancelar",
-        "success": "Cuenta eliminada",
-        "error": "No se pudo eliminar la cuenta"
+      "accountManagement": {
+        "title": "Gestión de la cuenta",
+        "desc": "Oculta temporalmente tu cuenta o solicita su eliminación.",
+        "cancel": "Cancelar",
+        "continue": "Continuar",
+        "checking": "Comprobando…",
+        "deactivate": {
+          "title": "Desactivar cuenta",
+          "desc": "Ocultar temporalmente tu perfil. Puedes restaurarlo simplemente iniciando sesión.",
+          "modalTitle": "¿Desactivar la cuenta?",
+          "modalLead": "La desactivación es temporal: tus datos no se eliminan.",
+          "pointHidden": "Tu perfil y tus publicaciones dejarán de ser visibles para los demás.",
+          "pointSessions": "Se cerrarán todas las sesiones en todos los dispositivos.",
+          "pointRestore": "Para restaurar tu cuenta, solo inicia sesión: tu perfil, amigos y mensajes se conservan.",
+          "submit": "Desactivar",
+          "submitting": "Desactivando…",
+          "success": "Cuenta desactivada. Para restaurarla, solo inicia sesión."
+        },
+        "deletion": {
+          "title": "Eliminar cuenta",
+          "desc": "Eliminación definitiva tras 30 días. Hasta entonces puedes cancelarla.",
+          "modalTitle": "¿Eliminar la cuenta?",
+          "modalLead": "Estás solicitando la eliminación de tu cuenta de LUNMEYO.",
+          "pointHidden": "Tu perfil dejará de ser visible para los demás de inmediato y se cerrarán todas las sesiones.",
+          "pointGrace": "La eliminación definitiva se realizará en 30 días.",
+          "pointCancel": "Hasta entonces puedes cancelar la eliminación simplemente iniciando sesión.",
+          "pointFinal": "Tras la eliminación definitiva no será posible restaurar la cuenta ni sus datos.",
+          "submit": "Eliminar cuenta",
+          "submitting": "Enviando solicitud…",
+          "success": "Solicitud recibida. Tu cuenta se eliminará definitivamente el {{date}}. Para cancelar, inicia sesión antes de esa fecha.",
+          "successNoDate": "Solicitud recibida. Tu cuenta se eliminará definitivamente en 30 días. Para cancelar, inicia sesión antes de esa fecha."
+        },
+        "identity": {
+          "lead": "Confirma que eres tú.",
+          "passwordLabel": "Contraseña",
+          "emailCodeLead": "Tu cuenta no tiene contraseña, así que enviaremos un código de confirmación a tu correo.",
+          "sendCode": "Enviar código",
+          "resendCode": "Enviar el código de nuevo",
+          "resendIn": "Reenviar en {{seconds}} s",
+          "codeSent": "El código se ha enviado a tu correo. Es válido durante 10 minutos.",
+          "emailCodeLabel": "Código del correo",
+          "mfaLead": "La verificación en dos pasos está activada: introduce un código de tu aplicación de autenticación o un código de respaldo.",
+          "mfaMethodTotp": "Aplicación",
+          "mfaMethodBackup": "Código de respaldo",
+          "mfaCodeLabel": "Código de la aplicación",
+          "backupCodeLabel": "Código de respaldo",
+          "fillAll": "Rellena todos los campos para confirmar."
+        },
+        "errors": {
+          "wrongPassword": "Contraseña incorrecta.",
+          "wrongMfaCode": "Código de verificación en dos pasos incorrecto.",
+          "generic": "No se pudo completar la acción. Inténtalo de nuevo."
+        }
       }
     },
     "blocked": {
