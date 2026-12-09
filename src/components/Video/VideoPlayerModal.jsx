@@ -34,11 +34,16 @@ export default function VideoPlayerModal({
     active: Boolean(isOpen && video?.videoUrl),
   });
   const [posterUrl, setPosterUrl] = useState(undefined);
+  // Display-only: lets the tablet/desktop layout size the player to the video's own ratio.
+  const [videoRatio, setVideoRatio] = useState(null);
   const [isMobileVideo, setIsMobileVideo] = useState(
     () => window.matchMedia('(max-width: 550px)').matches
   );
   const touchStart = useRef(null);
   const authorId = video?.raw?.author?.id ?? video?.authorId ?? null;
+  const canFollowAuthor = Boolean(
+    onFollowAuthor && !isAuthorFollowed && String(video?.authorId) !== String(currentUserId)
+  );
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 550px)');
@@ -106,6 +111,10 @@ export default function VideoPlayerModal({
   });
 
   useEffect(() => {
+    setVideoRatio(null);
+  }, [video?.id, video?.videoUrl]);
+
+  useEffect(() => {
     if (!isOpen || !video) {
       setPosterUrl(undefined);
       return undefined;
@@ -164,11 +173,11 @@ export default function VideoPlayerModal({
       >
         <div className="videoPlayerModal__head">
           <div className="videoPlayerModal__meta">
-            <h2 className="videoPlayerModal__title">{video.title || video.name || t("videoUi.title")}</h2>
+            <h2 className="videoPlayerModal__title" dir="auto">{video.title || video.name || t("videoUi.title")}</h2>
             {video.name && video.title && (
               <div className="videoPlayerModal__authorRow">
-                <p className="videoPlayerModal__author">{video.name}</p>
-                {!isAuthorFollowed && String(video.authorId) !== String(currentUserId) && (
+                <p className="videoPlayerModal__author" dir="auto">{video.name}</p>
+                {canFollowAuthor && (
                   <button
                     type="button"
                     className="videoPlayerModal__follow--text"
@@ -180,7 +189,7 @@ export default function VideoPlayerModal({
                 )}
               </div>
             )}
-            {video.location && <p className="videoPlayerModal__location">{video.location}</p>}
+            {video.location && <p className="videoPlayerModal__location" dir="auto">{video.location}</p>}
           </div>
           <div className="videoPlayerModal__actions">
             {canDelete && (
@@ -222,6 +231,12 @@ export default function VideoPlayerModal({
             mediaSoundRef(node);
           }}
           className="videoPlayerModal__player"
+          style={videoRatio ? { '--video-ratio': videoRatio } : undefined}
+          data-fit={videoRatio && 1 / videoRatio < 1.5 ? 'contain' : 'cover'}
+          onLoadedMetadata={(e) => {
+            const { videoWidth, videoHeight } = e.currentTarget;
+            if (videoWidth > 0 && videoHeight > 0) setVideoRatio(videoWidth / videoHeight);
+          }}
           src={video.videoUrl}
           poster={posterUrl}
           controls
@@ -230,8 +245,8 @@ export default function VideoPlayerModal({
         />
         <div className="videoPlayerModal__mobileInfo">
           <div className="videoPlayerModal__mobileAuthorRow">
-            {video.name && <p className="videoPlayerModal__mobileAuthor">{video.name}</p>}
-            {!isAuthorFollowed && String(video.authorId) !== String(currentUserId) && (
+            {video.name && <p className="videoPlayerModal__mobileAuthor" dir="auto">{video.name}</p>}
+            {canFollowAuthor && (
               <button
                 type="button"
                 className="videoPlayerModal__follow--text"
@@ -242,19 +257,19 @@ export default function VideoPlayerModal({
               </button>
             )}
           </div>
-          {video.title && <h2 className="videoPlayerModal__mobileTitle">{video.title}</h2>}
+          {video.title && <h2 className="videoPlayerModal__mobileTitle" dir="auto">{video.title}</h2>}
 
           {/* {video.location && <p className="videoPlayerModal__mobileLocation">{video.location}</p>} */}
         </div>
 
-        <div className="videoPlayerModal__mobileActions">
-          <div className="videoPlayerModal__author">
+        <div className="videoPlayerModal__rail">
+          <div className="videoPlayerModal__railAuthor">
             <button
               type="button"
               className="videoPlayerModal__authorAvatar"
               onClick={() => onOpenAuthor?.(video.authorUsername)}
               aria-label={t("videoUi.openAuthor")}
-              disabled={!video.authorUsername}
+              disabled={!onOpenAuthor || !video.authorUsername}
             >
               {video.avatarUrl ? (
                 <img src={video.avatarUrl} alt="" />
@@ -263,39 +278,48 @@ export default function VideoPlayerModal({
               )}
             </button>
 
-            {!isAuthorFollowed && String(video.authorId) !== String(currentUserId) && (
+            {canFollowAuthor && (
               <button
                 type="button"
-                className="videoPlayerModal__follow--cicle"
+                className="videoPlayerModal__followPlus"
                 onClick={(e) => onFollowAuthor?.(e, video)}
                 aria-label={t("videoUi.followAuthor")}
               >
-                +
+                <span aria-hidden="true">+</span>
               </button>
             )}
           </div>
-          <button
-            type="button"
-            className={`videoPlayerModal__action ${video.isLikedByMe ? 'active' : ''}`}
-            onClick={(e) => onToggleLike?.(e, video)}
-            disabled={likeLoadingId === video.id}
-            aria-label={video.isLikedByMe ? t("videoUi.unlike") : t("videoUi.like")}
-            aria-pressed={video.isLikedByMe}
-          >
-            <img src={profileIcons.heartVideo} alt="" />
-            <span>{video.likes}</span>
-          </button>
 
-          <button
-            type="button"
-            className={`videoPlayerModal__action ${video.isSavedByMe ? 'active' : ''}`}
-            onClick={(e) => onToggleSave?.(e, video)}
-            disabled={saveLoadingId === video.id}
-            aria-label={video.isSavedByMe ? t("videoUi.unsave") : t("videoUi.save")}
-            aria-pressed={video.isSavedByMe}
-          >
-            <img src={profileIcons.savedPost} alt="" />
-          </button>
+          {onToggleLike && (
+            <button
+              type="button"
+              className={`videoPlayerModal__action ${video.isLikedByMe ? 'active' : ''}`}
+              onClick={(e) => onToggleLike(e, video)}
+              disabled={likeLoadingId === video.id}
+              aria-label={video.isLikedByMe ? t("videoUi.unlike") : t("videoUi.like")}
+              aria-pressed={Boolean(video.isLikedByMe)}
+            >
+              <span className="videoPlayerModal__actionDisc">
+                <img src={profileIcons.heartVideo} alt="" />
+              </span>
+              <span className="videoPlayerModal__actionCount">{video.likes ?? 0}</span>
+            </button>
+          )}
+
+          {onToggleSave && (
+            <button
+              type="button"
+              className={`videoPlayerModal__action ${video.isSavedByMe ? 'active' : ''}`}
+              onClick={(e) => onToggleSave(e, video)}
+              disabled={saveLoadingId === video.id}
+              aria-label={video.isSavedByMe ? t("videoUi.unsave") : t("videoUi.save")}
+              aria-pressed={Boolean(video.isSavedByMe)}
+            >
+              <span className="videoPlayerModal__actionDisc">
+                <img src={profileIcons.savedPost} alt="" />
+              </span>
+            </button>
+          )}
         </div>
       </div>
     </div>
