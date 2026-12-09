@@ -116,27 +116,6 @@
   line-height: 1.4;
 }
 
-.mfa-code-field__label {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.mfa-code-field__control.authField__control::before {
-  background: var(--field-inner, rgba(18, 10, 34, 0.6));
-}
-
-.mfa-code-field__input.authField__input {
-  padding: 0 16px;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-align: center;
-  color: var(--field-text, rgba(255, 255, 255, 0.92));
-}
-
 .mfa-verify__timer-hint {
   display: flex;
   align-items: center;
@@ -173,60 +152,6 @@
   cursor: pointer;
 }
 
-.mfa-otp-cells {
-  position: relative;
-}
-
-.mfa-otp-cells__autofill {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-}
-
-.mfa-otp-cells__row {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.mfa-otp-cells__cell {
-  width: 100%;
-  aspect-ratio: 1;
-  max-height: 52px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(8, 4, 18, 0.55);
-  color: rgba(255, 255, 255, 0.95);
-  font: inherit;
-  font-size: 22px;
-  font-weight: 600;
-  text-align: center;
-  padding: 0;
-  box-sizing: border-box;
-  caret-color: #ff4fb1;
-}
-
-.mfa-otp-cells__cell:focus {
-  outline: none;
-  border-color: rgba(255, 79, 177, 0.75);
-  box-shadow: 0 0 0 2px rgba(79, 107, 255, 0.35);
-}
-
-.mfa-otp-cells__cell:disabled {
-  opacity: 0.55;
-}
-
-.mfa-code-field__hint {
-  text-align: center;
-}
-
-.mfa-code-field__error {
-  text-align: center;
-  color: #ffb3b3 !important;
-}
-
 [data-theme='light'] .mfa-verify__card {
   background: rgba(255, 255, 255, 0.92);
   border-color: rgba(0, 0, 0, 0.08);
@@ -245,22 +170,12 @@
   color: rgba(30, 20, 50, 0.65);
 }
 
-[data-theme='light'] .mfa-code-field__label {
-  color: rgba(30, 20, 50, 0.88);
-}
-
 [data-theme='light'] .mfa-verify__timer-hint {
   color: rgba(30, 20, 50, 0.58);
 }
 
 [data-theme='light'] .mfa-verify__help-link {
   color: rgba(60, 40, 120, 0.85);
-}
-
-[data-theme='light'] .mfa-otp-cells__cell {
-  background: rgba(255, 255, 255, 0.95);
-  border-color: rgba(79, 107, 255, 0.22);
-  color: rgba(20, 12, 40, 0.92);
 }
 
 @media (max-width: 380px) {
