@@ -261,7 +261,7 @@ export default function ProfileHome({
 
   const profileCity = String(user?.city || "").trim();
   const profileCountry = String(user?.country || "").trim();
-  const bioLine1 = fullNameReal ? `${fullNameReal}.` : "";
+  const bioLine1 = fullNameReal;
 
   const friends = useMemo(() => {
     if (Array.isArray(followingList) && followingList.length > 0) {
