@@ -195,7 +195,7 @@ export default {
         {
           "heading": "6. Stížnosti",
           "paragraphs": [
-            "Použijte funkci \"Stížnost\" v příbězích, profilech nebo kontaktujte podporu. Stížnosti prověřujeme a můžeme uplatnit sankce."
+            "Použijte funkci \"Nahlásit\" v příbězích, profilech nebo kontaktujte podporu. Stížnosti prověřujeme a můžeme uplatnit sankce."
           ]
         }
       ]
@@ -267,7 +267,7 @@ export default {
   ],
   "LEGAL_UI": {
     "brand": "Legal · LunMeYo",
-    "backHome": "Na hlavní",
+    "backHome": "Zpět na hlavní stránku",
     "versionLabel": "Verze",
     "updatedLabel": "Aktualizováno",
     "acceptTermsTitle": "Přijměte podmínky",
@@ -276,12 +276,10 @@ export default {
     "acceptTermsTermsLink": "Podmínky použití",
     "acceptTermsPrefix": "Přijímám",
     "acceptTermsConnector": "a",
-    "acceptTermsPrivacyLink": "Privacy Policy",
-    "acceptTermsSubmit": "Continue",
-    "acceptTermsDecline": "Reject",
-    "acceptTermsSubmitting": "Saving…",
-    "deleteAccountAction": "Smazat můj účet",
-    "deleteAccountConfirm": "Are you sure? Tuto akci nelze vrátit zpět. Váš profil bude anonymizován.",
-    "deleteAccountSuccess": "Account deleted"
+    "acceptTermsPrivacyLink": "Zásady ochrany osobních údajů",
+    "acceptTermsSubmit": "Pokračovat",
+    "acceptTermsDecline": "Odmítnout",
+    "acceptTermsSubmitting": "Ukládání…",
+    "deleteAccountAction": "Smazat můj účet"
   }
 };
