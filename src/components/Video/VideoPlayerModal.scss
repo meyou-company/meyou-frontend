@@ -17,11 +17,7 @@
 .videoPlayerModal__panel {
   position: relative;
   z-index: 1;
-  width: min(900px, 100%);
   max-height: calc(100vh - 32px);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
 }
 
 .videoPlayerModal__head {
@@ -141,9 +137,243 @@
 }
 
 .videoPlayerModal__mobileInfo,
-.videoPlayerModal__mobileActions,
 .videoPlayerModal__back {
   display: none;
+}
+
+/*
+ * Action rail — same metrics as Mobile VideoViewer (meyou-mobile
+ * src/features/videos/components/VideoViewer.tsx): one 56px column, every
+ * action in the same 44px disc on one axis, 14px between actions, avatar 46
+ * with the «+» over its lower edge, like counter centred under the heart.
+ * Translucent disc + soft shadow keep the white icons readable on light video.
+ * Tablet/desktop: the rail sits next to the video, bottom-aligned with it.
+ */
+.videoPlayerModal__panel {
+  display: grid;
+  /* The video keeps its own aspect ratio and the rail hugs its right edge. */
+  grid-template-columns: auto 56px;
+  justify-content: center;
+  column-gap: 12px;
+  row-gap: 12px;
+  max-width: min(968px, 100%);
+  /* Layout is not mirrored in Arabic (as the feed/video shells); texts use dir="auto". */
+  direction: ltr;
+}
+
+.videoPlayerModal__head {
+  grid-column: 1 / -1;
+}
+
+.videoPlayerModal__player {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+@media (min-width: 551px) {
+  .videoPlayerModal__player {
+    /*
+     * Player box = the video's own ratio (--video-ratio from loadedmetadata, 16:9
+     * until then), as large as fits: full height for portrait, full width for
+     * landscape. The rail then sits right next to the picture, bottom-aligned.
+     */
+    --player-max-w: calc(min(968px, 100vw - 32px) - 68px);
+    --player-max-h: calc(100vh - 120px);
+
+    width: auto;
+    height: min(var(--player-max-h), calc(var(--player-max-w) / var(--video-ratio, 1.7778)));
+    max-width: var(--player-max-w);
+    max-height: none;
+  }
+}
+
+.videoPlayerModal__rail {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 56px;
+}
+
+.videoPlayerModal__railAuthor {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 56px;
+  padding-bottom: 10px;
+}
+
+.videoPlayerModal__authorAvatar {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  background: #444;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  span {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+}
+
+.videoPlayerModal__followPlus {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 2;
+
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  background: #ff4fb1;
+  color: #fff;
+  font: inherit;
+
+  transform: translateX(-50%);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+
+  span {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    /* optical centring of the glyph */
+    margin-top: -1px;
+  }
+
+  /* 44px hit area around the 20px badge */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+  }
+
+  &:hover {
+    transform: translateX(-50%) scale(1.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+.videoPlayerModal__action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 56px;
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    .videoPlayerModal__actionDisc {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+  }
+
+  &:hover:not(:disabled) .videoPlayerModal__actionDisc {
+    background: rgba(0, 0, 0, 0.42);
+  }
+
+  &:active:not(:disabled) .videoPlayerModal__actionDisc {
+    transform: scale(0.94);
+  }
+
+  &.active {
+    color: #ff4fb1;
+
+    .videoPlayerModal__actionDisc img {
+      filter: brightness(0) saturate(100%) invert(52%) sepia(86%) saturate(2878%)
+        hue-rotate(298deg) brightness(101%) contrast(101%)
+        drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+    }
+  }
+}
+
+.videoPlayerModal__actionDisc {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
+
+  img {
+    display: block;
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+    filter: brightness(0) invert(1) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+  }
+}
+
+.videoPlayerModal__actionCount {
+  min-width: 44px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+  text-align: center;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 550px) {
@@ -243,7 +473,7 @@
     align-items: flex-start;
     gap: 4px;
 
-    max-width: calc(100% - 90px);
+    right: 76px;
     color: #fff;
 
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
@@ -320,138 +550,16 @@
     white-space: nowrap;
   }
 
-  .videoPlayerModal__mobileActions {
+  /* Like Mobile VideoViewer: tall portrait fills the screen, anything wider is shown whole. */
+  .videoPlayerModal__player[data-fit='contain'] {
+    object-fit: contain;
+  }
+
+  /* Rail over the video, on the same baseline as the caption (no overlap with it or the controls). */
+  .videoPlayerModal__rail {
     position: absolute;
-    right: 12px;
-    bottom: calc(250px + env(safe-area-inset-bottom));
+    right: 8px;
+    bottom: calc(64px + env(safe-area-inset-bottom));
     z-index: 5;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-
-    .videoPlayerModal {
-      &__author {
-        position: relative;
-
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      &__authorAvatar {
-        display: grid;
-        place-items: center;
-        width: 44px;
-        height: 44px;
-        padding: 0;
-        overflow: hidden;
-        border: 0;
-        border-radius: 50%;
-        background: #444;
-        color: #fff;
-        cursor: pointer;
-        flex-shrink: 0;
-
-        img {
-          display: block;
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-        }
-
-        span {
-          font-size: 18px;
-          line-height: 1;
-        }
-
-        &:disabled {
-          cursor: default;
-        }
-      }
-
-      &__follow--cicle {
-        position: absolute;
-        bottom: -7px;
-        left: 50%;
-        z-index: 2;
-
-        display: grid;
-        place-items: center;
-
-        width: 21px;
-        height: 21px;
-        padding: 0;
-
-        border: 2px solid #fff;
-        border-radius: 50%;
-        background: #ff4f9a;
-        color: #fff;
-
-        font-size: 17px;
-        font-weight: 600;
-        line-height: 1;
-
-        transform: translateX(-50%);
-        cursor: pointer;
-      }
-    }
-
-    .videoPlayerModal__action {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-
-      width: 44px;
-      min-height: 44px;
-      min-width: 44px;
-      padding: 0;
-      flex-shrink: 0;
-
-      border: 0;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.45);
-      color: #fff;
-
-      cursor: pointer;
-
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-
-      img {
-        display: block;
-        width: 22px;
-        height: 22px;
-        object-fit: contain;
-        filter: brightness(0) invert(1);
-      }
-
-      span {
-        font-size: 10px;
-        line-height: 1;
-      }
-
-      &.active {
-        color: #ff4fb1;
-
-        img {
-          filter: brightness(0) saturate(100%) invert(52%) sepia(86%) saturate(2878%)
-            hue-rotate(298deg) brightness(101%) contrast(101%);
-        }
-      }
-
-      &:disabled {
-        opacity: 0.6;
-        cursor: wait;
-      }
-
-      &:focus-visible {
-        outline: 2px solid #fff;
-        outline-offset: 3px;
-      }
-    }
   }
 }
