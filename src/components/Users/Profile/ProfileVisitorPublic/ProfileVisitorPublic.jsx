@@ -194,7 +194,7 @@ export default function ProfileVisitorPublic({
   };
 
   const location = [user?.city, user?.country].filter(Boolean).join(', ') || '';
-  const bioLine1 = fullNameReal ? `${fullNameReal}.` : '';
+  const bioLine1 = fullNameReal;
   const bioLine2 = location ? `${location}.` : '';
 
   const friends = useMemo(() => {
