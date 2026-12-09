@@ -195,7 +195,7 @@ export default {
         {
           "heading": "6. Şikayetler",
           "paragraphs": [
-            "Hikayelerde, profillerde \"Şikayet\" işlevini kullanın veya destek ekibiyle iletişime geçin. Şikayetleri inceliyoruz ve yaptırım uygulayabiliriz."
+            "Hikayelerde, profillerde \"Bildir\" işlevini kullanın veya destek ekibiyle iletişime geçin. Şikayetleri inceliyoruz ve yaptırım uygulayabiliriz."
           ]
         }
       ]
@@ -267,7 +267,7 @@ export default {
   ],
   "LEGAL_UI": {
     "brand": "Legal · LunMeYo",
-    "backHome": "Ana konuya geçiyoruz",
+    "backHome": "Ana sayfaya dön",
     "versionLabel": "Sürüm",
     "updatedLabel": "Güncellendi",
     "acceptTermsTitle": "Şartları kabul edin",
@@ -280,8 +280,6 @@ export default {
     "acceptTermsSubmit": "Devam et",
     "acceptTermsDecline": "Reddet",
     "acceptTermsSubmitting": "Kaydediliyor…",
-    "deleteAccountAction": "Hesabımı sil",
-    "deleteAccountConfirm": "Emin misin? Bu eylem geri alınamaz. Profiliniz anonimleştirilecektir.",
-    "deleteAccountSuccess": "Hesap silindi"
+    "deleteAccountAction": "Hesabımı sil"
   }
 };

@@ -1,6 +1,6 @@
 /**
- * Legal document content (Ukrainian default).
- * Structure prepared for future i18n: add `en.js`, `ru.js` and merge in index.js.
+ * Legal document content — Ukrainian original (the source for every translation).
+ * Translations live next to it (en, ru, ar, cs, es, fr, tr) with the same structure; see index.js.
  */
 
 export const LEGAL_VERSION = '1.0';
@@ -215,7 +215,7 @@ export const LEGAL_DOCUMENTS = {
       {
         heading: '6. Скарги',
         paragraphs: [
-          'Використовуйте функцію «Пожаловаться» у stories, профілях або звертайтеся до підтримки. Ми розглядаємо скарги та можемо застосовувати санкції.',
+          'Використовуйте функцію «Поскаржитись» у stories, профілях або звертайтеся до підтримки. Ми розглядаємо скарги та можемо застосовувати санкції.',
         ],
       },
     ],
@@ -225,7 +225,7 @@ export const LEGAL_DOCUMENTS = {
     updatedAt: '17 червня 2026',
     version: LEGAL_VERSION,
     intro:
-      'Ви можете видалити свій акаунт LunMeYo у будь-який мoment. Нижче описано, що відбувається з вашими даними.',
+      'Ви можете видалити свій акаунт LunMeYo у будь-який момент. Нижче описано, що відбувається з вашими даними.',
     sections: [
       {
         heading: '1. Як видалити акаунт',
@@ -283,7 +283,4 @@ export const LEGAL_UI = {
   acceptTermsDecline: 'Відхилити',
   acceptTermsSubmitting: 'Збереження…',
   deleteAccountAction: 'Видалити мій акаунт',
-  deleteAccountConfirm:
-    'Ви впевнені? Цю дію не можна скасувати. Ваш профіль буде анонімізовано.',
-  deleteAccountSuccess: 'Акаунт видалено',
 };
