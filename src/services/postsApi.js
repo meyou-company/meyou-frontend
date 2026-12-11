@@ -309,6 +309,7 @@ export const postsApi = {
     const text = [String(payload.message || '').trim(), buildPostShareUrl(postId)].filter(Boolean).join('\n');
     const sentRecipientUserIds = [];
     const messages = [];
+    const notificationFailedRecipientUserIds = [];
     for (const recipient of recipients) {
       try {
         const conversation = await conversationsApi.create(recipient);
@@ -329,13 +330,22 @@ export const postsApi = {
             ...previous.filter(item => String(item.id) !== String(conversationId))];
         });
         dispatchMessageCreated({ conversationId, message: created, incrementUnread: false });
+        // This endpoint creates the post-share notification; chat delivery above is separate.
+        try {
+          await api.post(`/posts/${encodeURIComponent(postId)}/send`, {
+            recipientUserIds: [recipient],
+            message: String(payload.message || '').trim(),
+          });
+        } catch {
+          notificationFailedRecipientUserIds.push(recipient);
+        }
       } catch (cause) {
         const error = new Error(getApiErrorMessage(cause, 'posts.toast.sendFailed'), { cause });
         error.sentRecipientUserIds = sentRecipientUserIds;
         throw error;
       }
     }
-    return { messages, sentRecipientUserIds };
+    return { messages, sentRecipientUserIds, notificationFailedRecipientUserIds };
   },
 
   /** PUT /posts/:id — редагування допису (partial; omit fields you don't change) */

@@ -2430,6 +2430,7 @@
       "repostSuccess": "Repost published to your feed",
       "repostDone": "Reposted",
       "sendSuccess": "Post sent",
+      "sentWithoutNotification": "The post was delivered to the chat, but its notification could not be sent. Do not resend the post.",
       "sendFailed": "Could not send post",
       "mediaUploadDisabled": "Media upload temporarily unavailable. Post will be published with text only.",
       "mediaUploadPartial": "Media upload temporarily unavailable. Some files were not added.",
