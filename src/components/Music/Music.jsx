@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
+import { LuCirclePlus } from 'react-icons/lu';
 import Header from '../Navigation/Header';
 import profileIcons from '../../constants/profileIcons';
 import { useMusicPage } from '../../hooks/useMusicPage';
@@ -164,12 +165,12 @@ export default function Music() {
     <div
       className={`music${playerVisible ? ' music--hasPlayer' : ''}${playerVisible && isPlayerMobile ? ' music--hasPlayerMobile' : ''}${musicPageFullscreen ? ' music--playerFullscreen' : ''}`}
     >
-      <Header alwaysVisible />
+      <Header alwaysVisible includeMusic />
 
       <header className="music__top">
         <h1 className="music__title">{t('music.title')}</h1>
         <button type="button" className="music__uploadBtn" onClick={() => setUploadOpen(true)}>
-          <img src={profileIcons.plusBlack} alt="" className="music__uploadIcon" />
+          <LuCirclePlus aria-hidden="true" className="music__uploadIcon" />
           <span>{t('musicUi.uploadCta')}</span>
         </button>
       </header>
@@ -213,7 +214,7 @@ export default function Music() {
         />
       ) : null}
 
-      <div className={`music__layout${isDesktop ? ' music__layout--desktop' : ''}`}>
+      <div className={`music__layout${isDesktop ? ' music__layout--desktop' : ''}${showForYouSections ? ' music__layout--forYou' : ''}`}>
         <div className="music__mainCol">
           {music.loadError ? (
             <MusicEmptyState
@@ -292,7 +293,7 @@ export default function Music() {
           )}
         </div>
 
-        {isDesktop ? (
+        {isDesktop && !showForYouSections ? (
           <MusicSidebar
             playlists={music.library.playlists}
             onOpenPlaylist={(pl) => setPlaylistDetail(pl)}

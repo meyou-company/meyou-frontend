@@ -174,6 +174,13 @@ export default function SharePostModal({
       toast.success(t('posts.toast.sendSuccess'));
       onClose?.();
     } catch (e) {
+      if (e.sentRecipientUserIds?.length) {
+        setSelectedById(previous => {
+          const remaining = new Map(previous);
+          e.sentRecipientUserIds.forEach(id => remaining.delete(id));
+          return remaining;
+        });
+      }
       const text = e?.message || t('posts.toast.sendFailed');
       setStatus({ type: 'error', text });
       toast.error(text);

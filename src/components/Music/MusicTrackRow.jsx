@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { formatTrackDuration } from './musicUtils';
 import { MusicIconHeart, MusicIconPause, MusicIconPlay, MusicIconPlus } from './MusicIcons';
 import MusicTrackCover from './MusicTrackCover';
+import { LuEllipsis } from 'react-icons/lu';
 
 export default function MusicTrackRow({
   track,
@@ -32,11 +33,11 @@ export default function MusicTrackRow({
         <button
           type="button"
           className="musicTrack__play"
-          onClick={() => onPlay?.(track)}
+          onClick={handleCoverClick}
           aria-label={isPlaying ? t('musicUi.player.pause') : t('musicUi.player.play')}
         >
           <span className="musicTrack__playIcon" aria-hidden="true">
-            {isPlaying ? '❚❚' : '▶'}
+            {isPlaying ? <MusicIconPause /> : <MusicIconPlay />}
           </span>
         </button>
       ) : null}
@@ -102,7 +103,7 @@ export default function MusicTrackRow({
           aria-label={t('musicUi.menu.open')}
           aria-haspopup="menu"
         >
-          <span aria-hidden="true">⋯</span>
+          <LuEllipsis aria-hidden="true" />
         </button>
       </div>
     </article>

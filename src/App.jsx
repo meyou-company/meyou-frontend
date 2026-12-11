@@ -8,8 +8,10 @@ import RootErrorBoundary from './components/RootErrorBoundary/RootErrorBoundary'
 import { GlobalLoaderProvider } from './context/GlobalLoaderContext';
 import GlobalLoader from './components/GlobalLoader/GlobalLoader';
 import SessionRecoveryNotice from './components/SessionRecoveryNotice/SessionRecoveryNotice';
+import { useModalScrollGuard } from './hooks/useModalScrollGuard';
 
 function AppBootstrap() {
+  useModalScrollGuard();
   const didInitRef = useRef(false);
 
   useEffect(() => {

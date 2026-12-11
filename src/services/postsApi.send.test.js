@@ -1,0 +1,37 @@
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { postsApi } from './postsApi';
+import { conversationsApi } from './conversationsApi';
+import { useMessengerCacheStore } from '../zustand/useMessengerCacheStore';
+
+vi.mock('./conversationsApi', () => ({ conversationsApi: { create: vi.fn(), sendMessage: vi.fn() } }));
+beforeEach(() => {
+  conversationsApi.create.mockImplementation(async id => ({ id: `chat-${id}` }));
+  conversationsApi.sendMessage.mockImplementation(async (id, payload) => ({ id: `message-${id}`, conversationId: id, ...payload, createdAt: '2026-12-11T12:00:00Z' }));
+});
+afterEach(() => { vi.resetAllMocks(); useMessengerCacheStore.getState().reset(); });
+
+it('delivers the post link and comment through the messenger API to every unique recipient', async () => {
+  await postsApi.send('post-id', { recipientUserIds: ['a', 'b', 'a'], message: ' Look at this ' });
+  expect(conversationsApi.create.mock.calls).toEqual([['a'], ['b']]);
+  expect(conversationsApi.sendMessage).toHaveBeenCalledWith('chat-a', { type: 'TEXT', text: expect.stringMatching(/^Look at this\nhttps?:\/\/[^\n]+\/post\/post-id$/) });
+  expect(useMessengerCacheStore.getState().getInboxSnapshot().conversations).toHaveLength(2);
+});
+it('includes the link when no optional comment was entered and updates a cached thread', async () => {
+  useMessengerCacheStore.getState().saveThread('chat-a', { messages: [], hasMoreOlder: false });
+  await postsApi.send('post-id', { recipientUserIds: ['a'] });
+  const thread = useMessengerCacheStore.getState().getThread('chat-a');
+  expect(thread.messages[0].text).toMatch(/\/post\/post-id$/);
+});
+it('reports partial delivery so retry can exclude recipients who already received the post', async () => {
+  conversationsApi.sendMessage.mockRejectedValueOnce(new Error('blocked'));
+  await expect(postsApi.send('post-id', { recipientUserIds: ['a', 'b'] })).rejects.toMatchObject({ sentRecipientUserIds: [] });
+  conversationsApi.sendMessage.mockResolvedValueOnce({ id: 'sent-a' }).mockRejectedValueOnce(new Error('offline'));
+  await expect(postsApi.send('post-id', { recipientUserIds: ['a', 'b'] })).rejects.toMatchObject({ sentRecipientUserIds: ['a'] });
+});
+it('does not report success without a conversation and persisted message acknowledgement', async () => {
+  conversationsApi.create.mockResolvedValueOnce({});
+  await expect(postsApi.send('post-id', { recipientUserIds: ['a'] })).rejects.toBeTruthy();
+  expect(conversationsApi.sendMessage).not.toHaveBeenCalled();
+  conversationsApi.sendMessage.mockResolvedValueOnce({});
+  await expect(postsApi.send('post-id', { recipientUserIds: ['a'] })).rejects.toBeTruthy();
+});

@@ -42,6 +42,7 @@
 }
 
 .guestPreviewBanner__exit {
+  color: #1a1a1a;
   border: 1px solid rgba(0, 0, 0, 0.35);
   border-radius: 999px;
   background: #fff;
@@ -50,16 +51,19 @@
   cursor: pointer;
 }
 
-body.dark .guestPreviewBanner {
+:global(body.dark) .guestPreviewBanner,
+:global(html[data-theme='dark']) .guestPreviewBanner {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.18);
 }
 
-body.dark .guestPreviewBanner__text {
+:global(body.dark) .guestPreviewBanner__text,
+:global(html[data-theme='dark']) .guestPreviewBanner__text {
   color: rgba(255, 255, 255, 0.92);
 }
 
-body.dark .guestPreviewBanner__exit {
+:global(body.dark) .guestPreviewBanner__exit,
+:global(html[data-theme='dark']) .guestPreviewBanner__exit {
   background: rgba(0, 0, 0, 0.35);
   border-color: rgba(255, 255, 255, 0.35);
   color: rgba(255, 255, 255, 0.92);
