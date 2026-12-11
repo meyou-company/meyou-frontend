@@ -10,7 +10,8 @@ import {
   organizeComments,
 } from '../../utils/mapApiPostToFeedItem';
 import { findCommentInTree, updateCommentInTree } from '../../utils/commentTree';
-import { getPostMediaItems } from '../../utils/postMedia';
+import PostFeedBody from '../PostFeed/PostFeedBody';
+import ImageLightbox from '../PostFeed/ImageLightbox';
 import CommentLikeButton from '../PostFeed/CommentLikeButton';
 import LunmeyoRichText from '../Lunmeyo/LunmeyoRichText';
 import {
@@ -22,7 +23,6 @@ import { formatRelativeTime } from '../../utils/formatPostTime';
 import { resolveProfileUsername } from '../../utils/profileUsername';
 import '../PostFeed/CommentLikeButton.scss';
 
-import { PostExpandableText } from '../PostFeed/PostFeedBody';
 import '../PostFeed/PostFeedBody.scss';
 import './Post.scss';
 
@@ -41,16 +41,21 @@ export default function Post({ onGoBack, onGoProfile }) {
 
   useEffect(() => {
     if (!postId) return;
-
+    let cancelled = false;
+    setLoading(true);
+    setPost(null);
     (async () => {
       try {
         const data = await postsApi.getById(postId);
-        setPost(mapApiPostToFeedItem(data));
+        if (!cancelled) setPost(mapApiPostToFeedItem(data?.post ?? data?.data?.post ?? data?.data ?? data));
+      } catch (error) {
+        if (!cancelled) toast.error(getApiErrorMessage(error) || t('posts.page.notFound'));
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     })();
-  }, [postId]);
+    return () => { cancelled = true; };
+  }, [postId, t]);
 
   useLayoutEffect(() => {
     if (focus === 'comments' && commentsRef.current) {
@@ -113,6 +118,7 @@ function Header({ onBack, onProfile, post }) {
 }
 
 function PostCard({ post, onProfile }) {
+  const [viewer, setViewer] = useState(null);
   return (
     <div className="post">
       <div className="post__header">
@@ -127,16 +133,20 @@ function PostCard({ post, onProfile }) {
         </div>
       </div>
 
-      <PostExpandableText
-        text={post.text || post.fullText || post.shortText}
-        className="post__text postText"
+      <PostFeedBody
+        post={post}
+        postId={post.id}
+        prioritizeFeedMedia
+        onOpenLightbox={(images, index = 0) => setViewer({ images, index })}
       />
-
-      {(() => {
-        const media = getPostMediaItems(post);
-        if (media.length === 0) return null;
-        return <img className="post__image" src={media[0].url} alt="" />;
-      })()}
+      <ImageLightbox
+        isOpen={Boolean(viewer)}
+        images={viewer?.images || []}
+        index={viewer?.index || 0}
+        onClose={() => setViewer(null)}
+        onPrev={() => setViewer(current => ({ ...current, index: (current.index - 1 + current.images.length) % current.images.length }))}
+        onNext={() => setViewer(current => ({ ...current, index: (current.index + 1) % current.images.length }))}
+      />
 
       <div className="post__meta">
         ❤️ {post.counts?.likes ?? post.likesCount ?? 0} · 💬{' '}

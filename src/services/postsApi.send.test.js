@@ -2,6 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { postsApi } from './postsApi';
 import { conversationsApi } from './conversationsApi';
 import { useMessengerCacheStore } from '../zustand/useMessengerCacheStore';
+import { MESSAGE_CREATED_EVENT } from '../constants/messageEvents';
 
 vi.mock('./conversationsApi', () => ({ conversationsApi: { create: vi.fn(), sendMessage: vi.fn() } }));
 beforeEach(() => {
@@ -21,6 +22,16 @@ it('includes the link when no optional comment was entered and updates a cached 
   await postsApi.send('post-id', { recipientUserIds: ['a'] });
   const thread = useMessengerCacheStore.getState().getThread('chat-a');
   expect(thread.messages[0].text).toMatch(/\/post\/post-id$/);
+});
+it('updates an open sender chat after an enveloped message acknowledgement', async () => {
+  const listener = vi.fn();
+  window.addEventListener(MESSAGE_CREATED_EVENT, listener);
+  try {
+    conversationsApi.sendMessage.mockResolvedValueOnce({ message: { _id: 'saved-message', senderId: 'sender' } });
+    await postsApi.send('post-id', { recipientUserIds: ['a'] });
+    expect(listener).toHaveBeenCalledOnce();
+    expect(listener.mock.calls[0][0].detail).toMatchObject({ conversationId: 'chat-a', message: { id: 'saved-message', senderId: 'sender' }, incrementUnread: false });
+  } finally { window.removeEventListener(MESSAGE_CREATED_EVENT, listener); }
 });
 it('reports partial delivery so retry can exclude recipients who already received the post', async () => {
   conversationsApi.sendMessage.mockRejectedValueOnce(new Error('blocked'));

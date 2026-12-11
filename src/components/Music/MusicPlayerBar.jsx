@@ -76,6 +76,15 @@ export default function MusicPlayerBar({
           <button type="button" className="musicPlayer__mobileNext" onClick={onNext} aria-label={t('musicUi.player.next')}>
             ››
           </button>
+          <button
+            type="button"
+            className="musicPlayer__close musicPlayer__mobileClose"
+            onClick={onClose}
+            aria-label={t('musicUi.player.close')}
+            title={t('musicUi.player.close')}
+          >
+            <MusicIconClose />
+          </button>
         </div>
       </footer>
     );

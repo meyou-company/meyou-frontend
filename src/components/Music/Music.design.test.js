@@ -8,14 +8,19 @@ function values(selector, property) {
   css.walkRules(selector, rule => rule.walkDecls(property, declaration => found.push(declaration.value)));
   return found;
 }
-it('keeps the design reference desktop track sizing and single-column recommendations', () => {
-  expect(values('.musicTrack__coverWrap', 'width')).toContain('64px');
-  expect(values('.musicTrack__title', 'font-size')).toContain('20px');
+it('keeps compact desktop tracks and single-column recommendations', () => {
+  expect(values('.musicTrack__coverWrap', 'width').at(-1)).toBe('44px');
+  expect(values('.musicTrack__title', 'font-size').at(-1)).toBe('15px');
+  expect(values('.musicTrack', 'min-height').at(-1)).toBe('64px');
   expect(values('.music__layout--desktop.music__layout--forYou', 'grid-template-columns')).toContain('minmax(0, 1fr)');
 });
 it('allows the mobile title and upload action to wrap without horizontal overflow', () => {
   expect(values('.music__top', 'flex-wrap')).toContain('wrap');
   expect(values('.musicTrack__main', 'min-width')).toContain('0');
+});
+it('places the mobile player directly above the 64px bottom navigation', () => {
+  expect(values('.musicPlayer--mobile', 'bottom').at(-1)).toBe('64px');
+  expect(values('.musicPlayer--mobile', 'padding-bottom').at(-1)).toBe('0');
 });
 it('renders the white-source burger music icon dark by default with a dark-theme inversion', () => {
   const menu = postcss.parse(compile(resolve('src/components/BurgerMenu/BurgerMenu.scss')).css);

@@ -467,7 +467,9 @@ export default function MessageBubble({
                       onTouchStart={event => event.stopPropagation()}
                       onKeyDown={event => event.stopPropagation()}
                     >
-                      {t('posts.share.defaultText')}
+                      <span className="msgBubble__postShareLabel">{t(isMine ? 'posts.share.sentPost' : 'posts.share.receivedPost')}</span>
+                      <span>{t('posts.share.defaultText')}</span>
+                      <span className="msgBubble__postSharePath">{postShare.path}</span>
                     </Link>
                   ) : null}
                 </>

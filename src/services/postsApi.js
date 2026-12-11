@@ -5,6 +5,7 @@ import { i18n } from '../i18n';
 import { getApiErrorMessage } from '../utils/getApiErrorMessage';
 import { useMessengerCacheStore } from '../zustand/useMessengerCacheStore';
 import { mergeMessageHistory } from '../utils/messageHistory';
+import { dispatchMessageCreated } from '../constants/messageEvents';
 
 function extractPostsList(payload) {
   if (!payload) return [];
@@ -311,10 +312,12 @@ export const postsApi = {
     for (const recipient of recipients) {
       try {
         const conversation = await conversationsApi.create(recipient);
-        const row = conversation?.conversation || conversation;
+        const row = conversation?.conversation || conversation?.data?.conversation || conversation?.data || conversation;
         const conversationId = row?.id || row?._id;
         if (!conversationId) throw new Error(i18n.t('posts.toast.sendFailed'));
-        const created = await conversationsApi.sendMessage(conversationId, { type: 'TEXT', text });
+        const response = await conversationsApi.sendMessage(conversationId, { type: 'TEXT', text });
+        const message = response?.message || response?.data?.message || response?.data || response;
+        const created = { type: 'TEXT', text, ...message, id: message?.id || message?._id, conversationId };
         if (!created?.id && !created?._id) throw new Error(i18n.t('posts.toast.sendFailed'));
         messages.push(created);
         sentRecipientUserIds.push(recipient);
@@ -325,6 +328,7 @@ export const postsApi = {
           return [{ ...existing, ...row, id: conversationId, lastMessage: created, updatedAt: created.createdAt },
             ...previous.filter(item => String(item.id) !== String(conversationId))];
         });
+        dispatchMessageCreated({ conversationId, message: created, incrementUnread: false });
       } catch (cause) {
         const error = new Error(getApiErrorMessage(cause, 'posts.toast.sendFailed'), { cause });
         error.sentRecipientUserIds = sentRecipientUserIds;

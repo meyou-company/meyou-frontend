@@ -162,11 +162,11 @@ export default function Music() {
   };
 
   return (
+    <div className="musicPage">
+      <Header alwaysVisible includeMusic />
     <div
       className={`music${playerVisible ? ' music--hasPlayer' : ''}${playerVisible && isPlayerMobile ? ' music--hasPlayerMobile' : ''}${musicPageFullscreen ? ' music--playerFullscreen' : ''}`}
     >
-      <Header alwaysVisible includeMusic />
-
       <header className="music__top">
         <h1 className="music__title">{t('music.title')}</h1>
         <button type="button" className="music__uploadBtn" onClick={() => setUploadOpen(true)}>
@@ -401,6 +401,7 @@ export default function Music() {
           setShareTarget(null);
         }}
       />
+    </div>
     </div>
   );
 }

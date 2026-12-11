@@ -625,6 +625,26 @@ $brand-gradient: linear-gradient(135deg, #ff6cc2, #8d75ff);
   transform: translateY(0);
 }
 
+@media (min-width: 768px) {
+  .musicContextMenu {
+    width: 260px;
+    min-width: 0;
+    border-radius: 8px;
+  }
+
+  .musicContextMenu__list { padding: 4px; }
+
+  .musicContextMenu .musicContextMenu__item {
+    min-height: 36px;
+    padding: 8px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 .musicContextMenuOverlay--sheet {
   background: rgba(10, 6, 20, 0.45);
 }

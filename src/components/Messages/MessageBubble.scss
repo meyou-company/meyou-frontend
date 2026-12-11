@@ -453,12 +453,29 @@ html[data-theme='dark'] {
 }
 
 .msgBubble__postShare {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
   margin-top: 6px;
   color: inherit;
   font-weight: 600;
-  text-decoration: underline;
+  text-decoration: none;
   overflow-wrap: anywhere;
+}
+
+.msgBubble__postShareLabel,
+.msgBubble__postSharePath {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.msgBubble__postShare:hover,
+.msgBubble__postShare:focus-visible {
+  text-decoration: underline;
 }
 
 .msgBubble__reactionChip {
