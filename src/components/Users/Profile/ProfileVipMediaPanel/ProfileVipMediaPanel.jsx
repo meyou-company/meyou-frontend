@@ -154,6 +154,7 @@ export default function ProfileVipMediaPanel({
         <div
           className="profileVipMedia__lightbox"
           role="dialog"
+          aria-modal="true"
           onClick={() => setViewer(null)}
         >
           <button

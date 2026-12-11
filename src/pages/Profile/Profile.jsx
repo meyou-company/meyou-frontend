@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useCallback, useState, useRef } from "react";
 import { createPortal } from "react-dom";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import ProfileHeader from "../../components/Users/Profile/ProfileHome/ProfileHeader";
@@ -13,7 +13,7 @@ import VipAccessInfoModal from "../../components/Users/Profile/VipAccessInfoModa
 import ReportUserModal from "../../components/Users/Profile/ReportUserModal";
 import DeletePostConfirmDialog from "../../components/PostFeed/DeletePostConfirmDialog";
 import { useAuthStore } from "../../zustand/useAuthStore";
-import { useGuestPreviewStore } from "../../zustand/useGuestPreviewStore";
+import { getGuestPreviewProfilePath, useGuestPreviewStore } from "../../zustand/useGuestPreviewStore";
 import { usersApi } from "../../services/usersApi";
 import { subscriptionsApi } from "../../services/subscriptionsApi";
 import { conversationsApi } from "../../services/conversationsApi";
@@ -141,12 +141,15 @@ const writeCachedProfile = (key, profile) => {
 export default function Profile() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
   const { username: urlUsername } = useParams();
   const user = useAuthStore((s) => s.user);
   const isAuthLoading = useAuthStore((s) => s.isAuthLoading);
   const refreshMe = useAuthStore((s) => s.refreshMe);
   const guestPreviewEnabled = useGuestPreviewStore((s) => s.enabled);
+  const guestPreviewProfilePath = useGuestPreviewStore((s) => s.profilePath);
   const setGuestPreviewEnabled = useGuestPreviewStore((s) => s.setEnabled);
+  const currentProfilePath = getGuestPreviewProfilePath(location.pathname);
 
   const [fetchedProfile, setFetchedProfile] = useState({ key: "", user: null });
   const [profileFetchError, setProfileFetchError] = useState({ key: "", value: null });
@@ -188,12 +191,12 @@ export default function Profile() {
     });
   }, [profileRouteKey]);
 
-  /** Guest preview applies only on own profile — disable when navigating away. */
+  /** Never carry one person's preview into another profile. */
   useEffect(() => {
-    if (guestPreviewEnabled && !isOwnProfile) {
+    if (guestPreviewEnabled && guestPreviewProfilePath !== currentProfilePath) {
       setGuestPreviewEnabled(false);
     }
-  }, [guestPreviewEnabled, isOwnProfile, setGuestPreviewEnabled]);
+  }, [guestPreviewEnabled, guestPreviewProfilePath, currentProfilePath, setGuestPreviewEnabled]);
 
   /** Own profile Friends card: classified mutual friends, including /profile/:ownUsername. */
   useEffect(() => {
@@ -516,7 +519,7 @@ export default function Profile() {
     setBlockTargetId(null);
   }, [profileUser?.id]);
 
-  const isGuestPreview = Boolean(isOwnProfile && guestPreviewEnabled);
+  const isGuestPreview = Boolean(guestPreviewEnabled && guestPreviewProfilePath === currentProfilePath);
 
   const guestPreviewUser = useMemo(() => {
     if (!isGuestPreview || !profileUser) return null;
@@ -526,11 +529,11 @@ export default function Profile() {
     return applyPublicAudienceFields({
       ...profileUser,
       friends:
-        friendsFromFollowing.length > 0
+        isOwnProfile && friendsFromFollowing.length > 0
           ? friendsFromFollowing
           : profileUser.friends,
     });
-  }, [isGuestPreview, profileUser, followingList]);
+  }, [isGuestPreview, profileUser, followingList, isOwnProfile]);
 
   const exitGuestPreview = useCallback(() => {
     setGuestPreviewEnabled(false);

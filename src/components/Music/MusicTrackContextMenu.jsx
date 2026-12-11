@@ -6,19 +6,18 @@ import './MusicModals.scss';
 function computePosition(anchorRect, menuSize) {
   const pad = 12;
   const gap = 8;
-  const { width: menuW, height: menuH } = menuSize;
+  const { width: menuW } = menuSize;
   const viewportW = window.innerWidth;
   const viewportH = window.innerHeight;
 
   let top = anchorRect.bottom + gap;
   let left = anchorRect.right - menuW;
 
-  if (top + menuH > viewportH - pad) top = anchorRect.top - menuH - gap;
   if (left + menuW > viewportW - pad) left = viewportW - menuW - pad;
   if (left < pad) left = pad;
   if (top < pad) top = pad;
 
-  return { top, left };
+  return { top, left, maxHeight: Math.max(0, viewportH - pad - top) };
 }
 
 export default function MusicTrackContextMenu({
@@ -90,7 +89,7 @@ export default function MusicTrackContextMenu({
       <div
         ref={menuRef}
         className={`musicContextMenu${ready ? ' is-ready' : ''}${isMobile ? ' musicContextMenu--sheet' : ''}`}
-        style={isMobile ? undefined : { top: position.top, left: position.left }}
+        style={isMobile ? undefined : position}
         role="menu"
         aria-label={t('musicUi.menu.open')}
       >

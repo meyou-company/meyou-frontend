@@ -2,6 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Modal presence, rather than individual cleanup order, owns the page lock. */
+html:has([aria-modal="true"]:not([hidden]):not([aria-hidden="true"]), dialog[open]),
+body:has([aria-modal="true"]:not([hidden]):not([aria-hidden="true"]), dialog[open]) {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+[aria-modal="true"],
+[aria-modal="true"] :where(*) {
+  overscroll-behavior: contain;
+}
+
 /* LunMeYo text wordmark for in-app headers */
 .app-brand-wordmark {
   font-family: "Montserrat", sans-serif;

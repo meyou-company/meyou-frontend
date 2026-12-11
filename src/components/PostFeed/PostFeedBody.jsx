@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import PostFeedMedia from './PostFeedMedia';
 import { RepostEmbedLabel } from './RepostUi';
 import { isRepostCard, postAuthorDisplayName } from '../../utils/postShareContext';
@@ -51,14 +52,32 @@ export default function PostFeedBody({
   onOpenLightbox,
   prioritizeFeedMedia = false,
 }) {
+  const navigate = useNavigate();
   if (isRepostCard(post)) {
     const original = post.originalPost;
+    const originalPath = `/post/${encodeURIComponent(String(post.originalPostId))}`;
+    const openOriginal = () => navigate(originalPath);
 
     return (
       <div className="postShare">
         <RepostEmbedLabel author={post.author} />
         <PostExpandableText text={post?.text} className="postText postShare__comment" />
-        <div className="postShare__embed">
+        <div
+          className="postShare__embed postShare__embed--linked"
+          role="link"
+          tabIndex={0}
+          onClick={(event) => {
+            if (event.defaultPrevented || event.target.closest('a, button, input, textarea, select, video, audio, [role="button"]')) return;
+            if (window.getSelection()?.toString()) return;
+            openOriginal();
+          }}
+          onKeyDown={(event) => {
+            if (event.target === event.currentTarget && event.key === 'Enter') {
+              event.preventDefault();
+              openOriginal();
+            }
+          }}
+        >
           <p className="postShare__embedAuthor">{postAuthorDisplayName(original?.author)}</p>
 
           <PostExpandableText
@@ -67,8 +86,8 @@ export default function PostFeedBody({
           />
           <PostFeedMedia
             post={original}
-            postId={original?.id ?? postId}
-            onOpenLightbox={onOpenLightbox}
+            postId={original?.id ?? post.originalPostId}
+            onOpenLightbox={openOriginal}
             prioritizeMainImage={prioritizeFeedMedia}
             narrowMainTile
           />

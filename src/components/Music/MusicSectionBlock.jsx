@@ -12,6 +12,7 @@ export default function MusicSectionBlock({
   currentTrackId,
   isPlaying,
   compact = false,
+  hideHeading = false,
 }) {
   const { t } = useTranslation();
 
@@ -19,7 +20,7 @@ export default function MusicSectionBlock({
 
   return (
     <section className="musicSection" aria-labelledby={`music-section-${sectionId}`}>
-      <header className="musicSection__head">
+      <header className={`musicSection__head${hideHeading ? ' musicSection__head--hidden' : ''}`}>
         <h2 className="musicSection__title" id={`music-section-${sectionId}`}>
           {t(`musicUi.sections.${sectionId}`)}
         </h2>

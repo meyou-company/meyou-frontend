@@ -1,5 +1,5 @@
 import { useAuthStore } from '../../zustand/useAuthStore';
-import { useGuestPreviewStore } from '../../zustand/useGuestPreviewStore';
+import { getGuestPreviewProfilePath, useGuestPreviewStore } from '../../zustand/useGuestPreviewStore';
 import { useNotificationsStore } from '../../zustand/useNotificationsStore';
 import { useNavigate, useLocation } from 'react-router-dom';
 import ThemeToggleDark from '../ThemeToggleDark/ThemeToggleDark';
@@ -147,12 +147,10 @@ export default function BurgerMenu({
 
     if (id === 'guest') {
       const next = !guestPreviewEnabled;
-      setGuestPreviewEnabled(next);
-      const onOwnProfile =
-        location.pathname === '/profile' ||
-        location.pathname === '/profile/';
-      if (next && !onOwnProfile) {
-        navigate('/profile');
+      const profilePath = getGuestPreviewProfilePath(location.pathname);
+      setGuestPreviewEnabled(next, profilePath);
+      if (next && location.pathname.replace(/\/$/, '') !== profilePath) {
+        navigate(profilePath);
       }
       onClose();
       return;
@@ -206,6 +204,9 @@ export default function BurgerMenu({
   return (
     <div
       className="profile-menu-wrap"
+      role="dialog"
+      aria-modal="true"
+      aria-label={t('live.menu')}
       aria-hidden="false"
       onWheel={(e) => {
         if (!e.target.closest('.profile-menu__list')) e.preventDefault();
@@ -324,7 +325,7 @@ export default function BurgerMenu({
                 className={`profile-menu__item ${item.type === 'toggle' ? 'profile-menu__item--toggle' : ''}`}
                 onClick={() => handleItemClick(item.id)}
               >
-                <img src={item.icon} alt="" className="profile-menu__icon" />
+                <img src={item.icon} alt="" className={`profile-menu__icon${item.id === 'music' ? ' profile-menu__icon--music' : ''}`} />
                 <span className="profile-menu__label">{item.label}</span>
                 {item.id === 'suggestions' && feedbackUnreadCount > 0 ? (
                   <span className="profile-menu__badge">

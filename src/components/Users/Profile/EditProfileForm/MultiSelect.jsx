@@ -124,6 +124,7 @@ export default function MultiSelect({
             createPortal(
               <div
                 className="more-popover"
+                data-modal-scroll-portal
                 ref={popoverRef}
                 style={{
                   position: 'absolute',

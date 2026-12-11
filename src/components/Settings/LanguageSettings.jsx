@@ -58,6 +58,7 @@ export default function LanguageSettings({ onClose }) {
         className="langSettings__modal"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
+        aria-modal="true"
         aria-labelledby="langSettingsTitle"
       >
         <header className="langSettings__header">

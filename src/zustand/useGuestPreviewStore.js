@@ -1,11 +1,17 @@
 import { create } from 'zustand';
 
-/**
- * Frontend-only "view my profile as a stranger" mode.
- * Does not change auth — only how /profile renders for the owner.
- */
+export function getGuestPreviewProfilePath(pathname = '/profile') {
+  const match = pathname.match(/^\/profile\/([^/]+)(?:\/(?:photos|friends))?\/?$/);
+  return match && match[1] !== 'photos' ? `/profile/${match[1]}` : '/profile';
+}
+
+/** Frontend-only public preview, scoped to the selected profile; auth is unchanged. */
 export const useGuestPreviewStore = create((set, get) => ({
   enabled: false,
-  setEnabled: (enabled) => set({ enabled: Boolean(enabled) }),
-  toggle: () => set({ enabled: !get().enabled }),
+  profilePath: null,
+  setEnabled: (enabled, pathname) => set({
+    enabled: Boolean(enabled),
+    profilePath: enabled ? getGuestPreviewProfilePath(pathname) : null,
+  }),
+  toggle: (pathname) => get().setEnabled(!get().enabled, pathname),
 }));

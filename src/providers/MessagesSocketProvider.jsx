@@ -26,15 +26,12 @@ import { i18n } from '../i18n';
 import { playMessageSound } from '../utils/messageSound';
 import { useAuthStore } from '../zustand/useAuthStore';
 import { useMessagesStore } from '../zustand/useMessagesStore';
+import { conversationsApi } from '../services/conversationsApi';
+import { useMessengerCacheStore } from '../zustand/useMessengerCacheStore';
+import { normalizeIncomingChatMessage, cacheIncomingChatMessage } from '../utils/incomingChatMessage';
 
 function unwrapMessageEnvelope(envelope) {
-  if (!envelope || typeof envelope !== 'object') {
-    return envelope;
-  }
-  if (envelope.message && typeof envelope.message === 'object') {
-    return envelope;
-  }
-  return envelope;
+  return normalizeIncomingChatMessage(envelope);
 }
 
 function getSenderLabel(message) {
@@ -96,6 +93,7 @@ export function MessagesSocketProvider() {
     const onCreated = (rawEnvelope) => {
       const ctx = contextRef.current;
       const envelope = unwrapMessageEnvelope(rawEnvelope);
+      if (!envelope) return;
       const message = envelope?.message;
       const conversationId = envelope?.conversationId;
       const senderId = message?.senderId;
@@ -126,6 +124,21 @@ export function MessagesSocketProvider() {
         isActiveVisibleChat: isActiveChat,
       });
 
+      const cache = useMessengerCacheStore.getState();
+      const hasConversation = cache.getInboxSnapshot().conversations.some(row => String(row.id) === String(conversationId));
+      cacheIncomingChatMessage(cache, envelope, isActiveChat);
+      if (!hasConversation) {
+        const receiverId = ctx.currentUserId;
+        void conversationsApi.getById(conversationId).then(response => {
+          if (contextRef.current.currentUserId !== receiverId) return;
+          const row = response?.conversation || response?.data?.conversation || response?.data || response;
+          if (!row?.id) return;
+          useMessengerCacheStore.getState().patchInboxConversations(previous => {
+            if (previous.some(item => String(item.id) === String(conversationId))) return previous;
+            return [{ ...row, lastMessage: message, updatedAt: message.createdAt || row.updatedAt }, ...previous];
+          });
+        }).catch(error => console.warn('[messages] shared conversation refresh failed', error));
+      }
       dispatchMessageCreated(envelope);
 
       if (!isActiveChat) {

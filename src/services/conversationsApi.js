@@ -6,6 +6,8 @@ function extractList(payload) {
   if (Array.isArray(payload)) return payload;
   if (Array.isArray(payload.data)) return payload.data;
   if (Array.isArray(payload.items)) return payload.items;
+  if (Array.isArray(payload.messages)) return payload.messages;
+  if (payload.data && typeof payload.data === 'object') return extractList(payload.data);
   return [];
 }
 
@@ -167,17 +169,18 @@ export const conversationsApi = {
       apiPath(`/conversations/${encodeURIComponent(conversationId)}/messages`),
       { params },
     );
-    const items = extractList(data);
+    const pageData = data?.data && !Array.isArray(data.data) ? data.data : data;
+    const items = extractList(pageData);
     return {
       items,
-      limit: data?.limit ?? limit,
-      total: data?.total,
-      page: data?.page,
-      hasMoreOlder: Boolean(data?.hasMoreOlder),
-      before: data?.before ?? null,
-      paginationMode: data?.paginationMode,
-      unreadCount: data?.unreadCount,
-      totalUnreadCount: data?.totalUnreadCount,
+      limit: pageData?.limit ?? limit,
+      total: pageData?.total,
+      page: pageData?.page,
+      hasMoreOlder: Boolean(pageData?.hasMoreOlder),
+      before: pageData?.before ?? null,
+      paginationMode: pageData?.paginationMode,
+      unreadCount: pageData?.unreadCount,
+      totalUnreadCount: pageData?.totalUnreadCount,
     };
   },
 

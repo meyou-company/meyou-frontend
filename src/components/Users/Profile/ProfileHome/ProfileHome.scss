@@ -1691,6 +1691,11 @@ html[data-theme='dark'] .profile-home .actionBtn img {
   filter: grayscale(100%) invert(1);
 }
 
+body.dark .profile-home .actionBtn .actionRound img,
+html[data-theme='dark'] .profile-home .actionBtn .actionRound img {
+  filter: brightness(0) invert(1);
+}
+
 html[data-theme='dark'] .profile-home .actionBtn .actionPlus img {
   filter: brightness(0);
 }

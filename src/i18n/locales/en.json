@@ -2386,6 +2386,8 @@
       "reposted": "Already in your feed",
       "external": "Share outside app",
       "defaultText": "Check out this post",
+      "sentPost": "You forwarded a post",
+      "receivedPost": "A post was shared with you",
       "linkCopied": "Link copied",
       "linkCopiedTiktok": "Link copied — paste in TikTok",
       "copyFailed": "Could not copy link",
