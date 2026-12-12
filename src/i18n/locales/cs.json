@@ -231,13 +231,19 @@
       "emailInvalid": "Neplatný e-mail",
       "emailMax": "E-mail je příliš dlouhý",
       "passwordRequired": "Zadejte své heslo",
-      "passwordMin": "Minimálně 8 znaků. Musí obsahovat číslice, jedno malé (a-z) a jedno velké (A-Z) písmeno.",
-      "passwordMax": "Heslo je příliš dlouhé",
-      "passwordFormat": "Musí obsahovat číslice, jedno malé (a-z) a jedno velké (A-Z) písmeno.",
-      "passwordHint": "Heslo musí obsahovat číslice, alespoň jedno malé (a-z) a jedno velké (A-Z) písmeno.",
-      "confirmRequired": "Potvrďte heslo",
+      "passwordInvalid": "Heslo nesplňuje bezpečnostní požadavky",
+      "passwordValid": "Heslo splňuje bezpečnostní požadavky",
       "confirmMismatch": "Hesla se neshodují",
-      "acceptPolicy": "Musíte přijmout podmínky a zásady ochrany soukromí"
+      "confirmMatch": "Hesla se shodují",
+      "confirmRequired": "Potvrďte heslo",
+      "acceptPolicy": "Musíte přijmout podmínky a zásady ochrany soukromí",
+      "passwordRequirements": {
+        "minLength": "Minimálně 8 znaků",
+        "maxLength": "Maximálně 64 znaků",
+        "uppercase": "Alespoň jedno velké písmeno (A–Z)",
+        "lowercase": "Alespoň jedno malé písmeno (a–z)",
+        "number": "Alespoň jedna číslice (0–9)"
+      }
     },
     "mfa": {
       "title": "Dvoufázové ověření",
