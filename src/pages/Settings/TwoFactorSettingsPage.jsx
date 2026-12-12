@@ -15,6 +15,7 @@ import { authApi } from '../../services/auth';
 import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import { parseOtpauthSecret } from '../../utils/parseOtpauthSecret';
 import MfaCodeField from '../../components/Auth/MfaCodeField';
+import SettingsPasswordInput from '../../components/Settings/SettingsPasswordInput';
 import SettingsPageShell from '../../components/Settings/SettingsPageShell';
 import '../../components/Settings/SettingsPageShell.scss';
 import './TwoFactorSettingsPage.scss';
@@ -389,13 +390,13 @@ export default function TwoFactorSettingsPage() {
                     variant={disableForm.method === 'totp' ? 'cells' : 'single'}
                     disabled={submitting}
                   />
-                  <input
-                    type="password"
+                  <SettingsPasswordInput
                     className="two-factor__settings-input"
                     value={disableForm.password}
                     onChange={(ev) => setDisableForm((f) => ({ ...f, password: ev.target.value }))}
                     placeholder={t(`${prefix}.passwordPlaceholder`)}
-                    autoComplete="current-password"
+                    aria-label={t(`${prefix}.passwordPlaceholder`)}
+                    disabled={submitting}
                   />
                   <div className="two-factor__danger-actions">
                     <button type="button" className="two-factor__ghost-btn" onClick={() => setDisableOpen(false)}>

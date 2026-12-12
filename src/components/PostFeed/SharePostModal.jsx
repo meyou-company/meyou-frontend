@@ -164,16 +164,27 @@ export default function SharePostModal({
     setSending(true);
     setStatus(null);
     try {
-      await onSendToUsers?.({
+      const result = await onSendToUsers?.({
         postId,
         recipientUserIds: ids,
         message: message.trim(),
         shareUrl: resolvedShareUrl,
       });
       setStatus({ type: 'success', text: t('posts.toast.sendSuccess') });
-      toast.success(t('posts.toast.sendSuccess'));
+      if (result?.notificationFailedRecipientUserIds?.length) {
+        toast.warning(t('posts.toast.sentWithoutNotification'));
+      } else {
+        toast.success(t('posts.toast.sendSuccess'));
+      }
       onClose?.();
     } catch (e) {
+      if (e.sentRecipientUserIds?.length) {
+        setSelectedById(previous => {
+          const remaining = new Map(previous);
+          e.sentRecipientUserIds.forEach(id => remaining.delete(id));
+          return remaining;
+        });
+      }
       const text = e?.message || t('posts.toast.sendFailed');
       setStatus({ type: 'error', text });
       toast.error(text);

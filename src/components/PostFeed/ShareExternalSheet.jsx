@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { useEffect, useRef } from 'react';
 import { LuDownload } from 'react-icons/lu';
 
 /** Іконки для зовнішнього шеру (круглі, як у TikTok / Instagram). */
@@ -87,6 +88,69 @@ export default function ShareExternalSheet({
   downloadLabel,
 }) {
   const { t } = useTranslation();
+  const rowRef = useRef(null);
+
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const onWheel = event => {
+      if (event.ctrlKey || row.scrollWidth <= row.clientWidth) return;
+      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      if (!delta) return;
+      event.preventDefault();
+      event.stopPropagation();
+      row.scrollLeft += delta * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? row.clientWidth : 1);
+    };
+    row.addEventListener('wheel', onWheel, { passive: false });
+    let drag = null;
+    let suppressClick = false;
+    const onDown = event => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      suppressClick = false;
+      if (row.scrollWidth <= row.clientWidth) return;
+      drag = { id: event.pointerId, x: event.clientX, scroll: row.scrollLeft, moved: false };
+    };
+    const onMove = event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const distance = event.clientX - drag.x;
+      if (!drag.moved && Math.abs(distance) < 6) return;
+      drag.moved = true;
+      suppressClick = true;
+      row.classList.add('is-dragging');
+      event.preventDefault();
+      row.scrollLeft = drag.scroll - distance;
+    };
+    const onEnd = event => {
+      if (!drag || (event.pointerId != null && event.pointerId !== drag.id)) return;
+      drag = null;
+      row.classList.remove('is-dragging');
+    };
+    const onClick = event => {
+      if (!suppressClick || event.detail === 0) return;
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClick = false;
+    };
+    const onNativeDrag = event => event.preventDefault();
+    const onBlur = () => { drag = null; row.classList.remove('is-dragging'); };
+    row.addEventListener('pointerdown', onDown);
+    row.addEventListener('click', onClick, true);
+    row.addEventListener('dragstart', onNativeDrag);
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onEnd);
+    window.addEventListener('pointercancel', onEnd);
+    window.addEventListener('blur', onBlur);
+    return () => {
+      row.removeEventListener('wheel', onWheel);
+      row.removeEventListener('pointerdown', onDown);
+      row.removeEventListener('click', onClick, true);
+      row.removeEventListener('dragstart', onNativeDrag);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onEnd);
+      window.removeEventListener('pointercancel', onEnd);
+      window.removeEventListener('blur', onBlur);
+    };
+  }, []);
 
   const items = [
     onDownload && {
@@ -152,7 +216,7 @@ export default function ShareExternalSheet({
   }
 
   return (
-    <div className="shareExternalRow" role="list" aria-label={t('posts.shareExternal.listAria')}>
+    <div ref={rowRef} className="shareExternalRow" role="list" aria-label={t('posts.shareExternal.listAria')}>
       {items.map((item) => (
         <ShareExternalItem
           key={item.id}

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
+import { getPostMessageShare } from '../../utils/postMessageShare';
 import { getMyReactionEmoji } from '../../constants/messageReactions';
 import { isMessageSeenByPeer } from '../../utils/messageReadReceipt';
 import { isEmojiOnlyMessage, splitMessageTextWithEmoji } from '../../utils/messageTextDisplay';
@@ -248,6 +250,7 @@ export default function MessageBubble({
   const storyPreview = getStoryReplyPreview(message);
   const musicShare = getMusicShareFromMessage(message);
   const displayText = getStoryMessageText(message);
+  const postShare = getPostMessageShare(displayText);
   const deletedForEveryone = message.deletedForEveryone === true;
   const lunmeyoItem = !deletedForEveryone && !storyPreview
     ? getLunmeyoItemFromMessage(message)
@@ -453,7 +456,23 @@ export default function MessageBubble({
               {stickerOnly ? (
                 <LunmeyoMedia item={lunmeyoItem} size="message" />
               ) : displayText ? (
-                <MessageText text={displayText} />
+                <>
+                  <MessageText text={postShare ? postShare.comment : displayText} />
+                  {postShare ? (
+                    <Link
+                      to={postShare.path}
+                      className="msgBubble__postShare"
+                      onClick={event => event.stopPropagation()}
+                      onMouseDown={event => event.stopPropagation()}
+                      onTouchStart={event => event.stopPropagation()}
+                      onKeyDown={event => event.stopPropagation()}
+                    >
+                      <span className="msgBubble__postShareLabel">{t(isMine ? 'posts.share.sentPost' : 'posts.share.receivedPost')}</span>
+                      <span>{t('posts.share.defaultText')}</span>
+                      <span className="msgBubble__postSharePath">{postShare.path}</span>
+                    </Link>
+                  ) : null}
+                </>
               ) : null}
             </>
           )}

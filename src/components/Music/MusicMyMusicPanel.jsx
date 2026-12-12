@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { MUSIC_SEARCH_DEBOUNCE_MS } from '../../config/musicCatalog';
 import MusicEmptyState from './MusicEmptyState';
 import MusicSectionBlock from './MusicSectionBlock';
+import { LuChevronDown, LuPlay, LuTrash2 } from 'react-icons/lu';
 
 export default function MusicMyMusicPanel({
   library,
@@ -36,7 +37,7 @@ export default function MusicMyMusicPanel({
         {t('musicUi.library.count', { count: library.libraryTotal || library.summary.total })}
       </span>
       <label className="musicLibrary__sort">
-        <span className="visually-hidden">{t('musicUi.library.sort')}</span>
+        <span className="musicLibrary__sortLabel">{t('musicUi.library.sort')}</span>
         <select
           value={library.sort}
           onChange={(e) => library.setSort(e.target.value)}
@@ -46,6 +47,7 @@ export default function MusicMyMusicPanel({
           <option value="title">{t('musicUi.library.sortTitle')}</option>
           <option value="artist">{t('musicUi.library.sortArtist')}</option>
         </select>
+        <LuChevronDown aria-hidden="true" />
       </label>
       <input
         type="search"
@@ -57,6 +59,7 @@ export default function MusicMyMusicPanel({
       />
       {library.libraryItems.length > 0 ? (
         <button type="button" className="musicLibrary__playAll" onClick={() => onPlayAll?.(library.libraryItems)}>
+          <LuPlay aria-hidden="true" />
           {t('musicUi.library.playAll')}
         </button>
       ) : null}
@@ -87,11 +90,12 @@ export default function MusicMyMusicPanel({
         <h2 className="musicSection__title">{t('musicUi.sections.recent')}</h2>
         {library.historyItems.length ? (
           <button type="button" className="musicLibrary__clearHistory" onClick={() => void library.clearHistory()}>
+            <LuTrash2 aria-hidden="true" />
             {t('musicUi.history.clear')}
           </button>
         ) : null}
       </header>
-      <MusicSectionBlock sectionId="recent" tracks={library.historyItems} {...sectionProps} />
+      <MusicSectionBlock sectionId="recent" tracks={library.historyItems} {...sectionProps} hideHeading />
     </div>
   );
 }

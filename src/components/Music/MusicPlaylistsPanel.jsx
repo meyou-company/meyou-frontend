@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import MusicEmptyState from './MusicEmptyState';
 import MusicPlaylistEditorModal from './MusicPlaylistEditorModal';
+import { LuMusic, LuPlay, LuPlus } from 'react-icons/lu';
 
 export default function MusicPlaylistsPanel({ library, onOpenPlaylist, onPlayPlaylist }) {
   const { t } = useTranslation();
@@ -35,15 +36,17 @@ export default function MusicPlaylistsPanel({ library, onOpenPlaylist, onPlayPla
                   className="musicPlaylistCard__cover"
                   style={pl.coverUrl ? { backgroundImage: `url(${pl.coverUrl})` } : undefined}
                   aria-hidden="true"
-                />
+                >
+                  {!pl.coverUrl ? <LuMusic /> : null}
+                </div>
                 <h3 className="musicPlaylistCard__title">{pl.title}</h3>
                 <p className="musicPlaylistCard__meta">
                   {t('musicUi.playlists.trackCount', { count: pl.trackCount ?? 0 })}
                 </p>
                 <span className="musicPlaylistCard__vis">{t(`musicUi.playlists.visibility.${pl.visibility}`)}</span>
               </button>
-              <button type="button" className="musicPlaylistCard__play" onClick={() => onPlayPlaylist?.(pl)}>
-                {t('musicUi.player.play')}
+              <button type="button" className="musicPlaylistCard__play" onClick={() => onPlayPlaylist?.(pl)} aria-label={t('musicUi.player.play')} title={t('musicUi.player.play')}>
+                <LuPlay aria-hidden="true" />
               </button>
             </article>
           </li>
@@ -68,6 +71,7 @@ function PlaylistsToolbar({ t, onCreate, count }) {
       <h2 className="musicSection__title">{t('musicUi.tabs.playlists')}</h2>
       <p className="musicPlaylists__count">{t('musicUi.playlists.total', { count })}</p>
       <button type="button" className="musicPlaylists__create" onClick={onCreate}>
+        <LuPlus aria-hidden="true" />
         {t('musicUi.playlists.create')}
       </button>
     </div>

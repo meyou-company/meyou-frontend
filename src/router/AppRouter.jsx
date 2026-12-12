@@ -212,6 +212,7 @@ function AppLayout() {
 
                 <Route path="/auth/google/success" element={<LazyPages.GoogleOAuthSuccess />} />
                 <Route path="/auth/mfa" element={<LazyPages.MfaVerifyPage />} />
+                <Route path="/auth/reactivate" element={<LazyPages.AccountReactivationPage />} />
 
                 <Route path="/auth/forgot-password" element={<LazyPages.ForgotPassword />} />
                 <Route path="/auth/reset/verify-code" element={<LazyPages.VerifyResetCodePage />} />

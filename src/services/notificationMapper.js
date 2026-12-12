@@ -49,7 +49,7 @@ export function unwrapRealtimeNotificationEnvelope(envelope) {
 
 export function mapNotification(n) {
   const actor = n.actor || {};
-  const post = n.post || {};
+  const post = { ...n.post, id: n.post?.id || n.metadata?.postId || n.postId || n.target?.postId };
   const metadata = n.metadata || {};
 
   const actorName =

@@ -47,6 +47,15 @@ body.dark .postTextExpand__toggle {
   color: #050505;
 }
 
+.postShare__embed--linked {
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 3px;
+  }
+}
+
 .postShare__embedText {
   margin-bottom: 8px;
 }

@@ -270,6 +270,73 @@
       "totpHint": "Kódy se v aplikaci obnovují každých 30 sekund.",
       "backupHint": "Zadejte jednorázový záložní kód.",
       "troubleSignIn": "Potíže s přihlášením?"
+    },
+    "reactivation": {
+      "deactivated": {
+        "title": "Účet je deaktivován",
+        "lead": "Váš profil je skrytý a všechny relace byly ukončeny. Obnovte účet a vraťte se do LUNMEYO: profil, přátelé i zprávy zůstaly zachovány."
+      },
+      "pendingDeletion": {
+        "title": "Účet čeká na smazání",
+        "lead": "Účet bude trvale smazán {{date}}. Do tohoto data můžete smazání zrušit a účet obnovit."
+      },
+      "suspended": {
+        "title": "Přístup je omezen",
+        "deleteOnly": "Omezení moderace zůstává v platnosti. Přístup zde obnovit nelze, ale můžete požádat o smazání účtu."
+      },
+      "restore": "Obnovit účet",
+      "restoring": "Obnovujeme…",
+      "cancelDeletion": "Zrušit smazání a obnovit",
+      "deleteInstead": "Smazat účet",
+      "validityHint": "Z bezpečnostních důvodů je tento krok platný 10 minut. Poté se přihlaste znovu.",
+      "backToLogin": "Zpět na přihlášení",
+      "confirmDelete": {
+        "title": "Smazat účet?",
+        "lead": "Žádáte o smazání svého účtu LUNMEYO.",
+        "pointHidden": "Profil bude okamžitě neviditelný pro ostatní a všechny relace skončí.",
+        "pointGrace": "Trvalé smazání proběhne za 30 dní.",
+        "pointCancel": "Do té doby můžete smazání zrušit pouhým přihlášením.",
+        "submit": "Ano, smazat účet",
+        "submitting": "Odesíláme žádost…",
+        "cancel": "Zrušit"
+      },
+      "emailCode": {
+        "title": "Potvrďte smazání",
+        "lead": "Váš účet nemá heslo, proto smazání potvrďte kódem, který vám pošleme e-mailem.",
+        "send": "Poslat kód",
+        "resend": "Poslat kód znovu",
+        "resendIn": "Znovu odeslat za {{seconds}} s",
+        "sent": "Kód byl odeslán na váš e-mail. Platí 10 minut.",
+        "label": "Kód z e-mailu",
+        "required": "Zadejte 6místný kód z e-mailu.",
+        "submit": "Potvrdit smazání"
+      },
+      "scheduled": {
+        "title": "Žádost o smazání přijata",
+        "lead": "Účet bude trvale smazán {{date}}. Chcete-li smazání zrušit, přihlaste se před tímto datem.",
+        "leadNoDate": "Účet bude trvale smazán za 30 dní. Chcete-li smazání zrušit, přihlaste se před tímto datem.",
+        "home": "Na hlavní stránku"
+      },
+      "expired": {
+        "title": "Platnost tohoto kroku vypršela",
+        "lead": "Z bezpečnostních důvodů se pro pokračování přihlaste znovu.",
+        "stateChanged": "Stav účtu se změnil. Pro pokračování se přihlaste znovu."
+      },
+      "maybeRestored": {
+        "title": "Váš účet už může být obnoven",
+        "lead": "Na předchozí požadavek jsme nedostali odpověď, ale server váš účet nejspíš už obnovil. Zkuste se přihlásit jako obvykle."
+      },
+      "restoreGone": {
+        "title": "Obnovení není možné",
+        "lead": "Lhůta pro obnovení uplynula a účet byl smazán."
+      },
+      "success": {
+        "restored": "Účet byl obnoven. Vítejte zpět!",
+        "deletionCancelled": "Smazání bylo zrušeno, účet je obnoven."
+      },
+      "errors": {
+        "generic": "Akci se nepodařilo provést. Zkuste to znovu."
+      }
     }
   },
   "profile": {
@@ -1229,18 +1296,59 @@
           "unknown": "Bezpečnostní událost"
         }
       },
-      "deleteAccount": {
-        "dangerZoneTitle": "Nebezpečná zóna",
-        "dangerZoneDesc": "Trvale smazat účet. Tuto akci nelze vrátit zpět.",
-        "deleteButton": "Smazat účet",
-        "modalTitle": "Smazat účet?",
-        "modalWarning": "Tuto akci nelze vrátit zpět. Vaše osobní údaje budou odstraněny a k účtu ztratíte přístup.",
-        "modalInputLabel": "Pro potvrzení napište DELETE",
-        "modalConfirm": "Smazat účet",
-        "modalConfirming": "Mazání…",
-        "modalCancel": "Zrušit",
-        "success": "Účet byl smazán",
-        "error": "Účet se nepodařilo smazat"
+      "accountManagement": {
+        "title": "Správa účtu",
+        "desc": "Dočasně skryjte svůj účet nebo požádejte o jeho smazání.",
+        "cancel": "Zrušit",
+        "continue": "Pokračovat",
+        "checking": "Ověřujeme…",
+        "deactivate": {
+          "title": "Deaktivovat účet",
+          "desc": "Dočasně skrýt profil. Obnovit ho můžete jednoduše přihlášením.",
+          "modalTitle": "Deaktivovat účet?",
+          "modalLead": "Deaktivace je dočasná — vaše data se nemažou.",
+          "pointHidden": "Váš profil a příspěvky přestanou být pro ostatní viditelné.",
+          "pointSessions": "Všechny relace na všech zařízeních budou ukončeny.",
+          "pointRestore": "Chcete-li účet obnovit, stačí se přihlásit: profil, přátelé i zprávy zůstanou zachovány.",
+          "submit": "Deaktivovat",
+          "submitting": "Deaktivujeme…",
+          "success": "Účet je deaktivován. Chcete-li ho obnovit, stačí se přihlásit."
+        },
+        "deletion": {
+          "title": "Smazat účet",
+          "desc": "Definitivní smazání po 30 dnech. Do té doby ho lze zrušit.",
+          "modalTitle": "Smazat účet?",
+          "modalLead": "Žádáte o smazání svého účtu LUNMEYO.",
+          "pointHidden": "Profil bude okamžitě pro ostatní neviditelný a všechny relace skončí.",
+          "pointGrace": "Definitivní smazání proběhne za 30 dní.",
+          "pointCancel": "Do té doby můžete smazání zrušit jednoduše přihlášením.",
+          "pointFinal": "Po definitivním smazání nebude možné účet ani data obnovit.",
+          "submit": "Smazat účet",
+          "submitting": "Odesíláme žádost…",
+          "success": "Žádost přijata. Účet bude definitivně smazán {{date}}. Chcete-li to zrušit, přihlaste se do tohoto data.",
+          "successNoDate": "Žádost přijata. Účet bude definitivně smazán za 30 dní. Chcete-li to zrušit, přihlaste se do tohoto data."
+        },
+        "identity": {
+          "lead": "Potvrďte, že jste to vy.",
+          "passwordLabel": "Heslo",
+          "emailCodeLead": "Váš účet nemá heslo, proto vám na e-mail pošleme ověřovací kód.",
+          "sendCode": "Poslat kód",
+          "resendCode": "Poslat kód znovu",
+          "resendIn": "Znovu za {{seconds}} s",
+          "codeSent": "Kód byl odeslán na váš e-mail. Platí 10 minut.",
+          "emailCodeLabel": "Kód z e-mailu",
+          "mfaLead": "Je zapnuto dvoufázové ověření: zadejte kód z ověřovací aplikace nebo záložní kód.",
+          "mfaMethodTotp": "Aplikace",
+          "mfaMethodBackup": "Záložní kód",
+          "mfaCodeLabel": "Kód z aplikace",
+          "backupCodeLabel": "Záložní kód",
+          "fillAll": "Pro potvrzení vyplňte všechna pole."
+        },
+        "errors": {
+          "wrongPassword": "Nesprávné heslo.",
+          "wrongMfaCode": "Nesprávný kód dvoufázového ověření.",
+          "generic": "Akci se nepodařilo dokončit. Zkuste to znovu."
+        }
       }
     },
     "blocked": {
@@ -1430,7 +1538,18 @@
     "MUSIC_MODERATION_FORBIDDEN": "Nemáte oprávnění moderovat hudbu.",
     "MUSIC_SHARE_FORBIDDEN": "Tuto hudbu nemůžete sdílet.",
     "MUSIC_SHARE_NOT_FOUND": "Hudba nebyla nalezena.",
-    "MUSIC_SHARING_DISABLED": "Sdílení hudby zatím není k dispozici."
+    "MUSIC_SHARING_DISABLED": "Sdílení hudby zatím není k dispozici.",
+    "ACCOUNT_DEACTIVATED": "Účet je deaktivován.",
+    "ACCOUNT_DELETION_PENDING": "Účet čeká na smazání.",
+    "REACTIVATION_TOKEN_INVALID": "Platnost tohoto kroku vypršela. Přihlaste se znovu.",
+    "ACCOUNT_RESTORE_WINDOW_EXPIRED": "Lhůta pro obnovení účtu uplynula.",
+    "ACCOUNT_STATE_CHANGED": "Stav účtu se změnil. Obnovte stránku a zkuste to znovu.",
+    "REAUTH_REQUIRED": "Je nutné ověřit vaši totožnost.",
+    "REAUTH_PASSWORD_REQUIRED": "Tento účet potvrzuje akce heslem.",
+    "REAUTH_RATE_LIMITED": "Příliš mnoho pokusů. Zkuste to později.",
+    "ACCOUNT_LIFECYCLE_UNAVAILABLE": "Služba je dočasně nedostupná. Nic nebylo změněno — zkuste to později.",
+    "ACCOUNT_DELETION_UNAVAILABLE": "Smazání účtu nyní není k dispozici.",
+    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "Deaktivace účtu nyní není k dispozici."
   },
   "gifts": {
     "loadMore": "Načíst další",

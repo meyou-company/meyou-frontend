@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 import { useTranslation } from 'react-i18next';
 import Select from 'react-select';
@@ -15,12 +16,14 @@ import VisibilityToggle from '../Users/Profile/EditProfileForm/VisibilityToggle'
 
 import './SearchFilterModal.scss';
 
+const EMPTY_PARAMS = {};
+
 export default function SearchFilterModal({
   isOpen,
   onClose,
   onApply,
   onReset,
-  initialParams = {},
+  initialParams = EMPTY_PARAMS,
   resultCount,
 }) {
   // I18N / OPTIONS
@@ -47,9 +50,8 @@ export default function SearchFilterModal({
       city: null,
       gender: searchGenderOptions[0],
       maritalStatus: searchMaritalOptions[0],
-      ageEnabled: false,
       ageMin: 18,
-      ageMax: 100,
+      ageMax: 18,
       interestsEnabled: false,
       selectedInterests: [],
       online: false,
@@ -74,7 +76,7 @@ export default function SearchFilterModal({
       styles: {
         menuPortal: (base) => ({
           ...base,
-          zIndex: 1010,
+          zIndex: 10012,
         }),
       },
     }),
@@ -100,9 +102,8 @@ export default function SearchFilterModal({
         searchMaritalOptions.find((m) => m.value === initialParams.maritalStatus) ??
         searchMaritalOptions[0],
 
-      ageEnabled: initialParams.ageEnabled ?? false,
       ageMin: initialParams.ageMin ?? 18,
-      ageMax: initialParams.ageMax ?? 100,
+      ageMax: initialParams.ageMax ?? 18,
       interestsEnabled: initialParams.interestsEnabled ?? false,
       selectedInterests: Array.isArray(initialParams.interests)
         ? interestOptions.filter((option) => initialParams.interests.includes(option.value))
@@ -139,9 +140,9 @@ export default function SearchFilterModal({
       city: f.nearMe ? undefined : f.city?.value,
       gender: f.gender?.value === 'ANY' ? undefined : f.gender?.value,
       maritalStatus: f.maritalStatus?.value === 'ANY' ? undefined : f.maritalStatus?.value,
-      ageEnabled: f.ageEnabled,
-      ageMin: f.ageEnabled ? f.ageMin : undefined,
-      ageMax: f.ageEnabled ? f.ageMax : undefined,
+      ageEnabled: true,
+      ageMin: f.ageMin,
+      ageMax: f.ageMax,
       interestsEnabled: f.interestsEnabled,
       interests:
         f.selectedInterests.length > 0 ? f.selectedInterests.map((i) => i.value) : undefined,
@@ -158,7 +159,7 @@ export default function SearchFilterModal({
 
   if (!isOpen) return null;
 
-  return (
+  return createPortal(
     <>
       <div className="search-filter-overlay" onClick={onClose} aria-hidden="true" />
       <div
@@ -277,17 +278,7 @@ export default function SearchFilterModal({
 
             {/* AGE */}
             <section className="search-filter__block">
-              <VisibilityToggle
-                className="search-filter__toggle"
-                checked={f.ageEnabled}
-                onChange={(checked) =>
-                  setF((prev) => ({
-                    ...prev,
-                    ageEnabled: checked,
-                  }))
-                }
-                label={t('search.filters.age')}
-              />
+              <h3 className="search-filter__blockTitle">{t('search.filters.age')}</h3>
 
               <div className="search-filter__ageSlider">
                 <div className="search-filter__ageSliderRow">
@@ -301,7 +292,6 @@ export default function SearchFilterModal({
                       max={100}
                       step={1}
                       value={f.ageMax}
-                      disabled={!f.ageEnabled}
                       onChange={(e) => {
                         const v = Number(e.target.value);
 
@@ -422,6 +412,7 @@ export default function SearchFilterModal({
           </footer>
         </div>
       </div>
-    </>
+    </>,
+    document.body,
   );
 }

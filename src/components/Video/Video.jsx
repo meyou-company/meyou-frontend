@@ -260,6 +260,8 @@ const Video = () => {
       }
       return prev.map((item) => (item.id === videoId ? { ...item, isSavedByMe: !wasSaved } : item));
     });
+    // Keep the open viewer in step with the grid (like state already does this).
+    setSelectedVideo((prev) => (prev?.id === videoId ? { ...prev, isSavedByMe: !wasSaved } : prev));
 
     setSaveLoadingId(videoId);
 
@@ -280,6 +282,7 @@ const Video = () => {
           prev.map((item) => (item.id === videoId ? { ...item, isSavedByMe: wasSaved } : item))
         );
       }
+      setSelectedVideo((prev) => (prev?.id === videoId ? { ...prev, isSavedByMe: wasSaved } : prev));
       toast.error(getApiErrorMessage(err) || t("videoUi.saveError"));
     } finally {
       setSaveLoadingId(null);

@@ -766,14 +766,13 @@ export function usePostFeedActions(
           message: String(message ?? '').trim(),
         });
       } catch (e) {
-        if (isPostNotFoundError(e)) {
-          dropPostEverywhere(postId);
-        }
         const msg = getApiErrorMessage(e) || i18n.t('posts.toast.sendFailed');
-        throw new Error(msg);
+        const error = new Error(msg, { cause: e });
+        error.sentRecipientUserIds = e.sentRecipientUserIds;
+        throw error;
       }
     },
-    [dropPostEverywhere, readOnly]
+    [readOnly]
   );
 
   return {

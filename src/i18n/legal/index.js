@@ -5,54 +5,32 @@ import {
   LEGAL_VERSION,
 } from './uk.js';
 import cs from './cs.js';
+import en from './en.js';
+import ru from './ru.js';
+import ar from './ar.js';
 import fr from './fr.js';
 import es from './es.js';
 import tr from './tr.js';
 
-const LOCALES = {
-  cs,
-  fr,
-  es,
-  tr,
+/**
+ * Every app language has its own full pack (documents, navigation, UI). uk.js is the original; the others are
+ * translations with the same structure (checked by index.test.js). Unknown languages fall back to English.
+ */
+export const LEGAL_LOCALES = {
   uk: { LEGAL_DOCUMENTS, LEGAL_NAV, LEGAL_UI },
-  en: {
-    LEGAL_DOCUMENTS,
-    LEGAL_NAV: LEGAL_NAV.map((item) => ({
-      ...item,
-      label: {
-        privacy: 'Privacy Policy',
-        terms: 'Terms of Use',
-        communityGuidelines: 'Community Guidelines',
-        deleteAccount: 'Account Deletion',
-      }[item.key],
-    })),
-    LEGAL_UI: {
-      brand: LEGAL_UI.brand,
-      backHome: 'Back to home',
-      versionLabel: 'Version',
-      updatedLabel: 'Updated',
-      acceptTermsTitle: 'Accept the terms',
-      acceptTermsText: 'To continue using LunMeYo, confirm that you have read and agree to the Terms of Use and Privacy Policy.',
-      acceptTermsCheckbox: 'I accept the LunMeYo Terms of Use and Privacy Policy',
-      acceptTermsTermsLink: 'Terms of Use',
-      acceptTermsPrefix: 'I accept the',
-      acceptTermsConnector: 'and',
-      acceptTermsPrivacyLink: 'Privacy Policy',
-      acceptTermsSubmit: 'Continue',
-      acceptTermsDecline: 'Decline',
-      acceptTermsSubmitting: 'Saving…',
-      deleteAccountAction: 'Delete my account',
-      deleteAccountConfirm: 'Are you sure? This cannot be undone. Your profile will be anonymized.',
-      deleteAccountSuccess: 'Account deleted',
-    },
-  },
-  ru: { LEGAL_DOCUMENTS, LEGAL_NAV, LEGAL_UI },
+  en,
+  ru,
+  ar,
+  cs,
+  es,
+  fr,
+  tr,
 };
 
 /** @param {string} locale */
 export function getLegalLocale(locale) {
   const code = String(locale || 'en').split('-')[0].toLowerCase();
-  return LOCALES[code] ?? LOCALES.en;
+  return LEGAL_LOCALES[code] ?? LEGAL_LOCALES.en;
 }
 
 /** @param {string} locale @param {keyof typeof LEGAL_DOCUMENTS} documentKey */

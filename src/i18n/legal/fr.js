@@ -195,7 +195,7 @@ export default {
         {
           "heading": "6. Plaintes",
           "paragraphs": [
-            "Utilisez la fonction « Se plaindre » dans les stories, les profils ou contactez l'assistance. Nous examinons les plaintes et pouvons appliquer des sanctions."
+            "Utilisez la fonction « Signaler » dans les stories, les profils ou contactez l'assistance. Nous examinons les plaintes et pouvons appliquer des sanctions."
           ]
         }
       ]
@@ -267,7 +267,7 @@ export default {
   ],
   "LEGAL_UI": {
     "brand": "Legal · LunMeYo",
-    "backHome": "Passons au principal",
+    "backHome": "Retour à l'accueil",
     "versionLabel": "Version",
     "updatedLabel": "Mis à jour",
     "acceptTermsTitle": "Acceptez les conditions",
@@ -280,8 +280,6 @@ export default {
     "acceptTermsSubmit": "Continuer",
     "acceptTermsDecline": "Rejeter",
     "acceptTermsSubmitting": "Sauvegarde…",
-    "deleteAccountAction": "Supprimer mon compte",
-    "deleteAccountConfirm": "Êtes-vous sûr ? Cette action ne peut pas être annulée. Votre profil sera anonymisé.",
-    "deleteAccountSuccess": "Compte supprimé"
+    "deleteAccountAction": "Supprimer mon compte"
   }
 };

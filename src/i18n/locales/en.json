@@ -806,15 +806,73 @@
       "passwordInvalid": "Password does not meet security requirements",
       "passwordValid": "Password meets security requirements",
       "confirmMismatch": "Passwords do not match",
-      "confirmMatch": "Passwords match",
-      "confirmRequired": "Confirm your password",
-      "acceptPolicy": "You must accept the terms and privacy policy",
-      "passwordRequirements": {
-        "minLength": "At least 8 characters",
-        "maxLength": "Maximum 64 characters",
-        "uppercase": "At least one uppercase letter (A–Z)",
-        "lowercase": "At least one lowercase letter (a–z)",
-        "number": "At least one digit (0–9)"
+      "acceptPolicy": "You must accept the terms and privacy policy"
+    },
+    "reactivation": {
+      "deactivated": {
+        "title": "Account deactivated",
+        "lead": "Your profile is hidden and all sessions have ended. Restore your account to return to LUNMEYO: your profile, friends and messages are kept."
+      },
+      "pendingDeletion": {
+        "title": "Account scheduled for deletion",
+        "lead": "Your account will be permanently deleted on {{date}}. Until then you can cancel the deletion and restore your account."
+      },
+      "suspended": {
+        "title": "Access restricted",
+        "deleteOnly": "The moderation restriction stays in place. Access cannot be restored here, but you can request deletion of your account."
+      },
+      "restore": "Restore account",
+      "restoring": "Restoring…",
+      "cancelDeletion": "Cancel deletion and restore",
+      "deleteInstead": "Delete account",
+      "validityHint": "For your security this step is valid for 10 minutes. After that, sign in again.",
+      "backToLogin": "Back to sign in",
+      "confirmDelete": {
+        "title": "Delete account?",
+        "lead": "You are requesting deletion of your LUNMEYO account.",
+        "pointHidden": "Your profile becomes invisible to others right away and all sessions end.",
+        "pointGrace": "Final deletion happens in 30 days.",
+        "pointCancel": "Until then you can cancel the deletion simply by signing in.",
+        "submit": "Yes, delete account",
+        "submitting": "Sending request…",
+        "cancel": "Cancel"
+      },
+      "emailCode": {
+        "title": "Confirm deletion",
+        "lead": "Your account has no password, so confirm the deletion with a code we will send to your email.",
+        "send": "Send code",
+        "resend": "Send code again",
+        "resendIn": "Resend in {{seconds}} s",
+        "sent": "The code has been sent to your email. It is valid for 10 minutes.",
+        "label": "Code from the email",
+        "required": "Enter the 6-digit code from the email.",
+        "submit": "Confirm deletion"
+      },
+      "scheduled": {
+        "title": "Deletion request received",
+        "lead": "Your account will be permanently deleted on {{date}}. To cancel, sign in before that date.",
+        "leadNoDate": "Your account will be permanently deleted in 30 days. To cancel, sign in before that date.",
+        "home": "Go to home page"
+      },
+      "expired": {
+        "title": "This step has expired",
+        "lead": "For your security, sign in again to continue.",
+        "stateChanged": "Your account state has changed. Sign in again to continue."
+      },
+      "maybeRestored": {
+        "title": "Your account may already be restored",
+        "lead": "We did not receive a reply to the previous request, but the server has most likely already restored your account. Try signing in as usual."
+      },
+      "restoreGone": {
+        "title": "Restore is not possible",
+        "lead": "The restore period has ended and the account has been deleted."
+      },
+      "success": {
+        "restored": "Account restored. Welcome back!",
+        "deletionCancelled": "Deletion cancelled, your account is restored."
+      },
+      "errors": {
+        "generic": "Something went wrong. Please try again."
       }
     }
   },
@@ -1775,18 +1833,59 @@
           "unknown": "Security event"
         }
       },
-      "deleteAccount": {
-        "dangerZoneTitle": "Danger zone",
-        "dangerZoneDesc": "Permanently delete your account. This cannot be undone.",
-        "deleteButton": "Delete account",
-        "modalTitle": "Delete account?",
-        "modalWarning": "This action cannot be undone. Your personal data will be removed and you will lose access to this account.",
-        "modalInputLabel": "Type DELETE to confirm",
-        "modalConfirm": "Delete account",
-        "modalConfirming": "Deleting…",
-        "modalCancel": "Cancel",
-        "success": "Account deleted",
-        "error": "Could not delete account"
+      "accountManagement": {
+        "title": "Account management",
+        "desc": "Temporarily hide your account or request its deletion.",
+        "cancel": "Cancel",
+        "continue": "Continue",
+        "checking": "Checking…",
+        "deactivate": {
+          "title": "Deactivate account",
+          "desc": "Temporarily hide your profile. Restore it simply by signing in.",
+          "modalTitle": "Deactivate account?",
+          "modalLead": "Deactivation is temporary — your data is not deleted.",
+          "pointHidden": "Your profile and posts become invisible to others.",
+          "pointSessions": "All sessions on all devices will end.",
+          "pointRestore": "To restore your account, just sign in: your profile, friends and messages are kept.",
+          "submit": "Deactivate",
+          "submitting": "Deactivating…",
+          "success": "Account deactivated. To restore it, just sign in."
+        },
+        "deletion": {
+          "title": "Delete account",
+          "desc": "Final deletion after 30 days. Until then you can cancel it.",
+          "modalTitle": "Delete account?",
+          "modalLead": "You are requesting deletion of your LUNMEYO account.",
+          "pointHidden": "Your profile becomes invisible to others right away and all sessions end.",
+          "pointGrace": "Final deletion happens in 30 days.",
+          "pointCancel": "Until then you can cancel the deletion simply by signing in.",
+          "pointFinal": "After final deletion the account and its data cannot be restored.",
+          "submit": "Delete account",
+          "submitting": "Sending request…",
+          "success": "Request received. Your account will be permanently deleted on {{date}}. To cancel, sign in before that date.",
+          "successNoDate": "Request received. Your account will be permanently deleted in 30 days. To cancel, sign in before that date."
+        },
+        "identity": {
+          "lead": "Confirm it's you.",
+          "passwordLabel": "Password",
+          "emailCodeLead": "Your account has no password, so we will send a confirmation code to your email.",
+          "sendCode": "Send code",
+          "resendCode": "Send code again",
+          "resendIn": "Resend in {{seconds}} s",
+          "codeSent": "The code has been sent to your email. It is valid for 10 minutes.",
+          "emailCodeLabel": "Code from the email",
+          "mfaLead": "Two-step verification is on: enter a code from your authenticator app or a backup code.",
+          "mfaMethodTotp": "App",
+          "mfaMethodBackup": "Backup code",
+          "mfaCodeLabel": "Code from the app",
+          "backupCodeLabel": "Backup code",
+          "fillAll": "Fill in all fields to confirm."
+        },
+        "errors": {
+          "wrongPassword": "Wrong password.",
+          "wrongMfaCode": "Wrong two-step verification code.",
+          "generic": "Could not complete the action. Please try again."
+        }
       }
     },
     "blocked": {
@@ -1976,7 +2075,18 @@
     "ACCOUNT_SUSPENDED_SUPPORT": "Contact support",
     "ACCOUNT_SUSPENDED_GUIDELINES": "Community guidelines",
     "ACCOUNT_SUSPENDED_SUPPORT_PAGE": "About LunMeYo",
-    "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "Account access appeal"
+    "ACCOUNT_SUSPENDED_MAIL_SUBJECT": "Account access appeal",
+    "ACCOUNT_DEACTIVATED": "This account is deactivated.",
+    "ACCOUNT_DELETION_PENDING": "This account is scheduled for deletion.",
+    "REACTIVATION_TOKEN_INVALID": "This step has expired. Please sign in again.",
+    "ACCOUNT_RESTORE_WINDOW_EXPIRED": "The account restore period has ended.",
+    "ACCOUNT_STATE_CHANGED": "Your account state has changed. Reload the page and try again.",
+    "REAUTH_REQUIRED": "Please confirm your identity.",
+    "REAUTH_PASSWORD_REQUIRED": "This account confirms actions with its password.",
+    "REAUTH_RATE_LIMITED": "Too many attempts. Please try again later.",
+    "ACCOUNT_LIFECYCLE_UNAVAILABLE": "The service is temporarily unavailable. Nothing was changed — please try again later.",
+    "ACCOUNT_DELETION_UNAVAILABLE": "Account deletion is not available right now.",
+    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "Account deactivation is not available right now."
   },
   "gifts": {
     "title": "Gifts",
@@ -2273,6 +2383,8 @@
       "reposted": "Already in your feed",
       "external": "Share outside app",
       "defaultText": "Check out this post",
+      "sentPost": "You forwarded a post",
+      "receivedPost": "A post was shared with you",
       "linkCopied": "Link copied",
       "linkCopiedTiktok": "Link copied — paste in TikTok",
       "copyFailed": "Could not copy link",
@@ -2315,6 +2427,7 @@
       "repostSuccess": "Repost published to your feed",
       "repostDone": "Reposted",
       "sendSuccess": "Post sent",
+      "sentWithoutNotification": "The post was delivered to the chat, but its notification could not be sent. Do not resend the post.",
       "sendFailed": "Could not send post",
       "mediaUploadDisabled": "Media upload temporarily unavailable. Post will be published with text only.",
       "mediaUploadPartial": "Media upload temporarily unavailable. Some files were not added.",

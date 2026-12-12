@@ -24,6 +24,11 @@ import { useMessengerCacheStore } from './useMessengerCacheStore';
 import { useGuestPreviewStore } from './useGuestPreviewStore';
 import { shouldRunAuthBootstrap } from '../constants/publicRoutes';
 import { saveMfaChallenge } from '../utils/mfaChallengeStorage';
+import {
+  captureReactivationFromError,
+  clearReactivation,
+  describeAuthError,
+} from '../utils/reactivationSession';
 import { clearAllPostFeedCaches, clearFirstPageFeedCache } from '../utils/feedCache';
 import { clearAllPostLikeOverrides } from '../utils/postLikePersistence';
 import {
@@ -88,6 +93,7 @@ function isTransientError(err) {
 
 function clearAuthSession(set) {
   cancelSessionRecovery();
+  clearReactivation();
   refreshBackoff.reset();
   clearSessionHint();
   disconnectSocket();
@@ -274,8 +280,37 @@ export const useAuthStore = create((set, get) => ({
     }
   },
 
+  /**
+   * After POST /auth/reactivate (account lifecycle): the only place a session starts from the reactivation
+   * screen. Stale local session data of the revoked sessions is dropped first; the new access token comes
+   * from the response, the refresh token from the httpOnly cookie the same response set.
+   */
+  completeReactivation: async (payload) => {
+    clearReactivation();
+    clearFirstPageFeedCache();
+    const accessToken = pickAccessToken(payload);
+    if (!accessToken) {
+      return { ok: false, error: new Error('Reactivation returned no access token') };
+    }
+    try {
+      const previousUserId = useAuthStore.getState().user?.id;
+      clearOAuthSessionTokens();
+      persistOAuthSessionTokens(accessToken);
+      const user = payload.user ?? (await loadMeWithRetry(3, 250));
+      clearPendingAppNavigationIfUserChanged(previousUserId, user?.id);
+      useGuestPreviewStore.getState().setEnabled(false);
+      setChatMediaDeliveryScope(user?.id ?? '');
+      set({ user, token: accessToken, isAuthed: true, isSessionRecovering: false });
+      markInitDone();
+      return { ok: true, user };
+    } catch (e) {
+      return { ok: false, error: e };
+    }
+  },
+
   login: async (payload) => {
     clearFirstPageFeedCache();
+    clearReactivation();
     set({ isAuthLoading: true });
     try {
       const res = await authApi.login(payload);
@@ -297,8 +332,11 @@ export const useAuthStore = create((set, get) => ({
       markInitDone();
       return { ok: true };
     } catch (e) {
-      console.error('[login] failed:', e?.response?.data ?? e?.message);
-      return { ok: false, error: e };
+      // Account lifecycle: deactivated / pending deletion / suspended owner → reactivation screen, no session.
+      const reactivationRequired = captureReactivationFromError(e, { source: 'password' });
+      // Never log the response body (it may carry one-time credentials).
+      console.error('[login] failed:', describeAuthError(e));
+      return { ok: false, error: e, reactivationRequired };
     } finally {
       set({ isAuthLoading: false });
     }

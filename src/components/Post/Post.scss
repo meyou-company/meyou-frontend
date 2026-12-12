@@ -201,7 +201,7 @@ $bp-desktop: 1440px;
 .post-page {
   min-height: 100vh;
   font-family: 'Montserrat', sans-serif;
-  color: White;
+  color: #211332;
   box-sizing: border-box;
 
   @media (min-width: $bp-tablet) {
@@ -363,6 +363,32 @@ body.dark {
 .post {
   padding: 12px;
   border-bottom: 1px solid #eee;
+}
+
+.post-page > .post {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(98, 70, 130, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #211332;
+  padding: 16px;
+}
+
+.post-page .postText,
+.post-page .post-page__title {
+  color: inherit;
+}
+
+html[data-theme='dark'] .post-page,
+body.dark .post-page {
+  color: #f5f0fa;
+  > .post {
+    background: rgba(37, 27, 52, 0.96);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: inherit;
+  }
+  .post__meta { color: rgba(255, 255, 255, 0.72); }
 }
 
 .post__header {

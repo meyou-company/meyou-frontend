@@ -195,7 +195,7 @@ export default {
         {
           "heading": "6. Quejas",
           "paragraphs": [
-            "Utilice la función \"Quejarse\" en historias, perfiles o comuníquese con el soporte. Revisamos las quejas y podemos aplicar sanciones."
+            "Utilice la función \"Denunciar\" en historias, perfiles o comuníquese con el soporte. Revisamos las quejas y podemos aplicar sanciones."
           ]
         }
       ]
@@ -267,7 +267,7 @@ export default {
   ],
   "LEGAL_UI": {
     "brand": "Legal · LunMeYo",
-    "backHome": "Al principal",
+    "backHome": "Volver al inicio",
     "versionLabel": "Versión",
     "updatedLabel": "Actualizado",
     "acceptTermsTitle": "Acepta los términos",
@@ -280,8 +280,6 @@ export default {
     "acceptTermsSubmit": "Continuar",
     "acceptTermsDecline": "Rechazar",
     "acceptTermsSubmitting": "Guardando…",
-    "deleteAccountAction": "Eliminar mi cuenta",
-    "deleteAccountConfirm": "¿Estás seguro? Esta acción no se puede deshacer. Su perfil será anónimo.",
-    "deleteAccountSuccess": "Cuenta eliminada"
+    "deleteAccountAction": "Eliminar mi cuenta"
   }
 };

@@ -12,6 +12,7 @@ export const PUBLIC_PATHS = [
   '/auth/reset/new-password',
   '/auth/verify-email',
   '/auth/mfa',
+  '/auth/reactivate',
   '/legal/privacy',
   '/legal/terms',
   '/legal/community-guidelines',
@@ -43,8 +44,11 @@ export function isPublicPath(pathname) {
 /** OAuth callback pages must stay mounted while session restore sets global isAuthLoading. */
 export const OAUTH_CALLBACK_PATHS = new Set(['/auth/google/success', '/auth/callback']);
 
-/** Login/register restore session via login() — not init(). */
-const AUTH_FORM_PATHS = new Set(['/auth/login', '/auth/register']);
+/**
+ * Login/register restore session via login() — not init(). The reactivation screen has no session by design
+ * (the account's sessions were ended); it starts one only via POST /auth/reactivate.
+ */
+const AUTH_FORM_PATHS = new Set(['/auth/login', '/auth/register', '/auth/reactivate']);
 
 /**
  * Bootstrap only when sessionStorage has JWT hints and the route needs it.

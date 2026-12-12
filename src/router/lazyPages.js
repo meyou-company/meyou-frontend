@@ -156,6 +156,10 @@ export const MfaVerifyPage = lazyPage(
   () => import('../pages/Auth/MfaVerifyPage'),
   { moduleId: 'page-mfa' },
 );
+export const AccountReactivationPage = lazyPage(
+  () => import('../pages/Auth/AccountReactivationPage'),
+  { moduleId: 'page-account-reactivation' },
+);
 export const BlockedUsersPage = lazyPage(
   () => import('../pages/Settings/BlockedUsersPage'),
   { moduleId: 'page-settings-blocked' },

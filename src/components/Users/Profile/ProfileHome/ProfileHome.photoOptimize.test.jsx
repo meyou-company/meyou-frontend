@@ -402,3 +402,19 @@ describe('ProfileHome create post — lost response after POST /posts (duplicate
     expect(toastSuccess).not.toHaveBeenCalled();
   });
 });
+
+describe('ProfileHome — full name line', () => {
+  it('shows the first and last name without a trailing dot', () => {
+    render(
+      <MemoryRouter>
+        <ProfileHome
+          user={{ id: 'u1', firstName: 'Ann', lastName: 'Lee', username: 'ann' }}
+          postsAuthorId="u1"
+          loadSecondary={false}
+          followingList={[]}
+        />
+      </MemoryRouter>,
+    );
+    expect(document.querySelector('.bioName').textContent).toBe('Ann Lee');
+  });
+});

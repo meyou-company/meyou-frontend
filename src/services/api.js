@@ -247,7 +247,10 @@ api.interceptors.request.use((config) => {
 
   // Bearer attached here is re-read on every attempt: a request retried after a silent refresh must
   // carry the NEW access token, not the one that just got 401. Explicit caller headers are kept.
-  if (!isRefreshEndpoint(config) && (!config.headers?.Authorization || config.__autoBearer)) {
+  // `skipBearer`: unauthenticated steps carrying their own one-time credential (account reactivation).
+  if (config.skipBearer) {
+    if (config.__autoBearer) delete config.headers.Authorization;
+  } else if (!isRefreshEndpoint(config) && (!config.headers?.Authorization || config.__autoBearer)) {
     const at = readSessionAccess();
     if (at) {
       config.headers.Authorization = `Bearer ${at}`;
@@ -357,6 +360,16 @@ api.interceptors.response.use(
     const original = err.config;
 
     if (original?.skipAuth || isRefreshEndpoint(original)) {
+      return Promise.reject(err);
+    }
+
+    // A 401 with one of these codes is an answer about the request itself (wrong password / code), not an
+    // expired session: refreshing and repeating it would only count a second failed attempt on the server.
+    if (
+      err.response?.status === 401 &&
+      Array.isArray(original?.noRefreshOn401Codes) &&
+      original.noRefreshOn401Codes.includes(err.response?.data?.code)
+    ) {
       return Promise.reject(err);
     }
 

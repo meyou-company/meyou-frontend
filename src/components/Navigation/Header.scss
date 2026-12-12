@@ -19,6 +19,18 @@
   box-sizing: border-box;
 }
 
+.header__musicIcon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, #ff4fb1, #8d75ff);
+
+  svg { width: 16px; height: 16px; }
+}
+
 @media (min-width: 768px) {
   .header {
     display: flex;
