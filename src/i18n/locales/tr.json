@@ -231,13 +231,19 @@
       "emailInvalid": "Geçersiz e-posta",
       "emailMax": "E-posta adresi çok uzun",
       "passwordRequired": "Şifreni gir",
-      "passwordMin": "En az 8 karakter. Rakam, bir küçük harf (a-z) ve bir büyük harf (A-Z) içermeli.",
-      "passwordMax": "Şifre çok uzun",
-      "passwordFormat": "Rakam, bir küçük harf (a-z) ve bir büyük harf (A-Z) içermeli.",
-      "passwordHint": "Şifre rakam, en az bir küçük harf (a-z) ve bir büyük harf (A-Z) içermeli.",
-      "confirmRequired": "Şifreni onayla",
+      "passwordInvalid": "Şifre güvenlik gereksinimlerini karşılamıyor",
+      "passwordValid": "Şifre güvenlik gereksinimlerini karşılıyor",
       "confirmMismatch": "Şifreler eşleşmiyor",
-      "acceptPolicy": "Koşulları ve gizlilik politikasını kabul etmelisin"
+      "confirmMatch": "Şifreler eşleşiyor",
+      "confirmRequired": "Şifreni onayla",
+      "acceptPolicy": "Koşulları ve gizlilik politikasını kabul etmelisin",
+      "passwordRequirements": {
+        "minLength": "En az 8 karakter",
+        "maxLength": "En fazla 64 karakter",
+        "uppercase": "En az bir büyük harf (A–Z)",
+        "lowercase": "En az bir küçük harf (a–z)",
+        "number": "En az bir rakam (0–9)"
+      }
     },
     "mfa": {
       "title": "İki adımlı doğrulama",

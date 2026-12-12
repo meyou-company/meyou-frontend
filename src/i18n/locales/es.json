@@ -231,13 +231,19 @@
       "emailInvalid": "Correo no válido",
       "emailMax": "El correo es demasiado largo",
       "passwordRequired": "Introduce tu contraseña",
-      "passwordMin": "Mínimo 8 caracteres. Debe incluir números, una minúscula (a-z) y una mayúscula (A-Z).",
-      "passwordMax": "La contraseña es demasiado larga",
-      "passwordFormat": "Debe incluir números, una minúscula (a-z) y una mayúscula (A-Z).",
-      "passwordHint": "La contraseña debe incluir números, al menos una minúscula (a-z) y una mayúscula (A-Z).",
-      "confirmRequired": "Confirma tu contraseña",
+      "passwordInvalid": "La contraseña no cumple los requisitos de seguridad",
+      "passwordValid": "La contraseña cumple los requisitos de seguridad",
       "confirmMismatch": "Las contraseñas no coinciden",
-      "acceptPolicy": "Debes aceptar las condiciones y la política de privacidad"
+      "confirmMatch": "Las contraseñas coinciden",
+      "confirmRequired": "Confirma tu contraseña",
+      "acceptPolicy": "Debes aceptar las condiciones y la política de privacidad",
+      "passwordRequirements": {
+        "minLength": "Mínimo 8 caracteres",
+        "maxLength": "Máximo 64 caracteres",
+        "uppercase": "Al menos una letra mayúscula (A–Z)",
+        "lowercase": "Al menos una letra minúscula (a–z)",
+        "number": "Al menos un número (0–9)"
+      }
     },
     "mfa": {
       "title": "Verificación en dos pasos",

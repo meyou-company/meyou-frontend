@@ -5,8 +5,7 @@ import {
   PERSON_NAME_MIN_LENGTH,
 } from './personName.js';
 
-export const EMAIL_REGEX =
-  /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+export const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
 export const PASSWORD_REGEX = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$/;
 
@@ -43,12 +42,8 @@ export const validateRegister = (form) => {
 
   if (!password) {
     errors.password = 'passwordRequired';
-  } else if (password.length < 8) {
-    errors.password = 'passwordMin';
-  } else if (password.length > 64) {
-    errors.password = 'passwordMax';
-  } else if (!PASSWORD_REGEX.test(password)) {
-    errors.password = 'passwordFormat';
+  } else if (password.length < 8 || password.length > 64 || !PASSWORD_REGEX.test(password)) {
+    errors.password = 'passwordInvalid';
   }
 
   if (!confirmPassword) {
@@ -73,5 +68,4 @@ export function translateRegisterValidation(errorCodes, t) {
   return out;
 }
 
-export const isEmptyErrors = (errors) =>
-  !errors || Object.keys(errors).length === 0;
+export const isEmptyErrors = (errors) => !errors || Object.keys(errors).length === 0;

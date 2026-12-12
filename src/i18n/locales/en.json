@@ -803,13 +803,19 @@
       "emailInvalid": "Invalid email",
       "emailMax": "Email is too long",
       "passwordRequired": "Enter your password",
-      "passwordMin": "Minimum 8 characters. Needs digits, one lowercase (a-z) and one uppercase (A-Z) letter.",
-      "passwordMax": "Password is too long",
-      "passwordFormat": "Needs digits, one lowercase (a-z) and one uppercase (A-Z) letter.",
-      "passwordHint": "Password must contain digits, at least one lowercase (a-z) and one uppercase (A-Z) letter.",
-      "confirmRequired": "Confirm your password",
+      "passwordInvalid": "Password does not meet security requirements",
+      "passwordValid": "Password meets security requirements",
       "confirmMismatch": "Passwords do not match",
-      "acceptPolicy": "You must accept the terms and privacy policy"
+      "confirmMatch": "Passwords match",
+      "confirmRequired": "Confirm your password",
+      "acceptPolicy": "You must accept the terms and privacy policy",
+      "passwordRequirements": {
+        "minLength": "At least 8 characters",
+        "maxLength": "Maximum 64 characters",
+        "uppercase": "At least one uppercase letter (A–Z)",
+        "lowercase": "At least one lowercase letter (a–z)",
+        "number": "At least one digit (0–9)"
+      }
     }
   },
   "profile": {

@@ -231,13 +231,19 @@
       "emailInvalid": "E-mail invalide",
       "emailMax": "L’e-mail est trop long",
       "passwordRequired": "Saisissez votre mot de passe",
-      "passwordMin": "8 caractères minimum. Doit contenir des chiffres, une minuscule (a-z) et une majuscule (A-Z).",
-      "passwordMax": "Le mot de passe est trop long",
-      "passwordFormat": "Doit contenir des chiffres, une minuscule (a-z) et une majuscule (A-Z).",
-      "passwordHint": "Le mot de passe doit contenir des chiffres, au moins une minuscule (a-z) et une majuscule (A-Z).",
-      "confirmRequired": "Confirmez votre mot de passe",
+      "passwordInvalid": "Le mot de passe ne respecte pas les exigences de sécurité",
+      "passwordValid": "Le mot de passe respecte les exigences de sécurité",
       "confirmMismatch": "Les mots de passe ne correspondent pas",
-      "acceptPolicy": "Vous devez accepter les conditions et la politique de confidentialité"
+      "confirmMatch": "Les mots de passe correspondent",
+      "confirmRequired": "Confirmez votre mot de passe",
+      "acceptPolicy": "Vous devez accepter les conditions et la politique de confidentialité",
+      "passwordRequirements": {
+        "minLength": "Au moins 8 caractères",
+        "maxLength": "64 caractères maximum",
+        "uppercase": "Au moins une lettre majuscule (A–Z)",
+        "lowercase": "Au moins une lettre minuscule (a–z)",
+        "number": "Au moins un chiffre (0–9)"
+      }
     },
     "mfa": {
       "title": "Authentification à deux facteurs",
