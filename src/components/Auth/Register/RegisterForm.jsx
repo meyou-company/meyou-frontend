@@ -1,20 +1,21 @@
-import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
-import { useAuthStore } from "../../../zustand/useAuthStore";
-import { resolvedApiBaseUrl } from "../../../services/api";
-import { useForceDarkTheme } from "../../../hooks/useForceDarkTheme";
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
+import { useAuthStore } from '../../../zustand/useAuthStore';
+import { resolvedApiBaseUrl } from '../../../services/api';
+import { useForceDarkTheme } from '../../../hooks/useForceDarkTheme';
 import {
   validateRegister,
   translateRegisterValidation,
   isEmptyErrors,
-} from "../../../utils/validationRegister";
-import { getApiErrorMessage } from "../../../utils/getApiErrorMessage";
-import { normalizePersonName } from "../../../utils/personName";
-import LanguageSwitcher from "../../LanguageSwitcher/LanguageSwitcher";
-import BrandLogo from "../../BrandLogo/BrandLogo";
-import "./RegisterForm.scss";
+  PASSWORD_REGEX,
+} from '../../../utils/validationRegister';
+import { getApiErrorMessage } from '../../../utils/getApiErrorMessage';
+import { normalizePersonName } from '../../../utils/personName';
+import LanguageSwitcher from '../../LanguageSwitcher/LanguageSwitcher';
+import BrandLogo from '../../BrandLogo/BrandLogo';
+import './RegisterForm.scss';
 
 export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
   useForceDarkTheme();
@@ -22,10 +23,10 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
   const register = useAuthStore((s) => s.register);
 
   const [form, setForm] = useState({
-    firstName: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
+    firstName: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
     acceptPolicy: false,
   });
 
@@ -44,21 +45,56 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
     confirmPassword: false,
   });
 
-  const [submitError, setSubmitError] = useState("");
+  const [submitError, setSubmitError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const errorCodes = useMemo(() => validateRegister(form), [form]);
-  const errors = useMemo(
-    () => translateRegisterValidation(errorCodes, t),
-    [errorCodes, t],
-  );
+  const errors = useMemo(() => translateRegisterValidation(errorCodes, t), [errorCodes, t]);
+
+  const password = form.password;
+  const confirmPassword = form.confirmPassword;
+
+  const passwordRequirements = [
+    {
+      key: 'minLength',
+      valid: password.length >= 8,
+    },
+
+    {
+      key: 'uppercase',
+      valid: /[A-Z]/.test(password),
+    },
+    {
+      key: 'lowercase',
+      valid: /[a-z]/.test(password),
+    },
+    {
+      key: 'number',
+      valid: /\d/.test(password),
+    },
+    {
+      key: 'maxLength',
+      valid: password.length <= 64,
+    },
+  ];
+
+  const isPasswordValid =
+    password.length >= 8 && password.length <= 64 && PASSWORD_REGEX.test(password);
+
+  const passwordStatus = !password ? '' : isPasswordValid ? 'is-valid' : 'is-error';
+
+  const confirmPasswordStatus = !confirmPassword
+    ? ''
+    : confirmPassword === password
+      ? 'is-valid'
+      : 'is-error';
 
   const handleGoogle = () => {
     if (!form.acceptPolicy) {
       setTouched((prev) => ({ ...prev, acceptPolicy: true }));
-      setSubmitError(t("auth.validation.acceptPolicy"));
+      setSubmitError(t('auth.validation.acceptPolicy'));
       return;
     }
     window.location.href = `${resolvedApiBaseUrl}/auth/google`;
@@ -66,8 +102,8 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
 
   const onChange = (e) => {
     const { name, value, type, checked } = e.target;
-    setForm((prev) => ({ ...prev, [name]: type === "checkbox" ? checked : value }));
-    setSubmitError("");
+    setForm((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
+    setSubmitError('');
   };
 
   const onFocus = (e) => {
@@ -81,14 +117,14 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
     setTouched((prev) => ({ ...prev, [name]: true }));
   };
 
-  const fieldError = (key) => (touched[key] ? errors[key] : "");
+  const fieldError = (key) => (touched[key] ? errors[key] : '');
   const isFieldError = (key) => Boolean(fieldError(key));
   const shouldShowHint = (key) =>
-    Boolean(focused[key]) || Boolean(touched[key]) || String(form[key] ?? "").length > 0;
+    Boolean(focused[key]) || Boolean(touched[key]) || String(form[key] ?? '').length > 0;
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    setSubmitError("");
+    setSubmitError('');
 
     setTouched({
       firstName: true,
@@ -100,7 +136,7 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
 
     const currentErrors = translateRegisterValidation(validateRegister(form), t);
     if (!isEmptyErrors(validateRegister(form))) {
-      setSubmitError(currentErrors.acceptPolicy || t("auth.register.errors.checkForm"));
+      setSubmitError(currentErrors.acceptPolicy || t('auth.register.errors.checkForm'));
       return;
     }
 
@@ -119,31 +155,31 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
       const res = await register(payload);
 
       if (!res?.ok) {
-        const msg = getApiErrorMessage(res?.error) || t("auth.register.errors.registerFailed");
+        const msg = getApiErrorMessage(res?.error) || t('auth.register.errors.registerFailed');
         toast.error(msg);
         setSubmitError(msg);
         return;
       }
 
-      toast.success(t("auth.register.toastSuccess"));
+      toast.success(t('auth.register.toastSuccess'));
       onSuccess?.(payload.email);
     } catch (err) {
-      const msg = getApiErrorMessage(err) || t("auth.register.errors.registerFailed");
+      const msg = getApiErrorMessage(err) || t('auth.register.errors.registerFailed');
       toast.error(msg);
-      setSubmitError(msg || t("auth.common.somethingWentWrong"));
+      setSubmitError(msg || t('auth.common.somethingWentWrong'));
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const passwordHint = `*${t("auth.validation.passwordHint")}`;
+  // const passwordHint = `*${t('auth.validation.passwordHint')}`;
 
   return (
     <section className="auth auth--register">
       <div className="auth__langSwitchWrap">
         <LanguageSwitcher />
       </div>
-      <button type="button" className="back-arrow" onClick={onBack} aria-label={t("common.back")}>
+      <button type="button" className="back-arrow" onClick={onBack} aria-label={t('common.back')}>
         <img src="/icon1/Vector.png" alt="" aria-hidden="true" className="back-arrow__icon" />
       </button>
 
@@ -151,10 +187,10 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
         <BrandLogo className="auth__logoImg" decorative />
       </div>
 
-      <h1 className="auth__title">{t("auth.register.title")}</h1>
+      <h1 className="auth__title">{t('auth.register.title')}</h1>
 
       <form className="auth__form" onSubmit={onSubmit} noValidate>
-        <div className={`authField ${isFieldError("firstName") ? "is-error" : ""}`}>
+        <div className={`authField ${isFieldError('firstName') ? 'is-error' : ''}`}>
           <div className="authField__control">
             <span className="authField__iconLeft" aria-hidden="true">
               <img className="authField__iconImg" src="/icon1/name.png" alt="" aria-hidden="true" />
@@ -164,7 +200,7 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
               className="authField__input"
               type="text"
               name="firstName"
-              placeholder={t("auth.register.firstNamePlaceholder")}
+              placeholder={t('auth.register.firstNamePlaceholder')}
               value={form.firstName}
               onChange={onChange}
               onFocus={onFocus}
@@ -174,24 +210,29 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
             />
           </div>
 
-          {shouldShowHint("firstName") && (
+          {shouldShowHint('firstName') && (
             <p className="authField__hint">
-              {fieldError("firstName") || t("auth.register.firstNameHint")}
+              {fieldError('firstName') || t('auth.register.firstNameHint')}
             </p>
           )}
         </div>
 
-        <div className={`authField ${isFieldError("email") ? "is-error" : ""}`}>
+        <div className={`authField ${isFieldError('email') ? 'is-error' : ''}`}>
           <div className="authField__control">
             <span className="authField__iconLeft" aria-hidden="true">
-              <img className="authField__iconImg" src="/icon1/emeil.png" alt="" aria-hidden="true" />
+              <img
+                className="authField__iconImg"
+                src="/icon1/emeil.png"
+                alt=""
+                aria-hidden="true"
+              />
             </span>
 
             <input
               className="authField__input"
               type="email"
               name="email"
-              placeholder={t("auth.register.emailPlaceholder")}
+              placeholder={t('auth.register.emailPlaceholder')}
               value={form.email}
               onChange={onChange}
               onFocus={onFocus}
@@ -201,22 +242,40 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
             />
           </div>
 
-          {shouldShowHint("email") && (
-            <p className="authField__hint">{fieldError("email") || t("auth.register.emailHint")}</p>
+          {shouldShowHint('email') && (
+            <p className="authField__hint">{fieldError('email') || t('auth.register.emailHint')}</p>
           )}
         </div>
 
-        <div className={`authField ${isFieldError("password") ? "is-error" : ""}`}>
+        <div
+          className={`authField ${passwordStatus ? `authField--password-${passwordStatus}` : ''}`}
+        >
+          {passwordStatus && (
+            <p className={`authField__status ${passwordStatus}`}>
+              {passwordStatus === 'is-valid' && <span className="authField__statusIcon">✓</span>}
+
+              {t(
+                passwordStatus === 'is-valid'
+                  ? 'auth.validation.passwordValid'
+                  : 'auth.validation.passwordInvalid'
+              )}
+            </p>
+          )}
           <div className="authField__control">
             <span className="authField__iconLeft" aria-hidden="true">
-              <img className="authField__iconImg" src="/icon1/password.svg" alt="" aria-hidden="true" />
+              <img
+                className="authField__iconImg"
+                src="/icon1/password.svg"
+                alt=""
+                aria-hidden="true"
+              />
             </span>
 
             <input
               className="authField__input"
-              type={showPassword ? "text" : "password"}
+              type={showPassword ? 'text' : 'password'}
               name="password"
-              placeholder={t("auth.register.passwordPlaceholder")}
+              placeholder={t('auth.register.passwordPlaceholder')}
               value={form.password}
               onChange={onChange}
               onFocus={onFocus}
@@ -228,11 +287,13 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
             <button
               type="button"
               className="authField__iconRight"
-              aria-label={showPassword ? t("auth.common.hidePassword") : t("auth.common.showPassword")}
+              aria-label={
+                showPassword ? t('auth.common.hidePassword') : t('auth.common.showPassword')
+              }
               onClick={() => setShowPassword((v) => !v)}
             >
               <img
-                src={showPassword ? "/icon1/oko-off.svg" : "/icon1/oko.svg"}
+                src={showPassword ? '/icon1/oko-off.svg' : '/icon1/oko.svg'}
                 alt=""
                 aria-hidden="true"
                 className="authField__iconImg"
@@ -240,22 +301,53 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
             </button>
           </div>
 
-          {shouldShowHint("password") && (
-            <p className="authField__hint">{fieldError("password") || passwordHint}</p>
+          {shouldShowHint('password') && passwordStatus !== 'is-valid' && (
+            <ul className="passwordRequirements">
+              {passwordRequirements.map(({ key, valid }) => (
+                <li
+                  key={key}
+                  className={`passwordRequirements__item ${valid ? 'is-valid' : 'is-error'}`}
+                >
+                  {t(`auth.validation.passwordRequirements.${key}`)}
+                </li>
+              ))}
+            </ul>
           )}
         </div>
 
-        <div className={`authField ${isFieldError("confirmPassword") ? "is-error" : ""}`}>
+        <div
+          className={`authField ${
+            confirmPasswordStatus ? `authField--confirm-${confirmPasswordStatus}` : ''
+          }`}
+        >
+          {confirmPasswordStatus && (
+            <p className={`authField__status ${confirmPasswordStatus}`}>
+              {confirmPasswordStatus === 'is-valid' && (
+                <span className="authField__statusIcon">✓</span>
+              )}
+
+              {t(
+                confirmPasswordStatus === 'is-valid'
+                  ? 'auth.validation.confirmMatch'
+                  : 'auth.validation.confirmMismatch'
+              )}
+            </p>
+          )}
           <div className="authField__control">
             <span className="authField__iconLeft" aria-hidden="true">
-              <img className="authField__iconImg" src="/icon1/password.svg" alt="" aria-hidden="true" />
+              <img
+                className="authField__iconImg"
+                src="/icon1/password.svg"
+                alt=""
+                aria-hidden="true"
+              />
             </span>
 
             <input
               className="authField__input"
-              type={showConfirmPassword ? "text" : "password"}
+              type={showConfirmPassword ? 'text' : 'password'}
               name="confirmPassword"
-              placeholder={t("auth.register.confirmPasswordPlaceholder")}
+              placeholder={t('auth.register.confirmPasswordPlaceholder')}
               value={form.confirmPassword}
               onChange={onChange}
               onFocus={onFocus}
@@ -268,27 +360,34 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
               type="button"
               className="authField__iconRight"
               aria-label={
-                showConfirmPassword ? t("auth.common.hidePassword") : t("auth.common.showPassword")
+                showConfirmPassword ? t('auth.common.hidePassword') : t('auth.common.showPassword')
               }
               onClick={() => setShowConfirmPassword((v) => !v)}
             >
               <img
-                src={showConfirmPassword ? "/icon1/oko-off.svg" : "/icon1/oko.svg"}
+                src={showConfirmPassword ? '/icon1/oko-off.svg' : '/icon1/oko.svg'}
                 alt=""
                 aria-hidden="true"
                 className="authField__iconImg"
               />
             </button>
           </div>
-
-          {shouldShowHint("confirmPassword") && (
-            <p className="authField__hint">
-              {fieldError("confirmPassword") || t("auth.register.confirmPasswordHint")}
+          {/* {confirmPasswordStatus === 'is-valid' && (
+            <p className="authField__status is-valid">
+              <span className="authField__statusIcon">✓</span>
+              {t('auth.validation.confirmMatch')}
             </p>
-          )}
+          )} */}
+          {/* {shouldShowHint('confirmPassword') && (
+            <p className="authField__hint">
+              {fieldError('confirmPassword') || t('auth.register.confirmPasswordHint')}
+            </p>
+          )} */}
         </div>
 
-        <div className={`authPolicy ${touched.acceptPolicy && errors.acceptPolicy ? "is-error" : ""}`}>
+        <div
+          className={`authPolicy ${touched.acceptPolicy && errors.acceptPolicy ? 'is-error' : ''}`}
+        >
           <input
             className="authPolicy__checkbox"
             type="checkbox"
@@ -298,13 +397,13 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
             onBlur={onBlur}
           />
           <p className="authPolicy__text">
-            {t("auth.register.policyPrefix")}{" "}
+            {t('auth.register.policyPrefix')}{' '}
             <Link className="authPolicy__link" to="/legal/privacy">
-              {t("auth.register.policyPrivacyLink")}
-            </Link>{" "}
-            {t("auth.register.policyAnd")}{" "}
+              {t('auth.register.policyPrivacyLink')}
+            </Link>{' '}
+            {t('auth.register.policyAnd')}{' '}
             <Link className="authPolicy__link" to="/legal/terms">
-              {t("auth.register.policyTermsLink")}
+              {t('auth.register.policyTermsLink')}
             </Link>
             .
           </p>
@@ -313,22 +412,35 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
         {submitError && <div className="auth__error">{submitError}</div>}
 
         <div className="authActions">
-          <button className="btn-gradient btn-gradient--auth-primary" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? t("auth.register.submitting") : t("auth.register.submit")}
+          <button
+            className="btn-gradient btn-gradient--auth-primary"
+            type="submit"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? t('auth.register.submitting') : t('auth.register.submit')}
           </button>
 
           <button
             type="button"
             className="btn-gradient btn-gradient--auth-google"
             onClick={handleGoogle}
-            aria-label={t("auth.common.googleAlt")}
+            aria-label={t('auth.common.googleAlt')}
           >
-            <img src="/icon1/google.png" alt="" className="google-auth-btn__icon" aria-hidden="true" />
+            <img
+              src="/icon1/google.png"
+              alt=""
+              className="google-auth-btn__icon"
+              aria-hidden="true"
+            />
           </button>
         </div>
 
-        <button type="button" className="btn-gradient btn-gradient--auth-bottom" onClick={onGoLogin}>
-          {t("auth.register.hasAccount")}
+        <button
+          type="button"
+          className="btn-gradient btn-gradient--auth-bottom"
+          onClick={onGoLogin}
+        >
+          {t('auth.register.hasAccount')}
         </button>
       </form>
     </section>
