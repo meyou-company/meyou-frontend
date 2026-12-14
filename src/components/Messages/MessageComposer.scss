@@ -343,6 +343,18 @@
   color: rgba(0, 0, 0, 0.55);
 }
 
+.msgComposer__uploadCancel {
+  margin-inline-start: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 @keyframes msgComposerPulse {
   0%,
   100% {

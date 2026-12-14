@@ -12,6 +12,7 @@ import {
   normalizeElementDuration,
   pickAttachmentDurationSeconds,
 } from '../../utils/audioDuration';
+import { useSteadyMediaSrc } from '../../hooks/useSteadyMediaSrc';
 import { useMediaSoundElement } from '../../music/useMediaSoundElement';
 import './VoiceMessagePlayer.scss';
 
@@ -26,12 +27,23 @@ function mergeDuration(...candidates) {
 }
 
 export default function VoiceMessagePlayer({
-  src,
+  src: url,
+  srcExpiresAtMs = null,
   isMine = false,
   attachment = null,
+  /** Stable id of a private file: its signed link changes, the recording does not. */
+  mediaKey,
   onMediaError,
 }) {
   const { t } = useTranslation();
+  const steady = Boolean(mediaKey);
+  const { src, mediaProps, elementRef: steadyElementRef } = useSteadyMediaSrc({
+    url,
+    expiresAtMs: srcExpiresAtMs,
+    steady,
+    onMediaError,
+  });
+  const recordingKey = mediaKey || src;
   const audioRef = useRef(null);
   const mediaSoundRef = useMediaSoundElement({ kind: 'voice', active: Boolean(src) });
   const trackRef = useRef(null);
@@ -95,7 +107,9 @@ export default function VoiceMessagePlayer({
       setCurrentTime(0);
       audio.currentTime = 0;
     };
-    const onError = (ev) => onMediaError?.(ev);
+    const onError = (ev) => {
+      if (!steady) onMediaError?.(ev);
+    };
 
     audio.addEventListener('loadedmetadata', onLoadedMetadata);
     audio.addEventListener('durationchange', onDurationChange);
@@ -105,7 +119,7 @@ export default function VoiceMessagePlayer({
     audio.addEventListener('ended', onEnded);
     audio.addEventListener('error', onError);
 
-    const knownDuration = mergeDuration(metaDuration, getCachedAudioProbeDuration(src));
+    const knownDuration = mergeDuration(metaDuration, getCachedAudioProbeDuration(recordingKey));
     if (knownDuration) {
       applyDuration(knownDuration);
     }
@@ -117,7 +131,7 @@ export default function VoiceMessagePlayer({
       const controller = new AbortController();
       probeAbortRef.current = controller;
       void probeAudioElementDuration(audio, {
-        cacheKey: src,
+        cacheKey: recordingKey,
         signal: controller.signal,
         mayRestorePosition: () =>
           audio.paused && !playbackActiveRef.current && !cancelled,
@@ -141,7 +155,7 @@ export default function VoiceMessagePlayer({
       audio.removeEventListener('ended', onEnded);
       audio.removeEventListener('error', onError);
     };
-  }, [applyDuration, metaDuration, onMediaError, src, syncDurationFromElement]);
+  }, [applyDuration, metaDuration, onMediaError, recordingKey, src, steady, syncDurationFromElement]);
 
   useEffect(() => {
     applyDuration(metaDuration);
@@ -154,8 +168,8 @@ export default function VoiceMessagePlayer({
     setCurrentTime(0);
     setIsPlaying(false);
     setHasStarted(false);
-    setDuration(mergeDuration(metaDuration, getCachedAudioProbeDuration(src)));
-  }, [metaDuration, src]);
+    setDuration(mergeDuration(metaDuration, getCachedAudioProbeDuration(recordingKey)));
+  }, [metaDuration, recordingKey]);
 
   const progress = computeVoicePlaybackProgress(currentTime, duration);
 
@@ -275,12 +289,14 @@ export default function VoiceMessagePlayer({
       <audio
         ref={(node) => {
           audioRef.current = node;
+          steadyElementRef.current = node;
           mediaSoundRef(node);
         }}
         className="voiceMsgPlayer__audio"
         src={src}
         preload="metadata"
         playsInline
+        {...(steady ? mediaProps : {})}
       />
     </div>
   );

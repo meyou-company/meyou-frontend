@@ -180,10 +180,11 @@ function assertOutputSize(file) {
 /**
  * Resize / re-encode chat photos client-side before presign. Videos and documents are untouched.
  * @param {File} file
- * @param {{ onProgress?: (phase: 'decode' | 'optimize') => void }} [options]
+ * @param {{ onProgress?: (phase: 'decode' | 'optimize') => void, convert?: boolean }} [options]
+ *   `convert` re-encodes the photo even if it is small (types the storage does not accept)
  * @returns {Promise<File>}
  */
-export async function prepareChatImageForUpload(file, { onProgress } = {}) {
+export async function prepareChatImageForUpload(file, { onProgress, convert = false } = {}) {
   const mime = resolveFileMime(file);
   if (!isChatImageMime(mime)) {
     throw new ChatImageUploadError('CHAT_IMAGE_INVALID');
@@ -207,7 +208,7 @@ export async function prepareChatImageForUpload(file, { onProgress } = {}) {
     }
   }
 
-  if (!shouldPrepareChatImage(file, mime)) {
+  if (!convert && !shouldPrepareChatImage(file, mime)) {
     assertOutputSize(file);
     return file;
   }
@@ -243,7 +244,7 @@ export async function prepareChatImageForUpload(file, { onProgress } = {}) {
   bitmap.close?.();
 
   const preferPng =
-    (lowered === 'image/png' || lowered === 'image/webp' || lowered === 'image/gif') &&
+    ['image/png', 'image/webp', 'image/gif', 'image/avif'].includes(lowered) &&
     canvasHasTransparency(ctx, width, height);
 
   let optimized;

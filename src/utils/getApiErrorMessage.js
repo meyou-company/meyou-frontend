@@ -383,7 +383,22 @@ const CLIENT_UPLOAD_ERROR_CODES = new Set([
   'CHAT_FILE_TOO_LARGE',
 ]);
 
-/** User-facing text for presign / Cloudinary upload failures. */
+/** Upload quotas may last for hours: show the largest whole unit, rounded up. */
+function formatWaitingTime(seconds) {
+  const [value, unit] =
+    seconds < 60
+      ? [seconds, 'second']
+      : seconds < 3600
+        ? [Math.ceil(seconds / 60), 'minute']
+        : [Math.ceil(seconds / 3600), 'hour'];
+  return new Intl.NumberFormat(i18n.language, {
+    style: 'unit',
+    unit,
+    unitDisplay: 'short',
+  }).format(value);
+}
+
+/** User-facing text for presign / Cloudinary / private upload failures. */
 export function getMediaUploadErrorMessage(error, fallbackKey = 'errors.MEDIA_UPLOAD_FAILED') {
   const code =
     typeof error?.code === 'string'
@@ -391,6 +406,17 @@ export function getMediaUploadErrorMessage(error, fallbackKey = 'errors.MEDIA_UP
       : typeof error?.message === 'string' && CLIENT_UPLOAD_ERROR_CODES.has(error.message.trim())
         ? error.message.trim()
         : '';
+
+  if (code === 'ATTACHMENT_TOO_LARGE' && error.maxMb) {
+    return i18n.t('errors.ATTACHMENT_TOO_LARGE_MAX', { max: error.maxMb });
+  }
+
+  if (getApiErrorCode(error) === 'UPLOAD_RATE_LIMITED') {
+    const seconds = getRetryAfterSeconds(error);
+    return seconds
+      ? i18n.t('errors.UPLOAD_RATE_LIMITED_RETRY', { time: formatWaitingTime(seconds) })
+      : i18n.t('errors.UPLOAD_RATE_LIMITED');
+  }
 
   if (code && CLIENT_UPLOAD_ERROR_CODES.has(code) && i18n.exists(`errors.${code}`)) {
     return i18n.t(`errors.${code}`);

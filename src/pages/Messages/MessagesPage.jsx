@@ -27,6 +27,7 @@ import GroupAvatar from '../../components/Messages/GroupAvatar';
 import GroupInfoModal from '../../components/Messages/GroupInfoModal';
 import MessageBubble from '../../components/Messages/MessageBubble';
 import MessageComposer from '../../components/Messages/MessageComposer';
+import { releaseLocalAttachments } from '../../utils/localAttachmentPreviews';
 import MessageContextMenu from '../../components/Messages/MessageContextMenu';
 import MessageSearchPanel from '../../components/Messages/MessageSearchPanel';
 import MessagesNavBadge from '../../components/Messages/MessagesNavBadge';
@@ -1609,7 +1610,7 @@ export default function MessagesPage() {
     [activeConversationId, currentUserId],
   );
 
-  const handleSendPayload = async (payload) => {
+  const handleSendPayload = async ({ localAttachments, ...payload }) => {
     const conversationIdForSend = activeConversationId;
     if (!conversationIdForSend || !currentUserId) return;
 
@@ -1632,11 +1633,14 @@ export default function MessagesPage() {
         avatarUrl: currentUser?.avatarUrl,
         name: getDisplayName(currentUser, ''),
       },
-      payload,
+      payload: localAttachments ? { ...payload, attachments: localAttachments } : payload,
       replyTo: replySnapshot,
     });
 
-    appendOrUpdateMessage(optimistic);
+    // A long upload may end after the user opened another chat.
+    const isStillOpen =
+      String(activeConversationIdRef.current) === String(conversationIdForSend);
+    if (isStillOpen) appendOrUpdateMessage(optimistic);
     const patchOptimisticLast = (c) =>
       String(c.id) === String(conversationIdForSend)
         ? { ...c, lastMessage: optimistic, updatedAt: optimistic.createdAt }
@@ -1652,7 +1656,7 @@ export default function MessagesPage() {
     );
     draftsRef.current = nextDrafts;
     setDrafts(nextDrafts);
-    setReplyTo(null);
+    if (isStillOpen) setReplyTo(null);
 
     void conversationsApi
       .sendMessage(conversationIdForSend, {
@@ -1670,6 +1674,7 @@ export default function MessagesPage() {
             : c;
         setHiddenConversations((prev) => prev.map(patchLastMessage));
         setConversations((prev) => sortConversations(prev.map(patchLastMessage)));
+        releaseLocalAttachments(localAttachments);
       })
       .catch((err) => {
         console.error('[messages] send failed', err);

@@ -5,11 +5,10 @@ import { toast } from 'sonner';
 import EmojiPickerButton from '../EmojiPicker/EmojiPickerButton';
 import profileIcons from '../../constants/profileIcons';
 import { useTypingEmitter } from '../../hooks/useTypingEmitter';
-import {
-  buildAttachmentFromFile,
-  inferMessageTypeFromFile,
-  uploadMessageMedia,
-} from '../../services/messageMediaUploadApi';
+import { uploadMessageAttachment } from '../../services/messageMediaUploadApi';
+import { forgetChatR2Upload, isUploadCancelled } from '../../services/chatR2UploadApi';
+import { getChatMediaDeliveryScope } from '../../utils/chatMediaDeliveryCache';
+import { createLocalAttachment } from '../../utils/localAttachmentPreviews';
 import { resolveFileMime } from '../../utils/messageAttachmentMedia';
 import { getMediaUploadErrorMessage } from '../../utils/getApiErrorMessage';
 import MessageComposerAttachmentPreview from './MessageComposerAttachmentPreview';
@@ -58,6 +57,8 @@ export default function MessageComposer({
   const [recording, setRecording] = useState(false);
   const [uploadingFile, setUploadingFile] = useState(false);
   const [optimizingPhoto, setOptimizingPhoto] = useState(false);
+  const [uploadPercent, setUploadPercent] = useState(null);
+  const uploadAbortRef = useRef(null);
   const [pendingAttachments, setPendingAttachments] = useState([]);
   const mediaRecorderRef = useRef(null);
   const recordChunksRef = useRef([]);
@@ -126,6 +127,18 @@ export default function MessageComposer({
     });
   }, []);
 
+  // Only what was sent: during a long upload the user may have opened another chat and picked new files.
+  const removeSentAttachments = useCallback(
+    (items) => {
+      clearPendingAttachments(items);
+      const ids = new Set(items.map((item) => item.id));
+      setPendingAttachments((prev) => prev.filter((item) => !ids.has(item.id)));
+    },
+    [clearPendingAttachments],
+  );
+
+  const cancelUpload = () => uploadAbortRef.current?.abort();
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!canSend) return;
@@ -136,34 +149,64 @@ export default function MessageComposer({
     const snapshot = [...pendingAttachments];
     if (text) onChange?.('');
 
+    const uploads = new AbortController();
+    const accountScope = getChatMediaDeliveryScope();
+    let current = null;
+
     try {
-      if (snapshot.length) setUploadingFile(true);
-      const attachments = [];
-      for (const item of snapshot) {
-        const { url, file: uploadFile } = await uploadMessageMedia(item.file, {
-          onImagePrepare: (phase) => {
-            setOptimizingPhoto(phase === 'decode' || phase === 'optimize');
-          },
-        });
-        attachments.push(buildAttachmentFromFile(uploadFile, url));
+      if (snapshot.length) {
+        uploadAbortRef.current = uploads;
+        setUploadingFile(true);
+      }
+      const uploaded = [];
+      for (const [index, item] of snapshot.entries()) {
+        current = item;
+        uploaded.push(
+          await uploadMessageAttachment(item.file, {
+            signal: uploads.signal,
+            onImagePrepare: (phase) => {
+              setOptimizingPhoto(phase === 'decode' || phase === 'optimize');
+            },
+            onProgress: (share) => {
+              setOptimizingPhoto(false);
+              // 100 % is for a confirmed upload, not for the last byte on its way.
+              setUploadPercent(Math.min(99, Math.floor(((index + share) / snapshot.length) * 100)));
+            },
+          }),
+        );
+      }
+      current = null;
+      if (uploads.signal.aborted || getChatMediaDeliveryScope() !== accountScope) {
+        throw Object.assign(new Error('UPLOAD_CANCELLED'), { code: 'UPLOAD_CANCELLED' });
       }
 
-      const type = attachments.length
-        ? inferMessageTypeFromFile(snapshot[0].file)
-        : 'TEXT';
-
+      const attachments = uploaded.map((row) => row.attachment);
       await onSendPayload?.({
-        type,
+        type: uploaded.length ? uploaded[0].type : 'TEXT',
         text: text || undefined,
         attachments: attachments.length ? attachments : undefined,
+        ...(uploaded.some((row) => row.local)
+          ? {
+              localAttachments: uploaded.map((row) =>
+                row.local ? createLocalAttachment(row.local) : row.attachment,
+              ),
+            }
+          : {}),
       });
 
-      resetPendingAttachments();
+      snapshot.forEach((item) => forgetChatR2Upload(item.file));
+      removeSentAttachments(snapshot);
     } catch (err) {
       if (text) onChange?.(text);
-      toast.error(getMediaUploadErrorMessage(err, 'messenger.uploadError'));
+      if (!isUploadCancelled(err)) {
+        toast.error(getMediaUploadErrorMessage(err, 'messenger.uploadError'), {
+          description: current && snapshot.length > 1 ? current.file.name : undefined,
+        });
+      }
     } finally {
+      uploadAbortRef.current = null;
       setUploadingFile(false);
+      setUploadPercent(null);
       setOptimizingPhoto(false);
     }
   };
@@ -467,7 +510,21 @@ export default function MessageComposer({
         <p className="msgComposer__uploadHint">{t('messenger.optimizingPhoto')}</p>
       ) : null}
       {uploadingFile ? (
-        <p className="msgComposer__uploadHint">{t('messenger.uploading')}</p>
+        <p className="msgComposer__uploadHint">
+          <span
+            role="progressbar"
+            aria-label={t('messenger.uploading')}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={uploadPercent ?? undefined}
+          >
+            {t('messenger.uploading')}
+            {uploadPercent != null ? ` ${uploadPercent}%` : ''}
+          </span>
+          <button type="button" className="msgComposer__uploadCancel" onClick={cancelUpload}>
+            {t('common.cancel')}
+          </button>
+        </p>
       ) : null}
 
       {recording ? (

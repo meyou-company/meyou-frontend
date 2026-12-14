@@ -187,4 +187,48 @@ describe('chatMediaDeliveryCache', () => {
     await loadChatAttachmentDelivery(convA, att2);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
+
+  it('keeps fresh only links somebody plays; a picture stays as it is', async () => {
+    subscribeChatDelivery(convA, att1, vi.fn());
+    subscribeChatDelivery(convA, att2, vi.fn(), { keepFresh: false });
+    await loadChatAttachmentDelivery(convA, att1);
+    await loadChatAttachmentDelivery(convA, att2);
+    fetchMock.mockClear();
+    await vi.advanceTimersByTimeAsync(31_000);
+    expect(fetchMock.mock.calls).toEqual([[convA, att1]]);
+  });
+
+  it('keeps a working link when a scheduled refresh fails and tries again later', async () => {
+    subscribeChatDelivery(convA, att1, vi.fn());
+    await loadChatAttachmentDelivery(convA, att1);
+    fetchMock.mockRejectedValueOnce({ response: { status: 503, data: {} } });
+    await vi.advanceTimersByTimeAsync(31_000);
+    expect(getChatDeliveryCacheEntry(convA, att1)).toMatchObject({
+      status: 'ready',
+      deliveryUrl: successPayload.deliveryUrl,
+    });
+    fetchMock.mockClear();
+    await vi.advanceTimersByTimeAsync(31_000);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('drops the link when a scheduled refresh says the access is gone', async () => {
+    subscribeChatDelivery(convA, att1, vi.fn());
+    await loadChatAttachmentDelivery(convA, att1);
+    fetchMock.mockRejectedValueOnce({ response: { status: 404, data: {} } });
+    await vi.advanceTimersByTimeAsync(31_000);
+    expect(getChatDeliveryCacheEntry(convA, att1)).toMatchObject({ status: 'error', deliveryUrl: null });
+  });
+
+  it('forgets an answer that arrives after logout', async () => {
+    let answer;
+    fetchMock.mockReturnValueOnce(new Promise((resolve) => { answer = resolve; }));
+    const pending = loadChatAttachmentDelivery(convA, att1);
+    await Promise.resolve();
+    clearChatMediaDeliveryCache();
+    answer(successPayload);
+    expect((await pending).deliveryUrl).toBeNull();
+    setChatMediaDeliveryScope('test-user');
+    expect(getChatDeliveryCacheEntry(convA, att1)).toBeNull();
+  });
 });

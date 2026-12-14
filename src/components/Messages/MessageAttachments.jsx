@@ -27,7 +27,7 @@ export default function MessageAttachments({
     <>
       <div className="msgAttachments">
         {attachments.map((rawAtt) => {
-          const key = rawAtt.id || rawAtt.url;
+          const key = rawAtt.id || rawAtt.url || rawAtt.uploadIntentId;
           return (
             <ChatAttachmentMedia
               key={key}
