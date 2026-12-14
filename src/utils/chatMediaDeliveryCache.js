@@ -2,6 +2,7 @@ import { fetchChatAttachmentDelivery } from '../services/chatMediaDeliveryApi';
 import { dedupeAsync } from './dedupeAsync';
 
 const MAX_CACHE_ENTRIES = 250;
+const MAX_TIMER_MS = 2 ** 31 - 1;
 
 /** @typedef {'idle' | 'loading' | 'ready' | 'error'} DeliveryStatus */
 
@@ -11,14 +12,27 @@ const MAX_CACHE_ENTRIES = 250;
  * @property {string | null} deliveryUrl
  * @property {number | null} refreshAt
  * @property {string | null} expiresAt
+ * @property {number | null} [expiresAtMs]
  * @property {boolean} cdnEnforcesExpiry
  * @property {string} [accessControl]
  * @property {{ status?: number; message?: string; nonRetryable?: boolean }} [error]
  */
 
+const SIGNED_OUT_ENTRY = Object.freeze({
+  status: 'error',
+  deliveryUrl: null,
+  refreshAt: null,
+  expiresAt: null,
+  cdnEnforcesExpiry: false,
+  error: { nonRetryable: true },
+});
+
 const cache = new Map();
-/** @type {Map<string, Set<(entry: ChatDeliveryCacheEntry) => void>>} */
+/** Listener → whether its link must be kept fresh. @type {Map<string, Map<(entry: ChatDeliveryCacheEntry) => void, boolean>>} */
 const listeners = new Map();
+const scopeListeners = new Set();
+/** A failed refresh keeps a link that still works and tries again after this pause. */
+const REFRESH_RETRY_MS = 30_000;
 let refreshTimer = null;
 let evictionOrder = [];
 /** Bumped on logout / account switch so cached delivery URLs never leak across users. */
@@ -37,6 +51,17 @@ export function setChatMediaDeliveryScope(scope) {
   if (next === deliveryScope) return;
   deliveryScope = next;
   clearChatMediaDeliveryCacheInternal();
+  notifyScopeChange();
+}
+
+/** Called on logout and account switch: other chat media state in memory must go together with the links. */
+export function subscribeChatMediaScope(listener) {
+  scopeListeners.add(listener);
+  return () => scopeListeners.delete(listener);
+}
+
+function notifyScopeChange() {
+  [...scopeListeners].forEach((fn) => fn());
 }
 
 export function makeChatDeliveryCacheKey(conversationId, attachmentId) {
@@ -67,6 +92,7 @@ function clearChatMediaDeliveryCacheInternal() {
 export function clearChatMediaDeliveryCache() {
   deliveryScope = '';
   clearChatMediaDeliveryCacheInternal();
+  notifyScopeChange();
 }
 
 function evictIfNeeded() {
@@ -84,7 +110,7 @@ function touchKey(key) {
 function notify(key) {
   const entry = cache.get(key);
   if (!entry) return;
-  listeners.get(key)?.forEach((fn) => {
+  listeners.get(key)?.forEach((_keepFresh, fn) => {
     try {
       fn(entry);
     } catch {
@@ -103,11 +129,17 @@ function parseApiError(err) {
   return { status, message, nonRetryable };
 }
 
+function needsFreshLink(key) {
+  return [...(listeners.get(key)?.values() ?? [])].some(Boolean);
+}
+
+/** Links go stale on purpose when nobody plays them; a hidden tab catches up when it is shown again. */
 function scheduleGlobalRefresh() {
   if (refreshTimer) {
     clearTimeout(refreshTimer);
     refreshTimer = null;
   }
+  if (typeof document !== 'undefined' && document.hidden) return;
 
   let nextWake = Infinity;
   for (const entry of cache.values()) {
@@ -121,7 +153,7 @@ function scheduleGlobalRefresh() {
   }
   if (!Number.isFinite(nextWake)) return;
 
-  const delay = Math.max(500, nextWake - Date.now());
+  const delay = Math.min(MAX_TIMER_MS, Math.max(500, nextWake - Date.now()));
   refreshTimer = setTimeout(() => {
     refreshTimer = null;
     for (const [key, entry] of cache.entries()) {
@@ -131,6 +163,10 @@ function scheduleGlobalRefresh() {
         entry.refreshAt != null &&
         entry.refreshAt <= Date.now()
       ) {
+        if (!needsFreshLink(key)) {
+          entry.refreshAt = null;
+          continue;
+        }
         const parsed = parseDeliveryCacheKey(key);
         if (parsed?.conversationId && parsed.attachmentId) {
           const { conversationId, attachmentId } = parsed;
@@ -145,6 +181,17 @@ function scheduleGlobalRefresh() {
   }, delay);
 }
 
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) scheduleGlobalRefresh();
+  });
+}
+
+/** By the local clock of the answer: the server's `expiresAt` is wrong for a device with a wrong time. */
+function isExpired(entry) {
+  return entry?.expiresAtMs != null && entry.expiresAtMs <= Date.now();
+}
+
 /**
  * @param {string} conversationId
  * @param {string} attachmentId
@@ -156,6 +203,7 @@ export async function loadChatAttachmentDelivery(
   options = {},
 ) {
   const { force = false } = options;
+  const scope = deliveryScope;
   const key = makeChatDeliveryCacheKey(conversationId, attachmentId);
   const cached = cache.get(key);
   if (
@@ -182,6 +230,7 @@ export async function loadChatAttachmentDelivery(
       deliveryUrl: cached?.deliveryUrl ?? null,
       refreshAt: cached?.refreshAt ?? null,
       expiresAt: cached?.expiresAt ?? null,
+      expiresAtMs: cached?.expiresAtMs ?? null,
       cdnEnforcesExpiry: Boolean(cached?.cdnEnforcesExpiry),
     };
     cache.set(key, loadingEntry);
@@ -190,6 +239,8 @@ export async function loadChatAttachmentDelivery(
 
     try {
       const data = await fetchChatAttachmentDelivery(conversationId, attachmentId);
+      // Logout or another account while the request was on its way: forget the answer.
+      if (deliveryScope !== scope) return { ...SIGNED_OUT_ENTRY };
       const refreshMs = Math.max(
         30,
         Number(data.refreshAfterSeconds) || Number(data.expiresInSeconds) * 0.8 || 240,
@@ -198,6 +249,9 @@ export async function loadChatAttachmentDelivery(
         status: 'ready',
         deliveryUrl: data.deliveryUrl,
         expiresAt: data.expiresAt ?? null,
+        expiresAtMs: Number(data.expiresInSeconds) > 0
+          ? Date.now() + Number(data.expiresInSeconds) * 1000
+          : null,
         refreshAt: Date.now() + refreshMs,
         cdnEnforcesExpiry: Boolean(data.cdnEnforcesExpiry),
         accessControl: data.accessControl,
@@ -209,7 +263,24 @@ export async function loadChatAttachmentDelivery(
       scheduleGlobalRefresh();
       return entry;
     } catch (err) {
+      if (deliveryScope !== scope) return { ...SIGNED_OUT_ENTRY };
       const parsed = parseApiError(err);
+      if (
+        options.reason === 'scheduled' &&
+        !parsed.nonRetryable &&
+        loadingEntry.deliveryUrl &&
+        !isExpired(loadingEntry)
+      ) {
+        const kept = {
+          ...loadingEntry,
+          status: 'ready',
+          refreshAt: Date.now() + REFRESH_RETRY_MS,
+        };
+        cache.set(key, kept);
+        notify(key);
+        scheduleGlobalRefresh();
+        return kept;
+      }
       const entry = {
         status: 'error',
         deliveryUrl: null,
@@ -234,15 +305,22 @@ export function getChatDeliveryCacheEntry(conversationId, attachmentId) {
  * @param {string} conversationId
  * @param {string} attachmentId
  * @param {(entry: ChatDeliveryCacheEntry) => void} listener
+ * @param {{ keepFresh?: boolean }} [options] `keepFresh: false` for a picture: once shown it needs no new link
  * @returns {() => void}
  */
-export function subscribeChatDelivery(conversationId, attachmentId, listener) {
+export function subscribeChatDelivery(
+  conversationId,
+  attachmentId,
+  listener,
+  { keepFresh = true } = {},
+) {
   const key = makeChatDeliveryCacheKey(conversationId, attachmentId);
-  if (!listeners.has(key)) listeners.set(key, new Set());
-  listeners.get(key).add(listener);
+  if (!listeners.has(key)) listeners.set(key, new Map());
+  listeners.get(key).set(listener, keepFresh);
 
   const current = cache.get(key);
   if (current) listener(current);
+  if (keepFresh) scheduleGlobalRefresh();
 
   return () => {
     listeners.get(key)?.delete(listener);

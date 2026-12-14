@@ -11,6 +11,25 @@ function extractList(payload) {
   return [];
 }
 
+const SEND_RETRY_DELAYS_MS = [1000, 3000];
+
+/** A lost answer must not cost the user a finished upload: same body and `clientId`, two more tries. */
+async function postWithRetries(path, body) {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      const { data } = await api.post(path, body);
+      return data;
+    } catch (err) {
+      const status = err?.response?.status;
+      const temporary =
+        !err?.isTransientAuthError &&
+        (status == null || (status >= 500 && err.response.data?.code !== 'CHAT_R2_DISABLED'));
+      if (!temporary || attempt >= SEND_RETRY_DELAYS_MS.length) throw err;
+      await new Promise((resolve) => setTimeout(resolve, SEND_RETRY_DELAYS_MS[attempt]));
+    }
+  }
+}
+
 export const conversationsApi = {
   async getUnreadCount() {
     const { data } = await api.get(apiPath('/conversations/unread-count'));
@@ -206,6 +225,10 @@ export const conversationsApi = {
     const path = apiPath(
       `/conversations/${encodeURIComponent(conversationId)}/messages`,
     );
+    // Private uploads exist only on an API that knows `clientId`; with it a repeated send is the same message.
+    if (body?.clientId && body.attachments?.some((a) => a.uploadIntentId)) {
+      return postWithRetries(path, body);
+    }
     try {
       const { data } = await api.post(path, body);
       return data;

@@ -1,6 +1,57 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useChatAttachmentDelivery } from '../../hooks/useChatAttachmentDelivery';
+import { useSteadyImageSrc, useSteadyMediaSrc } from '../../hooks/useSteadyMediaSrc';
 import './MediaViewerModal.scss';
+
+function ViewerMedia({ media }) {
+  const { t } = useTranslation();
+  const isVideo = media.type === 'video';
+  const isPrivate = Boolean(media.conversationId && media.attachmentId);
+  const delivery = useChatAttachmentDelivery({
+    conversationId: media.conversationId,
+    attachmentId: media.attachmentId,
+    legacyUrl: media.url,
+    enabled: isPrivate,
+    lazy: false,
+    keepFresh: isVideo,
+  });
+  const onMediaError = isPrivate ? delivery.onMediaError : media.onMediaError;
+  const video = useSteadyMediaSrc({
+    url: delivery.url,
+    expiresAtMs: delivery.expiresAtMs,
+    steady: isPrivate && isVideo,
+    onMediaError,
+  });
+  const image = useSteadyImageSrc({
+    url: delivery.url,
+    steady: isPrivate && !isVideo,
+    onMediaError,
+  });
+
+  if (isVideo) {
+    return (
+      <video
+        ref={video.elementRef}
+        className="msgMediaViewer__video"
+        src={video.src || undefined}
+        controls
+        autoPlay
+        playsInline
+        {...video.mediaProps}
+      />
+    );
+  }
+  return (
+    <img
+      className="msgMediaViewer__image"
+      src={image.src || undefined}
+      alt={media.fileName || t('messenger.attachmentPreview')}
+      draggable={false}
+      {...image.imageProps}
+    />
+  );
+}
 
 export default function MediaViewerModal({ isOpen, media, onClose }) {
   const { t } = useTranslation();
@@ -24,8 +75,6 @@ export default function MediaViewerModal({ isOpen, media, onClose }) {
 
   if (!isOpen || !media?.url) return null;
 
-  const isVideo = media.type === 'video';
-
   return (
     <div
       className="msgMediaViewer"
@@ -47,24 +96,7 @@ export default function MediaViewerModal({ isOpen, media, onClose }) {
         className="msgMediaViewer__content"
         onClick={(e) => e.stopPropagation()}
       >
-        {isVideo ? (
-          <video
-            className="msgMediaViewer__video"
-            src={media.url}
-            controls
-            autoPlay
-            playsInline
-            onError={media.onMediaError}
-          />
-        ) : (
-          <img
-            className="msgMediaViewer__image"
-            src={media.url}
-            alt={media.fileName || t('messenger.attachmentPreview')}
-            draggable={false}
-            onError={media.onMediaError}
-          />
-        )}
+        <ViewerMedia media={media} />
       </div>
     </div>
   );

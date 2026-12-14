@@ -2,6 +2,7 @@ import { api, apiPath } from './api';
 import { resolveFileMime } from '../utils/messageAttachmentMedia';
 import { resolveVoiceAttachmentDurationForApi } from '../utils/audioDuration';
 import { throwCloudinaryUploadError } from '../utils/mediaUploadApiError.js';
+import { getChatR2UploadConfig, uploadChatR2File } from './chatR2UploadApi';
 import {
   CHAT_IMAGE_MAX_OUTPUT_BYTES,
   ChatImageUploadError,
@@ -116,6 +117,7 @@ async function uploadViaPresigned(file, presignPath, options) {
       fileName: uploadFile.name || `message-${Date.now()}`,
       fileType: fileTypeParam(uploadFile),
     },
+    signal: options?.signal,
   });
 
   const uploadUrl = extractSignedUrl(data);
@@ -130,7 +132,11 @@ async function uploadViaPresigned(file, presignPath, options) {
   }
   formData.append('file', uploadFile);
 
-  const uploadRes = await fetch(uploadUrl, { method: 'POST', body: formData });
+  const uploadRes = await fetch(uploadUrl, {
+    method: 'POST',
+    body: formData,
+    signal: options?.signal,
+  });
   let cloudBody = null;
   try {
     cloudBody = await uploadRes.json();
@@ -149,7 +155,7 @@ async function uploadViaPresigned(file, presignPath, options) {
 
 /**
  * @param {File} file
- * @param {{ onImagePrepare?: (phase: 'decode' | 'optimize') => void }} [options]
+ * @param {{ onImagePrepare?: (phase: 'decode' | 'optimize') => void, signal?: AbortSignal }} [options]
  * @returns {Promise<{ url: string, file: File }>}
  */
 export async function uploadMessageMedia(file, options) {
@@ -184,4 +190,27 @@ export function inferMessageTypeFromFile(file) {
   if (type.startsWith('video/')) return 'VIDEO';
   if (type.startsWith('audio/')) return 'AUDIO';
   return 'FILE';
+}
+
+const MESSAGE_TYPE_BY_KIND = { image: 'IMAGE', video: 'VIDEO', audio: 'AUDIO', file: 'FILE' };
+
+/**
+ * Upload one file of a chat message: private storage (R2) when the API offers it to this user, otherwise
+ * Cloudinary as before. The choice is made before the upload; an R2 error is never retried on Cloudinary.
+ *
+ * @returns {Promise<{ type: string, attachment: object, local: object | null }>}
+ *   `local` describes the file for the not yet confirmed message (an R2 attachment has no public URL)
+ */
+export async function uploadMessageAttachment(file, options = {}) {
+  const config = await getChatR2UploadConfig();
+  if (config.enabled) {
+    const { kind, attachment, local } = await uploadChatR2File(file, config, options);
+    return { type: MESSAGE_TYPE_BY_KIND[kind] ?? 'FILE', attachment, local };
+  }
+  const { url, file: uploadFile } = await uploadMessageMedia(file, options);
+  return {
+    type: inferMessageTypeFromFile(file),
+    attachment: buildAttachmentFromFile(uploadFile, url),
+    local: null,
+  };
 }

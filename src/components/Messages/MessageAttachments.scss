@@ -135,3 +135,16 @@
 .msgAttachments__fileIcon {
   flex-shrink: 0;
 }
+
+.msgAttachments__file--button {
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+  cursor: pointer;
+
+  &[aria-busy='true'] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}
