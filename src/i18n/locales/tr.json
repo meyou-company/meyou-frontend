@@ -233,6 +233,7 @@
       "passwordRequired": "Şifreni gir",
       "passwordInvalid": "Şifre güvenlik gereksinimlerini karşılamıyor",
       "passwordValid": "Şifre güvenlik gereksinimlerini karşılıyor",
+      "passwordHint": "Şifre rakam, en az bir küçük harf (a-z) ve bir büyük harf (A-Z) içermeli.",
       "confirmMismatch": "Şifreler eşleşmiyor",
       "confirmMatch": "Şifreler eşleşiyor",
       "confirmRequired": "Şifreni onayla",

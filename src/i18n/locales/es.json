@@ -233,6 +233,7 @@
       "passwordRequired": "Introduce tu contraseña",
       "passwordInvalid": "La contraseña no cumple los requisitos de seguridad",
       "passwordValid": "La contraseña cumple los requisitos de seguridad",
+      "passwordHint": "La contraseña debe incluir números, al menos una minúscula (a-z) y una mayúscula (A-Z).",
       "confirmMismatch": "Las contraseñas no coinciden",
       "confirmMatch": "Las contraseñas coinciden",
       "confirmRequired": "Confirma tu contraseña",

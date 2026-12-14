@@ -233,6 +233,7 @@
       "passwordRequired": "Zadejte své heslo",
       "passwordInvalid": "Heslo nesplňuje bezpečnostní požadavky",
       "passwordValid": "Heslo splňuje bezpečnostní požadavky",
+      "passwordHint": "Heslo musí obsahovat číslice, alespoň jedno malé (a-z) a jedno velké (A-Z) písmeno.",
       "confirmMismatch": "Hesla se neshodují",
       "confirmMatch": "Hesla se shodují",
       "confirmRequired": "Potvrďte heslo",

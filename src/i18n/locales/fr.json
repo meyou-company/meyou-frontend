@@ -233,6 +233,7 @@
       "passwordRequired": "Saisissez votre mot de passe",
       "passwordInvalid": "Le mot de passe ne respecte pas les exigences de sécurité",
       "passwordValid": "Le mot de passe respecte les exigences de sécurité",
+      "passwordHint": "Le mot de passe doit contenir des chiffres, au moins une minuscule (a-z) et une majuscule (A-Z).",
       "confirmMismatch": "Les mots de passe ne correspondent pas",
       "confirmMatch": "Les mots de passe correspondent",
       "confirmRequired": "Confirmez votre mot de passe",
