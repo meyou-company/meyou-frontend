@@ -21,6 +21,7 @@ const lunaKeys = [
   "placeholder",
   "thinking",
   "pauseAnimation",
+  "resumeAnimation",
   "error",
   "retry",
   "moreActions",

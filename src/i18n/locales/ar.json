@@ -2174,6 +2174,7 @@
     "send": "إرسال",
     "thinking": "لون يفكر…",
     "pauseAnimation": "إيقاف الحركة",
+    "resumeAnimation": "تشغيل الحركة",
     "error": "تعذر الحصول على رد",
     "retry": "حاول مرة أخرى",
     "close": "إغلاق",

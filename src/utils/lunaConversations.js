@@ -53,7 +53,11 @@ export function applyLunaSession(session, extra = {}) {
   };
 }
 
-export function broadcastLunaSync(payload) {
+/** Marks this tab's own events: BroadcastChannel also delivers them to other channels of the same page. */
+const TAB_ID = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+
+export function broadcastLunaSync(event) {
+  const payload = { ...event, from: TAB_ID };
   try {
     const channel = new BroadcastChannel(LUNA_SYNC_CHANNEL);
     channel.postMessage(payload);
@@ -75,7 +79,7 @@ export function bindLunaTabSync(getState) {
   if (typeof window === "undefined") return () => {};
 
   const onEvent = (payload) => {
-    if (!payload?.type) return;
+    if (!payload?.type || payload.from === TAB_ID) return;
     const state = getState();
     if (!state?.isOpen || state.sending || typeof state.load !== "function") return;
     if (payload.type === "deleted") {

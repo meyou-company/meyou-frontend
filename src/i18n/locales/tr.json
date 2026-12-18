@@ -2368,6 +2368,7 @@
     "send": "Gönder",
     "thinking": "Lun düşünüyor…",
     "pauseAnimation": "Animasyonu durdur",
+    "resumeAnimation": "Animasyonu sürdür",
     "error": "Yanıt alınamadı",
     "retry": "Yeniden dene",
     "close": "Kapat",
