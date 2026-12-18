@@ -2372,6 +2372,7 @@
     "send": "Envoyer",
     "thinking": "Lun réfléchit…",
     "pauseAnimation": "Arrêter l’animation",
+    "resumeAnimation": "Reprendre l’animation",
     "error": "Impossible d’obtenir une réponse",
     "retry": "Réessayer",
     "close": "Fermer",

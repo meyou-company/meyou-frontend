@@ -529,13 +529,23 @@ body.dark .lunaMenu__item--danger:focus-visible {
 }
 
 .lunaBubble__md ul {
-  padding-left: 1.15em;
+  list-style: disc;
+  padding-inline-start: 1.15em;
+}
+
+.lunaBubble__md h1,
+.lunaBubble__md h2,
+.lunaBubble__md h3 {
+  margin: 0 0 0.4em;
+  font-size: 1.08em;
+  font-weight: 800;
+  line-height: 1.35;
 }
 
 .lunaBubble__md ol {
   list-style: none;
-  padding-left: 30px;
-  margin: 0.4em 0 0;
+  padding-inline-start: 30px;
+  margin: 0.4em 0;
   counter-reset: luna-step;
 }
 
@@ -552,7 +562,7 @@ body.dark .lunaMenu__item--danger:focus-visible {
 .lunaBubble__md ol li::before {
   content: counter(luna-step);
   position: absolute;
-  left: -30px;
+  inset-inline-start: -30px;
   top: 1px;
   width: 22px;
   height: 22px;
@@ -629,6 +639,10 @@ body.dark .lunaMenu__item--danger:focus-visible {
   flex-direction: column;
   gap: 10px;
   padding: 12px;
+}
+
+.lunaEmpty > img {
+  align-self: center;
 }
 
 .lunaPrompts {
@@ -882,8 +896,25 @@ body.dark .lunaMenu__item--danger:focus-visible {
   cursor: pointer;
 }
 
-.lunaPicker__start:disabled {
+.lunaPicker__start:disabled,
+.lunaPicker__cancel:disabled {
   opacity: 0.5;
+}
+
+.lunaPicker__cancel {
+  width: 100%;
+  margin-top: 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lunaPicker__error {
+  max-width: 100%;
+  margin: 16px 0 0;
 }
 
 .lunaSystemError {
@@ -1024,7 +1055,8 @@ body.dark .lunaMenu__item--danger:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .lunaFab__avatar.is-hello,
-  .lunaGreet {
+  .lunaGreet,
+  .lunaRecordBar__dot {
     animation: none;
   }
 }

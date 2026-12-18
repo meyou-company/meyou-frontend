@@ -2914,6 +2914,7 @@
     "send": "Send",
     "thinking": "Lun is thinking…",
     "pauseAnimation": "Pause animation",
+    "resumeAnimation": "Resume animation",
     "error": "Couldn’t get a reply",
     "retry": "Try again",
     "close": "Close",

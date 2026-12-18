@@ -1,15 +1,15 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import {
   LuHistory, LuMessageSquarePlus, LuMic, LuPalette, LuPaperclip, LuPause,
-  LuPlus, LuSearch, LuSend, LuSquare, LuTrash2, LuX,
+  LuPlay, LuPlus, LuSearch, LuSend, LuSquare, LuTrash2, LuX,
 } from "react-icons/lu";
 import EmojiPickerButton from "../EmojiPicker/EmojiPickerButton";
 import { useAuthStore } from "../../zustand/useAuthStore";
 import { useLunaStore } from "../../zustand/useLunaStore";
 import {
-  LUNA_APPEARANCE, lunaAvatarSrc, lunaGreetingSrc, lunaStickerSrc, lunaThinkSrc,
+  LUNA_APPEARANCE, lunaAvatarSrc, lunaFabAvatarSrc, lunaGreetingSrc, lunaStickerSrc, lunaThinkSrc,
   normalizeLunaAppearance,
   prefersReducedMotion,
 } from "../../utils/lunaAssets";
@@ -28,6 +28,18 @@ const LUNA_MAX_AUDIO_MS = 60_000;
 const LUNA_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const LUNA_TEXTAREA_MAX_PX = 132;
 const LUNA_STICK_THRESHOLD_PX = 80;
+
+/** Local (not API) errors use the same stable codes as the backend. */
+function showLunaError(code) {
+  useLunaStore.setState({ error: { response: { data: { code } } }, errorMeta: null });
+}
+
+/** The extension must match the container: the transcription service detects the format by it. */
+function voiceFileName(mime) {
+  if (mime.includes("ogg")) return "luna-voice.ogg";
+  if (mime.includes("mp4")) return "luna-voice.mp4";
+  return "luna-voice.webm";
+}
 
 function useChosenAppearance() {
   const storeAppearance = useLunaStore((s) => s.appearance);
@@ -65,11 +77,12 @@ function LunaSticker({ appearance, stickerId, className }) {
   if (!src) return null;
   return <img className={className} src={src} alt="" />;
 }
-function LunaPicker({ onPicked }) {
+function LunaPicker({ current, onPicked, onCancel }) {
   const { t } = useTranslation();
   const chooseAppearance = useLunaStore((s) => s.chooseAppearance);
   const loading = useLunaStore((s) => s.loading);
-  const [picked, setPicked] = useState(LUNA_APPEARANCE.MOON);
+  const error = useLunaStore((s) => s.error);
+  const [picked, setPicked] = useState(current || LUNA_APPEARANCE.MOON);
 
   return (
     <div className="lunaPicker">
@@ -83,6 +96,7 @@ function LunaPicker({ onPicked }) {
             key={card.id}
             type="button"
             className={`lunaPicker__card${picked === card.id ? " is-on" : ""}`}
+            aria-pressed={picked === card.id}
             onClick={() => setPicked(card.id)}
           >
             <img src={lunaAvatarSrc(card.id)} alt="" />
@@ -91,23 +105,38 @@ function LunaPicker({ onPicked }) {
           </button>
         ))}
       </div>
+      {error ? (
+        <p className="lunaBubble lunaBubble--system lunaPicker__error" role="alert">
+          {getApiErrorMessage(error, "luna.error")}
+        </p>
+      ) : null}
       <button
         type="button"
         className="lunaPicker__start"
         disabled={loading}
         onClick={async () => {
-          await chooseAppearance(picked);
+          try {
+            await chooseAppearance(picked);
+          } catch {
+            return; // shown above from the store
+          }
           onPicked?.();
         }}
       >
         {t("luna.pickerStart")}
       </button>
+      {onCancel ? (
+        <button type="button" className="lunaPicker__cancel" disabled={loading} onClick={onCancel}>
+          {t("luna.cancel")}
+        </button>
+      ) : null}
     </div>
   );
 }
 
-function LunaMessageBody({ msg }) {
-  const html = lunaMarkdownToHtml(msg.text || "");
+/** Memoized: typing in the composer must not re-parse every message. */
+const LunaMessageBody = memo(function LunaMessageBody({ msg }) {
+  const html = useMemo(() => lunaMarkdownToHtml(msg.text || ""), [msg.text]);
   if (!msg.imageUrl && !html) return null;
   return (
     <div
@@ -119,18 +148,22 @@ function LunaMessageBody({ msg }) {
       {html ? (
         <div
           className="lunaBubble__md"
+          dir="auto"
           dangerouslySetInnerHTML={{ __html: html }}
         />
       ) : null}
     </div>
   );
-}
+});
 
 function LunaThread({ paused }) {
   const { t } = useTranslation();
   const appearance = useChosenAppearance();
   const messages = useLunaStore((s) => s.messages);
   const sending = useLunaStore((s) => s.sending);
+  const mutating = useLunaStore((s) => s.mutating);
+  const historyPending = useLunaStore((s) => s.loading && !s.supportsConversations);
+  const loadFailed = useLunaStore((s) => s.loadFailed);
   const error = useLunaStore((s) => s.error);
   const errorMeta = useLunaStore((s) => s.errorMeta);
   const send = useLunaStore((s) => s.send);
@@ -156,6 +189,8 @@ function LunaThread({ paused }) {
   const [recordMs, setRecordMs] = useState(0);
   const recordMsRef = useRef(0);
   const cancelledRef = useRef(false);
+  const mountedRef = useRef(false);
+  const startingRef = useRef(false);
   const [transcribing, setTranscribing] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [mobile, setMobile] = useState(
@@ -171,6 +206,21 @@ function LunaThread({ paused }) {
     };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  // Closing the panel must release the microphone and must not send the recording.
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      window.clearInterval(recordTimerRef.current);
+      const recorder = recorderRef.current;
+      recorderRef.current = null;
+      if (recorder && recorder.state !== "inactive") {
+        cancelledRef.current = true;
+        recorder.stop();
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -280,6 +330,8 @@ function LunaThread({ paused }) {
     const next = text;
     const file = photo;
     if (!next.trim() && !file) return;
+    // The store refuses a second turn: keep the draft instead of clearing it.
+    if (sending || mutating || recording || transcribing) return;
     stickToBottomRef.current = true;
     setMoreOpen(false);
     setText("");
@@ -294,8 +346,12 @@ function LunaThread({ paused }) {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
-    if (!LUNA_IMAGE_TYPES.includes(file.type) || file.size > LUNA_MAX_IMAGE_BYTES) {
-      useLunaStore.setState({ error: { response: { data: { code: "LUNA_IMAGE_INVALID" } } } });
+    if (!LUNA_IMAGE_TYPES.includes(file.type)) {
+      showLunaError("LUNA_IMAGE_INVALID");
+      return;
+    }
+    if (file.size > LUNA_MAX_IMAGE_BYTES) {
+      showLunaError("LUNA_IMAGE_TOO_LARGE");
       return;
     }
     if (photoUrl) URL.revokeObjectURL(photoUrl);
@@ -304,13 +360,19 @@ function LunaThread({ paused }) {
   };
 
   const startRecording = async () => {
-    if (recording || transcribing || sending) return;
+    if (recording || transcribing || sending || startingRef.current) return;
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
-      useLunaStore.setState({ error: { response: { data: { code: "LUNA_AUDIO_INVALID" } } } });
+      showLunaError("LUNA_AUDIO_INVALID");
       return;
     }
+    startingRef.current = true;
+    let stream = null;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!mountedRef.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
       const mime = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "";
       const recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
       chunksRef.current = [];
@@ -331,7 +393,7 @@ function LunaThread({ paused }) {
         if (!blob.size) return;
         setTranscribing(true);
         try {
-          const file = new File([blob], `luna-voice.${blob.type.includes("ogg") ? "ogg" : "webm"}`, {
+          const file = new File([blob], voiceFileName(blob.type), {
             type: blob.type || "audio/webm",
           });
           const result = await lunaApi.transcribe({
@@ -343,7 +405,7 @@ function LunaThread({ paused }) {
             requestAnimationFrame(() => growField(textareaRef.current));
           }
         } catch (error) {
-          useLunaStore.setState({ error });
+          useLunaStore.setState({ error, errorMeta: null });
         } finally {
           setTranscribing(false);
           setRecordMs(0);
@@ -363,9 +425,15 @@ function LunaThread({ paused }) {
         if (elapsed >= LUNA_MAX_AUDIO_MS) stopRecorder();
       }, 200);
     } catch {
-      useLunaStore.setState({ error: { response: { data: { code: "LUNA_AUDIO_INVALID" } } } });
+      stream?.getTracks().forEach((track) => track.stop());
+      showLunaError("LUNA_AUDIO_INVALID");
+    } finally {
+      startingRef.current = false;
     }
   };
+
+  const canRetry =
+    loadFailed || (messages.some((msg) => msg.failed) && isLunaRetryAllowed(error));
 
   const toolsBusy = sending || recording || transcribing;
   const attachButton = (
@@ -416,20 +484,25 @@ function LunaThread({ paused }) {
       <div
         className="lunaMessages"
         ref={scrollerRef}
+        role="log"
+        aria-live="polite"
+        aria-label={t("luna.name")}
         onScroll={(event) => {
           const el = event.currentTarget;
           stickToBottomRef.current =
             el.scrollHeight - el.scrollTop - el.clientHeight < LUNA_STICK_THRESHOLD_PX;
         }}
       >
-        {showIntro ? (
+        {showIntro && historyPending ? (
+          <p className="lunaEmpty">{t("common.loading")}</p>
+        ) : showIntro ? (
           <div className="lunaEmpty">
             {greetingSrc ? (
               <img className="lunaGreet" src={greetingSrc} alt="" />
             ) : (
               <img
                 className={greetOnce && !reduce ? "lunaGreet" : undefined}
-                src={lunaAvatarSrc(appearance)}
+                src={lunaFabAvatarSrc(appearance)}
                 width="72"
                 height="72"
                 alt=""
@@ -478,7 +551,7 @@ function LunaThread({ paused }) {
                 <span className="lunaSystemError__note">{t("luna.quotaRestored")}</span>
               ) : null}
             </p>
-            {isLunaRetryAllowed(error) ? (
+            {canRetry ? (
               <button
                 type="button"
                 className="lunaRetry"
@@ -567,13 +640,15 @@ function LunaThread({ paused }) {
         <div className="lunaComposer__field">
           <textarea
             ref={textareaRef}
+            dir="auto"
+            aria-label={t("luna.placeholder")}
             value={text}
             onChange={(event) => {
               setText(event.target.value);
               growField(event.target);
             }}
             onKeyDown={(event) => {
-              if (event.key === "Enter" && !event.shiftKey) {
+              if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
                 event.preventDefault();
                 submit();
               }
@@ -587,7 +662,7 @@ function LunaThread({ paused }) {
         <button
           className="lunaComposer__send"
           type="submit"
-          disabled={sending || transcribing || recording || (!text.trim() && !photo)}
+          disabled={sending || mutating || transcribing || recording || (!text.trim() && !photo)}
           aria-label={t("luna.send")}
         >
           <LuSend size={18} />
@@ -653,7 +728,7 @@ function LunaConfirm({ confirm, busy, onCancel, onConfirm }) {
 }
 
 function LunaHistorySheet() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const conversations = useLunaStore((s) => s.conversations);
   const conversationId = useLunaStore((s) => s.conversationId);
   const openConversation = useLunaStore((s) => s.openConversation);
@@ -686,7 +761,7 @@ function LunaHistorySheet() {
                 <span>{conversationDisplayTitle(item, untitled)}</span>
                 <small>
                   {item.updatedAt
-                    ? new Date(item.updatedAt).toLocaleString()
+                    ? new Date(item.updatedAt).toLocaleString(i18n.language)
                     : ""}
                 </small>
               </button>
@@ -711,6 +786,7 @@ function LunaSearchSheet() {
   const searchQuery = useLunaStore((s) => s.searchQuery);
   const searchResults = useLunaStore((s) => s.searchResults);
   const searching = useLunaStore((s) => s.searching);
+  const searchError = useLunaStore((s) => s.searchError);
   const search = useLunaStore((s) => s.search);
   const jumpToMessage = useLunaStore((s) => s.jumpToMessage);
   const setSheet = useLunaStore((s) => s.setSheet);
@@ -730,10 +806,17 @@ function LunaSearchSheet() {
         value={searchQuery}
         onChange={(event) => void search(event.target.value)}
         placeholder={t("luna.searchPlaceholder")}
+        aria-label={t("luna.searchPlaceholder")}
+        maxLength={120}
         autoFocus
       />
       {searching ? <p className="lunaSheet__empty">{t("common.loading")}</p> : null}
-      {!searching && searchQuery.trim() && searchResults.length === 0 ? (
+      {searchError ? (
+        <p className="lunaSheet__empty" role="alert">
+          {getApiErrorMessage(searchError, "luna.error")}
+        </p>
+      ) : null}
+      {!searching && !searchError && searchQuery.trim() && searchResults.length === 0 ? (
         <p className="lunaSheet__empty">{t("luna.searchEmpty")}</p>
       ) : null}
       <ul className="lunaSheet__list">
@@ -759,6 +842,7 @@ function LunaPanel({ onClose }) {
   const demo = useLunaStore((s) => s.demo);
   const loading = useLunaStore((s) => s.loading);
   const mutating = useLunaStore((s) => s.mutating);
+  const sending = useLunaStore((s) => s.sending);
   const supportsConversations = useLunaStore((s) => s.supportsConversations);
   const sheet = useLunaStore((s) => s.sheet);
   const confirm = useLunaStore((s) => s.confirm);
@@ -783,8 +867,17 @@ function LunaPanel({ onClose }) {
   });
   useLunaKeyboardInset(true);
 
-  const reduce = prefersReducedMotion() || paused;
-  const showPause = !reduce;
+  const showPause = !prefersReducedMotion();
+  const togglePause = () => {
+    const next = !paused;
+    setPaused(next);
+    try {
+      if (next) sessionStorage.setItem(PAUSE_KEY, "1");
+      else sessionStorage.removeItem(PAUSE_KEY);
+    } catch {
+      /* ignore */
+    }
+  };
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
@@ -923,19 +1016,16 @@ function LunaPanel({ onClose }) {
               type="button"
               role="menuitem"
               className="lunaMenu__item"
-              onClick={() =>
-                runMenuAction(() => {
-                  setPaused(true);
-                  try {
-                    sessionStorage.setItem(PAUSE_KEY, "1");
-                  } catch {
-                    /* ignore */
-                  }
-                })
-              }
+              onClick={() => runMenuAction(togglePause)}
             >
-              <LuPause size={18} className="lunaMenu__icon" aria-hidden="true" />
-              <span className="lunaMenu__label">{t("luna.pauseAnimation")}</span>
+              {paused ? (
+                <LuPlay size={18} className="lunaMenu__icon" aria-hidden="true" />
+              ) : (
+                <LuPause size={18} className="lunaMenu__icon" aria-hidden="true" />
+              )}
+              <span className="lunaMenu__label">
+                {t(paused ? "luna.resumeAnimation" : "luna.pauseAnimation")}
+              </span>
             </button>
           ) : null}
           {supportsConversations ? (
@@ -973,7 +1063,7 @@ function LunaPanel({ onClose }) {
         onClick={(event) => event.stopPropagation()}
       >
         <header className="lunaPanel__head">
-          <img className="lunaPanel__headAvatar" src={lunaAvatarSrc(appearance)} alt="" />
+          <img className="lunaPanel__headAvatar" src={lunaFabAvatarSrc(appearance)} alt="" />
           <div className="lunaPanel__titles">
             <span className="lunaPanel__name">{t("luna.name")}</span>
             <span className="lunaPanel__sub">{t("luna.subtitle")}</span>
@@ -984,6 +1074,7 @@ function LunaPanel({ onClose }) {
                 ref={menuBtnRef}
                 type="button"
                 className="lunaPanel__menu"
+                aria-label={t("luna.moreActions")}
                 aria-haspopup="menu"
                 aria-expanded={menuOpen}
                 aria-controls="luna-menu-portal"
@@ -999,9 +1090,14 @@ function LunaPanel({ onClose }) {
           </button>
         </header>
         {demo ? <p className="lunaDemo">{t("luna.demoBanner")}</p> : null}
-        {loading && !appearance ? <p className="lunaEmpty">{t("common.loading")}</p> : null}
-        {!appearance || changing ? (
-          <LunaPicker onPicked={() => setChanging(false)} />
+        {loading && !appearance && !supportsConversations ? (
+          <p className="lunaEmpty">{t("common.loading")}</p>
+        ) : !appearance || changing ? (
+          <LunaPicker
+            current={appearance}
+            onPicked={() => setChanging(false)}
+            onCancel={appearance ? () => setChanging(false) : undefined}
+          />
         ) : (
           <LunaThread paused={paused} />
         )}
@@ -1009,7 +1105,7 @@ function LunaPanel({ onClose }) {
         {sheet === "search" ? <LunaSearchSheet /> : null}
         <LunaConfirm
           confirm={confirm}
-          busy={mutating}
+          busy={mutating || sending}
           onCancel={cancelConfirm}
           onConfirm={onConfirm}
         />

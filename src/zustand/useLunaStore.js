@@ -23,6 +23,22 @@ function isMissingConversation(error) {
 /** Latest load() wins; stale HTTP responses must not overwrite state. */
 let lunaLoadGeneration = 0;
 
+/** Bumped on logout / account switch: an in-flight request of the old session must not write here. */
+let lunaSessionEpoch = 0;
+
+const SEARCH_DEBOUNCE_MS = 300;
+/** Latest search wins; bumped on every keystroke and when the sheet closes. */
+let searchGeneration = 0;
+
+/** A turn the user can still retry: a refresh must not drop it from the screen. */
+function hasRetryableTurn({ error, messages }) {
+  return Boolean(error) && messages.some((m) => m.failed);
+}
+
+function revokeBlobUrl(url) {
+  if (typeof url === "string" && url.startsWith("blob:")) URL.revokeObjectURL(url);
+}
+
 async function fetchLunaSession(requested, ownerUserId) {
   const key = `luna:session:${ownerUserId ?? "guest"}:${requested || "default"}`;
   return dedupeAsync(key, async () => {
@@ -47,6 +63,8 @@ export const useLunaStore = create((set, get) => ({
   conversationId: null,
   supportsConversations: false,
   loading: false,
+  /** The last session load failed: "try again" must reload, there is no message to resend. */
+  loadFailed: false,
   sending: false,
   mutating: false,
   error: null,
@@ -60,6 +78,7 @@ export const useLunaStore = create((set, get) => ({
   searchQuery: "",
   searchResults: [],
   searching: false,
+  searchError: null,
   highlightMessageId: null,
   draftText: "",
   draftHasPhoto: false,
@@ -67,6 +86,8 @@ export const useLunaStore = create((set, get) => ({
 
   resetSession() {
     lunaLoadGeneration += 1;
+    lunaSessionEpoch += 1;
+    searchGeneration += 1;
     writeStoredConversationId(null);
     set({
       isOpen: false,
@@ -77,6 +98,7 @@ export const useLunaStore = create((set, get) => ({
       conversationId: null,
       supportsConversations: false,
       loading: false,
+      loadFailed: false,
       sending: false,
       mutating: false,
       error: null,
@@ -90,6 +112,7 @@ export const useLunaStore = create((set, get) => ({
       searchQuery: "",
       searchResults: [],
       searching: false,
+      searchError: null,
       highlightMessageId: null,
       draftText: "",
       draftHasPhoto: false,
@@ -101,10 +124,13 @@ export const useLunaStore = create((set, get) => ({
     set({ draftText: String(text ?? ""), draftHasPhoto: Boolean(hasPhoto) });
   },
   setSheet(sheet) {
+    searchGeneration += 1;
     set({
       sheet,
       searchQuery: "",
       searchResults: [],
+      searching: false,
+      searchError: null,
       highlightMessageId: null,
     });
     if (sheet === "history" || sheet === "search") {
@@ -137,11 +163,20 @@ export const useLunaStore = create((set, get) => ({
   },
 
   open() {
-    set({ isOpen: true, error: null });
+    set({ isOpen: true });
     void get().load();
   },
   close() {
-    set({ isOpen: false, sheet: null, confirm: null, searchQuery: "", searchResults: [] });
+    searchGeneration += 1;
+    set({
+      isOpen: false,
+      sheet: null,
+      confirm: null,
+      searchQuery: "",
+      searchResults: [],
+      searching: false,
+      searchError: null,
+    });
   },
   async load(conversationId) {
     if (get().sending) return;
@@ -150,7 +185,8 @@ export const useLunaStore = create((set, get) => ({
     const requested =
       conversationId || get().conversationId || readStoredConversationId();
     const generation = ++lunaLoadGeneration;
-    set({ loading: true, error: null });
+    const keepTurns = () => requested === get().conversationId && hasRetryableTurn(get());
+    set(keepTurns() ? { loading: true } : { loading: true, loadFailed: false, error: null, errorMeta: null });
     try {
       const session = await fetchLunaSession(requested, ownerUserId);
       if (generation !== lunaLoadGeneration) return;
@@ -159,23 +195,30 @@ export const useLunaStore = create((set, get) => ({
         set({ loading: false });
         return;
       }
+      // A deleted thread falls back to another one: then nothing of the old thread may stay.
+      const sameThread = (session?.conversation?.id ?? null) === get().conversationId;
+      const kept =
+        sameThread && keepTurns() ? { messages: get().messages } : { error: null, errorMeta: null };
       set({
         ...applyLunaSession(session),
+        ...kept,
         loading: false,
       });
     } catch (error) {
       if (generation !== lunaLoadGeneration) return;
       if (useAuthStore.getState().user?.id !== ownerUserId) return;
-      set({ loading: false, error });
+      set(keepTurns() ? { loading: false } : { loading: false, loadFailed: true, error, errorMeta: null });
     }
   },
   async chooseAppearance(appearance) {
+    const epoch = lunaSessionEpoch;
     set({ loading: true, error: null });
     try {
       const session = await lunaApi.setAppearance(
         appearance,
         get().conversationId || undefined,
       );
+      if (epoch !== lunaSessionEpoch) return;
       const messages = session.messages ?? [];
       set({
         ...applyLunaSession(session),
@@ -183,15 +226,18 @@ export const useLunaStore = create((set, get) => ({
         greetingPlayed: messages.length === 0 ? false : get().greetingPlayed,
       });
     } catch (error) {
+      if (epoch !== lunaSessionEpoch) return;
       set({ loading: false, error });
       throw error;
     }
   },
   async createConversation() {
     if (!get().supportsConversations || get().mutating || get().sending) return;
+    const epoch = lunaSessionEpoch;
     set({ mutating: true, error: null, confirm: null, sheet: null });
     try {
       const session = await lunaApi.createConversation();
+      if (epoch !== lunaSessionEpoch) return;
       set({
         ...applyLunaSession(session),
         mutating: false,
@@ -200,6 +246,7 @@ export const useLunaStore = create((set, get) => ({
       });
       broadcastLunaSync({ type: "list" });
     } catch (error) {
+      if (epoch !== lunaSessionEpoch) return;
       set({ mutating: false, error });
     }
   },
@@ -215,10 +262,12 @@ export const useLunaStore = create((set, get) => ({
   },
   async clearConversation() {
     const id = get().conversationId;
-    if (!id || get().mutating) return;
+    if (!id || get().mutating || get().sending) return;
+    const epoch = lunaSessionEpoch;
     set({ mutating: true, error: null, confirm: null });
     try {
       const session = await lunaApi.clearConversation(id);
+      if (epoch !== lunaSessionEpoch) return;
       set({
         ...applyLunaSession(session),
         mutating: false,
@@ -227,15 +276,18 @@ export const useLunaStore = create((set, get) => ({
       });
       broadcastLunaSync({ type: "conversation", conversationId: id });
     } catch (error) {
+      if (epoch !== lunaSessionEpoch) return;
       set({ mutating: false, error });
     }
   },
   async deleteConversation(id) {
     const target = id || get().conversationId;
-    if (!target || get().mutating) return;
+    if (!target || get().mutating || get().sending) return;
+    const epoch = lunaSessionEpoch;
     set({ mutating: true, error: null, confirm: null, sheet: null });
     try {
       const session = await lunaApi.deleteConversation(target);
+      if (epoch !== lunaSessionEpoch) return;
       set({
         ...applyLunaSession(session),
         mutating: false,
@@ -245,6 +297,7 @@ export const useLunaStore = create((set, get) => ({
       if (!session.conversation) writeStoredConversationId(null);
       broadcastLunaSync({ type: "deleted", conversationId: target });
     } catch (error) {
+      if (epoch !== lunaSessionEpoch) return;
       set({ mutating: false, error });
     }
   },
@@ -252,26 +305,34 @@ export const useLunaStore = create((set, get) => ({
     const id = get().conversationId;
     if (!id) return;
     const query = String(q ?? "").trim();
-    set({ searchQuery: q, searching: true, error: null });
+    const generation = ++searchGeneration;
     if (!query) {
-      set({ searchResults: [], searching: false });
+      set({ searchQuery: q, searchResults: [], searching: false, searchError: null });
       return;
     }
+    set({ searchQuery: q, searching: true, searchError: null });
+    await new Promise((resolve) => setTimeout(resolve, SEARCH_DEBOUNCE_MS));
+    if (generation !== searchGeneration) return;
     try {
       const result = await lunaApi.searchConversation(id, query);
+      if (generation !== searchGeneration) return;
       set({ searchResults: result.messages ?? [], searching: false });
     } catch (error) {
-      set({ searching: false, error });
+      if (generation !== searchGeneration) return;
+      set({ searching: false, searchError: error });
     }
   },
   jumpToMessage(id) {
-    set({ highlightMessageId: id, sheet: null });
+    get().setSheet(null);
+    set({ highlightMessageId: id });
   },
   async send(text, imageFile) {
     const trimmed = String(text ?? "").trim();
-    if ((!trimmed && !imageFile) || get().sending) return;
+    if ((!trimmed && !imageFile) || get().sending || get().mutating) return;
+    const epoch = lunaSessionEpoch;
     const clientNonce = nonce();
-    const conversationId = get().conversationId;
+    // Before the first session response the tab still knows which thread was open.
+    const conversationId = get().conversationId || readStoredConversationId();
     const optimistic = {
       id: `tmp-${clientNonce}`,
       role: "user",
@@ -290,6 +351,7 @@ export const useLunaStore = create((set, get) => ({
       lastNonce: clientNonce,
       lastText: trimmed,
       lastImage: imageFile || null,
+      highlightMessageId: null,
       messages: [...get().messages, optimistic],
     });
     try {
@@ -299,6 +361,8 @@ export const useLunaStore = create((set, get) => ({
         imageFile,
         conversationId: conversationId || undefined,
       });
+      if (epoch !== lunaSessionEpoch) return;
+      revokeBlobUrl(optimistic.imageUrl);
       set((state) => {
         const withoutTemp = state.messages.filter((m) => m.id !== optimistic.id);
         const next = [...withoutTemp];
@@ -316,7 +380,10 @@ export const useLunaStore = create((set, get) => ({
         type: "conversation",
         conversationId: result.conversationId || conversationId,
       });
+      // Sent before the history arrived (slow network): that load was skipped, fetch it now.
+      if (!get().supportsConversations) void get().load(result.conversationId);
     } catch (error) {
+      if (epoch !== lunaSessionEpoch) return;
       set((state) => ({
         sending: false,
         error,
@@ -328,14 +395,23 @@ export const useLunaStore = create((set, get) => ({
     }
   },
   async retry() {
-    const { lastText, lastNonce, lastImage, messages, conversationId, sending } = get();
-    if (sending || (!lastText && !lastImage) || !lastNonce) return;
+    const { lastText, lastNonce, lastImage, messages, sending } = get();
+    if (sending) return;
+    const turnId = `tmp-${lastNonce}`;
+    const turn = messages.find((m) => m.id === turnId && m.failed);
+    if (!turn) {
+      // The error came from loading the session, not from a message.
+      await get().load();
+      return;
+    }
+    const epoch = lunaSessionEpoch;
+    const conversationId = get().conversationId || readStoredConversationId();
     set({
       sending: true,
       error: null,
       errorMeta: null,
       messages: messages.map((m) =>
-        m.failed ? { ...m, failed: false, pending: true } : m,
+        m.id === turnId ? { ...m, failed: false, pending: true } : m,
       ),
     });
     try {
@@ -345,8 +421,10 @@ export const useLunaStore = create((set, get) => ({
         imageFile: lastImage || undefined,
         conversationId: conversationId || undefined,
       });
+      if (epoch !== lunaSessionEpoch) return;
+      revokeBlobUrl(turn.imageUrl);
       set((state) => {
-        const cleaned = state.messages.filter((m) => !m.failed && !m.pending);
+        const cleaned = state.messages.filter((m) => m.id !== turnId);
         const next = [...cleaned];
         if (result.userMessage && !next.some((m) => m.id === result.userMessage.id)) {
           next.push(result.userMessage);
@@ -364,17 +442,19 @@ export const useLunaStore = create((set, get) => ({
           messages: next,
         };
       });
+      if (result.conversationId) writeStoredConversationId(result.conversationId);
       broadcastLunaSync({
         type: "conversation",
         conversationId: result.conversationId || conversationId,
       });
     } catch (error) {
+      if (epoch !== lunaSessionEpoch) return;
       set((state) => ({
         sending: false,
         error,
         errorMeta: getLunaErrorMeta(error),
         messages: state.messages.map((m) =>
-          m.pending ? { ...m, pending: false, failed: true } : m,
+          m.id === turnId ? { ...m, pending: false, failed: true } : m,
         ),
       }));
     }

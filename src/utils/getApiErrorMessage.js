@@ -193,10 +193,17 @@ export function getLunaErrorMeta(error) {
   };
 }
 
-/** Manual Luna retry is allowed only when the backend marks the error retryable. */
+/**
+ * Manual Luna retry: the backend marked the error retryable, or it could not mark anything —
+ * no response (offline / timeout), a gateway 5xx without an API code, or LUNA_BUSY (raised before
+ * the turn starts). Repeating is safe: a retry sends the same clientNonce.
+ */
 export function isLunaRetryAllowed(error) {
   if (!error) return false;
+  if (isNetworkError(error)) return true;
   const { retryable, code } = getLunaErrorMeta(error);
+  if (code === 'LUNA_BUSY') return true;
+  if (error.response?.status >= 500 && !extractErrorPayload(error)?.code) return true;
   if (!retryable) return false;
   const blocked = new Set([
     'LUNA_DAILY_LIMIT',

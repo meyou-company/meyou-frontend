@@ -99,6 +99,16 @@ describe('getApiErrorMessage — Luna errors', () => {
     expect(message).toMatch(/запит/i);
   });
 
+  it('allows retry when the backend could not mark the error (offline, gateway, busy)', async () => {
+    const { isLunaRetryAllowed } = await import('./getApiErrorMessage.js');
+    expect(isLunaRetryAllowed({ code: 'ERR_NETWORK', message: 'Network Error' })).toBe(true);
+    expect(isLunaRetryAllowed({ code: 'ECONNABORTED', message: 'timeout of 25000ms exceeded' })).toBe(true);
+    expect(isLunaRetryAllowed({ response: { status: 502, data: '' } })).toBe(true);
+    expect(isLunaRetryAllowed({ response: { status: 429, data: { code: 'LUNA_BUSY' } } })).toBe(true);
+    expect(isLunaRetryAllowed({ response: { status: 500, data: { code: 'INTERNAL_ERROR' } } })).toBe(false);
+    expect(isLunaRetryAllowed({ response: { status: 429, data: { code: 'LUNA_DAILY_LIMIT' } } })).toBe(false);
+  });
+
   it('hides retry for platform budget exhaustion', async () => {
     const { isLunaRetryAllowed } = await import('./getApiErrorMessage.js');
     const err = {
