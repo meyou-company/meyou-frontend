@@ -3147,6 +3147,13 @@
       "LUNA_ASSISTANT_CONSENT_REQUIRED": "There is no permission for this any more.",
       "LUNA_ASSISTANT_CONSENT_OUTDATED": "The terms have changed. Please read them again.",
       "CONSENT_CHANGED_ELSEWHERE": "Your permissions were changed on another device. Here is the current state: check it and choose again."
+    },
+    "settings": {
+      "title": "Luna assistant permissions",
+      "lead": "What Lun may read for statistics and reports. You can withdraw any permission here.",
+      "off": "The assistant is switched off at the moment: Lun reads nothing and creates no reports. Permissions you gave earlier stay until you withdraw them.",
+      "none": "Lun has no permissions.",
+      "withdrawn": "Permission withdrawn. The reports based on it have been deleted."
     }
   },
   "luna": {

@@ -2605,6 +2605,13 @@
       "LUNA_ASSISTANT_CONSENT_REQUIRED": "Ya no hay permiso para esto.",
       "LUNA_ASSISTANT_CONSENT_OUTDATED": "Las condiciones han cambiado. Léelas de nuevo.",
       "CONSENT_CHANGED_ELSEWHERE": "Tus permisos se cambiaron en otro dispositivo. Este es el estado actual: revísalo y vuelve a elegir."
+    },
+    "settings": {
+      "title": "Permisos del asistente Luna",
+      "lead": "Lo que Lun puede leer para las estadísticas y los informes. Aquí puedes retirar cualquier permiso.",
+      "off": "El asistente está desactivado en este momento: Lun no lee nada ni crea informes. Los permisos que diste antes se mantienen hasta que los retires.",
+      "none": "Lun no tiene ningún permiso.",
+      "withdrawn": "Permiso retirado. Los informes basados en él se han eliminado."
     }
   },
   "luna": {

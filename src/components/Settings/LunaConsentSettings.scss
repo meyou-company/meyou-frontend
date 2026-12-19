@@ -1,0 +1,117 @@
+/* Inside `.settings-page`: colours come from the settings tokens (light / dark). */
+
+.lunaConsentSettings {
+  /* 4.5:1 on the surface of both themes; `--settings-danger` is too light for small text. */
+  --luna-consent-danger: #b0324a;
+
+  html[data-theme='dark'] & {
+    --luna-consent-danger: #ff8a96;
+  }
+}
+
+.lunaConsentSettings__head,
+.lunaConsentSettings__all {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px 16px;
+
+  h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    outline: none;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--settings-text-secondary);
+  }
+
+  .settings-form__error {
+    color: var(--luna-consent-danger);
+  }
+}
+
+.lunaConsentSettings__head .lunaConsentSettings__note {
+  padding: 10px 12px;
+  border-radius: var(--settings-radius-control);
+  background: var(--settings-muted-bg);
+  color: var(--settings-text);
+}
+
+.lunaConsentSettings__list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--settings-border-soft);
+  border-bottom: 1px solid var(--settings-border-soft);
+  list-style: none;
+}
+
+.lunaConsentSettings__btn {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--settings-border);
+  border-radius: var(--settings-radius-control);
+  background: transparent;
+  color: var(--settings-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--settings-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--settings-accent);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+}
+
+.lunaConsentSettings__btn--danger {
+  border-color: var(--luna-consent-danger);
+  color: var(--luna-consent-danger);
+}
+
+.lunaConsentSettings__modal {
+  text-align: start;
+  outline: none;
+}
+
+.lunaConsentSettings__modal .accountLifecycleModal__list {
+  list-style: disc;
+}
+
+.lunaConsentSettings__modal .lunaConsentSettings__confirm {
+  background: #a21c4b;
+  color: #fff;
+}
+
+.lunaConsentSettings__modal .accountLifecycleModal__btn:focus-visible {
+  outline: 2px solid var(--settings-accent);
+  outline-offset: 2px;
+}
+
+/* Long words next to the button leave too little room for the description. */
+@media (max-width: 420px) {
+  .lunaConsentSettings__list .settings-toggle {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lunaConsentSettings__list .lunaConsentSettings__btn {
+    align-self: flex-start;
+  }
+}

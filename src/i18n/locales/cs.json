@@ -2609,6 +2609,13 @@
       "LUNA_ASSISTANT_CONSENT_REQUIRED": "K tomu už není oprávnění.",
       "LUNA_ASSISTANT_CONSENT_OUTDATED": "Podmínky se změnily. Přečtěte si je prosím znovu.",
       "CONSENT_CHANGED_ELSEWHERE": "Vaše oprávnění byla změněna na jiném zařízení. Zde je aktuální stav: zkontrolujte ho a vyberte znovu."
+    },
+    "settings": {
+      "title": "Oprávnění asistenta Luna",
+      "lead": "Co smí Lun číst pro statistiky a zprávy. Kterékoli oprávnění tu můžete odvolat.",
+      "off": "Asistent je momentálně vypnutý: Lun nic nečte a nevytváří žádné zprávy. Dříve udělená oprávnění zůstávají, dokud je neodvoláte.",
+      "none": "Lun nemá žádné oprávnění.",
+      "withdrawn": "Oprávnění bylo odvoláno. Zprávy, které na něm byly založené, byly smazány."
     }
   },
   "luna": {

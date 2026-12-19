@@ -2601,6 +2601,13 @@
       "LUNA_ASSISTANT_CONSENT_REQUIRED": "Bunun için artık izin yok.",
       "LUNA_ASSISTANT_CONSENT_OUTDATED": "Koşullar değişti. Lütfen yeniden okuyun.",
       "CONSENT_CHANGED_ELSEWHERE": "İzinleriniz başka bir cihazda değiştirildi. Burada güncel durum gösteriliyor: kontrol edip yeniden seçin."
+    },
+    "settings": {
+      "title": "Luna asistanının izinleri",
+      "lead": "Lun’un istatistikler ve raporlar için okuyabildikleri. Buradan istediğiniz izni geri alabilirsiniz.",
+      "off": "Asistan şu anda kapalı: Lun hiçbir şey okumuyor ve rapor oluşturmuyor. Daha önce verdiğiniz izinler, siz geri alana kadar kalır.",
+      "none": "Lun’un hiçbir izni yok.",
+      "withdrawn": "İzin geri alındı. Bu izne dayanan raporlar silindi."
     }
   },
   "luna": {
