@@ -1,12 +1,14 @@
 /** Explore search: filters sent to the API, pages, totals, errors and outdated answers. */
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Explore from '../../pages/Explore/Explore';
+import EditProfilePage from '../../pages/Users/Profile/EditProfilePage';
 import { useAuthStore } from '../../zustand/useAuthStore';
 
-const { search, me, t, locations } = vi.hoisted(() => ({
+const { search, me, updateProfile, t, locations } = vi.hoisted(() => ({
   search: vi.fn(),
+  updateProfile: vi.fn(),
   me: vi.fn(),
   t: (key, options) => (options?.count === undefined ? key : `${key}:${options.count}`),
   locations: {
@@ -21,6 +23,16 @@ vi.mock('../../services/usersApi', () => ({ usersApi: { search } }));
 vi.mock('../../services/auth', () => ({ authApi: { me } }));
 vi.mock('../../services/subscriptionsApi', () => ({
   subscriptionsApi: { getFollowing: () => Promise.resolve({ data: { items: [] } }) },
+}));
+vi.mock('../../services/profileApi', () => ({ profileApi: { updateProfile } }));
+vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+vi.mock('../Users/Profile/EditProfileForm/EditProfileForm', () => ({
+  default: ({ onSave, onBack, initialSection }) => (
+    <div data-testid="edit-profile" data-section={initialSection}>
+      <button onClick={() => onSave({})}>save</button>
+      <button onClick={onBack}>back</button>
+    </div>
+  ),
 }));
 vi.mock('../../hooks/useLocationSystem', () => ({ useLocationSystem: () => locations }));
 vi.mock('../Presence/OnlineStatus', () => ({ default: () => null }));
@@ -103,8 +115,12 @@ const setAge = (dialog, value) =>
 
 const open = async () => {
   const view = render(
-    <MemoryRouter>
-      <Explore />
+    <MemoryRouter initialEntries={['/search']}>
+      <Routes>
+        <Route path="/search" element={<Explore />} />
+        <Route path="/users/profile/edit" element={<EditProfilePage />} />
+        <Route path="/profile" element={<div data-testid="own-profile" />} />
+      </Routes>
     </MemoryRouter>,
   );
   await settle();
@@ -117,7 +133,8 @@ beforeEach(() => {
   errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
   search.mockReset().mockImplementation(serve(3));
   me.mockReset().mockResolvedValue({ id: 'me', city: 'Kyiv', interests: [] });
-  useAuthStore.setState({ user: { id: 'me' } });
+  updateProfile.mockReset().mockResolvedValue({});
+  useAuthStore.setState({ user: { id: 'me' }, refreshMe: () => Promise.resolve() });
 });
 afterEach(() => {
   errorSpy.mockRestore();
@@ -398,5 +415,184 @@ describe('outdated answers', () => {
     late.resolve(page(people(1, 20), 20));
     await settle(0);
     expect(errorSpy).not.toHaveBeenCalled();
+  });
+});
+
+describe('filters taken from my profile', () => {
+  const PAGING = { sort: 'popular', page: 1, limit: 20 };
+  const NEAR_ME = 'profile.info.location';
+  const MY_INTERESTS = 'search.filters.useMyInterests';
+  const myProfile = (data) => me.mockResolvedValue({ id: 'me', city: null, interests: [], ...data });
+
+  it('both are sent when the profile has the data, together with the other filters', async () => {
+    myProfile({ city: ' Kyiv ', interests: ['travel', 'music'] });
+    await open();
+    await applyFilters((d) => toggle(d, NEAR_ME));
+    expect(lastParams()).toEqual({ ...PAGING, city: 'Kyiv' });
+    await applyFilters((d) => {
+      toggle(d, MY_INTERESTS);
+      choose(d, GENDER, 'FEMALE');
+      setAge(d, 40);
+    });
+    expect(lastParams()).toEqual({
+      ...PAGING,
+      city: 'Kyiv',
+      interests: 'travel,music',
+      gender: 'FEMALE',
+      ageMax: 40,
+    });
+  });
+
+  it.each([
+    ['no city', NEAR_ME, 'explore.needCity', 'explore.fillCity', 'location', { city: '  ' }],
+    ['no interests', MY_INTERESTS, 'explore.needInterests', 'explore.fillInterests', 'interests', {}],
+  ])('%s: explains instead of searching', async (_n, label, text, action, section, data) => {
+    myProfile(data);
+    await open();
+    expect(cards()).toHaveLength(3);
+    const before = search.mock.calls.length;
+    await applyFilters((d) => {
+      toggle(d, label);
+      choose(d, GENDER, 'MALE');
+    });
+    await settle(5000);
+    expect(search).toHaveBeenCalledTimes(before);
+    expect(cards()).toEqual([]);
+    expect(screen.getByText(text)).toBeTruthy();
+    expect(screen.queryByText('explore.loading')).toBeNull();
+    expect(screen.queryByText('explore.nothingFound')).toBeNull();
+    expect(screen.queryByText(/resultCount/)).toBeNull();
+
+    click(action);
+    expect(screen.getByTestId('edit-profile').dataset.section).toBe(section);
+  });
+
+  it('a search running when the filter is applied does not bring everyone back', async () => {
+    myProfile();
+    const late = deferred();
+    search.mockReturnValueOnce(late.promise);
+    await open();
+    await applyFilters((d) => toggle(d, NEAR_ME));
+    late.resolve(page(people(1, 3), 3));
+    await settle(0);
+    expect(cards()).toEqual([]);
+    expect(screen.getByText('explore.needCity')).toBeTruthy();
+  });
+
+  it('only the missing part is asked for; country and interests work without a city', async () => {
+    myProfile({ interests: ['travel'] });
+    await open();
+    await applyFilters((d) => {
+      toggle(d, MY_INTERESTS);
+      choose(d, COUNTRY, 'Ukraine');
+      choose(d, CITY, 'Lviv');
+    });
+    expect(lastParams()).toEqual({
+      ...PAGING,
+      interests: 'travel',
+      country: 'Ukraine',
+      city: 'Lviv',
+    });
+    await applyFilters((d) => toggle(d, NEAR_ME));
+    expect(screen.getByText('explore.needCity')).toBeTruthy();
+    expect(screen.queryByText('explore.needInterests')).toBeNull();
+  });
+
+  it('after saving the profile the same search continues with the new data', async () => {
+    myProfile();
+    await open();
+    type('anna');
+    tab('new');
+    await applyFilters((d) => {
+      toggle(d, NEAR_ME);
+      toggle(d, MY_INTERESTS);
+      setAge(d, 40);
+    });
+    expect(screen.getByText('explore.needInterests')).toBeTruthy();
+    click('explore.fillCity');
+    const before = search.mock.calls.length;
+
+    myProfile({ city: 'Lviv', interests: ['music'] });
+    click('save');
+    await settle();
+    expect(updateProfile).toHaveBeenCalledTimes(1);
+    expect(search).toHaveBeenCalledTimes(before + 1);
+    expect(lastParams()).toEqual({
+      sort: 'new',
+      q: 'anna',
+      city: 'Lviv',
+      interests: 'music',
+      ageMax: 40,
+      page: 1,
+      limit: 20,
+    });
+    expect(cards()).toHaveLength(3);
+
+    await applyFilters((d) => expect(d.getByRole('slider').value).toBe('40'));
+    click('explore.openFilters');
+    click('search.filters.reset');
+    await settle();
+    expect(lastParams()).toEqual({ sort: 'new', q: 'anna', page: 1, limit: 20 });
+  });
+
+  it('a failed save stays on the form; going back returns to the explanation', async () => {
+    myProfile();
+    await open();
+    await applyFilters((d) => toggle(d, NEAR_ME));
+    click('explore.fillCity');
+    updateProfile.mockRejectedValueOnce(networkError());
+    click('save');
+    await settle(0);
+    expect(screen.getByTestId('edit-profile')).toBeTruthy();
+    click('back');
+    await settle();
+    expect(screen.getByText('explore.needCity')).toBeTruthy();
+  });
+
+  it('retry re-reads a profile changed elsewhere; reset drops the explanation', async () => {
+    myProfile();
+    await open();
+    await applyFilters((d) => toggle(d, NEAR_ME));
+    myProfile({ city: 'Brno' });
+    click('explore.retry');
+    await settle();
+    expect(lastParams()).toEqual({ ...PAGING, city: 'Brno' });
+
+    myProfile();
+    await applyFilters((d) => toggle(d, MY_INTERESTS));
+    expect(screen.getByText('explore.needInterests')).toBeTruthy();
+    click('explore.openFilters');
+    click('search.filters.reset');
+    await settle();
+    expect(screen.queryByText('explore.needInterests')).toBeNull();
+    expect(lastParams()).toEqual(PAGING);
+    expect(cards()).toHaveLength(3);
+  });
+
+  it('an unavailable profile is an error, not a missing city', async () => {
+    me.mockRejectedValue(networkError());
+    await open();
+    expect(cards()).toHaveLength(3);
+    await applyFilters((d) => toggle(d, NEAR_ME));
+    expect(search).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('alert').textContent).toContain('errors.NETWORK_ERROR');
+    expect(screen.queryByText('explore.needCity')).toBeNull();
+
+    myProfile({ city: 'Lviv' });
+    click('explore.retry');
+    await settle();
+    expect(lastParams()).toEqual({ ...PAGING, city: 'Lviv' });
+  });
+
+  it('a saved search is not restored for another account', async () => {
+    myProfile();
+    await open();
+    await applyFilters((d) => toggle(d, NEAR_ME));
+    click('explore.fillCity');
+    act(() => useAuthStore.setState({ user: { id: 'second' } }));
+    click('back');
+    await settle();
+    expect(screen.queryByText('explore.needCity')).toBeNull();
+    expect(lastParams()).toEqual(PAGING);
   });
 });

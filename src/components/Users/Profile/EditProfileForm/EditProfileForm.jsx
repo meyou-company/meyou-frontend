@@ -84,7 +84,8 @@ const INITIAL_VALUES = {
   },
 };
 
-export default function EditProfileForm({ onBack, onSave }) {
+/** `initialSection` — "location" | "interests": the part of the form to show first. */
+export default function EditProfileForm({ onBack, onSave, initialSection }) {
   // I18N / OPTIONS
   const { t } = useTranslation();
 
@@ -115,6 +116,8 @@ export default function EditProfileForm({ onBack, onSave }) {
   // REFS
   const fileRef = useRef(null);
   const genderDropdownRef = useRef(null);
+  const interestsRef = useRef(null);
+  const locationRef = useRef(null);
 
   // UI STATE
   const [genderPickerOpen, setGenderPickerOpen] = useState(false);
@@ -133,6 +136,11 @@ export default function EditProfileForm({ onBack, onSave }) {
   });
 
   // EFFECTS
+  useEffect(() => {
+    const target = { interests: interestsRef, location: locationRef }[initialSection]?.current;
+    target?.scrollIntoView({ block: 'center' });
+  }, [initialSection]);
+
   useEffect(() => {
     const id = setTimeout(() => {
       const normalized = normalizeForValidation(values);
@@ -674,28 +682,30 @@ export default function EditProfileForm({ onBack, onSave }) {
         </div>
 
         {/* INTERESTS */}
-        <MultiSelect
-          value={values.interests}
-          onChange={(val) => setField('interests', val)}
-          options={interestOptions}
-          placeholder={t('profile.editForm.fields.interests')}
-          showVisibility
-          visibilityValue={values.profileVisibility.interests}
-          visibilityLabel={t('profile.editForm.visibility.title')}
-          onVisibilityChange={(checked) =>
-            setValues((prev) => ({
-              ...prev,
-              profileVisibility: {
-                ...prev.profileVisibility,
-                interests: checked,
-              },
-            }))
-          }
-          onBlur={() => onBlur('interests')}
-          error={showError('interests') && errors.interests}
-          maxItemsNote={t('profile.editForm.maxItemsNote', { max: 10 })}
-          selectProps={selectCommonProps}
-        />
+        <div ref={interestsRef}>
+          <MultiSelect
+            value={values.interests}
+            onChange={(val) => setField('interests', val)}
+            options={interestOptions}
+            placeholder={t('profile.editForm.fields.interests')}
+            showVisibility
+            visibilityValue={values.profileVisibility.interests}
+            visibilityLabel={t('profile.editForm.visibility.title')}
+            onVisibilityChange={(checked) =>
+              setValues((prev) => ({
+                ...prev,
+                profileVisibility: {
+                  ...prev.profileVisibility,
+                  interests: checked,
+                },
+              }))
+            }
+            onBlur={() => onBlur('interests')}
+            error={showError('interests') && errors.interests}
+            maxItemsNote={t('profile.editForm.maxItemsNote', { max: 10 })}
+            selectProps={selectCommonProps}
+          />
+        </div>
 
         {/* HOBBIES */}
         <MultiSelect
@@ -773,7 +783,7 @@ export default function EditProfileForm({ onBack, onSave }) {
           </div>
         </div>
         {/* COUNTRY + CITY */}
-        <div className="grid-2">
+        <div className="grid-2" ref={locationRef}>
           <div className="field">
             <div className="field__wrap select-wrap">
               <Select
