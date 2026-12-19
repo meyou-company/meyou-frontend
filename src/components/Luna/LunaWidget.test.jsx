@@ -11,6 +11,9 @@ vi.mock('react-i18next', async (original) => ({
   useTranslation: () => ({ t: (key) => key, i18n: { language: 'en' } }),
 }));
 vi.mock('../EmojiPicker/EmojiPickerButton', () => ({ default: () => null }));
+vi.mock('../../services/lunaAssistantApi', () => ({
+  lunaAssistantApi: { getState: vi.fn(async () => ({ available: false, status: 'OFF', consent: null })) },
+}));
 vi.mock('../../services/lunaApi', () => ({
   lunaApi: { getSession: vi.fn(), getConversation: vi.fn(), sendMessage: vi.fn(), transcribe: vi.fn() },
 }));

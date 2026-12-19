@@ -13,6 +13,9 @@ vi.mock('../EmojiPicker/EmojiPickerButton', () => ({ default: () => null }));
 vi.mock('../../services/lunaApi', () => ({
   lunaApi: { setAppearance: vi.fn(), transcribe: vi.fn(), sendMessage: vi.fn(), getSession: vi.fn() },
 }));
+vi.mock('../../services/lunaAssistantApi', () => ({
+  lunaAssistantApi: { getState: vi.fn(async () => ({ available: false, status: 'OFF', consent: null })) },
+}));
 
 const field = () => screen.getByRole('textbox');
 
