@@ -28,17 +28,9 @@ const EMPTY = { userId: null, jobs: [], parked: [], retryAt: 0, running: false }
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const samePair = (a, b) => a.giftId === b.giftId && a.receiverId === b.receiverId;
 
-/** A legacy job (no `clientId` on the server) is never repeated once its result is unknown. */
 export function canRetryGiftJob(job) {
-  if (job.status === 'waiting') return true;
-  if (job.status === 'unknown') return !job.legacy;
+  if (job.status === 'waiting' || job.status === 'unknown') return true;
   return job.status === 'failed' && RETRYABLE_FAILURES.has(job.code);
-}
-
-/** An API older than `clientId` refuses the unknown field before doing anything. */
-function isClientIdUnsupported(err) {
-  if (err?.response?.status !== 400) return false;
-  return /clientId should not exist/i.test(JSON.stringify(err.response.data ?? ''));
 }
 
 function classify(err) {
@@ -96,24 +88,19 @@ export const useGiftSendStore = create((set, get) => {
 
   /** Returns true when the remaining jobs have to wait too. */
   async function runJob(job, isCurrent) {
-    let { uncertain = false, legacy = false } = job;
+    let { uncertain = false } = job;
     for (let attempt = 0; ; ) {
-      patch(job.clientId, { status: 'sending', code: '', legacy });
+      patch(job.clientId, { status: 'sending', code: '' });
       try {
         await giftsApi.send({
           giftId: job.giftId,
           receiverId: job.receiverId,
-          ...(legacy ? {} : { clientId: job.clientId }),
+          clientId: job.clientId,
         });
         if (isCurrent()) patch(job.clientId, { status: 'sent', uncertain: false });
         return false;
       } catch (err) {
         if (!isCurrent()) return true;
-        // Only when no earlier attempt may have made the gift: without the key a repeat is a second gift.
-        if (!legacy && !uncertain && isClientIdUnsupported(err)) {
-          legacy = true;
-          continue;
-        }
         const { status, code, retryAfter, http } = classify(err);
         if (status === 'failed') {
           // 400 and a missing session are answered before the key is looked up: they say nothing about an earlier attempt.
@@ -123,7 +110,7 @@ export const useGiftSendStore = create((set, get) => {
           return RETRYABLE_FAILURES.has(code) || http === 401;
         }
         uncertain = true;
-        if (legacy || attempt >= RETRY_DELAYS_MS.length) {
+        if (attempt >= RETRY_DELAYS_MS.length) {
           patch(job.clientId, { status: 'unknown', code: '', uncertain });
           return true;
         }
@@ -177,7 +164,7 @@ export const useGiftSendStore = create((set, get) => {
       const jobs = pairs.map((pair) => {
         const earlier = parked.find((j) => samePair(j, pair));
         return earlier
-          ? { ...earlier, ...pair, status: 'waiting' }
+          ? { ...earlier, ...pair, status: 'waiting', code: '' }
           : { ...pair, clientId: createClientId(), status: 'waiting', code: '' };
       });
       save({ jobs, parked: parked.filter((p) => !pairs.some((pair) => samePair(p, pair))) });
@@ -193,15 +180,18 @@ export const useGiftSendStore = create((set, get) => {
       return run(getUserId);
     },
 
-    /** The result was seen. Keys of gifts that may exist are kept: choosing the same again repeats that request. */
+    /**
+     * The result was seen. The key of every gift without a confirmed success is kept: choosing the same again repeats
+     * that request. Not after 409: the server holds that key for another gift, so it can never send this one.
+     */
     close: () => {
       const { running, jobs, parked } = get();
       if (running || !jobs.length) return;
-      const uncertain = jobs.filter((j) => j.status !== 'sent' && j.uncertain && !j.legacy);
+      const unsent = jobs.filter((j) => j.status !== 'sent' && j.code !== GIFT_KEY_CONFLICT);
       save({
         jobs: [],
         retryAt: 0,
-        parked: [...parked.filter((p) => !uncertain.some((j) => samePair(p, j))), ...uncertain],
+        parked: [...parked.filter((p) => !unsent.some((j) => samePair(p, j))), ...unsent],
       });
     },
 

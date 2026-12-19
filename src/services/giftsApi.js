@@ -66,11 +66,10 @@ export const giftsApi = {
     return api.get(`/gifts/recipient/${encodeURIComponent(userId)}`).then(unwrap);
   },
 
-  /** `clientId`: the same key with the same gift and person is the same gift, however often it is sent. */
+  /** `clientId` (required): the same key with the same gift and person is the same gift, however often it is sent. */
   send({ giftId, receiverId, clientId }) {
-    return api
-      .post('/gifts', { giftId, receiverId, ...(clientId ? { clientId } : {}) })
-      .then(unwrap);
+    if (!clientId) return Promise.reject(new Error('giftsApi.send: clientId is required'));
+    return api.post('/gifts', { giftId, receiverId, clientId }).then(unwrap);
   },
 
   open(giftSendId) {
