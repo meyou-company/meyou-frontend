@@ -9,6 +9,8 @@ vi.mock('../services/lunaApi', () => ({
     getSession: vi.fn(),
     sendMessage: vi.fn(),
     searchConversation: vi.fn(),
+    getConversation: vi.fn(),
+    createConversation: vi.fn(),
     clearConversation: vi.fn(),
     deleteConversation: vi.fn(),
     setAppearance: vi.fn(),
@@ -144,6 +146,104 @@ describe('useLunaStore behaviour', () => {
     await vi.advanceTimersByTimeAsync(400);
     expect(store().searchError).toBeTruthy();
     expect(store().error).toBeNull();
+  });
+
+  describe('photo links', () => {
+    const photo = (id, imageUrl) => ({ id, role: 'user', text: '', imageUrl });
+    beforeEach(() => useLunaStore.setState({ messages: [photo('p1', 'old1'), photo('p2', 'old2')] }));
+
+    it('renews all expired links of the conversation with one request', async () => {
+      lunaApi.getConversation.mockResolvedValue(session([photo('p1', 'new1'), photo('p2', 'new2')]));
+      const renewed = await Promise.all([store().renewPhoto('p1', 'old1'), store().renewPhoto('p2', 'old2')]);
+      expect(renewed).toEqual([true, true]);
+      expect(store().messages.map((m) => m.imageUrl)).toEqual(['new1', 'new2']);
+      expect(lunaApi.getConversation.mock.calls).toEqual([['conv-a']]);
+    });
+
+    it('does not loop when the new link fails as well; the user may still try', async () => {
+      lunaApi.getConversation.mockResolvedValue(session([photo('p1', 'new1')]));
+      expect(await store().renewPhoto('p1', 'old1')).toBe(true);
+      expect(await store().renewPhoto('p1', 'new1')).toBe(false);
+      expect(lunaApi.getConversation).toHaveBeenCalledTimes(1);
+      await store().renewPhoto('p1', 'new1', { manual: true });
+      expect(lunaApi.getConversation).toHaveBeenCalledTimes(2);
+    });
+
+    it('reports an API error and a removed photo as not renewed', async () => {
+      lunaApi.getConversation.mockRejectedValueOnce(apiError(500, 'INTERNAL_ERROR')).mockResolvedValue(session([]));
+      expect(await store().renewPhoto('p1', 'old1')).toBe(false);
+      expect(await store().renewPhoto('p2', 'old2')).toBe(false);
+      expect(store().messages[0].imageUrl).toBe('old1');
+      expect(store().error).toBeNull();
+    });
+
+    it('never takes a photo of another conversation or account', async () => {
+      const late = deferred();
+      lunaApi.getConversation.mockReturnValue(late.promise);
+      const renewing = store().renewPhoto('p1', 'old1');
+      useLunaStore.setState({ conversationId: 'conv-b', messages: [photo('p1', 'other')] });
+      late.resolve(session([photo('p1', 'new1')]));
+      expect(await renewing).toBe(false);
+      expect(store().messages[0].imageUrl).toBe('other');
+
+      lunaApi.getConversation.mockResolvedValue({ ...session([photo('p1', 'x')]), conversation: { id: 'conv-z' } });
+      expect(await store().renewPhoto('p1', 'other', { manual: true })).toBe(false);
+
+      const next = deferred();
+      lunaApi.getConversation.mockReturnValue(next.promise);
+      const old = store().renewPhoto('p1', 'other', { manual: true });
+      store().resetSession();
+      useLunaStore.setState({ conversationId: 'conv-b', messages: [photo('p1', 'user-b')] });
+      next.resolve({ ...session([photo('p1', 'user-a')]), conversation: { id: 'conv-b' } });
+      expect(await old).toBe(false);
+      expect(store().messages[0].imageUrl).toBe('user-b');
+    });
+  });
+
+  describe('drafts', () => {
+    it('keeps one draft per conversation and forgets all of them on logout', async () => {
+      store().setDraft('for a', null);
+      lunaApi.getSession.mockResolvedValue({ ...session(), conversation: { id: 'conv-b' } });
+      await store().openConversation('conv-b');
+      expect(store().readDraft().text).toBe('');
+      store().setDraft('for b', null);
+      useLunaStore.setState({ conversationId: 'conv-a' });
+      expect(store().readDraft().text).toBe('for a');
+      store().resetSession();
+      expect(store().drafts).toEqual({});
+    });
+
+    it('never writes a draft to the browser storage', () => {
+      store().setDraft('private words', null);
+      expect(JSON.stringify({ ...localStorage, ...sessionStorage })).not.toContain('private words');
+    });
+
+    it('drops the draft with its cleared conversation', async () => {
+      store().setDraft('typed', null);
+      lunaApi.clearConversation.mockResolvedValue(session());
+      await store().clearConversation();
+      expect(store().readDraft().text).toBe('');
+    });
+  });
+
+  it('keeps the open conversation until the chosen one arrives, and after a failure', async () => {
+    const pending = deferred();
+    lunaApi.getSession.mockReturnValue(pending.promise);
+    const opening = store().openConversation('conv-b');
+    expect(store()).toMatchObject({ openingId: 'conv-b', conversationId: 'conv-a' });
+    await store().send('too early');
+    expect(lunaApi.sendMessage).not.toHaveBeenCalled();
+    pending.reject(apiError(500, 'INTERNAL_ERROR'));
+    await opening;
+    expect(store()).toMatchObject({ openingId: null, conversationId: 'conv-a', loadFailed: true });
+  });
+
+  it('stays in the open conversation when another one is deleted from the list', async () => {
+    useLunaStore.setState({ messages: [{ id: 'm1' }], sheet: 'history' });
+    lunaApi.deleteConversation.mockResolvedValue({ ...session([{ id: 'z' }]), conversation: { id: 'conv-a' } });
+    await store().deleteConversation('conv-b');
+    expect(store()).toMatchObject({ conversationId: 'conv-a', messages: [{ id: 'm1' }], mutating: false });
+    expect(store().conversations).toEqual([{ id: 'conv-a' }]);
   });
 
   it('ignores its own cross-tab events', async () => {

@@ -2891,7 +2891,18 @@
     "cancel": "Отмена",
     "historyEmpty": "Других чатов пока нет",
     "confirming": "Подождите…",
-    "quotaRestored": "Ваш лимит не был списан."
+    "quotaRestored": "Ваш лимит не был списан.",
+    "copy": "Копировать ответ",
+    "copyShort": "Копировать",
+    "copied": "Скопировано",
+    "copyFailed": "Не удалось скопировать",
+    "copyCode": "Копировать код",
+    "tableLabel": "Таблица",
+    "photoUnavailable": "Не удалось загрузить фото",
+    "historyFilter": "Название или последнее сообщение",
+    "lastWeek": "Последние 7 дней",
+    "earlier": "Ранее",
+    "you": "Вы"
   },
   "lunmeyo": {
     "tabs": {

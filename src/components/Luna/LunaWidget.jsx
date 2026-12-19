@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
@@ -42,8 +42,18 @@ function useChosenAppearance() {
   return storeAppearance || normalizeLunaAppearance(userAppearance);
 }
 
-function LunaFab({ onOpen, appearance, hidden }) {
+function LunaFab({ onOpen, appearance, hidden, panelOpen }) {
   const { t } = useTranslation();
+  const buttonRef = useRef(null);
+  const wasOpenRef = useRef(panelOpen);
+
+  // The closed panel took the focus with it: go on from the button that opens it.
+  useEffect(() => {
+    if (wasOpenRef.current && !panelOpen && document.activeElement === document.body) {
+      buttonRef.current?.focus({ preventScroll: true });
+    }
+    wasOpenRef.current = panelOpen;
+  }, [panelOpen]);
   const userId = useAuthStore((s) => s.user?.id);
   const [mobile, setMobile] = useState(
     () => typeof window !== "undefined" && window.matchMedia(MOBILE_MQ).matches,
@@ -73,6 +83,7 @@ function LunaFab({ onOpen, appearance, hidden }) {
 
   return (
     <button
+      ref={buttonRef}
       type="button"
       className={`lunaFab${mobile ? " lunaFab--mobile" : " lunaFab--desktop"}${
         hidden ? " is-hidden" : ""
@@ -113,6 +124,15 @@ export default function LunaWidget() {
 
   useEffect(() => bindLunaTabSync(() => useLunaStore.getState()), []);
 
+  // Signing out resets Luna. The user may also change without it (expired session, sign-in over another account).
+  useEffect(
+    () =>
+      useAuthStore.subscribe((state, prev) => {
+        if (prev.user?.id && prev.user.id !== state.user?.id) useLunaStore.getState().resetSession();
+      }),
+    [],
+  );
+
   useEffect(() => {
     if (isOpen) setLoadPanelChunk(true);
   }, [isOpen]);
@@ -136,7 +156,7 @@ export default function LunaWidget() {
   return (
     <>
       {createPortal(
-        <LunaFab onOpen={onOpen} appearance={appearance} hidden={immersiveHidden || isOpen} />,
+        <LunaFab onOpen={onOpen} appearance={appearance} hidden={immersiveHidden || isOpen} panelOpen={isOpen} />,
         document.body,
       )}
       {isOpen && loadPanelChunk

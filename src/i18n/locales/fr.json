@@ -2404,7 +2404,18 @@
     "cancel": "Annuler",
     "historyEmpty": "Pas encore d’autres discussions",
     "confirming": "Patientez…",
-    "quotaRestored": "Votre limite n’a pas été consommée."
+    "quotaRestored": "Votre limite n’a pas été consommée.",
+    "copy": "Copier la réponse",
+    "copyShort": "Copier",
+    "copied": "Copié",
+    "copyFailed": "Impossible de copier",
+    "copyCode": "Copier le code",
+    "tableLabel": "Tableau",
+    "photoUnavailable": "Impossible de charger la photo",
+    "historyFilter": "Titre ou dernier message",
+    "lastWeek": "7 derniers jours",
+    "earlier": "Plus ancien",
+    "you": "Vous"
   },
   "lunmeyo": {
     "tabs": {

@@ -2408,7 +2408,18 @@
     "cancel": "Zrušit",
     "historyEmpty": "Zatím žádné další chaty",
     "confirming": "Čekejte…",
-    "quotaRestored": "Váš limit nebyl spotřebován."
+    "quotaRestored": "Váš limit nebyl spotřebován.",
+    "copy": "Kopírovat odpověď",
+    "copyShort": "Kopírovat",
+    "copied": "Zkopírováno",
+    "copyFailed": "Nepodařilo se zkopírovat",
+    "copyCode": "Kopírovat kód",
+    "tableLabel": "Tabulka",
+    "photoUnavailable": "Fotku se nepodařilo načíst",
+    "historyFilter": "Název nebo poslední zpráva",
+    "lastWeek": "Posledních 7 dní",
+    "earlier": "Dříve",
+    "you": "Vy"
   },
   "lunmeyo": {
     "tabs": {

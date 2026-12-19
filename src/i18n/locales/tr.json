@@ -2400,7 +2400,18 @@
     "cancel": "İptal",
     "historyEmpty": "Henüz başka sohbet yok",
     "confirming": "Lütfen bekle…",
-    "quotaRestored": "Limitiniz harcanmadı."
+    "quotaRestored": "Limitiniz harcanmadı.",
+    "copy": "Yanıtı kopyala",
+    "copyShort": "Kopyala",
+    "copied": "Kopyalandı",
+    "copyFailed": "Kopyalanamadı",
+    "copyCode": "Kodu kopyala",
+    "tableLabel": "Tablo",
+    "photoUnavailable": "Fotoğraf yüklenemedi",
+    "historyFilter": "Başlık veya son mesaj",
+    "lastWeek": "Son 7 gün",
+    "earlier": "Daha eski",
+    "you": "Siz"
   },
   "lunmeyo": {
     "tabs": {
