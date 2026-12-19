@@ -45,6 +45,9 @@ function LunaPhoto({ messageId, url }) {
   );
 }
 
+/** Why an answer ends early. Known only until the chat is loaded again; its text ends with "…" in any case. */
+const CUT_NOTES = { stopped: "luna.stoppedNote", interrupted: "luna.interruptedNote" };
+
 /** Memoized: typing in the composer must not re-parse every message. */
 const LunaMessage = memo(function LunaMessage({ msg, onCopy }) {
   const { t } = useTranslation();
@@ -79,6 +82,7 @@ const LunaMessage = memo(function LunaMessage({ msg, onCopy }) {
           />
         ) : null}
       </div>
+      {CUT_NOTES[msg.outcome] ? <p className="lunaLive__status">{t(CUT_NOTES[msg.outcome])}</p> : null}
       {isAnswer && html ? (
         <button
           type="button"

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLunaStore } from "../../zustand/useLunaStore";
+import { isLunaTurnStopped } from "../../zustand/lunaTurn";
 import { LUNA_APPEARANCE, lunaRunnerSpriteSrc, normalizeLunaAppearance } from "../../utils/lunaAssets";
 import { LUNA_RUNNER_CELLS, createLunaRunner, lunaStillPose } from "../../utils/lunaRunner";
 
@@ -13,8 +14,11 @@ function subscribeReducedMotion(onChange) {
 }
 const readReducedMotion = () => Boolean(window.matchMedia?.(REDUCED_MOTION_MQ)?.matches);
 
-/** Logout also ends the waiting, but there is nothing to be glad about. */
-const hasNewAnswer = ({ messages }) => messages.at(-1)?.role === "assistant";
+/** Logout also ends the waiting, but there is nothing to be glad about; nor when the answer was stopped or cut off. */
+const hasNewAnswer = ({ messages }) => {
+  const last = messages.at(-1);
+  return last?.role === "assistant" && last.outcome !== "stopped" && last.outcome !== "interrupted";
+};
 
 /**
  * Emotion of the character, taken only from the request state of the store.
@@ -34,7 +38,8 @@ function useLunaMood() {
           if (!prev.sending) setMood("think");
           return;
         }
-        if (state.error && state.error !== prev.error) setMood("sad");
+        if (isLunaTurnStopped(state.error)) setMood("idle"); // the user asked for it
+        else if (state.error && state.error !== prev.error) setMood("sad");
         else if (prev.sending) setMood(hasNewAnswer(state) ? "joy" : "idle");
         else if (state.draftEpoch !== prev.draftEpoch || state.conversationId !== prev.conversationId) {
           setMood(state.error ? "sad" : "idle");

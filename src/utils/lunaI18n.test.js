@@ -74,8 +74,17 @@ const lunaKeys = [
   "showMore",
   "olderPart",
   "toLatest",
+  "stopGeneration",
+  "stopping",
+  "recovering",
+  "stopUnconfirmed",
+  "stopFailed",
+  "stoppedNote",
+  "interruptedNote",
 ];
 const errorKeys = [
+  "LUNA_STOPPED",
+  "LUNA_WITHDRAWN",
   "LUNA_MESSAGE_EMPTY",
   "LUNA_MESSAGE_TOO_LONG",
   "LUNA_APPEARANCE_REQUIRED",

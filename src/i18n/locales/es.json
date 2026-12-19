@@ -1555,6 +1555,8 @@
     "LUNA_UPLOAD_FAILED": "No se pudo subir la imagen. Inténtalo de nuevo.",
     "LUNA_MESSAGE_SAVE_FAILED": "No se pudo guardar el mensaje. Inténtalo de nuevo.",
     "LUNA_REQUEST_IN_PROGRESS": "Esta solicitud ya se está procesando.",
+    "LUNA_STOPPED": "Detuviste la respuesta antes de que empezara.",
+    "LUNA_WITHDRAWN": "El filtro de seguridad retiró la respuesta. Intenta expresar tu mensaje de otra manera.",
     "PHONE_ALREADY_EXISTS": "Este número de teléfono ya está en uso.",
     "ACCOUNT_SUSPENDED_TEMP": "Tu cuenta está restringida temporalmente por infringir las normas de la comunidad. El acceso volverá cuando termine la restricción{{until}}.",
     "ACCOUNT_SUSPENDED_INDEFINITE": "El acceso a tu cuenta está restringido. Si crees que es un error, contacta con soporte.",
@@ -2995,7 +2997,14 @@
     "clearSearch": "Borrar búsqueda",
     "showMore": "Mostrar más",
     "olderPart": "Parte anterior del chat",
-    "toLatest": "Ir a los últimos mensajes"
+    "toLatest": "Ir a los últimos mensajes",
+    "stopGeneration": "Detener la generación",
+    "stopping": "Deteniendo…",
+    "recovering": "Se perdió la conexión. Recuperando la respuesta…",
+    "stopUnconfirmed": "No se pudo confirmar la detención. Es posible que la respuesta se complete.",
+    "stopFailed": "No se pudo detener la respuesta. Inténtalo de nuevo.",
+    "stoppedNote": "Detuviste esta respuesta.",
+    "interruptedNote": "La respuesta se interrumpió."
   },
   "lunmeyo": {
     "tabs": {

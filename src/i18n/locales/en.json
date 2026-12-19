@@ -2123,6 +2123,8 @@
     "LUNA_UPLOAD_FAILED": "Could not upload the image. Please try again.",
     "LUNA_MESSAGE_SAVE_FAILED": "Could not save your message. Please try again.",
     "LUNA_REQUEST_IN_PROGRESS": "This request is already being processed.",
+    "LUNA_STOPPED": "You stopped the answer before it began.",
+    "LUNA_WITHDRAWN": "The answer was withdrawn by the safety filter. Try putting your message differently.",
     "ACCOUNT_SUSPENDED_TEMP": "Your account is temporarily restricted for violating community rules. Access will return after the restriction ends{{until}}.",
     "ACCOUNT_SUSPENDED_INDEFINITE": "Access to your account is restricted. If you believe this is a mistake, contact support.",
     "ACCOUNT_SUSPENDED_SUPPORT": "Contact support",
@@ -3537,7 +3539,14 @@
     "clearSearch": "Clear search",
     "showMore": "Show more",
     "olderPart": "Older part of the chat",
-    "toLatest": "Go to latest messages"
+    "toLatest": "Go to latest messages",
+    "stopGeneration": "Stop generating",
+    "stopping": "Stopping…",
+    "recovering": "The connection was lost. Getting the answer back…",
+    "stopUnconfirmed": "Could not confirm the stop. The answer may still be completed.",
+    "stopFailed": "Could not stop the answer. Try again.",
+    "stoppedNote": "You stopped this answer.",
+    "interruptedNote": "The answer was cut off."
   },
   "lunmeyo": {
     "tabs": {

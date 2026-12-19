@@ -1555,6 +1555,8 @@
     "LUNA_UPLOAD_FAILED": "Görsel yüklenemedi. Lütfen tekrar deneyin.",
     "LUNA_MESSAGE_SAVE_FAILED": "Mesaj kaydedilemedi. Lütfen tekrar deneyin.",
     "LUNA_REQUEST_IN_PROGRESS": "Bu istek zaten işleniyor.",
+    "LUNA_STOPPED": "Yanıtı başlamadan durdurdunuz.",
+    "LUNA_WITHDRAWN": "Yanıt, güvenlik filtresi tarafından geri çekildi. Mesajınızı farklı şekilde ifade etmeyi deneyin.",
     "PHONE_ALREADY_EXISTS": "Bu telefon numarası zaten alınmış.",
     "ACCOUNT_SUSPENDED_TEMP": "Hesabınız topluluk kurallarını ihlal ettiği için geçici olarak kısıtlandı. Erişim kısıtlama bitince geri gelir{{until}}.",
     "ACCOUNT_SUSPENDED_INDEFINITE": "Hesabınıza erişim kısıtlı. Bunun hata olduğunu düşünüyorsanız destekle iletişime geçin.",
@@ -2991,7 +2993,14 @@
     "clearSearch": "Aramayı temizle",
     "showMore": "Daha fazla göster",
     "olderPart": "Sohbetin eski bölümü",
-    "toLatest": "Son mesajlara git"
+    "toLatest": "Son mesajlara git",
+    "stopGeneration": "Yanıtı durdur",
+    "stopping": "Durduruluyor…",
+    "recovering": "Bağlantı koptu. Yanıt geri getiriliyor…",
+    "stopUnconfirmed": "Durdurma doğrulanamadı. Yanıt yine de tamamlanabilir.",
+    "stopFailed": "Yanıt durdurulamadı. Tekrar deneyin.",
+    "stoppedNote": "Bu yanıtı durdurdunuz.",
+    "interruptedNote": "Yanıt yarıda kesildi."
   },
   "lunmeyo": {
     "tabs": {

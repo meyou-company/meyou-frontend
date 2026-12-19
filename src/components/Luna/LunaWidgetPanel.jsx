@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -18,6 +18,7 @@ import { getApiErrorMessage, isLunaRetryAllowed } from "../../utils/getApiErrorM
 import { lunaApi } from "../../services/lunaApi";
 import { copyText } from "../../utils/copyText";
 import { getLocaleDirection } from "../../i18n/config";
+import LunaLiveReply from "./LunaLiveReply";
 import LunaMessage from "./LunaMessage";
 import LunaRunner from "./LunaRunner";
 import LunaRename from "./LunaRename";
@@ -33,6 +34,7 @@ const LUNA_MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 const LUNA_MAX_AUDIO_MS = 60_000;
 const LUNA_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const LUNA_TEXTAREA_MAX_PX = 132;
+const LUNA_DOUBLE_CLICK_MS = 500;
 const LUNA_STICK_THRESHOLD_PX = 80;
 const LUNA_NOTICE_MS = 2000;
 const LUNA_HIGHLIGHT_MS = 3000;
@@ -184,6 +186,9 @@ function LunaThread({ paused, dir }) {
   const retry = useLunaStore((s) => s.retry);
   const greetingPlayed = useLunaStore((s) => s.greetingPlayed);
   const markGreetingPlayed = useLunaStore((s) => s.markGreetingPlayed);
+  const canStop = useLunaStore((s) => s.sending && s.canStop && Boolean(s.live));
+  const stopping = useLunaStore((s) => Boolean(s.live?.stopping));
+  const stopGeneration = useLunaStore((s) => s.stopGeneration);
   const setDraft = useLunaStore((s) => s.setDraft);
   const readDraft = useLunaStore((s) => s.readDraft);
   const draftEpoch = useLunaStore((s) => s.draftEpoch);
@@ -204,7 +209,10 @@ function LunaThread({ paused, dir }) {
   const [photoUrl, setPhotoUrl] = useState("");
   const [notice, setNotice] = useState(null);
   const draftOfRef = useRef({ conversationId, draftEpoch });
-  const wasSendingRef = useRef(false);
+  const wasSendingRef = useRef(sending);
+  const sendingChangedAtRef = useRef(0);
+  const liveTopRef = useRef(null);
+  const scrolledOfRef = useRef(null);
   const [recording, setRecording] = useState(false);
   const [recordMs, setRecordMs] = useState(0);
   const recordMsRef = useRef(0);
@@ -287,22 +295,51 @@ function LunaThread({ paused, dir }) {
     return undefined;
   }, [showIntro, greetOnce, reduce, userId, markGreetingPlayed]);
 
-  useEffect(() => {
+  /**
+   * Keeps the end of the chat in sight, but a long answer is read from its beginning: its first line stops at the top
+   * and the rest grows below, until the user scrolls down to the end.
+   */
+  const followAnswer = useCallback((turn) => {
+    const el = scrollerRef.current;
+    if (!el || !stickToBottomRef.current) return;
+    const end = el.scrollHeight - el.clientHeight;
+    const start = turn
+      ? el.scrollTop + turn.getBoundingClientRect().top - el.getBoundingClientRect().top - 8
+      : end;
+    el.scrollTop = end <= start || el.scrollTop > start + 1 ? end : start;
+  }, []);
+
+  const onLiveGrow = useCallback(() => {
+    const turn = scrollerRef.current?.querySelector("[data-luna-live]");
+    if (!turn) return; // finished: the effect below puts the saved answer in its place
+    followAnswer(turn);
+    liveTopRef.current = turn.querySelector(".lunaBubble__md")?.getBoundingClientRect().top ?? null;
+  }, [followAnswer]);
+
+  useLayoutEffect(() => {
     const el = scrollerRef.current;
     const answered = wasSendingRef.current && !sending;
+    if (wasSendingRef.current !== sending) sendingChangedAtRef.current = performance.now();
     wasSendingRef.current = sending;
-    if (!el || !stickToBottomRef.current) return;
-    el.scrollTop = el.scrollHeight;
-    // A long new answer is read from its beginning.
+    if (!el) return;
     const last = messages.at(-1);
     const turn = answered && last?.role === "assistant" ? el.querySelector(`[data-luna-msg="${last.id}"]`) : null;
-    if (turn && turn.offsetHeight > el.clientHeight) {
-      el.scrollTop += turn.getBoundingClientRect().top - el.getBoundingClientRect().top - 8;
+    const textTop = turn?.querySelector(".lunaBubble__md")?.getBoundingClientRect().top;
+    const atEnd = el.scrollHeight - el.scrollTop - el.clientHeight < LUNA_STICK_THRESHOLD_PX;
+    if (liveTopRef.current != null && textTop != null && !atEnd) {
+      // The finished answer took the place of the one being written: the words stay where they were.
+      if (textTop < el.getBoundingClientRect().bottom) el.scrollTop += textTop - liveTopRef.current;
+    } else {
+      followAnswer(turn);
     }
-  }, [messages, sending]);
+    if (!sending) liveTopRef.current = null;
+  }, [messages, sending, followAnswer]);
 
-  // Another conversation is on the screen now: start at its end.
+  // Another conversation is on the screen now: start at its end. A new one only gets its id with the first answer.
   useEffect(() => {
+    const before = scrolledOfRef.current;
+    scrolledOfRef.current = conversationId;
+    if (!before) return;
     stickToBottomRef.current = true;
     const el = scrollerRef.current;
     if (el) el.scrollTop = el.scrollHeight;
@@ -578,6 +615,10 @@ function LunaThread({ paused, dir }) {
         }}
         onScroll={(event) => {
           const el = event.currentTarget;
+          if (liveTopRef.current != null) {
+            liveTopRef.current =
+              el.querySelector("[data-luna-live] .lunaBubble__md")?.getBoundingClientRect().top ?? null;
+          }
           stickToBottomRef.current =
             el.scrollHeight - el.scrollTop - el.clientHeight < LUNA_STICK_THRESHOLD_PX;
         }}
@@ -626,12 +667,7 @@ function LunaThread({ paused, dir }) {
             </div>
           ))
         )}
-        {sending ? (
-          <div className="lunaTurn lunaTurn--assistant lunaThinking">
-            {thinkSrc ? <img className="lunaSticker" src={thinkSrc} alt="" /> : null}
-            <p className="lunaBubble lunaBubble--assistant">{t("luna.thinking")}</p>
-          </div>
-        ) : null}
+        <LunaLiveReply thinkSrc={thinkSrc} onGrow={onLiveGrow} />
         {error && !opening ? (
           <div className="lunaSystemError" role="alert" aria-live="polite">
             <p className="lunaBubble lunaBubble--system">
@@ -768,13 +804,28 @@ function LunaThread({ paused, dir }) {
           />
         </div>
         {mobile ? micButton : null}
+        {/* One element for both actions, so that the keyboard focus stays on it. */}
         <button
-          className="lunaComposer__send"
+          className={`lunaComposer__send${canStop ? " is-stop" : ""}`}
           type="submit"
-          disabled={sending || mutating || opening || transcribing || recording || (!text.trim() && !photo)}
-          aria-label={t("luna.send")}
+          disabled={
+            !canStop && (sending || mutating || opening || transcribing || recording || (!text.trim() && !photo))
+          }
+          aria-disabled={stopping || undefined}
+          aria-label={t(canStop ? "luna.stopGeneration" : "luna.send")}
+          title={canStop ? t("luna.stopGeneration") : undefined}
+          onClick={(event) => {
+            // The second click of a double click must not hit the action that has just replaced the first one.
+            const changed = performance.now() - sendingChangedAtRef.current < LUNA_DOUBLE_CLICK_MS;
+            if (canStop || changed) event.preventDefault();
+            if (canStop && !changed) void stopGeneration();
+          }}
         >
-          <LuSend size={18} className="lunaComposer__sendIcon" />
+          {canStop ? (
+            <LuSquare size={16} fill="currentColor" aria-hidden="true" />
+          ) : (
+            <LuSend size={18} className="lunaComposer__sendIcon" />
+          )}
         </button>
       </form>
     </>
