@@ -8,12 +8,14 @@ import profileIcons from "../../constants/profileIcons";
 import { giftsApi } from "../../services/giftsApi";
 import { GIFTS_PAGE_SIZE, mergeGiftListItems } from "../../services/giftsPagination";
 import { subscriptionsApi } from "../../services/subscriptionsApi";
-import { getApiErrorCode, getApiErrorMessage } from "../../utils/getApiErrorMessage";
 import {
   extractFollowingFromResponse,
   normalizeShareRecipient,
   recipientDisplayName,
 } from "../../utils/shareRecipients";
+import { useAuthStore } from "../../zustand/useAuthStore";
+import { useGiftSendStore } from "../../zustand/useGiftSendStore";
+import GiftSendResult from "./GiftSendResult";
 import "./MyGifts.scss";
 
 const DEFAULT_AVATAR = "/icon1/image0.png";
@@ -22,6 +24,8 @@ function displayName(user) {
   if (!user) return "";
   return [user.firstName, user.lastName].filter(Boolean).join(" ") || user.username || "";
 }
+
+const currentUserId = () => useAuthStore.getState().user?.id;
 
 function isPaidGift(gift) {
   return String(gift?.type || "").toUpperCase() === "PAID";
@@ -69,7 +73,9 @@ export default function MyGifts({ goBack, receiverId, receiverName, thankMode = 
   const [paidNoticeOpen, setPaidNoticeOpen] = useState(false);
   const [comingSoonOpen, setComingSoonOpen] = useState(false);
   const [pageView, setPageView] = useState("send");
-  const [sending, setSending] = useState(false);
+  const userId = useAuthStore((state) => state.user?.id);
+  const sending = useGiftSendStore((state) => state.running);
+  const mountedRef = useRef(false);
   const [historyTab, setHistoryTab] = useState("all");
   const [historyQuery, setHistoryQuery] = useState("");
   const [senderFilterId, setSenderFilterId] = useState("");
@@ -87,6 +93,17 @@ export default function MyGifts({ goBack, receiverId, receiverName, thankMode = 
     [selectedRecipientsById],
   );
   const canSend = selectedGifts.length > 0 && selectedRecipients.length > 0 && !sending;
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    useGiftSendStore.getState().restore(userId);
+  }, [userId]);
 
   const loadHistoryFirstPage = () => {
     if (historyFetchRef.current.inFlight) return Promise.resolve();
@@ -410,41 +427,51 @@ export default function MyGifts({ goBack, receiverId, receiverName, thankMode = 
     });
   };
 
+  const finishSend = (jobs) => {
+    if (!jobs?.length || jobs.some((job) => job.status !== "sent")) return;
+    toast.success(t("gifts.sent"));
+    if (!mountedRef.current) return;
+    if (thankMode) {
+      setSelectedGiftsById(new Map());
+      onThankSent?.();
+      return;
+    }
+    resetSelection();
+  };
+
   const handleFinalSend = async () => {
     if (!canSend) return;
-    setSending(true);
-    try {
-      const jobs = [];
-      for (const gift of selectedGifts) {
-        for (const recipient of selectedRecipients) {
-          jobs.push(giftsApi.send({ giftId: gift.id, receiverId: recipient.id }));
-        }
-      }
-      const results = await Promise.allSettled(jobs);
-      const failures = results.filter((result) => result.status === "rejected");
-      if (failures.length === 0) {
-        toast.success(t("gifts.sent"));
-        if (thankMode) {
-          setSelectedGiftsById(new Map());
-          onThankSent?.();
-          return;
-        }
-        resetSelection();
-        return;
-      }
-      if (failures.length === results.length) {
-        const code = getApiErrorCode(failures[0].reason);
-        if (code === "GIFTS_PAYMENT_NOT_AVAILABLE") {
-          setPaidNoticeOpen(true);
-          return;
-        }
-        toast.error(getApiErrorMessage(failures[0].reason) || t("errors.generic"));
-        return;
-      }
-      toast.error(t("gifts.sendPartialError"));
-    } finally {
-      setSending(false);
+    const pairs = selectedGifts.flatMap((gift) =>
+      selectedRecipients.map((recipient) => ({
+        giftId: gift.id,
+        nameKey: gift.nameKey,
+        image: gift.image,
+        receiverId: recipient.id,
+        name: recipientDisplayName(recipient),
+      })),
+    );
+    const jobs = await useGiftSendStore.getState().send(pairs, currentUserId);
+    if (!jobs?.length || !mountedRef.current) {
+      finishSend(jobs);
+      return;
     }
+    if (jobs.every((job) => job.code === "GIFTS_PAYMENT_NOT_AVAILABLE")) {
+      useGiftSendStore.getState().close();
+      setPaidNoticeOpen(true);
+      return;
+    }
+    finishSend(jobs);
+  };
+
+  const handleRetrySend = async () => {
+    finishSend(await useGiftSendStore.getState().retry(currentUserId));
+  };
+
+  const handleCloseResult = () => {
+    const { jobs, close } = useGiftSendStore.getState();
+    // What was already sent must not stay selected. With nothing sent the choice is kept.
+    if (jobs.some((job) => job.status === "sent" || job.status === "unknown")) resetSelection();
+    close();
   };
 
   const handleSendCta = () => {
@@ -1062,6 +1089,7 @@ export default function MyGifts({ goBack, receiverId, receiverName, thankMode = 
       {friendsModal}
       {paidModal}
       {comingSoonModal}
+      <GiftSendResult onRetry={handleRetrySend} onClose={handleCloseResult} />
     </div>
   );
 }

@@ -66,8 +66,11 @@ export const giftsApi = {
     return api.get(`/gifts/recipient/${encodeURIComponent(userId)}`).then(unwrap);
   },
 
-  send({ giftId, receiverId }) {
-    return api.post('/gifts', { giftId, receiverId }).then(unwrap);
+  /** `clientId`: the same key with the same gift and person is the same gift, however often it is sent. */
+  send({ giftId, receiverId, clientId }) {
+    return api
+      .post('/gifts', { giftId, receiverId, ...(clientId ? { clientId } : {}) })
+      .then(unwrap);
   },
 
   open(giftSendId) {
