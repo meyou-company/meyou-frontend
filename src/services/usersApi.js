@@ -10,8 +10,9 @@ export const usersApi = {
     return api.get('/users/username/check', { params: { username } });
   },
 
-  search(params) {
-    return api.get('/users/search', { params });
+  /** `options` — axios request options, e.g. `{ signal }` to cancel an outdated search. */
+  search(params, options) {
+    return api.get('/users/search', { ...options, params });
   },
 
   /**

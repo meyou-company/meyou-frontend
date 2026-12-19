@@ -18,6 +18,13 @@ import './SearchFilterModal.scss';
 
 const EMPTY_PARAMS = {};
 
+const AGE_MIN = 18;
+/** The end of the age scale = no age limit. */
+const AGE_MAX = 100;
+
+/** Location options are plain names, so a saved value needs no loaded list. */
+const toLocationOption = (name) => (name ? { value: name, label: name } : null);
+
 export default function SearchFilterModal({
   isOpen,
   onClose,
@@ -50,8 +57,7 @@ export default function SearchFilterModal({
       city: null,
       gender: searchGenderOptions[0],
       maritalStatus: searchMaritalOptions[0],
-      ageMin: 18,
-      ageMax: 18,
+      ageMax: AGE_MAX,
       interestsEnabled: false,
       selectedInterests: [],
       online: false,
@@ -91,9 +97,9 @@ export default function SearchFilterModal({
 
       nearMe: initialParams.nearMe ?? false,
 
-      country: countries.find((c) => c.value === initialParams.country) ?? null,
+      country: toLocationOption(initialParams.country),
 
-      city: null,
+      city: toLocationOption(initialParams.city),
 
       gender:
         searchGenderOptions.find((g) => g.value === initialParams.gender) ?? searchGenderOptions[0],
@@ -102,8 +108,7 @@ export default function SearchFilterModal({
         searchMaritalOptions.find((m) => m.value === initialParams.maritalStatus) ??
         searchMaritalOptions[0],
 
-      ageMin: initialParams.ageMin ?? 18,
-      ageMax: initialParams.ageMax ?? 18,
+      ageMax: initialParams.ageMax ?? AGE_MAX,
       interestsEnabled: initialParams.interestsEnabled ?? false,
       selectedInterests: Array.isArray(initialParams.interests)
         ? interestOptions.filter((option) => initialParams.interests.includes(option.value))
@@ -113,20 +118,7 @@ export default function SearchFilterModal({
       vip: initialParams.vip ?? false,
       new: initialParams.new ?? false,
     });
-  }, [isOpen, initialParams, countries, searchGenderOptions, searchMaritalOptions, defaultFilter]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    if (!initialParams.city) return;
-
-    if (!cities.length) return;
-
-    setF((prev) => ({
-      ...prev,
-      city: cities.find((c) => c.value === initialParams.city) ?? null,
-    }));
-  }, [isOpen, cities, initialParams.city]);
+  }, [isOpen, initialParams, searchGenderOptions, searchMaritalOptions, interestOptions, defaultFilter]);
 
   const reset = useCallback(() => {
     setF(defaultFilter);
@@ -140,9 +132,7 @@ export default function SearchFilterModal({
       city: f.nearMe ? undefined : f.city?.value,
       gender: f.gender?.value === 'ANY' ? undefined : f.gender?.value,
       maritalStatus: f.maritalStatus?.value === 'ANY' ? undefined : f.maritalStatus?.value,
-      ageEnabled: true,
-      ageMin: f.ageMin,
-      ageMax: f.ageMax,
+      ageMax: f.ageMax < AGE_MAX ? f.ageMax : undefined,
       interestsEnabled: f.interestsEnabled,
       interests:
         f.selectedInterests.length > 0 ? f.selectedInterests.map((i) => i.value) : undefined,
@@ -282,14 +272,14 @@ export default function SearchFilterModal({
 
               <div className="search-filter__ageSlider">
                 <div className="search-filter__ageSliderRow">
-                  <span className="search-filter__ageSliderMin">18</span>
+                  <span className="search-filter__ageSliderMin">{AGE_MIN}</span>
 
                   <div className="search-filter__rangeWrap">
                     <input
                       type="range"
                       className="search-filter__range search-filter__range--age"
-                      min={18}
-                      max={100}
+                      min={AGE_MIN}
+                      max={AGE_MAX}
                       step={1}
                       value={f.ageMax}
                       onChange={(e) => {
@@ -306,14 +296,14 @@ export default function SearchFilterModal({
                     <span
                       className="search-filter__ageValue"
                       style={{
-                        left: `${((f.ageMax - 18) / (100 - 18)) * 100}%`,
+                        left: `${((f.ageMax - AGE_MIN) / (AGE_MAX - AGE_MIN)) * 100}%`,
                       }}
                     >
                       {f.ageMax}
                     </span>
                   </div>
 
-                  <span className="search-filter__ageSliderMax">100</span>
+                  <span className="search-filter__ageSliderMax">{AGE_MAX}</span>
                 </div>
               </div>
             </section>
