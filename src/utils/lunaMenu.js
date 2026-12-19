@@ -23,7 +23,8 @@ export function placeLunaMenu(anchorRect, viewport, options = {}) {
     else top = Math.max(margin, Math.min(top, Math.max(margin, vh - margin - 48)));
   }
 
-  let left = (anchorRect?.right ?? width) - width;
+  // The menu grows from the button into the panel: to the left, in a right-to-left panel to the right.
+  let left = options.rtl ? (anchorRect?.left ?? 0) : (anchorRect?.right ?? width) - width;
   if (left < margin) left = margin;
   if (left + width > vw - margin) left = Math.max(margin, vw - margin - width);
 

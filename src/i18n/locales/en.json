@@ -2946,7 +2946,18 @@
     "cancel": "Cancel",
     "historyEmpty": "No other chats yet",
     "confirming": "Working…",
-    "quotaRestored": "Your limit was not spent."
+    "quotaRestored": "Your limit was not spent.",
+    "copy": "Copy answer",
+    "copyShort": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Could not copy",
+    "copyCode": "Copy code",
+    "tableLabel": "Table",
+    "photoUnavailable": "The photo could not be loaded",
+    "historyFilter": "Title or last message",
+    "lastWeek": "Last 7 days",
+    "earlier": "Earlier",
+    "you": "You"
   },
   "lunmeyo": {
     "tabs": {

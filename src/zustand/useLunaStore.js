@@ -16,6 +16,22 @@ function nonce() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
+/** Text and photo typed but not sent, by conversation. Kept in memory only and dropped on logout. */
+const draftKey = (conversationId) => conversationId ?? "";
+
+function withDraft(drafts, conversationId, draft) {
+  const next = { ...drafts };
+  if (draft && hasUnsentDraft(draft.text, draft.photo)) next[draftKey(conversationId)] = draft;
+  else delete next[draftKey(conversationId)];
+  if (conversationId) delete next[draftKey(null)]; // typed before the first answer, now has its conversation
+  return next;
+}
+
+/** A photo link lives 10-15 minutes. One automatic renewal per photo in this time; after that only by hand. */
+const PHOTO_RENEW_WINDOW_MS = 5 * 60 * 1000;
+const photoRenewedAt = new Map();
+let photoRenewal = null;
+
 function isMissingConversation(error) {
   return error?.response?.data?.code === "LUNA_CONVERSATION_NOT_FOUND";
 }
@@ -83,8 +99,13 @@ export const useLunaStore = create((set, get) => ({
   draftText: "",
   draftHasPhoto: false,
   draftEpoch: 0,
+  drafts: {},
+  /** Conversation being opened; the previous one is still in `conversationId` until it arrives. */
+  openingId: null,
 
   resetSession() {
+    photoRenewedAt.clear();
+    photoRenewal = null;
     lunaLoadGeneration += 1;
     lunaSessionEpoch += 1;
     searchGeneration += 1;
@@ -117,11 +138,22 @@ export const useLunaStore = create((set, get) => ({
       draftText: "",
       draftHasPhoto: false,
       draftEpoch: 0,
+      drafts: {},
+      openingId: null,
     });
   },
 
-  setDraft(text, hasPhoto) {
-    set({ draftText: String(text ?? ""), draftHasPhoto: Boolean(hasPhoto) });
+  setDraft(text, photo) {
+    const draft = { text: String(text ?? ""), photo: photo || null };
+    set((state) => ({
+      draftText: draft.text,
+      draftHasPhoto: Boolean(photo),
+      drafts: withDraft(state.drafts, state.conversationId, draft),
+    }));
+  },
+  readDraft() {
+    const { drafts, conversationId } = get();
+    return drafts[draftKey(conversationId)] ?? { text: "", photo: null };
   },
   setSheet(sheet) {
     searchGeneration += 1;
@@ -182,8 +214,9 @@ export const useLunaStore = create((set, get) => ({
     if (get().sending) return;
     const ownerUserId = useAuthStore.getState().user?.id ?? null;
     if (!ownerUserId) return;
+    // A background refresh must not cancel the conversation the user has just chosen.
     const requested =
-      conversationId || get().conversationId || readStoredConversationId();
+      get().openingId || conversationId || get().conversationId || readStoredConversationId();
     const generation = ++lunaLoadGeneration;
     const keepTurns = () => requested === get().conversationId && hasRetryableTurn(get());
     set(keepTurns() ? { loading: true } : { loading: true, loadFailed: false, error: null, errorMeta: null });
@@ -192,9 +225,15 @@ export const useLunaStore = create((set, get) => ({
       if (generation !== lunaLoadGeneration) return;
       if (useAuthStore.getState().user?.id !== ownerUserId) return;
       if (get().sending) {
-        set({ loading: false });
+        set({ loading: false, openingId: null });
         return;
       }
+      const openedId = session?.conversation?.id ?? null;
+      // The thread was deleted elsewhere: what was typed there moves to the one shown instead.
+      const orphan =
+        requested && openedId && openedId !== requested && !get().drafts[openedId]
+          ? get().drafts[requested]
+          : null;
       // A deleted thread falls back to another one: then nothing of the old thread may stay.
       const sameThread = (session?.conversation?.id ?? null) === get().conversationId;
       const kept =
@@ -202,12 +241,19 @@ export const useLunaStore = create((set, get) => ({
       set({
         ...applyLunaSession(session),
         ...kept,
+        ...(orphan ? { drafts: withDraft(withDraft(get().drafts, requested), openedId, orphan) } : {}),
         loading: false,
+        openingId: null,
       });
     } catch (error) {
       if (generation !== lunaLoadGeneration) return;
       if (useAuthStore.getState().user?.id !== ownerUserId) return;
-      set(keepTurns() ? { loading: false } : { loading: false, loadFailed: true, error, errorMeta: null });
+      const still = keepTurns();
+      set({
+        loading: false,
+        openingId: null,
+        ...(still ? {} : { loadFailed: true, error, errorMeta: null }),
+      });
     }
   },
   async chooseAppearance(appearance) {
@@ -232,13 +278,17 @@ export const useLunaStore = create((set, get) => ({
     }
   },
   async createConversation() {
-    if (!get().supportsConversations || get().mutating || get().sending) return;
+    if (!get().supportsConversations || get().mutating || get().sending || get().openingId) return;
     const epoch = lunaSessionEpoch;
+    const previousId = get().conversationId;
     set({ mutating: true, error: null, confirm: null, sheet: null });
     try {
       const session = await lunaApi.createConversation();
       if (epoch !== lunaSessionEpoch) return;
+      // The API gives back an empty conversation when there is one: it may be the very same.
+      const same = session.conversation?.id === previousId;
       set({
+        ...(same ? { drafts: withDraft(get().drafts, previousId) } : {}),
         ...applyLunaSession(session),
         mutating: false,
         greetingPlayed: false,
@@ -251,18 +301,17 @@ export const useLunaStore = create((set, get) => ({
     }
   },
   async openConversation(id) {
-    if (!id || get().sending) return;
-    const same = id === get().conversationId;
+    if (!id || get().sending || get().mutating) return;
     set({
       sheet: null,
       confirm: null,
-      ...(same ? {} : { draftEpoch: get().draftEpoch + 1 }),
+      openingId: id === get().conversationId ? null : id,
     });
     await get().load(id);
   },
   async clearConversation() {
     const id = get().conversationId;
-    if (!id || get().mutating || get().sending) return;
+    if (!id || get().mutating || get().sending || get().openingId) return;
     const epoch = lunaSessionEpoch;
     set({ mutating: true, error: null, confirm: null });
     try {
@@ -272,6 +321,7 @@ export const useLunaStore = create((set, get) => ({
         ...applyLunaSession(session),
         mutating: false,
         greetingPlayed: false,
+        drafts: withDraft(get().drafts, id),
         draftEpoch: get().draftEpoch + 1,
       });
       broadcastLunaSync({ type: "conversation", conversationId: id });
@@ -282,12 +332,20 @@ export const useLunaStore = create((set, get) => ({
   },
   async deleteConversation(id) {
     const target = id || get().conversationId;
-    if (!target || get().mutating || get().sending) return;
+    if (!target || get().mutating || get().sending || get().openingId) return;
     const epoch = lunaSessionEpoch;
-    set({ mutating: true, error: null, confirm: null, sheet: null });
+    const current = get().conversationId;
+    set({ mutating: true, error: null, confirm: null, ...(target === current ? { sheet: null } : {}) });
     try {
       const session = await lunaApi.deleteConversation(target);
       if (epoch !== lunaSessionEpoch) return;
+      set({ drafts: withDraft(get().drafts, target) });
+      if (target !== current && session.conversations?.some((item) => item.id === current)) {
+        // The answer opens the newest conversation; the user only tidied the list and stays where they were.
+        set({ conversations: session.conversations, mutating: false });
+        broadcastLunaSync({ type: "deleted", conversationId: target });
+        return;
+      }
       set({
         ...applyLunaSession(session),
         mutating: false,
@@ -328,7 +386,7 @@ export const useLunaStore = create((set, get) => ({
   },
   async send(text, imageFile) {
     const trimmed = String(text ?? "").trim();
-    if ((!trimmed && !imageFile) || get().sending || get().mutating) return;
+    if ((!trimmed && !imageFile) || get().sending || get().mutating || get().openingId) return;
     const epoch = lunaSessionEpoch;
     const clientNonce = nonce();
     // Before the first session response the tab still knows which thread was open.
@@ -457,6 +515,44 @@ export const useLunaStore = create((set, get) => ({
           m.id === turnId ? { ...m, pending: false, failed: true } : m,
         ),
       }));
+    }
+  },
+  /**
+   * The photo link has expired: reads the open conversation again for fresh links (the API gives them only to the
+   * owner). Several photos share one request. Returns false when there is no new link, so nothing loops.
+   */
+  async renewPhoto(messageId, failedUrl, { manual = false } = {}) {
+    const { conversationId } = get();
+    const urlOf = () => get().messages.find((m) => m.id === messageId)?.imageUrl;
+    if (!conversationId || !urlOf()) return false;
+    if (urlOf() !== failedUrl) return true; // already renewed together with another photo
+    const last = photoRenewedAt.get(messageId) ?? 0;
+    if (!manual && Date.now() - last < PHOTO_RENEW_WINDOW_MS) return false;
+    photoRenewedAt.set(messageId, Date.now());
+    const epoch = lunaSessionEpoch;
+    if (photoRenewal?.conversationId !== conversationId) {
+      const request = lunaApi.getConversation(conversationId);
+      const entry = { conversationId, request };
+      photoRenewal = entry;
+      const done = () => {
+        if (photoRenewal === entry) photoRenewal = null;
+      };
+      request.then(done, done);
+    }
+    try {
+      const session = await photoRenewal.request;
+      // Another account or conversation on the screen by now, or an answer about another one: ignore it.
+      if (epoch !== lunaSessionEpoch || get().conversationId !== conversationId) return false;
+      if (session?.conversation?.id !== conversationId) return false;
+      const fresh = new Map((session.messages ?? []).map((m) => [m.id, m.imageUrl]));
+      set((state) => ({
+        messages: state.messages.map((m) =>
+          m.imageUrl && fresh.get(m.id) ? { ...m, imageUrl: fresh.get(m.id) } : m,
+        ),
+      }));
+      return Boolean(urlOf()) && urlOf() !== failedUrl;
+    } catch {
+      return false;
     }
   },
   clearError() {

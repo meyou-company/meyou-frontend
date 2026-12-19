@@ -52,6 +52,17 @@ const lunaKeys = [
   "cancel",
   "historyEmpty",
   "confirming",
+  "copy",
+  "copyShort",
+  "copied",
+  "copyFailed",
+  "copyCode",
+  "tableLabel",
+  "photoUnavailable",
+  "historyFilter",
+  "lastWeek",
+  "earlier",
+  "you",
 ];
 const errorKeys = [
   "LUNA_MESSAGE_EMPTY",

@@ -2206,7 +2206,18 @@
     "cancel": "إلغاء",
     "historyEmpty": "لا توجد محادثات أخرى بعد",
     "confirming": "يرجى الانتظار…",
-    "quotaRestored": "لم يتم خصم حدك."
+    "quotaRestored": "لم يتم خصم حدك.",
+    "copy": "نسخ الإجابة",
+    "copyShort": "نسخ",
+    "copied": "تم النسخ",
+    "copyFailed": "تعذّر النسخ",
+    "copyCode": "نسخ الشيفرة",
+    "tableLabel": "جدول",
+    "photoUnavailable": "تعذّر تحميل الصورة",
+    "historyFilter": "العنوان أو آخر رسالة",
+    "lastWeek": "آخر 7 أيام",
+    "earlier": "أقدم",
+    "you": "أنت"
   },
   "lunmeyo": {
     "tabs": {

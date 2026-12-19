@@ -2404,7 +2404,18 @@
     "cancel": "Cancelar",
     "historyEmpty": "Aún no hay otros chats",
     "confirming": "Espera…",
-    "quotaRestored": "Tu límite no se consumió."
+    "quotaRestored": "Tu límite no se consumió.",
+    "copy": "Copiar respuesta",
+    "copyShort": "Copiar",
+    "copied": "Copiado",
+    "copyFailed": "No se pudo copiar",
+    "copyCode": "Copiar código",
+    "tableLabel": "Tabla",
+    "photoUnavailable": "No se pudo cargar la foto",
+    "historyFilter": "Título o último mensaje",
+    "lastWeek": "Últimos 7 días",
+    "earlier": "Anteriores",
+    "you": "Tú"
   },
   "lunmeyo": {
     "tabs": {

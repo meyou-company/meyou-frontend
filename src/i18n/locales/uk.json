@@ -2901,7 +2901,18 @@
     "cancel": "Скасувати",
     "historyEmpty": "Інших розмов ще немає",
     "confirming": "Зачекайте…",
-    "quotaRestored": "Ваш ліміт не було витрачено."
+    "quotaRestored": "Ваш ліміт не було витрачено.",
+    "copy": "Копіювати відповідь",
+    "copyShort": "Копіювати",
+    "copied": "Скопійовано",
+    "copyFailed": "Не вдалося скопіювати",
+    "copyCode": "Копіювати код",
+    "tableLabel": "Таблиця",
+    "photoUnavailable": "Не вдалося завантажити фото",
+    "historyFilter": "Назва або останнє повідомлення",
+    "lastWeek": "Останні 7 днів",
+    "earlier": "Раніше",
+    "you": "Ви"
   },
   "lunmeyo": {
     "tabs": {
