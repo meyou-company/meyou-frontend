@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import profileIcons from '../../constants/profileIcons';
@@ -11,6 +11,7 @@ import { getProfileRouteHandle } from '../../utils/profileFriendNav';
 import { isUserVip } from '../../utils/isUserVip';
 import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import { useUserSearch } from '../../hooks/useUserSearch';
+import { useAuthStore } from '../../zustand/useAuthStore';
 import { usePresenceStore } from '../../zustand/usePresenceStore';
 
 import OnlineStatus from '../Presence/OnlineStatus';
@@ -28,17 +29,32 @@ const getSearchErrorReason = (error, t) =>
 
 export default function ExploreContent({ onBack, onOpenProfile }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const { t } = useTranslation();
+  const userId = useAuthStore((s) => s.user?.id);
 
-  const [query, setQuery] = useState('');
-  const [sortBy, setSortBy] = useState(DEFAULT_SORT);
-  const [viewMode, setViewMode] = useState('grid'); // "list" | "grid"
+  // The search left to fill in the profile (see `openProfileEdit`); never the one of another account.
+  const savedSearch = location.state?.savedSearch;
+  const [initial] = useState(() => (savedSearch && savedSearch.userId === userId ? savedSearch : {}));
+
+  const [query, setQuery] = useState(initial.query ?? '');
+  const [sortBy, setSortBy] = useState(initial.sortBy ?? DEFAULT_SORT);
+  const [viewMode, setViewMode] = useState(initial.viewMode ?? 'grid'); // "list" | "grid"
   const [subscribedIds, setSubscribedIds] = useState(new Set());
   const [subscribeLoadingId, setSubscribeLoadingId] = useState(null);
   const [filterOpen, setFilterOpen] = useState(false);
-  const [filterParams, setFilterParams] = useState({});
+  const [filterParams, setFilterParams] = useState(initial.filterParams ?? {});
   const [currentUser, setCurrentUser] = useState(null);
   const [currentUserLoading, setCurrentUserLoading] = useState(true);
+  const [currentUserError, setCurrentUserError] = useState(null);
+  const [currentUserAttempt, setCurrentUserAttempt] = useState(0);
+
+  // Restored once: later visits to this history entry start with an ordinary search.
+  const hasSavedSearch = Boolean(savedSearch);
+  useEffect(() => {
+    if (hasSavedSearch) navigate(location.pathname, { replace: true, state: null });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on mount: leaving writes the state too
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -49,8 +65,10 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
         if (cancelled) return;
         const user = response?.data ?? response;
         setCurrentUser(user);
+        setCurrentUserError(null);
       } catch (error) {
         if (!cancelled) {
+          setCurrentUserError(error);
           console.error('GET CURRENT USER ERROR:', error);
         }
       } finally {
@@ -63,7 +81,30 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
     return () => {
       cancelled = true;
     };
+  }, [currentUserAttempt]);
+
+  /** The profile may have been changed meanwhile (another tab) or not loaded at all. */
+  const reloadCurrentUser = useCallback(() => {
+    setCurrentUserLoading(true);
+    setCurrentUserAttempt((n) => n + 1);
   }, []);
+
+  const myCity = currentUser?.city?.trim() || null;
+  const myInterests = useMemo(
+    () => (Array.isArray(currentUser?.interests) ? currentUser.interests.filter(Boolean) : []),
+    [currentUser]
+  );
+
+  // Filters taken from my profile: without the data there is nothing to filter by, so nothing is searched.
+  const usesProfile = Boolean(filterParams.nearMe || filterParams.interestsEnabled);
+  const profileError = usesProfile && !currentUserLoading ? currentUserError : null;
+  const needsCity = Boolean(currentUser && filterParams.nearMe && !myCity);
+  const needsInterests = Boolean(
+    currentUser && filterParams.interestsEnabled && myInterests.length === 0
+  );
+  const missingProfileData =
+    !currentUserLoading && !profileError && (needsCity || needsInterests);
+  const canSearch = !currentUserLoading && !profileError && !missingProfileData;
 
   const TABS = useMemo(
     () => [
@@ -85,9 +126,7 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
     }
     // додаткові фільтри Advanced Search
     if (filterParams.nearMe) {
-      if (currentUser?.city) {
-        params.city = currentUser.city;
-      }
+      if (myCity) params.city = myCity;
     } else {
       if (filterParams.country) {
         params.country = filterParams.country;
@@ -102,9 +141,7 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
     // Any age bound leaves out profiles without a birth date, so it is sent only when the user has set it.
     if (filterParams.ageMax != null) params.ageMax = filterParams.ageMax;
 
-    const interests = filterParams.interestsEnabled
-      ? currentUser?.interests
-      : filterParams.interests;
+    const interests = filterParams.interestsEnabled ? myInterests : filterParams.interests;
 
     if (Array.isArray(interests) && interests.length) {
       params.interests = interests.join(',');
@@ -115,7 +152,7 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
     if (filterParams.new) params.isNew = true;
 
     return params;
-  }, [query, filterParams, sortBy, currentUser]);
+  }, [query, filterParams, sortBy, myCity, myInterests]);
 
   const updateSubscribedIds = useCallback((list) => {
     setSubscribedIds((prev) => {
@@ -152,7 +189,7 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
   );
 
   const { status, users, total, hasMore, error, moreStatus, moreError, loadMore, retry } =
-    useUserSearch(searchParams, { enabled: !currentUserLoading, onPage: handlePage });
+    useUserSearch(searchParams, { enabled: canSearch, onPage: handlePage });
 
   const handleSubscribe = useCallback(
     async (user) => {
@@ -194,6 +231,15 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
     else navigate(-1);
   }, [onBack, navigate]);
 
+  /** The search is kept in its own history entry, so going back (or saving the profile) continues it. */
+  const openProfileEdit = (section) => {
+    navigate(location.pathname, {
+      replace: true,
+      state: { savedSearch: { userId, query, sortBy, viewMode, filterParams } },
+    });
+    navigate('/users/profile/edit', { state: { fromSearch: true, section } });
+  };
+
   const handleResetSearch = useCallback(() => {
     setQuery('');
     setSortBy(DEFAULT_SORT);
@@ -227,6 +273,8 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
   }, []);
 
   const showResults = users.length > 0;
+  const isBlocked = Boolean(missingProfileData || profileError);
+  const shownError = profileError ?? (status === 'error' ? error : null);
 
   return (
     <div className="explore-content">
@@ -378,17 +426,57 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
       </div>
 
       <div className="explore-content__content">
-        {status === 'loading' && (
+        {status === 'loading' && !isBlocked && (
           <div className="explore-content__emptyState">
             <p className="explore-content__emptyText">{t('explore.loading')}</p>
           </div>
         )}
 
-        {status === 'error' && (
+        {missingProfileData && (
+          <div className="explore-content__emptyState explore-content__errorState" role="status">
+            {needsCity && (
+              <>
+                <p className="explore-content__emptyText">{t('explore.needCity')}</p>
+                <button
+                  type="button"
+                  className="explore-content__moreBtn"
+                  onClick={() => openProfileEdit('location')}
+                >
+                  {t('explore.fillCity')}
+                </button>
+              </>
+            )}
+            {needsInterests && (
+              <>
+                <p className="explore-content__emptyText">{t('explore.needInterests')}</p>
+                <button
+                  type="button"
+                  className="explore-content__moreBtn"
+                  onClick={() => openProfileEdit('interests')}
+                >
+                  {t('explore.fillInterests')}
+                </button>
+              </>
+            )}
+            <button
+              type="button"
+              className="explore-content__moreBtn explore-content__moreBtn--plain"
+              onClick={reloadCurrentUser}
+            >
+              {t('explore.retry')}
+            </button>
+          </div>
+        )}
+
+        {shownError && (
           <div className="explore-content__emptyState explore-content__errorState" role="alert">
             <p className="explore-content__emptyText">{t('explore.loadError')}</p>
-            <p className="explore-content__errorReason">{getSearchErrorReason(error, t)}</p>
-            <button type="button" className="explore-content__moreBtn" onClick={retry}>
+            <p className="explore-content__errorReason">{getSearchErrorReason(shownError, t)}</p>
+            <button
+              type="button"
+              className="explore-content__moreBtn"
+              onClick={profileError ? reloadCurrentUser : retry}
+            >
               {t('explore.retry')}
             </button>
           </div>

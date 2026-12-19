@@ -47,12 +47,12 @@ function appendUnique(current, next) {
 
 /**
  * Paged GET /users/search. New params drop the previous results at once, cancel every request made for them and
- * start from page 1. Nothing is repeated automatically after an error: `retry` and `loadMore` are user actions.
+ * start from page 1; so does switching `enabled` (while it is false nothing is requested or kept). Nothing is repeated automatically after an error: `retry` and `loadMore` are user actions.
  */
 export function useUserSearch(params, { enabled = true, onPage } = {}) {
   const paramsKey = JSON.stringify(params);
   const [attempt, setAttempt] = useState(0);
-  const searchKey = `${attempt}:${paramsKey}`;
+  const searchKey = `${enabled}:${attempt}:${paramsKey}`;
 
   const [state, setState] = useState(LOADING_STATE);
   const [stateKey, setStateKey] = useState(searchKey);
