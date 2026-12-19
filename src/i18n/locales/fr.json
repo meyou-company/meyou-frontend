@@ -2605,6 +2605,13 @@
       "LUNA_ASSISTANT_CONSENT_REQUIRED": "Il n’y a plus d’autorisation pour cela.",
       "LUNA_ASSISTANT_CONSENT_OUTDATED": "Les conditions ont changé. Relisez-les.",
       "CONSENT_CHANGED_ELSEWHERE": "Vos autorisations ont été modifiées sur un autre appareil. Voici l’état actuel : vérifiez-le et choisissez de nouveau."
+    },
+    "settings": {
+      "title": "Autorisations de l’assistant Luna",
+      "lead": "Ce que Lun peut lire pour les statistiques et les rapports. Vous pouvez retirer ici n’importe quelle autorisation.",
+      "off": "L’assistant est désactivé pour le moment : Lun ne lit rien et ne crée aucun rapport. Les autorisations déjà données restent enregistrées jusqu’à ce que vous les retiriez.",
+      "none": "Lun n’a aucune autorisation.",
+      "withdrawn": "Autorisation retirée. Les rapports qui en dépendaient ont été supprimés."
     }
   },
   "luna": {
