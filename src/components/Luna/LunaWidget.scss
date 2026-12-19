@@ -979,6 +979,107 @@ body.dark .lunaMenu__item--danger:focus-visible {
   }
 }
 
+/* Luna's own strip above the composer: fixed height, clipped, never catches the pointer. */
+.lunaStage {
+  --luna-stage-max: 72px;
+  --luna-free: calc(100dvh - var(--luna-keyboard, 0px));
+  /* Landscape phone with the keyboard open: the messages and the composer need the room more. */
+  --luna-stage: min(
+    clamp(44px, calc(var(--luna-free) * 0.12), var(--luna-stage-max)),
+    max(0px, calc(var(--luna-free) - 260px))
+  );
+  position: relative;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--luna-stage);
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Physical sides on purpose: the x position is measured from the left edge, RTL only moves Luna's place. */
+.lunaActor {
+  position: absolute;
+  left: 6px;
+  bottom: 0;
+  width: calc(var(--luna-stage) * 0.74);
+  aspect-ratio: 1;
+}
+
+.lunaActor__turn,
+.lunaActor__pose,
+.lunaActor__body,
+.lunaActor__part {
+  position: absolute;
+  inset: 0;
+}
+
+.lunaActor__body {
+  transform: translateY(var(--lift, 0)) rotate(var(--tilt, 0deg))
+    scale(calc(1 + var(--squash, 0)), calc(1 - var(--squash, 0)));
+  transform-origin: 50% 88%;
+}
+
+.lunaActor__part {
+  background-image: var(--sprite);
+  background-repeat: no-repeat;
+  background-size: calc(var(--cells) * 100%) 100%;
+  background-position: calc(var(--cell, 0) / (var(--cells) - 1) * 100%) 0;
+}
+
+/* Holding the head: each arm slides up along the body and turns inwards. */
+.lunaActor__part--armL {
+  transform-origin: 21% 66%;
+  transform: translate(calc(var(--hold, 0) * -3%), calc(var(--hold, 0) * -23%))
+    rotate(calc(var(--hold, 0) * 60deg + var(--wave, 0) * 10deg));
+}
+
+.lunaActor__part--armR {
+  transform-origin: 80% 63.5%;
+  transform: translate(calc(var(--hold, 0) * 4%), calc(var(--hold, 0) * -23%))
+    rotate(calc(var(--hold, 0) * -60deg + var(--wave, 0) * -28deg));
+}
+
+.lunaActor__part--footL {
+  transform-origin: 33% 74%;
+  transform: translate(calc(var(--stride, 0) * 5%), calc(var(--stride, 0) * -4%))
+    rotate(calc(var(--stride, 0) * -22deg));
+}
+
+.lunaActor__part--footR {
+  transform-origin: 67% 74%;
+  transform: translate(calc(var(--stride, 0) * -5%), calc(var(--stride, 0) * 4%))
+    rotate(calc(var(--stride, 0) * 22deg));
+}
+
+.lunaActor__part--disc {
+  transform-origin: 50% 94%;
+  transform: scale(calc(1 - var(--air, 0) * 0.35));
+  opacity: calc(1 - var(--air, 0) * 0.45);
+}
+
+.lunaActor__shadow {
+  position: absolute;
+  left: 24%;
+  right: 24%;
+  bottom: 6%;
+  height: 8%;
+  border-radius: 50%;
+  background: rgba(8, 4, 16, 0.35);
+}
+
+.lunaStage--robot .lunaActor__shadow {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .lunaStage {
+    --luna-stage-max: 62px;
+  }
+}
+
 @media (min-width: 769px) {
   .lunaBubble {
     font-size: 15px;

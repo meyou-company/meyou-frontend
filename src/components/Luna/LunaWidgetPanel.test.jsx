@@ -20,6 +20,7 @@ describe('LunaWidgetPanel', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     sessionStorage.clear();
+    localStorage.clear();
     window.matchMedia = vi.fn(() => ({
       matches: false,
       addEventListener: vi.fn(),
@@ -74,9 +75,10 @@ describe('LunaWidgetPanel', () => {
     const menu = () => fireEvent.click(screen.getByRole('button', { name: 'luna.moreActions' }));
     menu();
     fireEvent.click(screen.getByText('luna.pauseAnimation'));
+    expect(localStorage.getItem('lunmeyo.luna.pauseAnim')).toBe('1');
     menu();
     fireEvent.click(screen.getByText('luna.resumeAnimation'));
-    expect(sessionStorage.getItem('lunmeyo.luna.pauseAnim')).toBeNull();
+    expect(localStorage.getItem('lunmeyo.luna.pauseAnim')).toBeNull();
   });
 
   describe('voice input', () => {
