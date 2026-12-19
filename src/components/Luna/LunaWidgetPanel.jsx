@@ -18,6 +18,7 @@ import { lunaMarkdownToHtml } from "../../utils/lunaMarkdown";
 import { lunaApi } from "../../services/lunaApi";
 import { conversationDisplayTitle } from "../../utils/lunaConversations";
 import { placeLunaMenu } from "../../utils/lunaMenu";
+import LunaRunner from "./LunaRunner";
 import "./LunaWidget.scss";
 
 const GREET_KEY = "lunmeyo.luna.chatHello";
@@ -564,6 +565,7 @@ function LunaThread({ paused }) {
           </div>
         ) : null}
       </div>
+      <LunaRunner appearance={appearance} paused={paused} />
       {photoUrl ? (
         <div className="lunaPreview">
           <img src={photoUrl} alt="" />
@@ -860,7 +862,7 @@ function LunaPanel({ onClose }) {
   const menuRef = useRef(null);
   const [paused, setPaused] = useState(() => {
     try {
-      return sessionStorage.getItem(PAUSE_KEY) === "1";
+      return localStorage.getItem(PAUSE_KEY) === "1";
     } catch {
       return false;
     }
@@ -872,8 +874,8 @@ function LunaPanel({ onClose }) {
     const next = !paused;
     setPaused(next);
     try {
-      if (next) sessionStorage.setItem(PAUSE_KEY, "1");
-      else sessionStorage.removeItem(PAUSE_KEY);
+      if (next) localStorage.setItem(PAUSE_KEY, "1");
+      else localStorage.removeItem(PAUSE_KEY);
     } catch {
       /* ignore */
     }

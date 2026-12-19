@@ -86,6 +86,11 @@ export function lunaFabAvatarSrc(appearance) {
   return `/luna/${lunaFolder(appearance)}/avatar-widget.webp`;
 }
 
+/** Cut-out parts and expressions made from avatar.png by scripts/generate-luna-sprites.mjs. */
+export function lunaRunnerSpriteSrc(appearance) {
+  return `/luna/${lunaFolder(appearance)}/runner-sprite.webp`;
+}
+
 export function lunaStickerSrc(appearance, stickerId) {
   const look = normalizeLunaAppearance(appearance);
   const id = typeof stickerId === "string" ? stickerId.trim().toLowerCase() : "";
