@@ -391,7 +391,7 @@ const CLIENT_UPLOAD_ERROR_CODES = new Set([
 ]);
 
 /** Upload quotas may last for hours: show the largest whole unit, rounded up. */
-function formatWaitingTime(seconds) {
+export function formatWaitingTime(seconds) {
   const [value, unit] =
     seconds < 60
       ? [seconds, 'second']

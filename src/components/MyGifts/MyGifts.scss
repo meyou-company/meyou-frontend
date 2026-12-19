@@ -1678,6 +1678,26 @@
     color: rgba(248, 243, 255, 0.78);
   }
 
+  .my-gifts-page__friendRow.is-static {
+    cursor: default;
+    transform: none;
+    text-align: start;
+  }
+  .my-gifts-page__resultImg {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+  .my-gifts-page__resultText {
+    font-size: 13px;
+    line-height: 1.35;
+    color: rgba(47, 36, 53, 0.78);
+    overflow-wrap: anywhere;
+  }
+  html[data-theme="dark"] .my-gifts-page__resultText {
+    color: rgba(255, 255, 255, 0.82);
+  }
   html[data-theme="dark"] .my-gifts-page__friendRow {
     background: #3f2a5c;
     color: #fff;

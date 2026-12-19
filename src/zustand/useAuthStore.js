@@ -22,6 +22,7 @@ import { useMessagesStore } from './useMessagesStore';
 import { useLunaStore } from './useLunaStore';
 import { useMessengerCacheStore } from './useMessengerCacheStore';
 import { useGuestPreviewStore } from './useGuestPreviewStore';
+import { useGiftSendStore } from './useGiftSendStore';
 import { shouldRunAuthBootstrap } from '../constants/publicRoutes';
 import { saveMfaChallenge } from '../utils/mfaChallengeStorage';
 import {
@@ -112,6 +113,7 @@ function clearAuthSession(set) {
   useMessagesStore.getState().reset();
   useMessengerCacheStore.getState().reset();
   useLunaStore.getState().resetSession();
+  useGiftSendStore.getState().reset();
   useGuestPreviewStore.getState().setEnabled(false);
   resetInitState();
   clearPendingAppNavigation();
