@@ -2904,7 +2904,12 @@
     },
     "nav": {
       "home": "Overview",
-      "reports": "Reports",
+      "stats": "Statistics",
+      "reports": "AI reports",
+      "plan": "Content plan",
+      "ideas": "Ideas",
+      "drafts": "Drafts",
+      "credits": "Credits",
       "permissions": "Permissions"
     },
     "scopes": {
@@ -3147,8 +3152,10 @@
       "LIMIT_DAY": "You have used today’s reports.",
       "LIMIT_MONTH": "You have used this month’s reports.",
       "LIMIT_FAILED_ATTEMPTS": "There were too many failed attempts today.",
+      "LIMIT_FAILED_ATTEMPTS_MONTH": "There were too many failed attempts this month.",
       "LUNA_REPORTS_UNAVAILABLE": "New reports cannot be created at the moment.",
       "LUNA_REPORTS_BUDGET_REACHED": "New reports are paused for everyone this month.",
+      "LUNA_FREE_BUDGET_REACHED": "The free volume of this month is used up, so only VIP users can create something new right now. No credits were taken.",
       "LUNA_REPORT_DATA_INSUFFICIENT": "There is too little data for a report. Nothing was sent to the AI, and your limit was not used.",
       "LUNA_REPORT_NOT_FOUND": "This report no longer exists.",
       "LUNA_CLIENT_NONCE_CONFLICT": "This request has already been sent. Please try again.",
@@ -3163,6 +3170,255 @@
       "off": "The assistant is switched off at the moment: Lun reads nothing and creates no reports. Permissions you gave earlier stay until you withdraw them.",
       "none": "Lun has no permissions.",
       "withdrawn": "Permission withdrawn. The reports based on it have been deleted."
+    },
+    "creations": {
+      "tools": "Creator tools",
+      "preparing": "Lun is writing for you…",
+      "preparingHint": "This usually takes up to two minutes. You can close this window: the result will wait for you here.",
+      "unavailable": "Nothing new can be created at the moment. Everything you have saved is available.",
+      "byAi": "The text was written by AI and may contain mistakes. Check it before you use it.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyFailed": "Could not copy",
+      "create": "Create",
+      "save": "Save",
+      "edit": "Edit",
+      "toDraft": "Write a draft",
+      "deleteBody": "This cannot be undone and does not give back the used limit.",
+      "personal": {
+        "NONE": "Lun had none of your personal data for this, so the advice is general.",
+        "LITTLE": "There is little personal data yet, so part of the advice is general. Lun did not make anything up about you."
+      },
+      "quota": {
+        "plans": "Strategies and content plans",
+        "texts": "Ideas and drafts"
+      },
+      "errors": {
+        "plans_day": "You have used today’s strategies and plans.",
+        "plans_month": "You have used this month’s strategies and plans.",
+        "texts_day": "You have used today’s ideas and drafts.",
+        "texts_month": "You have used this month’s ideas and drafts.",
+        "LUNA_CREATIONS_UNAVAILABLE": "Nothing new can be created at the moment.",
+        "LUNA_CREATION_IN_PROGRESS": "Lun is already writing for you. Please wait until it is finished.",
+        "LUNA_CREATION_NOT_FOUND": "This entry no longer exists.",
+        "LUNA_CREATION_CHANGED": "This was changed in another window. The new version is shown: check it and save again.",
+        "LUNA_PLAN_TOO_LARGE": "The plan is too large. Choose fewer days or publish less often.",
+        "LUNA_REPORTS_BUDGET_REACHED": "Creating is paused for everyone this month.",
+        "LUNA_BUSY": "Lun has a lot to do right now. Please try again in a minute."
+      },
+      "failures": {
+        "AI_UNAVAILABLE": "The AI could not write the text.",
+        "AI_TIMEOUT": "The AI did not answer in time.",
+        "AI_INVALID_RESPONSE": "The answer of the AI did not pass our check.",
+        "CONSENT_CHANGED": "The permissions changed in the meantime, so it was stopped.",
+        "INTERRUPTED": "The preparation was interrupted."
+      },
+      "titles": {
+        "STRATEGY": "Profile strategy",
+        "PLAN": "Content plan",
+        "IDEAS": "Ideas",
+        "DRAFT": "Drafts"
+      },
+      "new": {
+        "STRATEGY": "New strategy",
+        "PLAN": "New content plan",
+        "IDEAS": "New ideas",
+        "DRAFT": "New draft"
+      },
+      "lead": {
+        "STRATEGY": "Choose a goal, and Lun will suggest topics and steps for your own page.",
+        "PLAN": "A plan for 7, 14 or 30 days: what to publish, in which format and why.",
+        "IDEAS": "Ideas for posts, stories, videos and live streams, based on the data you have allowed.",
+        "DRAFT": "Texts, titles, scripts and hashtags that you can edit and use."
+      },
+      "empty": {
+        "PLAN": "There are no plans yet",
+        "IDEAS": "There are no saved ideas yet",
+        "DRAFT": "There are no drafts yet"
+      },
+      "saved": {
+        "STRATEGY": "Saved strategies",
+        "PLAN": "Saved plans",
+        "IDEAS": "Saved ideas",
+        "DRAFT": "Saved drafts"
+      },
+      "deleteOne": {
+        "STRATEGY": "Delete strategy",
+        "PLAN": "Delete plan",
+        "IDEAS": "Delete these ideas",
+        "DRAFT": "Delete draft"
+      },
+      "deleteAll": {
+        "PLAN": "Delete all plans",
+        "IDEAS": "Delete all ideas",
+        "DRAFT": "Delete all drafts"
+      },
+      "goals": {
+        "PROFILE_GROWTH": "Develop my personal profile",
+        "AUDIENCE_ACTIVITY": "More activity from my audience",
+        "PROFESSIONAL_PROFILE": "Develop my professional profile",
+        "BUSINESS": "Promote my business",
+        "INTERESTING_CONTENT": "Interesting content",
+        "PERSONAL_BRAND": "Personal brand",
+        "CUSTOM": "My own goal"
+      },
+      "formats": {
+        "POST": "Post",
+        "PHOTO": "Post with a photo",
+        "STORY": "Story",
+        "VIDEO": "Video",
+        "LIVE": "Live stream"
+      },
+      "styles": {
+        "FRIENDLY": "Friendly",
+        "PROFESSIONAL": "Professional",
+        "EMOTIONAL": "Emotional",
+        "INFORMATIVE": "Informative",
+        "CREATIVE": "Creative",
+        "HUMOROUS": "Humorous",
+        "PROMOTIONAL": "Promotional",
+        "CUSTOM": "My own style"
+      },
+      "types": {
+        "POST_TEXT": "Post text",
+        "TITLES": "Titles",
+        "PHOTO_CAPTION": "Photo caption",
+        "VIDEO_DESCRIPTION": "Video description",
+        "STORY_TEXT": "Story text",
+        "VIDEO_SCRIPT": "Script for a short video",
+        "LIVE_IDEAS": "Ideas for a live stream",
+        "HASHTAGS": "Hashtags",
+        "CALLS_TO_ACTION": "Calls to action"
+      },
+      "purposes": {
+        "ENGAGE": "Start a conversation",
+        "INFORM": "Share something useful",
+        "INSPIRE": "Inspire",
+        "ENTERTAIN": "Entertain",
+        "CONNECT": "Get closer to people",
+        "PROMOTE": "Show a service or product"
+      },
+      "form": {
+        "type": "What to write",
+        "goal": "Goal",
+        "customGoal": "Your goal",
+        "days": "Length",
+        "perWeek": "Publications a week",
+        "entries": "Entries in the plan: {{entries}}",
+        "tooLarge": "That makes {{entries}} entries, and {{max}} is the most. Choose fewer days or publish less often.",
+        "startDate": "First day",
+        "datesHint": "The date is only a reminder for you. Nothing is published automatically.",
+        "formats": "Preferred formats",
+        "format": "Format",
+        "count": "Number of ideas",
+        "topic": "Topic",
+        "topicOptional": "Topic (optional)",
+        "topicHint": "What should it be about?",
+        "style": "Style",
+        "customStyle": "Your style",
+        "any": "Let Lun choose",
+        "sent": "When you press “Create”, your wishes and the data you have allowed are sent to the AI."
+      },
+      "item": {
+        "date": "Date",
+        "topic": "Topic",
+        "idea": "Idea",
+        "title": "Title",
+        "description": "Short description",
+        "purpose": "Goal of the publication",
+        "designTip": "Design advice",
+        "callToAction": "Call to action",
+        "hashtags": "Hashtags",
+        "edit": "Edit entry",
+        "delete": "Delete entry",
+        "done": "Done: {{title}}"
+      },
+      "plan": {
+        "view": "View of the plan",
+        "calendar": "Calendar",
+        "list": "List",
+        "progress": "Done: {{done}} of {{total}}",
+        "entries": "entries – {{entries}}",
+        "empty": "There are no entries left in this plan",
+        "notPublished": "The plan publishes nothing: you create every publication yourself.",
+        "autoSaved": "The plan and your changes are saved."
+      },
+      "strategy": {
+        "pillars": "Main topics",
+        "steps": "Next steps",
+        "noPromise": "This is advice, not a promise: nobody can guarantee more followers, popularity or income.",
+        "toPlan": "Make a content plan"
+      },
+      "draft": {
+        "own": "You have edited this text, so it is yours and stays even after you withdraw the permissions.",
+        "ownLink": "My edited drafts: {{drafts}}",
+        "text": "Text",
+        "unsaved": "There are unsaved changes",
+        "saved": "Saved",
+        "edited": "Edited",
+        "toEditor": "Move to the post editor",
+        "toEditorHint": "The text opens in the normal editor on your page. Only you can publish it."
+      },
+      "transfer": {
+        "title": "Replace your unfinished post?",
+        "description": "The editor already has your text. It will be replaced with the draft from Lun; added photos and videos stay.",
+        "confirm": "Replace the text",
+        "cancel": "Keep my text"
+      }
+    },
+    "credits": {
+      "title": "Your Luna Credits",
+      "available": "Available now",
+      "monthly": "Free credits of the month",
+      "monthlyUsed": "Used this month: {{used}} of {{limit}}",
+      "monthlyLeft": "Monthly credits left",
+      "purchased": "Purchased",
+      "renews": "Monthly credits renew on {{date}}.",
+      "rules": "Monthly credits are used first, then purchased ones. Unused monthly credits do not carry over; purchased ones stay.",
+      "off": "Luna Credits are not in use right now.",
+      "open": "Balance, prices and history",
+      "cost": "Cost: {{credits}} Luna Credits",
+      "left": "Your balance: {{credits}}",
+      "refundHint": "If there is no result, the credits come back.",
+      "returned": "The credits were returned. You can try again.",
+      "insufficient": "Not enough Luna Credits: {{required}} needed, {{available}} on your balance.",
+      "prices": "What it costs",
+      "from": "from {{credits}}",
+      "pricesHint": "You see the exact cost before you create something. The ordinary chat, statistics, viewing and editing use no credits.",
+      "failed": "Failed attempts",
+      "failedIn": {
+        "day": "Today",
+        "month": "This month"
+      },
+      "failedOf": "{{used}} of {{limit}}",
+      "failedHint": "If the AI gives no result, the credits come back, but the number of such attempts is limited.",
+      "packages": "Credit packages",
+      "soon": "Coming soon",
+      "packagesHint": "Credits cannot be bought yet. The prices are preliminary.",
+      "history": "History",
+      "operations": {
+        "REPORT": "AI report",
+        "STRATEGY": "Growth strategy",
+        "PLAN": "Content plan",
+        "IDEAS": "Ideas",
+        "DRAFT": "Draft",
+        "VIDEO_SCRIPT": "Video script"
+      },
+      "entries": {
+        "SPEND": "Spent",
+        "REFUND": "Returned",
+        "MONTHLY_GRANT": "Monthly credits",
+        "MONTHLY_EXPIRY": "Unused monthly credits",
+        "PURCHASE": "Purchased package"
+      },
+      "historyTypes": {
+        "USAGE": "Spending",
+        "ACCRUALS": "Added"
+      },
+      "historyEmpty": {
+        "USAGE": "You have not spent any credits yet.",
+        "ACCRUALS": "Nothing has been added yet."
+      }
     }
   },
   "luna": {

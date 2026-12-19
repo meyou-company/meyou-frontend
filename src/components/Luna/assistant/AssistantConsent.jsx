@@ -1,10 +1,10 @@
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LuArrowLeft, LuBan, LuCheck, LuLightbulb } from "react-icons/lu";
+import { LuArrowLeft, LuBan, LuCheck, LuLightbulb, LuPenLine } from "react-icons/lu";
 import { useLunaAssistantStore } from "../../../zustand/useLunaAssistantStore";
 import {
   LUNA_CONSENT_LEGAL_REVIEW_PENDING, LUNA_CONSENT_TEXT_VERSION, LUNA_CONTENT_SCOPES, LUNA_RESTRICTED, LUNA_SCOPES,
-  known,
+  formatCount, known,
 } from "../../../utils/lunaAssistant";
 import { lunaAvatarSrc } from "../../../utils/lunaAssets";
 import { Dialog, ErrorNote, Note, ScopeIcon, Switch } from "./AssistantUi";
@@ -63,6 +63,20 @@ export function ScopeRow({ scope, checked, onChange, disabled, note }) {
   );
 }
 
+/** Drafts the user has edited stay after a withdrawal: the way to them without a consent. */
+function OwnDraftsLink() {
+  const { t, i18n } = useTranslation();
+  const count = useLunaAssistantStore((s) => s.assistant?.ownDrafts ?? 0);
+  const setView = useLunaAssistantStore((s) => s.setView);
+  if (!count) return null;
+  return (
+    <button type="button" className="lunaAs__btn" onClick={() => setView("drafts")}>
+      <LuPenLine size={16} aria-hidden="true" />
+      {t("lunaAssistant.creations.draft.ownLink", { drafts: formatCount(i18n.language, count) })}
+    </button>
+  );
+}
+
 function Intro({ appearance, onStart, onLater }) {
   const { t } = useTranslation();
   return (
@@ -84,6 +98,7 @@ function Intro({ appearance, onStart, onLater }) {
       </ul>
       <Note>{t("lunaAssistant.intro.honest")}</Note>
       <p className="lunaAs__muted">{t("lunaAssistant.intro.off")}</p>
+      <OwnDraftsLink />
       <div className="lunaAs__actions">
         <button type="button" className="lunaAs__btn lunaAs__btn--primary" onClick={onStart}>
           {t("lunaAssistant.intro.start")}

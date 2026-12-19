@@ -21,7 +21,7 @@ vi.mock("react-i18next", async (original) => ({
 vi.mock("../../../services/lunaAssistantApi", () => ({
   lunaAssistantApi: Object.fromEntries(
     ["getState", "grant", "withdrawAll", "withdraw", "getStats", "createReport", "listReports", "latestReport",
-      "getReport", "deleteReport", "deleteAllReports"].map((name) => [name, vi.fn()]),
+      "getReport", "deleteReport", "deleteAllReports", "listCreations"].map((name) => [name, vi.fn()]),
   ),
 }));
 
@@ -82,6 +82,7 @@ beforeEach(() => {
     limits: { available: true, day: { limit: 1, used: 0, resetAt: null }, month: { limit: 4, used: 2, resetAt: null } },
   });
   api.latestReport.mockResolvedValue({ report: null });
+  api.listCreations.mockResolvedValue({ items: [], nextCursor: null, limits: { available: false } });
 });
 afterEach(() => vi.useRealTimers());
 
@@ -134,6 +135,10 @@ describe("consent", () => {
 describe("overview", () => {
   it("shows real numbers, explains missing data and invents nothing", async () => {
     show(state(["POSTS"]));
+    expect(screen.getByRole("navigation").textContent).toBe(
+      "OverviewStatisticsAI reportsContent planIdeasDraftsPermissions",
+    );
+    fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: "Statistics" }));
     expect(await screen.findByText(/not enough data for averages/)).toBeTruthy();
     expect(screen.queryByText("Average per publication")).toBeNull();
     expect(screen.queryByText("Change in followers")).toBeNull();

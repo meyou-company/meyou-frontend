@@ -48,6 +48,8 @@ import { mapApiPostToFeedItem } from "../../../../utils/mapApiPostToFeedItem";
 import { useProfileAuthorFeed } from "../../../../hooks/useProfileAuthorFeed";
 import ProfilePostsFeed from "../ProfilePostsFeed/ProfilePostsFeed";
 import CreatePostModal from "../../../PostFeed/CreatePostModal";
+import DeletePostConfirmDialog from "../../../PostFeed/DeletePostConfirmDialog";
+import { usePostComposerTransferStore } from "../../../../zustand/usePostComposerTransferStore";
 import { detectCurrentLocationLabel } from "../../../../utils/postGeolocation";
 import StoryViewerModalGate from "../../../Stories/StoryViewerModalGate";
 import StoryUploadModal from "../../../Stories/StoryUploadModal";
@@ -342,6 +344,19 @@ export default function ProfileHome({
     if (!files.length) return;
     appendPostMediaFiles(files, { preferKind: "video" });
   };
+
+  // A draft the user sends here from the Luna assistant. It opens the editor; text that is already there is replaced
+  // only after the user has agreed. Nothing is published.
+  const transferOffer = usePostComposerTransferStore((s) => s.offer);
+  const [transferText, setTransferText] = useState(null);
+  useEffect(() => {
+    if (!transferOffer || isPublishingPost) return;
+    const text = usePostComposerTransferStore.getState().take(user?.id);
+    if (!text) return;
+    if (newPostText.trim() && newPostText !== text) setTransferText(text);
+    else setNewPostText(text);
+    setIsComposerOpen(true);
+  }, [transferOffer, isPublishingPost, newPostText, user?.id]);
 
   const closeComposer = () => {
     setIsComposerOpen(false);
@@ -1057,6 +1072,19 @@ export default function ProfileHome({
           }
         />
       )}
+
+      <DeletePostConfirmDialog
+        isOpen={transferText !== null}
+        title={t('lunaAssistant.creations.transfer.title')}
+        description={t('lunaAssistant.creations.transfer.description')}
+        confirmLabel={t('lunaAssistant.creations.transfer.confirm')}
+        cancelLabel={t('lunaAssistant.creations.transfer.cancel')}
+        onCancel={() => setTransferText(null)}
+        onConfirm={() => {
+          setNewPostText(transferText);
+          setTransferText(null);
+        }}
+      />
 
       {/* Перегляд фото в повному розмірі */}
       {viewImageUrl && !mobileVipPhotoViewer && (

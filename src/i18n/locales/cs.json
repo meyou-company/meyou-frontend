@@ -2366,7 +2366,12 @@
     },
     "nav": {
       "home": "Přehled",
-      "reports": "Zprávy",
+      "stats": "Statistiky",
+      "reports": "Zprávy AI",
+      "plan": "Plán obsahu",
+      "ideas": "Nápady",
+      "drafts": "Koncepty",
+      "credits": "Kredity",
       "permissions": "Oprávnění"
     },
     "scopes": {
@@ -2609,8 +2614,10 @@
       "LIMIT_DAY": "Dnešní zprávy jste už využili.",
       "LIMIT_MONTH": "Zprávy na tento měsíc jste už využili.",
       "LIMIT_FAILED_ATTEMPTS": "Dnes bylo příliš mnoho neúspěšných pokusů.",
+      "LIMIT_FAILED_ATTEMPTS_MONTH": "Tento měsíc bylo příliš mnoho neúspěšných pokusů.",
       "LUNA_REPORTS_UNAVAILABLE": "Novou zprávu teď nelze vytvořit.",
       "LUNA_REPORTS_BUDGET_REACHED": "Nové zprávy jsou tento měsíc pozastaveny pro všechny.",
+      "LUNA_FREE_BUDGET_REACHED": "Bezplatný objem pro tento měsíc je vyčerpán, takže teď mohou vytvářet jen uživatelé VIP. Žádné kredity nebyly odečteny.",
       "LUNA_REPORT_DATA_INSUFFICIENT": "Pro zprávu je příliš málo údajů. AI se nic neodeslalo a limit se nevyužil.",
       "LUNA_REPORT_NOT_FOUND": "Tato zpráva už neexistuje.",
       "LUNA_CLIENT_NONCE_CONFLICT": "Tento požadavek už byl odeslán. Zkuste to znovu.",
@@ -2625,6 +2632,255 @@
       "off": "Asistent je momentálně vypnutý: Lun nic nečte a nevytváří žádné zprávy. Dříve udělená oprávnění zůstávají, dokud je neodvoláte.",
       "none": "Lun nemá žádné oprávnění.",
       "withdrawn": "Oprávnění bylo odvoláno. Zprávy, které na něm byly založené, byly smazány."
+    },
+    "creations": {
+      "tools": "Nástroje pro tvůrce",
+      "preparing": "Lun pro vás píše…",
+      "preparingHint": "Obvykle to trvá do dvou minut. Okno můžete zavřít: výsledek tu na vás počká.",
+      "unavailable": "Teď nelze vytvořit nic nového. Vše uložené je dostupné.",
+      "byAi": "Text napsala AI a může obsahovat chyby. Před použitím ho zkontrolujte.",
+      "copy": "Kopírovat",
+      "copied": "Zkopírováno",
+      "copyFailed": "Nepodařilo se zkopírovat",
+      "create": "Vytvořit",
+      "save": "Uložit",
+      "edit": "Upravit",
+      "toDraft": "Napsat koncept",
+      "deleteBody": "Tuto akci nelze vrátit a nevrací využitý limit.",
+      "personal": {
+        "NONE": "Lun k tomu neměl žádné vaše osobní údaje, proto jsou rady obecné.",
+        "LITTLE": "Osobních údajů je zatím málo, proto je část rad obecná. Lun si o vás nic nevymyslel."
+      },
+      "quota": {
+        "plans": "Strategie a plány obsahu",
+        "texts": "Nápady a koncepty"
+      },
+      "errors": {
+        "plans_day": "Dnešní strategie a plány jste vyčerpali.",
+        "plans_month": "Strategie a plány na tento měsíc jste vyčerpali.",
+        "texts_day": "Dnešní nápady a koncepty jste vyčerpali.",
+        "texts_month": "Nápady a koncepty na tento měsíc jste vyčerpali.",
+        "LUNA_CREATIONS_UNAVAILABLE": "Teď nelze vytvořit nic nového.",
+        "LUNA_CREATION_IN_PROGRESS": "Lun pro vás už píše. Počkejte, až skončí.",
+        "LUNA_CREATION_NOT_FOUND": "Tento záznam už neexistuje.",
+        "LUNA_CREATION_CHANGED": "Záznam byl změněn v jiném okně. Zobrazena je nová verze: zkontrolujte ji a uložte znovu.",
+        "LUNA_PLAN_TOO_LARGE": "Plán je příliš velký. Zvolte méně dní nebo méně příspěvků.",
+        "LUNA_REPORTS_BUDGET_REACHED": "Tento měsíc je vytváření pozastaveno pro všechny.",
+        "LUNA_BUSY": "Lun má teď hodně práce. Zkuste to znovu za minutu."
+      },
+      "failures": {
+        "AI_UNAVAILABLE": "AI nedokázala text napsat.",
+        "AI_TIMEOUT": "AI neodpověděla včas.",
+        "AI_INVALID_RESPONSE": "Odpověď AI neprošla naší kontrolou.",
+        "CONSENT_CHANGED": "Během přípravy se změnila oprávnění, proto byla zastavena.",
+        "INTERRUPTED": "Příprava byla přerušena."
+      },
+      "titles": {
+        "STRATEGY": "Strategie profilu",
+        "PLAN": "Plán obsahu",
+        "IDEAS": "Nápady",
+        "DRAFT": "Koncepty"
+      },
+      "new": {
+        "STRATEGY": "Nová strategie",
+        "PLAN": "Nový plán obsahu",
+        "IDEAS": "Nové nápady",
+        "DRAFT": "Nový koncept"
+      },
+      "lead": {
+        "STRATEGY": "Vyberte cíl a Lun navrhne témata a kroky přímo pro vaši stránku.",
+        "PLAN": "Plán na 7, 14 nebo 30 dní: co, v jakém formátu a proč zveřejnit.",
+        "IDEAS": "Nápady na příspěvky, příběhy, videa a živá vysílání podle údajů, které jste povolili.",
+        "DRAFT": "Texty, titulky, scénáře a hashtagy, které můžete upravit a použít."
+      },
+      "empty": {
+        "PLAN": "Zatím žádné plány",
+        "IDEAS": "Zatím žádné uložené nápady",
+        "DRAFT": "Zatím žádné koncepty"
+      },
+      "saved": {
+        "STRATEGY": "Uložené strategie",
+        "PLAN": "Uložené plány",
+        "IDEAS": "Uložené nápady",
+        "DRAFT": "Uložené koncepty"
+      },
+      "deleteOne": {
+        "STRATEGY": "Smazat strategii",
+        "PLAN": "Smazat plán",
+        "IDEAS": "Smazat tyto nápady",
+        "DRAFT": "Smazat koncept"
+      },
+      "deleteAll": {
+        "PLAN": "Smazat všechny plány",
+        "IDEAS": "Smazat všechny nápady",
+        "DRAFT": "Smazat všechny koncepty"
+      },
+      "goals": {
+        "PROFILE_GROWTH": "Rozvoj osobního profilu",
+        "AUDIENCE_ACTIVITY": "Aktivnější publikum",
+        "PROFESSIONAL_PROFILE": "Rozvoj profesního profilu",
+        "BUSINESS": "Propagace podnikání",
+        "INTERESTING_CONTENT": "Zajímavý obsah",
+        "PERSONAL_BRAND": "Osobní značka",
+        "CUSTOM": "Vlastní cíl"
+      },
+      "formats": {
+        "POST": "Příspěvek",
+        "PHOTO": "Příspěvek s fotkou",
+        "STORY": "Příběh",
+        "VIDEO": "Videonahrávka",
+        "LIVE": "Živé vysílání"
+      },
+      "styles": {
+        "FRIENDLY": "Přátelský",
+        "PROFESSIONAL": "Profesionální",
+        "EMOTIONAL": "Emotivní",
+        "INFORMATIVE": "Informativní",
+        "CREATIVE": "Kreativní",
+        "HUMOROUS": "Humorný",
+        "PROMOTIONAL": "Reklamní",
+        "CUSTOM": "Vlastní styl"
+      },
+      "types": {
+        "POST_TEXT": "Text příspěvku",
+        "TITLES": "Titulky",
+        "PHOTO_CAPTION": "Popisek k fotce",
+        "VIDEO_DESCRIPTION": "Popis videa",
+        "STORY_TEXT": "Text příběhu",
+        "VIDEO_SCRIPT": "Scénář krátkého videa",
+        "LIVE_IDEAS": "Nápady na živé vysílání",
+        "HASHTAGS": "Hashtagy",
+        "CALLS_TO_ACTION": "Výzvy k akci"
+      },
+      "purposes": {
+        "ENGAGE": "Zapojit do rozhovoru",
+        "INFORM": "Sdělit něco užitečného",
+        "INSPIRE": "Inspirovat",
+        "ENTERTAIN": "Pobavit",
+        "CONNECT": "Více se poznat",
+        "PROMOTE": "Ukázat službu nebo produkt"
+      },
+      "form": {
+        "type": "Co napsat",
+        "goal": "Cíl",
+        "customGoal": "Váš cíl",
+        "days": "Délka",
+        "perWeek": "Příspěvků týdně",
+        "entries": "Záznamů v plánu: {{entries}}",
+        "tooLarge": "Záznamů by bylo {{entries}}, nejvýše jich může být {{max}}. Zvolte méně dní nebo méně příspěvků.",
+        "startDate": "První den",
+        "datesHint": "Datum je jen připomínka pro vás. Nic se nezveřejňuje automaticky.",
+        "formats": "Oblíbené formáty",
+        "format": "Formát",
+        "count": "Počet nápadů",
+        "topic": "Téma",
+        "topicOptional": "Téma (nepovinné)",
+        "topicHint": "O čem to má být?",
+        "style": "Styl",
+        "customStyle": "Váš styl",
+        "any": "Nechat na Lunovi",
+        "sent": "Po stisknutí „Vytvořit“ se vaše přání a údaje, které jste povolili, odešlou do AI."
+      },
+      "item": {
+        "date": "Datum",
+        "topic": "Téma",
+        "idea": "Nápad",
+        "title": "Titulek",
+        "description": "Krátký popis",
+        "purpose": "Cíl příspěvku",
+        "designTip": "Tip na vzhled",
+        "callToAction": "Výzva k akci",
+        "hashtags": "Hashtagy",
+        "edit": "Upravit záznam",
+        "delete": "Smazat záznam",
+        "done": "Hotovo: {{title}}"
+      },
+      "plan": {
+        "view": "Zobrazení plánu",
+        "calendar": "Kalendář",
+        "list": "Seznam",
+        "progress": "Hotovo {{done}} z {{total}}",
+        "entries": "záznamů – {{entries}}",
+        "empty": "V plánu už nejsou žádné záznamy",
+        "notPublished": "Plán nic nezveřejňuje: každý příspěvek vytváříte sami.",
+        "autoSaved": "Plán i vaše změny jsou uložené."
+      },
+      "strategy": {
+        "pillars": "Hlavní témata",
+        "steps": "Další kroky",
+        "noPromise": "Jsou to rady, ne slib: růst sledujících, popularity ani příjmů nemůže nikdo zaručit.",
+        "toPlan": "Sestavit plán obsahu"
+      },
+      "draft": {
+        "own": "Tento text jste upravili, proto patří vám a zůstane i po odvolání oprávnění.",
+        "ownLink": "Mé upravené koncepty: {{drafts}}",
+        "text": "Znění",
+        "unsaved": "Máte neuložené změny",
+        "saved": "Uloženo",
+        "edited": "Upraveno",
+        "toEditor": "Přenést do editoru příspěvku",
+        "toEditorHint": "Text se otevře v běžném editoru na vaší stránce. Zveřejnit ho můžete jen vy."
+      },
+      "transfer": {
+        "title": "Nahradit rozepsaný příspěvek?",
+        "description": "V editoru už máte vlastní text. Nahradí ho koncept od Luna, přidané fotky a videa zůstanou.",
+        "confirm": "Nahradit text",
+        "cancel": "Ponechat můj text"
+      }
+    },
+    "credits": {
+      "title": "Vaše Luna Credits",
+      "available": "Nyní k dispozici",
+      "monthly": "Bezplatné kredity na měsíc",
+      "monthlyUsed": "Využito tento měsíc: {{used}} z {{limit}}",
+      "monthlyLeft": "Zbývá z měsíčních",
+      "purchased": "Zakoupené",
+      "renews": "Měsíční kredity se obnoví {{date}}.",
+      "rules": "Nejdříve se čerpají měsíční kredity, potom zakoupené. Nevyužité měsíční se nepřevádějí, zakoupené zůstávají.",
+      "off": "Luna Credits se teď nepoužívají.",
+      "open": "Zůstatek, ceny a historie",
+      "cost": "Cena: {{credits}} Luna Credits",
+      "left": "Váš zůstatek: {{credits}}",
+      "refundHint": "Pokud výsledek nevznikne, kredity se vrátí.",
+      "returned": "Kredity byly vráceny. Můžete to zkusit znovu.",
+      "insufficient": "Nedostatek Luna Credits: potřeba {{required}}, na zůstatku {{available}}.",
+      "prices": "Kolik co stojí",
+      "from": "od {{credits}}",
+      "pricesHint": "Přesnou cenu uvidíte před vytvořením. Běžný chat, statistiky, prohlížení a úpravy kredity nečerpají.",
+      "failed": "Neúspěšné pokusy",
+      "failedIn": {
+        "day": "Dnes",
+        "month": "Tento měsíc"
+      },
+      "failedOf": "{{used}} z {{limit}}",
+      "failedHint": "Když AI nedá výsledek, kredity se vrátí, ale počet takových pokusů je omezený.",
+      "packages": "Balíčky kreditů",
+      "soon": "Již brzy",
+      "packagesHint": "Kredity zatím nelze koupit. Ceny jsou předběžné.",
+      "history": "Historie",
+      "operations": {
+        "REPORT": "AI přehled",
+        "STRATEGY": "Strategie rozvoje",
+        "PLAN": "Plán obsahu",
+        "IDEAS": "Nápady",
+        "DRAFT": "Koncept",
+        "VIDEO_SCRIPT": "Scénář videa"
+      },
+      "entries": {
+        "SPEND": "Čerpání",
+        "REFUND": "Vráceno",
+        "MONTHLY_GRANT": "Měsíční kredity",
+        "MONTHLY_EXPIRY": "Nevyužité měsíční kredity",
+        "PURCHASE": "Zakoupený balíček"
+      },
+      "historyTypes": {
+        "USAGE": "Čerpání",
+        "ACCRUALS": "Připsáno"
+      },
+      "historyEmpty": {
+        "USAGE": "Zatím jste žádné kredity nevyužili.",
+        "ACCRUALS": "Zatím nebylo nic připsáno."
+      }
     }
   },
   "luna": {

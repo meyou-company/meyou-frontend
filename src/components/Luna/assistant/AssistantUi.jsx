@@ -30,13 +30,14 @@ export function Note({ tone = "info", children }) {
   );
 }
 
-export function ErrorNote({ error, onRetry }) {
+/** `area`: texts of one part of the assistant come before the common ones. */
+export function ErrorNote({ error, onRetry, area }) {
   const { t, i18n } = useTranslation();
   if (!error) return null;
   return (
     <div role="alert">
       <Note tone="warn">
-        <p>{assistantErrorText(t, i18n.language, error)}</p>
+        <p>{assistantErrorText(t, i18n.language, error, area)}</p>
         {onRetry ? (
           <button type="button" className="lunaAs__btn lunaAs__btn--small" onClick={onRetry}>
             <LuRefreshCw size={14} aria-hidden="true" />

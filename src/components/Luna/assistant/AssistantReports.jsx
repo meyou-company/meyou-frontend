@@ -9,22 +9,24 @@ import {
   LUNA_SCOPES, errorCode, errorDetails, factsOf, formatCount, formatDate, formatDateTime, known, reportLanguage,
   usedUpLimit,
 } from "../../../utils/lunaAssistant";
-import { limitationText, periodName } from "./assistantText";
+import { useCreditCost, useCredits } from "../../../hooks/useLunaCredits";
+import { CreditCost } from "./CreditsUi";
+import { limitationText, notCharged, periodName } from "./assistantText";
 import { Dialog, ErrorNote, Facts, Note, PeriodPicker, ScopeChips, ScopeIcon, Skeleton } from "./AssistantUi";
 import { useLunaStore } from "../../../zustand/useLunaStore";
 
-/** Waiting for a report. Being on the screen is what keeps the polling alive. */
-export function ReportProgress({ id }) {
+/** Waiting for a report or, with `refresh`, for something else the AI writes. Being on the screen is what keeps the polling alive. */
+export function ReportProgress({ id, refresh, title, hint }) {
   const { t } = useTranslation();
   const appearance = useLunaStore((s) => s.appearance);
   const userAppearance = useAuthStore((s) => s.user?.lunaAppearance);
-  useLunaReportPolling(id);
+  useLunaReportPolling(id, refresh);
   return (
     <div className="lunaAs__progress" role="status">
       <img src={lunaAvatarSrc(appearance || userAppearance)} alt="" width="56" height="56" />
       <div>
-        <strong>{t("lunaAssistant.reports.preparing")}</strong>
-        <p>{t("lunaAssistant.reports.preparingHint")}</p>
+        <strong>{title ?? t("lunaAssistant.reports.preparing")}</strong>
+        <p>{hint ?? t("lunaAssistant.reports.preparingHint")}</p>
         <i className="lunaAs__progressBar" aria-hidden="true" />
       </div>
     </div>
@@ -35,10 +37,11 @@ export function FailedReport() {
   const { t } = useTranslation();
   const failed = useLunaAssistantStore((s) => s.failedReport);
   const dismiss = useLunaAssistantStore((s) => s.dismissFailedReport);
+  const credits = useCredits();
   if (!failed) return null;
   return (
     <div className="lunaAs__failed" role="alert">
-      <Note tone="warn">{failureText(t, failed.failure)}</Note>
+      <Note tone="warn">{failureText(t, failed.failure, credits)}</Note>
       <button type="button" className="lunaAs__iconBtn" aria-label={t("luna.close")} onClick={dismiss}>
         <LuX size={16} aria-hidden="true" />
       </button>
@@ -46,8 +49,8 @@ export function FailedReport() {
   );
 }
 
-const failureText = (t, failure) =>
-  `${known(t, `lunaAssistant.failures.${failure}`) || t("lunaAssistant.failures.AI_UNAVAILABLE")} ${t("lunaAssistant.failures.free")}`;
+const failureText = (t, failure, credits) =>
+  `${known(t, `lunaAssistant.failures.${failure}`) || t("lunaAssistant.failures.AI_UNAVAILABLE")} ${notCharged(t, credits)}`;
 
 /** Only what the server has said about the limits; without an answer nothing is shown. */
 export function Quota() {
@@ -93,10 +96,11 @@ export function NewReport({ onClose }) {
   const clearCreateError = useLunaAssistantStore((s) => s.clearCreateError);
   useEffect(() => clearCreateError, [clearCreateError]);
 
+  const price = useCreditCost("REPORT");
   const consent = assistant.consent;
   if (!consent) return null;
   const left = LUNA_SCOPES.filter((scope) => !consent.scopes.includes(scope));
-  const blocked = Boolean(usedUpLimit(limits)) || limits?.available === false;
+  const blocked = Boolean(usedUpLimit(limits)) || limits?.available === false || price?.blocked;
   const insufficient = errorCode(createError) === "LUNA_REPORT_DATA_INSUFFICIENT";
   const reasons = insufficient
     ? (errorDetails(createError).limitations ?? [])
@@ -144,8 +148,9 @@ export function NewReport({ onClose }) {
       </div>
       <p>{t("lunaAssistant.consent.aiBody")}</p>
       <Quota />
+      {limits?.available === false ? null : <CreditCost operation="REPORT" onLeave={onClose} />}
       {limits?.available === false ? <Note>{t("lunaAssistant.reports.unavailable")}</Note> : null}
-      <ErrorNote error={createError} />
+      {price?.blocked ? null : <ErrorNote error={createError} />}
       {reasons.length ? (
         <ul className="lunaAs__bullets">
           {reasons.map((text) => (
@@ -378,6 +383,7 @@ export function AssistantReport() {
   const actionError = useLunaAssistantStore((s) => s.actionError);
   const setView = useLunaAssistantStore((s) => s.setView);
   const refreshReport = useLunaAssistantStore((s) => s.refreshReport);
+  const credits = useCredits();
   const [deleting, setDeleting] = useState(false);
 
   return (
@@ -421,7 +427,7 @@ export function AssistantReport() {
       <ErrorNote error={error} onRetry={() => void refreshReport(reportId)} />
       {!report && !error ? <Skeleton cards={3} /> : null}
       {report?.status === "PENDING" ? <ReportProgress id={report.id} /> : null}
-      {report?.status === "FAILED" ? <Note tone="warn">{failureText(t, report.failure)}</Note> : null}
+      {report?.status === "FAILED" ? <Note tone="warn">{failureText(t, report.failure, credits)}</Note> : null}
       {report?.status === "READY" && report.content ? <ReportBody report={report} /> : null}
       {deleting ? <DeleteDialog onClose={() => setDeleting(false)} /> : null}
     </div>
