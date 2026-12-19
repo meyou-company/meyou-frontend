@@ -84,6 +84,58 @@ describe('LunaWidgetPanel', () => {
     expect(localStorage.getItem('lunmeyo.luna.pauseAnim')).toBeNull();
   });
 
+  describe('an answer that is being written', () => {
+    const live = (patch = {}) =>
+      act(() =>
+        useLunaStore.setState({
+          sending: true,
+          canStop: true,
+          live: { clientNonce: 'n1', text: '', stopping: false, recovering: false, note: null, ...patch },
+        }),
+      );
+    const stop = () => screen.getByRole('button', { name: 'luna.stopGeneration' });
+
+    it('shows the words as Markdown and the stop button instead of sending', () => {
+      const stopGeneration = vi.spyOn(useLunaStore.getState(), 'stopGeneration').mockResolvedValue();
+      useLunaStore.setState({ stopGeneration });
+      vi.spyOn(performance, 'now').mockReturnValue(10_000);
+      render(<LunaPanel onClose={() => {}} />);
+      live();
+      expect(screen.getByText('luna.thinking')).toBeTruthy();
+      expect(screen.queryByRole('button', { name: 'luna.send' })).toBeNull();
+      fireEvent.click(stop()); // second click of the double click that sent the message
+      expect(stopGeneration).not.toHaveBeenCalled();
+
+      live({ text: 'Some **bold' });
+      expect(screen.getByText('bold').tagName).toBe('STRONG');
+      expect(screen.queryByText('luna.thinking')).toBeNull();
+      performance.now.mockReturnValue(11_000);
+      fireEvent.click(stop());
+      expect(stopGeneration).toHaveBeenCalledTimes(1);
+      live({ text: 'Some **bold', stopping: true });
+      expect(stop().getAttribute('aria-disabled')).toBe('true');
+      expect(screen.getByText('luna.stopping')).toBeTruthy();
+      vi.restoreAllMocks();
+    });
+
+    it('does not send the next draft with the second click on stop', async () => {
+      render(<LunaPanel onClose={() => {}} />);
+      fireEvent.change(field(), { target: { value: 'next question' } });
+      live();
+      act(() => useLunaStore.setState({ sending: false, live: null }));
+      fireEvent.click(screen.getByRole('button', { name: 'luna.send' }));
+      expect(lunaApi.sendMessage).not.toHaveBeenCalled();
+      expect(field().value).toBe('next question');
+    });
+
+    it('has no stop button on an older server', () => {
+      useLunaStore.setState({ sending: true });
+      render(<LunaPanel onClose={() => {}} />);
+      expect(screen.getByRole('button', { name: 'luna.send' }).disabled).toBe(true);
+      expect(screen.getByText('luna.thinking')).toBeTruthy();
+    });
+  });
+
   describe('voice input', () => {
     let track;
     beforeEach(() => {

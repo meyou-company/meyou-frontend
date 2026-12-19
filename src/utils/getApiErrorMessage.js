@@ -202,7 +202,7 @@ export function isLunaRetryAllowed(error) {
   if (!error) return false;
   if (isNetworkError(error)) return true;
   const { retryable, code } = getLunaErrorMeta(error);
-  if (code === 'LUNA_BUSY') return true;
+  if (code === 'LUNA_BUSY' || code === 'LUNA_STOPPED') return true;
   if (error.response?.status >= 500 && !extractErrorPayload(error)?.code) return true;
   if (!retryable) return false;
   const blocked = new Set([

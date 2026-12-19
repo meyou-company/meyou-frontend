@@ -735,6 +735,20 @@ body.dark .lunaMenu__item--danger:focus-visible {
   align-items: flex-start;
 }
 
+/* Not an anchor for the scroll position: the chat keeps the place of a growing answer itself. */
+.lunaLive,
+.lunaLive ~ * {
+  overflow-anchor: none;
+}
+
+.lunaLive__status {
+  margin: 0;
+  padding-inline: 4px;
+  color: var(--luna-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
 .lunaBubble {
   max-width: 88%;
   padding: 10px 14px;
@@ -1066,8 +1080,13 @@ body.dark .lunaMenu__item--danger:focus-visible {
 .lunaSticker {
   width: 56px;
   height: auto;
+  aspect-ratio: auto 1; /* keeps its place until the picture is here */
   align-self: flex-start;
   object-fit: contain;
+}
+
+.lunaSticker[src$=".svg"] {
+  aspect-ratio: auto 5 / 6;
 }
 
 .lunaGreet {
@@ -1286,6 +1305,11 @@ body.dark .lunaMenu__item--danger:focus-visible {
   opacity: 0.38;
   cursor: default;
   box-shadow: none;
+}
+
+.lunaComposer__send[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: default;
 }
 
 .lunaPanel[dir="rtl"] .lunaComposer__sendIcon {

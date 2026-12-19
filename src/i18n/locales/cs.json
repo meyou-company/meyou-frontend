@@ -1525,6 +1525,8 @@
     "LUNA_UPLOAD_FAILED": "Obrázek se nepodařilo nahrát. Zkuste to znovu.",
     "LUNA_MESSAGE_SAVE_FAILED": "Zprávu se nepodařilo uložit. Zkuste to znovu.",
     "LUNA_REQUEST_IN_PROGRESS": "Tento požadavek se již zpracovává.",
+    "LUNA_STOPPED": "Odpověď jste zastavili dříve, než začala.",
+    "LUNA_WITHDRAWN": "Odpověď stáhl bezpečnostní filtr. Zkuste zprávu formulovat jinak.",
     "PHONE_ALREADY_EXISTS": "Toto telefonní číslo je již obsazeno.",
     "ACCOUNT_SUSPENDED_TEMP": "Váš účet je dočasně omezen kvůli porušení pravidel komunity. Přístup se obnoví po skončení omezení{{until}}.",
     "ACCOUNT_SUSPENDED_INDEFINITE": "Přístup k vašemu účtu je omezen. Pokud jde podle vás o chybu, kontaktujte podporu.",
@@ -2695,7 +2697,14 @@
     "clearSearch": "Vymazat hledání",
     "showMore": "Zobrazit další",
     "olderPart": "Starší část chatu",
-    "toLatest": "Na nejnovější zprávy"
+    "toLatest": "Na nejnovější zprávy",
+    "stopGeneration": "Zastavit generování",
+    "stopping": "Zastavuji…",
+    "recovering": "Spojení se přerušilo. Obnovuji odpověď…",
+    "stopUnconfirmed": "Zastavení se nepodařilo potvrdit. Odpověď se ještě může dokončit.",
+    "stopFailed": "Odpověď se nepodařilo zastavit. Zkuste to znovu.",
+    "stoppedNote": "Tuto odpověď jste zastavili.",
+    "interruptedNote": "Odpověď se přerušila."
   },
   "lunmeyo": {
     "tabs": {
