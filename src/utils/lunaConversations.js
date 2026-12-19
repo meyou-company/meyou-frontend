@@ -1,6 +1,8 @@
 import { normalizeLunaAppearance } from "./lunaAssets.js";
 
 export const LUNA_CONVERSATION_STORAGE_KEY = "lunmeyo.luna.activeConversation";
+/** Whole characters, like on the server. */
+export const LUNA_TITLE_MAX = 80;
 export const LUNA_SYNC_CHANNEL = "lunmeyo.luna.sync";
 export const LUNA_SYNC_STORAGE_KEY = "lunmeyo.luna.syncEvent";
 
@@ -49,6 +51,9 @@ export function applyLunaSession(session, extra = {}) {
     conversations: supports ? session.conversations : [],
     conversationId: conversation?.id ?? null,
     supportsConversations: supports,
+    // An older server does not list its features: then the actions are not shown at all.
+    canRename: supports && session.features?.renameConversation === true,
+    canSearchAll: supports && session.features?.globalSearch === true,
     ...extra,
   };
 }

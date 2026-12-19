@@ -2415,7 +2415,18 @@
     "historyFilter": "Título o último mensaje",
     "lastWeek": "Últimos 7 días",
     "earlier": "Anteriores",
-    "you": "Tú"
+    "you": "Tú",
+    "renameChat": "Cambiar nombre",
+    "renameChatTitle": "Cambiar nombre del chat",
+    "renameChatLabel": "Título del chat",
+    "chatActions": "Acciones del chat",
+    "searchAll": "Buscar en todos los chats",
+    "searchAllPlaceholder": "Títulos, tus mensajes y respuestas",
+    "searchAllHint": "Escribe al menos 2 caracteres.",
+    "clearSearch": "Borrar búsqueda",
+    "showMore": "Mostrar más",
+    "olderPart": "Parte anterior del chat",
+    "toLatest": "Ir a los últimos mensajes"
   },
   "lunmeyo": {
     "tabs": {

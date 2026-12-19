@@ -2419,7 +2419,18 @@
     "historyFilter": "Název nebo poslední zpráva",
     "lastWeek": "Posledních 7 dní",
     "earlier": "Dříve",
-    "you": "Vy"
+    "you": "Vy",
+    "renameChat": "Přejmenovat",
+    "renameChatTitle": "Přejmenovat chat",
+    "renameChatLabel": "Název chatu",
+    "chatActions": "Akce chatu",
+    "searchAll": "Hledat ve všech chatech",
+    "searchAllPlaceholder": "Názvy, vaše zprávy a odpovědi",
+    "searchAllHint": "Zadejte alespoň 2 znaky.",
+    "clearSearch": "Vymazat hledání",
+    "showMore": "Zobrazit další",
+    "olderPart": "Starší část chatu",
+    "toLatest": "Na nejnovější zprávy"
   },
   "lunmeyo": {
     "tabs": {

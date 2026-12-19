@@ -28,7 +28,7 @@ export function groupConversations(conversations, now = new Date()) {
   return groups;
 }
 
-/** The API has no search over all conversations: only the titles and last messages it already sent. */
+/** Filters the list on the screen: titles and last messages. Every message is searched by `searchAll`. */
 export function filterConversations(conversations, query, untitled) {
   const needle = String(query ?? "").trim().toLocaleLowerCase();
   if (!needle) return conversations;
@@ -41,7 +41,10 @@ export function filterConversations(conversations, query, untitled) {
 export function splitMatches(text, query) {
   const needle = String(query ?? "").trim();
   if (!needle) return [text];
-  return text.split(new RegExp(`(${needle.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&")})`, "iu"));
+  const pattern = needle
+    .replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&")
+    .replace(/[iıİI]/g, "[iıİI]"); // Turkish has two pairs of this letter; the server treats them as one
+  return text.split(new RegExp(`(${pattern})`, "iu"));
 }
 
 /** One line of the found message that begins shortly before the match. */

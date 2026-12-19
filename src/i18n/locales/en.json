@@ -2957,7 +2957,18 @@
     "historyFilter": "Title or last message",
     "lastWeek": "Last 7 days",
     "earlier": "Earlier",
-    "you": "You"
+    "you": "You",
+    "renameChat": "Rename",
+    "renameChatTitle": "Rename chat",
+    "renameChatLabel": "Chat title",
+    "chatActions": "Chat actions",
+    "searchAll": "Search all chats",
+    "searchAllPlaceholder": "Titles, your messages and answers",
+    "searchAllHint": "Type at least 2 characters.",
+    "clearSearch": "Clear search",
+    "showMore": "Show more",
+    "olderPart": "Older part of the chat",
+    "toLatest": "Go to latest messages"
   },
   "lunmeyo": {
     "tabs": {

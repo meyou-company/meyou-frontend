@@ -43,8 +43,28 @@ let lunaLoadGeneration = 0;
 let lunaSessionEpoch = 0;
 
 const SEARCH_DEBOUNCE_MS = 300;
+/** Same rule as on the server; one emoji is enough. */
+export const SEARCH_ALL_MIN = 2;
+/** Latest opening of a found message wins. */
+let foundGeneration = 0;
+/** Part of the key of a session request: an answer from before a rename must not bring the old title back. */
+let renameCount = 0;
 /** Latest search wins; bumped on every keystroke and when the sheet closes. */
 let searchGeneration = 0;
+
+/** Search in all conversations: every change of the text cancels the previous request. */
+let searchAllAbort = null;
+const NO_SEARCH_ALL = { query: "", items: [], nextCursor: null, searching: false, loadingMore: false, error: null };
+
+function cancelSearchAll() {
+  searchAllAbort?.abort();
+  searchAllAbort = null;
+}
+
+/** The server was rolled back: it does not know the route any more. */
+function isUnknownRoute(error) {
+  return error?.response?.status === 404 && !isMissingConversation(error);
+}
 
 /** A turn the user can still retry: a refresh must not drop it from the screen. */
 function hasRetryableTurn({ error, messages }) {
@@ -56,7 +76,7 @@ function revokeBlobUrl(url) {
 }
 
 async function fetchLunaSession(requested, ownerUserId) {
-  const key = `luna:session:${ownerUserId ?? "guest"}:${requested || "default"}`;
+  const key = `luna:session:${ownerUserId ?? "guest"}:${requested || "default"}:${renameCount}`;
   return dedupeAsync(key, async () => {
     try {
       return await lunaApi.getSession(requested || undefined);
@@ -78,6 +98,11 @@ export const useLunaStore = create((set, get) => ({
   conversations: [],
   conversationId: null,
   supportsConversations: false,
+  canRename: false,
+  canSearchAll: false,
+  searchAll: NO_SEARCH_ALL,
+  /** Part of a conversation around a found old message, shown instead of its latest messages. */
+  found: null,
   loading: false,
   /** The last session load failed: "try again" must reload, there is no message to resend. */
   loadFailed: false,
@@ -109,6 +134,8 @@ export const useLunaStore = create((set, get) => ({
     lunaLoadGeneration += 1;
     lunaSessionEpoch += 1;
     searchGeneration += 1;
+    foundGeneration += 1;
+    cancelSearchAll();
     writeStoredConversationId(null);
     set({
       isOpen: false,
@@ -118,6 +145,10 @@ export const useLunaStore = create((set, get) => ({
       conversations: [],
       conversationId: null,
       supportsConversations: false,
+      canRename: false,
+      canSearchAll: false,
+      searchAll: NO_SEARCH_ALL,
+      found: null,
       loading: false,
       loadFailed: false,
       sending: false,
@@ -157,8 +188,10 @@ export const useLunaStore = create((set, get) => ({
   },
   setSheet(sheet) {
     searchGeneration += 1;
+    cancelSearchAll();
     set({
       sheet,
+      searchAll: NO_SEARCH_ALL,
       searchQuery: "",
       searchResults: [],
       searching: false,
@@ -194,13 +227,23 @@ export const useLunaStore = create((set, get) => ({
     set({ confirm: { kind: "delete", conversationId: id } });
   },
 
+  requestRename(conversationId) {
+    if (!conversationId || !get().canRename) return;
+    set({ confirm: { kind: "rename", conversationId } });
+  },
+
   open() {
     set({ isOpen: true });
     void get().load();
   },
   close() {
     searchGeneration += 1;
+    foundGeneration += 1;
+    cancelSearchAll();
     set({
+      searchAll: NO_SEARCH_ALL,
+      found: null,
+      highlightMessageId: null,
       isOpen: false,
       sheet: null,
       confirm: null,
@@ -281,7 +324,8 @@ export const useLunaStore = create((set, get) => ({
     if (!get().supportsConversations || get().mutating || get().sending || get().openingId) return;
     const epoch = lunaSessionEpoch;
     const previousId = get().conversationId;
-    set({ mutating: true, error: null, confirm: null, sheet: null });
+    foundGeneration += 1;
+    set({ mutating: true, error: null, confirm: null, sheet: null, found: null });
     try {
       const session = await lunaApi.createConversation();
       if (epoch !== lunaSessionEpoch) return;
@@ -302,12 +346,38 @@ export const useLunaStore = create((set, get) => ({
   },
   async openConversation(id) {
     if (!id || get().sending || get().mutating) return;
+    foundGeneration += 1;
+    cancelSearchAll();
     set({
+      searchAll: NO_SEARCH_ALL,
+      found: null,
       sheet: null,
       confirm: null,
       openingId: id === get().conversationId ? null : id,
     });
     await get().load(id);
+  },
+  /** Rejects on failure: the dialog stays open and shows why. */
+  async renameConversation(id, title) {
+    const epoch = lunaSessionEpoch;
+    try {
+      const { conversation } = await lunaApi.renameConversation(id, title);
+      if (epoch !== lunaSessionEpoch) return;
+      renameCount += 1;
+      set((state) => ({
+        conversations: state.conversations.map((item) =>
+          item.id === id ? { ...item, title: conversation.title } : item,
+        ),
+      }));
+      // A list requested before the rename may still arrive with the old title.
+      if (get().loading && !get().openingId) void get().load(get().conversationId);
+      broadcastLunaSync({ type: "list" });
+    } catch (error) {
+      if (epoch !== lunaSessionEpoch) return;
+      if (isMissingConversation(error)) void get().load(get().conversationId);
+      else if (isUnknownRoute(error)) set({ canRename: false });
+      throw error;
+    }
   },
   async clearConversation() {
     const id = get().conversationId;
@@ -320,6 +390,7 @@ export const useLunaStore = create((set, get) => ({
       set({
         ...applyLunaSession(session),
         mutating: false,
+        found: null,
         greetingPlayed: false,
         drafts: withDraft(get().drafts, id),
         draftEpoch: get().draftEpoch + 1,
@@ -384,6 +455,131 @@ export const useLunaStore = create((set, get) => ({
     get().setSheet(null);
     set({ highlightMessageId: id });
   },
+  clearHighlight() {
+    set({ highlightMessageId: null });
+  },
+  /** Search in every conversation. `more` adds the next page. */
+  async runSearchAll(text, { more = false } = {}) {
+    const before = get().searchAll;
+    if (more && (!before.nextCursor || before.loadingMore || before.searching)) return;
+    cancelSearchAll();
+    const query = more ? before.query : String(text ?? "");
+    const q = query.trim();
+    if (q.length < SEARCH_ALL_MIN) {
+      set({ searchAll: { ...NO_SEARCH_ALL, query } });
+      return;
+    }
+    const abort = new AbortController();
+    searchAllAbort = abort;
+    set({
+      searchAll: more
+        ? { ...before, loadingMore: true, error: null }
+        : { ...before, query, nextCursor: null, searching: true, loadingMore: false, error: null },
+    });
+    if (!more) {
+      await new Promise((resolve) => setTimeout(resolve, SEARCH_DEBOUNCE_MS));
+      if (abort.signal.aborted) return;
+    }
+    try {
+      const page = await lunaApi.searchAll({
+        q,
+        cursor: more ? before.nextCursor : undefined,
+        signal: abort.signal,
+      });
+      if (abort.signal.aborted) return;
+      const key = (item) => item.messageId ?? item.conversationId;
+      const old = more ? before.items : [];
+      const seen = new Set(old.map(key));
+      set({
+        searchAll: {
+          ...NO_SEARCH_ALL,
+          query,
+          items: [...old, ...(page.items ?? []).filter((item) => !seen.has(key(item)))],
+          nextCursor: page.nextCursor ?? null,
+        },
+      });
+    } catch (error) {
+      if (abort.signal.aborted) return;
+      set((state) => ({
+        ...(isUnknownRoute(error) ? { canSearchAll: false } : {}),
+        searchAll: {
+          ...state.searchAll,
+          ...(more ? {} : { items: [] }),
+          searching: false,
+          loadingMore: false,
+          error,
+        },
+      }));
+    }
+  },
+  /** Opens the conversation of a search result at the found message, however old it is. */
+  async openFound({ conversationId: id, messageId }) {
+    if (!id || get().sending || get().mutating) return;
+    if (!messageId) {
+      await get().openConversation(id);
+      return;
+    }
+    const here = id === get().conversationId;
+    if (here && get().messages.some((m) => m.id === messageId)) {
+      foundGeneration += 1;
+      set({ found: null });
+      get().jumpToMessage(messageId);
+      return;
+    }
+    const epoch = lunaSessionEpoch;
+    const generation = ++foundGeneration;
+    cancelSearchAll();
+    set({
+      sheet: null,
+      confirm: null,
+      searchAll: NO_SEARCH_ALL,
+      searchQuery: "",
+      searchResults: [],
+      highlightMessageId: null,
+      openingId: id,
+      ...(here ? {} : { error: null, errorMeta: null, loadFailed: false }),
+    });
+    try {
+      const [session, around] = await Promise.all([
+        here ? null : lunaApi.getSession(id),
+        // The conversation still opens when only this message is gone.
+        lunaApi.messagesAround(id, messageId).catch((error) => {
+          if (here || error?.response?.status !== 404) throw error;
+          return { error };
+        }),
+      ]);
+      if (epoch !== lunaSessionEpoch || generation !== foundGeneration) return;
+      lunaLoadGeneration += 1; // a background refresh that started earlier must not change the conversation
+      const latest = session?.messages ?? get().messages;
+      set({
+        ...(session ? applyLunaSession(session) : {}),
+        loading: false,
+        openingId: null,
+        found:
+          around.error || latest.some((m) => m.id === messageId)
+            ? null
+            : { conversationId: id, messageId, messages: around.messages ?? [] },
+        highlightMessageId: around.error ? null : messageId,
+        ...(around.error ? { error: around.error, errorMeta: null } : {}),
+      });
+    } catch (error) {
+      if (epoch !== lunaSessionEpoch || generation !== foundGeneration) return;
+      lunaLoadGeneration += 1;
+      set((state) => ({
+        loading: false,
+        openingId: null,
+        // A failed message of this conversation keeps its own error and "try again".
+        ...(hasRetryableTurn(state) ? {} : { error, errorMeta: null }),
+        ...(isMissingConversation(error)
+          ? { conversations: state.conversations.filter((item) => item.id !== id) }
+          : {}),
+      }));
+    }
+  },
+  showLatest() {
+    foundGeneration += 1;
+    set({ found: null, highlightMessageId: null });
+  },
   async send(text, imageFile) {
     const trimmed = String(text ?? "").trim();
     if ((!trimmed && !imageFile) || get().sending || get().mutating || get().openingId) return;
@@ -409,6 +605,7 @@ export const useLunaStore = create((set, get) => ({
       lastNonce: clientNonce,
       lastText: trimmed,
       lastImage: imageFile || null,
+      found: null,
       highlightMessageId: null,
       messages: [...get().messages, optimistic],
     });
@@ -468,6 +665,7 @@ export const useLunaStore = create((set, get) => ({
       sending: true,
       error: null,
       errorMeta: null,
+      found: null,
       messages: messages.map((m) =>
         m.id === turnId ? { ...m, failed: false, pending: true } : m,
       ),
@@ -522,17 +720,22 @@ export const useLunaStore = create((set, get) => ({
    * owner). Several photos share one request. Returns false when there is no new link, so nothing loops.
    */
   async renewPhoto(messageId, failedUrl, { manual = false } = {}) {
-    const { conversationId } = get();
-    const urlOf = () => get().messages.find((m) => m.id === messageId)?.imageUrl;
+    const { conversationId, found } = get();
+    const old = found?.conversationId === conversationId && found.messages.some((m) => m.id === messageId);
+    const urlOf = () =>
+      (old ? get().found?.messages : get().messages)?.find((m) => m.id === messageId)?.imageUrl;
     if (!conversationId || !urlOf()) return false;
     if (urlOf() !== failedUrl) return true; // already renewed together with another photo
     const last = photoRenewedAt.get(messageId) ?? 0;
     if (!manual && Date.now() - last < PHOTO_RENEW_WINDOW_MS) return false;
     photoRenewedAt.set(messageId, Date.now());
     const epoch = lunaSessionEpoch;
-    if (photoRenewal?.conversationId !== conversationId) {
-      const request = lunaApi.getConversation(conversationId);
-      const entry = { conversationId, request };
+    const around = old ? found.messageId : null;
+    if (photoRenewal?.conversationId !== conversationId || photoRenewal.around !== around) {
+      const request = around
+        ? lunaApi.messagesAround(conversationId, around)
+        : lunaApi.getConversation(conversationId);
+      const entry = { conversationId, around, request };
       photoRenewal = entry;
       const done = () => {
         if (photoRenewal === entry) photoRenewal = null;
@@ -543,12 +746,13 @@ export const useLunaStore = create((set, get) => ({
       const session = await photoRenewal.request;
       // Another account or conversation on the screen by now, or an answer about another one: ignore it.
       if (epoch !== lunaSessionEpoch || get().conversationId !== conversationId) return false;
-      if (session?.conversation?.id !== conversationId) return false;
+      if (!old && session?.conversation?.id !== conversationId) return false;
       const fresh = new Map((session.messages ?? []).map((m) => [m.id, m.imageUrl]));
+      const renew = (list) =>
+        list.map((m) => (m.imageUrl && fresh.get(m.id) ? { ...m, imageUrl: fresh.get(m.id) } : m));
       set((state) => ({
-        messages: state.messages.map((m) =>
-          m.imageUrl && fresh.get(m.id) ? { ...m, imageUrl: fresh.get(m.id) } : m,
-        ),
+        messages: renew(state.messages),
+        ...(state.found ? { found: { ...state.found, messages: renew(state.found.messages) } } : {}),
       }));
       return Boolean(urlOf()) && urlOf() !== failedUrl;
     } catch {

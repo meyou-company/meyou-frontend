@@ -63,6 +63,17 @@ const lunaKeys = [
   "lastWeek",
   "earlier",
   "you",
+  "renameChat",
+  "renameChatTitle",
+  "renameChatLabel",
+  "chatActions",
+  "searchAll",
+  "searchAllPlaceholder",
+  "searchAllHint",
+  "clearSearch",
+  "showMore",
+  "olderPart",
+  "toLatest",
 ];
 const errorKeys = [
   "LUNA_MESSAGE_EMPTY",
