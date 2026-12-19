@@ -8,6 +8,7 @@ import {
 import EmojiPickerButton from "../EmojiPicker/EmojiPickerButton";
 import { useAuthStore } from "../../zustand/useAuthStore";
 import { useLunaStore } from "../../zustand/useLunaStore";
+import { useLunaAssistantMode } from "../../hooks/useLunaAssistantMode";
 import {
   LUNA_APPEARANCE, lunaAvatarSrc, lunaFabAvatarSrc, lunaGreetingSrc, lunaStickerSrc, lunaThinkSrc,
   normalizeLunaAppearance,
@@ -20,6 +21,7 @@ import { getLocaleDirection } from "../../i18n/config";
 import LunaMessage from "./LunaMessage";
 import LunaRunner from "./LunaRunner";
 import LunaRename from "./LunaRename";
+import LunaAssistant, { LunaModeSwitch } from "./assistant/LunaAssistant";
 import { LunaHistorySheet, LunaSearchAllSheet, LunaSearchSheet } from "./LunaSheets";
 import { useLunaMenu } from "./useLunaMenu";
 import "./LunaWidget.scss";
@@ -875,7 +877,9 @@ function LunaPanel({ onClose }) {
   const loading = useLunaStore((s) => s.loading);
   const mutating = useLunaStore((s) => s.mutating);
   const sending = useLunaStore((s) => s.sending);
-  const supportsConversations = useLunaStore((s) => s.supportsConversations);
+  const assistantMode = useLunaAssistantMode();
+  // The menu offers the chat actions only while the chat is on the screen.
+  const supportsConversations = useLunaStore((s) => s.supportsConversations) && !assistantMode;
   const sheet = useLunaStore((s) => s.sheet);
   const confirm = useLunaStore((s) => s.confirm);
   const setSheet = useLunaStore((s) => s.setSheet);
@@ -1061,7 +1065,8 @@ function LunaPanel({ onClose }) {
             <LuX size={22} />
           </button>
         </header>
-        {demo ? <p className="lunaDemo">{t("luna.demoBanner")}</p> : null}
+        {demo && !assistantMode ? <p className="lunaDemo">{t("luna.demoBanner")}</p> : null}
+        {appearance && !changing ? <LunaModeSwitch /> : null}
         {loading && !appearance && !supportsConversations ? (
           <p className="lunaEmpty">{t("common.loading")}</p>
         ) : !appearance || changing ? (
@@ -1070,6 +1075,8 @@ function LunaPanel({ onClose }) {
             onPicked={() => setChanging(false)}
             onCancel={appearance ? () => setChanging(false) : undefined}
           />
+        ) : assistantMode ? (
+          <LunaAssistant appearance={appearance} />
         ) : (
           <LunaThread paused={paused} dir={dir} />
         )}
