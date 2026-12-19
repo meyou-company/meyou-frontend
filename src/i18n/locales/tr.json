@@ -2358,7 +2358,12 @@
     },
     "nav": {
       "home": "Genel bakış",
-      "reports": "Raporlar",
+      "stats": "İstatistikler",
+      "reports": "YZ raporları",
+      "plan": "İçerik planı",
+      "ideas": "Fikirler",
+      "drafts": "Taslaklar",
+      "credits": "Krediler",
       "permissions": "İzinler"
     },
     "scopes": {
@@ -2601,8 +2606,10 @@
       "LIMIT_DAY": "Bugünkü raporlarınızı kullandınız.",
       "LIMIT_MONTH": "Bu ayki raporlarınızı kullandınız.",
       "LIMIT_FAILED_ATTEMPTS": "Bugün çok fazla başarısız deneme oldu.",
+      "LIMIT_FAILED_ATTEMPTS_MONTH": "Bu ay çok fazla başarısız deneme oldu.",
       "LUNA_REPORTS_UNAVAILABLE": "Şu anda yeni rapor oluşturulamıyor.",
       "LUNA_REPORTS_BUDGET_REACHED": "Yeni raporlar bu ay herkes için durduruldu.",
+      "LUNA_FREE_BUDGET_REACHED": "Bu ayın ücretsiz kullanım payı doldu; şu anda yalnızca VIP kullanıcılar yeni içerik oluşturabilir. Kredi düşülmedi.",
       "LUNA_REPORT_DATA_INSUFFICIENT": "Rapor için veri çok az. Yapay zekâya hiçbir şey gönderilmedi ve limitiniz kullanılmadı.",
       "LUNA_REPORT_NOT_FOUND": "Bu rapor artık yok.",
       "LUNA_CLIENT_NONCE_CONFLICT": "Bu istek zaten gönderildi. Lütfen tekrar deneyin.",
@@ -2617,6 +2624,255 @@
       "off": "Asistan şu anda kapalı: Lun hiçbir şey okumuyor ve rapor oluşturmuyor. Daha önce verdiğiniz izinler, siz geri alana kadar kalır.",
       "none": "Lun’un hiçbir izni yok.",
       "withdrawn": "İzin geri alındı. Bu izne dayanan raporlar silindi."
+    },
+    "creations": {
+      "tools": "İçerik üretici araçları",
+      "preparing": "Lun sizin için yazıyor…",
+      "preparingHint": "Genellikle iki dakikaya kadar sürer. Pencereyi kapatabilirsiniz: sonuç sizi burada bekler.",
+      "unavailable": "Şu anda yeni bir şey oluşturulamıyor. Kaydettiğiniz her şey kullanılabilir.",
+      "byAi": "Metni yapay zekâ yazdı, hata içerebilir. Kullanmadan önce kontrol edin.",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı",
+      "copyFailed": "Kopyalanamadı",
+      "create": "Oluştur",
+      "save": "Kaydet",
+      "edit": "Düzenle",
+      "toDraft": "Taslak yaz",
+      "deleteBody": "Bu işlem geri alınamaz ve kullanılan limiti geri vermez.",
+      "personal": {
+        "NONE": "Lun’un bunun için kişisel veriniz yoktu, bu yüzden öneriler genel.",
+        "LITTLE": "Henüz az kişisel veri var, bu yüzden önerilerin bir kısmı genel. Lun hakkınızda hiçbir şey uydurmadı."
+      },
+      "quota": {
+        "plans": "Stratejiler ve içerik planları",
+        "texts": "Fikirler ve taslaklar"
+      },
+      "errors": {
+        "plans_day": "Bugünkü strateji ve plan hakkınızı kullandınız.",
+        "plans_month": "Bu ayki strateji ve plan hakkınızı kullandınız.",
+        "texts_day": "Bugünkü fikir ve taslak hakkınızı kullandınız.",
+        "texts_month": "Bu ayki fikir ve taslak hakkınızı kullandınız.",
+        "LUNA_CREATIONS_UNAVAILABLE": "Şu anda yeni bir şey oluşturulamıyor.",
+        "LUNA_CREATION_IN_PROGRESS": "Lun zaten sizin için yazıyor. Bitmesini bekleyin.",
+        "LUNA_CREATION_NOT_FOUND": "Bu kayıt artık yok.",
+        "LUNA_CREATION_CHANGED": "Bu kayıt başka bir pencerede değiştirildi. Yeni sürüm gösteriliyor: kontrol edip yeniden kaydedin.",
+        "LUNA_PLAN_TOO_LARGE": "Plan çok büyük. Daha az gün veya daha seyrek paylaşım seçin.",
+        "LUNA_REPORTS_BUDGET_REACHED": "Bu ay oluşturma herkes için durduruldu.",
+        "LUNA_BUSY": "Lun şu anda çok meşgul. Bir dakika sonra yeniden deneyin."
+      },
+      "failures": {
+        "AI_UNAVAILABLE": "Yapay zekâ metni yazamadı.",
+        "AI_TIMEOUT": "Yapay zekâ zamanında yanıt vermedi.",
+        "AI_INVALID_RESPONSE": "Yapay zekânın yanıtı kontrolümüzden geçmedi.",
+        "CONSENT_CHANGED": "Bu sırada izinler değişti, bu yüzden durduruldu.",
+        "INTERRUPTED": "Hazırlık yarıda kesildi."
+      },
+      "titles": {
+        "STRATEGY": "Profil stratejisi",
+        "PLAN": "İçerik planı",
+        "IDEAS": "Fikirler",
+        "DRAFT": "Taslaklar"
+      },
+      "new": {
+        "STRATEGY": "Yeni strateji",
+        "PLAN": "Yeni içerik planı",
+        "IDEAS": "Yeni fikirler",
+        "DRAFT": "Yeni taslak"
+      },
+      "lead": {
+        "STRATEGY": "Bir hedef seçin; Lun kendi sayfanız için konular ve adımlar önersin.",
+        "PLAN": "7, 14 veya 30 günlük plan: ne, hangi biçimde ve neden paylaşılmalı.",
+        "IDEAS": "İzin verdiğiniz verilere dayanan gönderi, hikâye, video ve canlı yayın fikirleri.",
+        "DRAFT": "Düzenleyip kullanabileceğiniz metinler, başlıklar, senaryolar ve etiketler."
+      },
+      "empty": {
+        "PLAN": "Henüz plan yok",
+        "IDEAS": "Henüz kayıtlı fikir yok",
+        "DRAFT": "Henüz taslak yok"
+      },
+      "saved": {
+        "STRATEGY": "Kayıtlı stratejiler",
+        "PLAN": "Kayıtlı planlar",
+        "IDEAS": "Kayıtlı fikirler",
+        "DRAFT": "Kayıtlı taslaklar"
+      },
+      "deleteOne": {
+        "STRATEGY": "Stratejiyi sil",
+        "PLAN": "Planı sil",
+        "IDEAS": "Bu fikirleri sil",
+        "DRAFT": "Taslağı sil"
+      },
+      "deleteAll": {
+        "PLAN": "Tüm planları sil",
+        "IDEAS": "Tüm fikirleri sil",
+        "DRAFT": "Tüm taslakları sil"
+      },
+      "goals": {
+        "PROFILE_GROWTH": "Kişisel profilimi geliştirmek",
+        "AUDIENCE_ACTIVITY": "Daha etkin bir kitle",
+        "PROFESSIONAL_PROFILE": "Mesleki profilimi geliştirmek",
+        "BUSINESS": "İşimi tanıtmak",
+        "INTERESTING_CONTENT": "İlgi çekici içerik",
+        "PERSONAL_BRAND": "Kişisel marka",
+        "CUSTOM": "Kendi hedefim"
+      },
+      "formats": {
+        "POST": "Gönderi",
+        "PHOTO": "Fotoğraflı gönderi",
+        "STORY": "Hikâye",
+        "VIDEO": "Video paylaşımı",
+        "LIVE": "Canlı yayın"
+      },
+      "styles": {
+        "FRIENDLY": "Samimi",
+        "PROFESSIONAL": "Profesyonel",
+        "EMOTIONAL": "Duygusal",
+        "INFORMATIVE": "Bilgilendirici",
+        "CREATIVE": "Yaratıcı",
+        "HUMOROUS": "Esprili",
+        "PROMOTIONAL": "Tanıtıcı",
+        "CUSTOM": "Kendi üslubum"
+      },
+      "types": {
+        "POST_TEXT": "Gönderi metni",
+        "TITLES": "Başlıklar",
+        "PHOTO_CAPTION": "Fotoğraf açıklaması",
+        "VIDEO_DESCRIPTION": "Video açıklaması",
+        "STORY_TEXT": "Hikâye metni",
+        "VIDEO_SCRIPT": "Kısa video senaryosu",
+        "LIVE_IDEAS": "Canlı yayın fikirleri",
+        "HASHTAGS": "Etiketler",
+        "CALLS_TO_ACTION": "Eylem çağrıları"
+      },
+      "purposes": {
+        "ENGAGE": "Sohbet başlatmak",
+        "INFORM": "Yararlı bir şey anlatmak",
+        "INSPIRE": "İlham vermek",
+        "ENTERTAIN": "Eğlendirmek",
+        "CONNECT": "Daha yakından tanışmak",
+        "PROMOTE": "Hizmet veya ürün göstermek"
+      },
+      "form": {
+        "type": "Ne yazılsın",
+        "goal": "Hedef",
+        "customGoal": "Hedefiniz",
+        "days": "Süre",
+        "perWeek": "Haftalık paylaşım sayısı",
+        "entries": "Plandaki kayıt sayısı: {{entries}}",
+        "tooLarge": "{{entries}} kayıt oluyor, en fazla {{max}} olabilir. Daha az gün veya daha seyrek paylaşım seçin.",
+        "startDate": "İlk gün",
+        "datesHint": "Tarih yalnızca size bir hatırlatmadır. Hiçbir şey otomatik yayımlanmaz.",
+        "formats": "Tercih edilen biçimler",
+        "format": "Biçim",
+        "count": "Fikir sayısı",
+        "topic": "Konu",
+        "topicOptional": "Konu (isteğe bağlı)",
+        "topicHint": "Ne hakkında olsun?",
+        "style": "Üslup",
+        "customStyle": "Sizin üslubunuz",
+        "any": "Lun seçsin",
+        "sent": "“Oluştur”a bastığınızda istekleriniz ve izin verdiğiniz veriler yapay zekâya gönderilir."
+      },
+      "item": {
+        "date": "Tarih",
+        "topic": "Konu",
+        "idea": "Fikir",
+        "title": "Başlık",
+        "description": "Kısa açıklama",
+        "purpose": "Paylaşımın amacı",
+        "designTip": "Tasarım önerisi",
+        "callToAction": "Eylem çağrısı",
+        "hashtags": "Etiketler",
+        "edit": "Kaydı düzenle",
+        "delete": "Kaydı sil",
+        "done": "Tamamlandı: {{title}}"
+      },
+      "plan": {
+        "view": "Plan görünümü",
+        "calendar": "Takvim",
+        "list": "Liste",
+        "progress": "Tamamlanan: {{done}} / {{total}}",
+        "entries": "kayıt – {{entries}}",
+        "empty": "Bu planda kayıt kalmadı",
+        "notPublished": "Plan hiçbir şey yayımlamaz: her paylaşımı siz oluşturursunuz.",
+        "autoSaved": "Plan ve değişiklikleriniz kaydedildi."
+      },
+      "strategy": {
+        "pillars": "Ana konular",
+        "steps": "Sonraki adımlar",
+        "noPromise": "Bunlar öneridir, söz değildir: takipçi, popülerlik veya gelir artışını kimse garanti edemez.",
+        "toPlan": "İçerik planı hazırla"
+      },
+      "draft": {
+        "own": "Bu metni düzenlediniz, bu yüzden size aittir ve izinleri geri çekseniz de kalır.",
+        "ownLink": "Düzenlediğim taslaklar: {{drafts}}",
+        "text": "Metin",
+        "unsaved": "Kaydedilmemiş değişiklikler var",
+        "saved": "Kaydedildi",
+        "edited": "Düzenlendi",
+        "toEditor": "Gönderi düzenleyicisine aktar",
+        "toEditorHint": "Metin, sayfanızdaki normal düzenleyicide açılır. Yalnızca siz yayımlayabilirsiniz."
+      },
+      "transfer": {
+        "title": "Yarım kalan gönderiniz değiştirilsin mi?",
+        "description": "Düzenleyicide zaten metniniz var. Yerine Lun’un taslağı gelecek; eklediğiniz fotoğraf ve videolar kalacak.",
+        "confirm": "Metni değiştir",
+        "cancel": "Metnimi koru"
+      }
+    },
+    "credits": {
+      "title": "Luna Credits bakiyeniz",
+      "available": "Şu anda kullanılabilir",
+      "monthly": "Aylık ücretsiz krediler",
+      "monthlyUsed": "Bu ay kullanılan: {{used}} / {{limit}}",
+      "monthlyLeft": "Kalan aylık krediler",
+      "purchased": "Satın alınan",
+      "renews": "Aylık krediler {{date}} tarihinde yenilenir.",
+      "rules": "Önce aylık krediler, sonra satın alınanlar kullanılır. Kullanılmayan aylık krediler devretmez, satın alınanlar kalır.",
+      "off": "Luna Credits şu anda kullanılmıyor.",
+      "open": "Bakiye, fiyatlar ve geçmiş",
+      "cost": "Ücret: {{credits}} Luna Credits",
+      "left": "Bakiyeniz: {{credits}}",
+      "refundHint": "Sonuç oluşmazsa krediler iade edilir.",
+      "returned": "Krediler iade edildi. Yeniden deneyebilirsiniz.",
+      "insufficient": "Yeterli Luna Credits yok: {{required}} gerekli, bakiyenizde {{available}} var.",
+      "prices": "Ne kadar tutar",
+      "from": "{{credits}} ve üzeri",
+      "pricesHint": "Kesin ücreti oluşturmadan önce görürsünüz. Normal sohbet, istatistikler, görüntüleme ve düzenleme kredi harcamaz.",
+      "failed": "Başarısız denemeler",
+      "failedIn": {
+        "day": "Bugün",
+        "month": "Bu ay"
+      },
+      "failedOf": "{{used}} / {{limit}}",
+      "failedHint": "Yapay zekâ sonuç vermezse krediler iade edilir, ancak bu denemelerin sayısı sınırlıdır.",
+      "packages": "Kredi paketleri",
+      "soon": "Yakında",
+      "packagesHint": "Krediler henüz satın alınamaz. Fiyatlar geçicidir.",
+      "history": "Geçmiş",
+      "operations": {
+        "REPORT": "Yapay zekâ raporu",
+        "STRATEGY": "Gelişim stratejisi",
+        "PLAN": "İçerik planı",
+        "IDEAS": "Fikirler",
+        "DRAFT": "Taslak",
+        "VIDEO_SCRIPT": "Video senaryosu"
+      },
+      "entries": {
+        "SPEND": "Harcama",
+        "REFUND": "İade",
+        "MONTHLY_GRANT": "Aylık krediler",
+        "MONTHLY_EXPIRY": "Kullanılmayan aylık krediler",
+        "PURCHASE": "Satın alınan paket"
+      },
+      "historyTypes": {
+        "USAGE": "Harcamalar",
+        "ACCRUALS": "Eklenenler"
+      },
+      "historyEmpty": {
+        "USAGE": "Henüz kredi harcamadınız.",
+        "ACCRUALS": "Henüz bir şey eklenmedi."
+      }
     }
   },
   "luna": {

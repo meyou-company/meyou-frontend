@@ -1,12 +1,24 @@
 import { getApiErrorMessage } from "../../../utils/getApiErrorMessage";
-import { errorCode, errorDetails, formatDateTime, known, periodDays } from "../../../utils/lunaAssistant";
+import { formatRenewal } from "../../../utils/lunaCredits";
+import { errorCode, errorDetails, formatCount, formatDateTime, known, periodDays } from "../../../utils/lunaAssistant";
 
 /** Text of an error of the assistant, with the time of the next attempt when the server names one. */
-export function assistantErrorText(t, language, error) {
+export function assistantErrorText(t, language, error, area) {
   const details = errorDetails(error);
   const code = errorCode(error);
+  if (code === "LUNA_CREDITS_INSUFFICIENT") {
+    const count = (value) => formatCount(language, value ?? 0);
+    const date = formatRenewal(language, details.resetAt);
+    return [
+      t("lunaAssistant.credits.insufficient", { required: count(details.required), available: count(details.available) }),
+      date && t("lunaAssistant.credits.renews", { date }),
+    ].filter(Boolean).join(" ");
+  }
+  const quota = `${details.group}_${details.limit}`.toLowerCase();
   const text =
-    (code === "LUNA_REPORT_LIMIT_REACHED" && known(t, `lunaAssistant.errors.LIMIT_${details.limit}`)) ||
+    (area && details.group && known(t, `lunaAssistant.${area}.errors.${quota}`)) ||
+    (area && code && known(t, `lunaAssistant.${area}.errors.${code}`)) ||
+    (code?.endsWith("_LIMIT_REACHED") && known(t, `lunaAssistant.errors.LIMIT_${details.limit}`)) ||
     (code && known(t, `lunaAssistant.errors.${code}`)) ||
     getApiErrorMessage(error, "lunaAssistant.errors.generic");
   const date = details.resetAt && formatDateTime(language, details.resetAt);
@@ -31,3 +43,7 @@ export function limitationText(t, language, { code, category, needed, items }) {
   const scope = category && known(t, `lunaAssistant.scopes.${category}`);
   return text && scope ? `${scope}: ${text}` : text;
 }
+
+/** Nothing is taken for a failed one: with credits they come back, without them no limit is used. */
+export const notCharged = (t, credits) =>
+  t(credits ? "lunaAssistant.credits.returned" : "lunaAssistant.failures.free");

@@ -174,6 +174,9 @@ export const useLunaAssistantStore = create((set, get) => {
     clearCreateError: () => set({ createError: null }),
     dismissFailedReport: () => set({ failedReport: null }),
 
+    /** For the other stores of the assistant: an answer that ends the access ends it everywhere. */
+    handleAccessError,
+
     /** Availability and consent. An older backend has no such route: the assistant simply stays hidden. */
     async load() {
       const request = ++stateRequest;

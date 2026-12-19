@@ -1,16 +1,33 @@
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { LuFileText, LuLayoutDashboard, LuMessageCircle, LuShieldCheck, LuSparkles } from "react-icons/lu";
+import {
+  LuCalendarDays, LuChartColumn, LuCoins, LuFileText, LuLayoutDashboard, LuLightbulb, LuMessageCircle, LuPenLine, LuShieldCheck,
+  LuSparkles,
+} from "react-icons/lu";
+import { useCredits } from "../../../hooks/useLunaCredits";
 import { useLunaAssistantStore } from "../../../zustand/useLunaAssistantStore";
+import { useLunaCreationsStore } from "../../../zustand/useLunaCreationsStore";
+import { useLunaCreditsStore } from "../../../zustand/useLunaCreditsStore";
 import AssistantConsent from "./AssistantConsent";
+import AssistantCredits from "./AssistantCredits";
+import AssistantDrafts from "./AssistantDrafts";
 import AssistantHome from "./AssistantHome";
+import AssistantIdeas from "./AssistantIdeas";
 import AssistantPermissions from "./AssistantPermissions";
+import AssistantPlans from "./AssistantPlans";
 import { AssistantReport, AssistantReports } from "./AssistantReports";
+import AssistantStats from "./AssistantStats";
+import { StrategyDetail } from "./AssistantStrategy";
 import "./LunaAssistant.scss";
 
 const TABS = [
   { view: "home", icon: LuLayoutDashboard },
+  { view: "stats", icon: LuChartColumn },
   { view: "reports", icon: LuFileText },
+  { view: "plan", icon: LuCalendarDays },
+  { view: "ideas", icon: LuLightbulb },
+  { view: "drafts", icon: LuPenLine },
+  { view: "credits", icon: LuCoins },
   { view: "permissions", icon: LuShieldCheck },
 ];
 const RECHECK_MS = 5000;
@@ -44,6 +61,7 @@ function useRecheckOnReturn() {
       if (document.hidden || Date.now() - last < RECHECK_MS) return;
       last = Date.now();
       void useLunaAssistantStore.getState().load();
+      void useLunaCreditsStore.getState().load();
     };
     window.addEventListener("focus", check);
     document.addEventListener("visibilitychange", check);
@@ -54,18 +72,68 @@ function useRecheckOnReturn() {
   }, []);
 }
 
-export default function LunaAssistant({ appearance }) {
+const SCREENS = {
+  stats: AssistantStats,
+  plan: AssistantPlans,
+  ideas: AssistantIdeas,
+  drafts: AssistantDrafts,
+  credits: AssistantCredits,
+  permissions: AssistantPermissions,
+  reports: AssistantReports,
+};
+
+/** Sections of the assistant. They do not fit next to each other on a phone: the row scrolls to the chosen one. */
+function Nav() {
   const { t } = useTranslation();
+  const view = useLunaAssistantStore((s) => s.view);
+  const setView = useLunaAssistantStore((s) => s.setView);
+  const credits = Boolean(useCredits());
+  const navRef = useRef(null);
+  useEffect(() => {
+    const nav = navRef.current;
+    const chosen = nav?.querySelector("[aria-current]");
+    if (!chosen) return;
+    // Not `scrollIntoView`: it would also move the page behind the panel.
+    const button = chosen.getBoundingClientRect();
+    const row = nav.getBoundingClientRect();
+    nav.scrollLeft += button.left + button.width / 2 - (row.left + row.width / 2);
+  }, [view]);
+  return (
+    <nav className="lunaAs__nav" ref={navRef} aria-label={t("lunaAssistant.switch.assistant")}>
+      {TABS.filter(({ view: name }) => name !== "credits" || credits).map(({ view: name, icon: Icon }) => (
+        <button
+          key={name}
+          type="button"
+          aria-current={view === name || (name === "reports" && view === "report") ? "page" : undefined}
+          onClick={() => {
+            useLunaCreationsStore.getState().close();
+            setView(name);
+          }}
+        >
+          <Icon size={16} aria-hidden="true" />
+          {t(`lunaAssistant.nav.${name}`)}
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+export default function LunaAssistant({ appearance }) {
   // Gone at sign-out, a moment before the panel closes.
   const known = useLunaAssistantStore((s) => Boolean(s.assistant));
   const active = useLunaAssistantStore((s) => s.assistant?.status === "ACTIVE" && Boolean(s.assistant.consent));
   const view = useLunaAssistantStore((s) => s.view);
   const reportId = useLunaAssistantStore((s) => s.reportId);
-  const setView = useLunaAssistantStore((s) => s.setView);
+  const creationId = useLunaCreationsStore((s) => s.openId);
+  const ownDrafts = useLunaAssistantStore((s) => Boolean(s.assistant?.available && s.assistant.ownDrafts));
+  const ownOnly = !active && ownDrafts && view === "drafts";
   const scrollerRef = useRef(null);
-  const screen = active ? `${view}:${reportId ?? ""}` : "consent";
+  const screen = active || ownOnly ? `${view}:${reportId ?? creationId ?? ""}` : "consent";
   const shownRef = useRef(screen);
   useRecheckOnReturn();
+  useEffect(() => {
+    if (active) void useLunaCreditsStore.getState().load();
+  }, [active]);
 
   // Another screen starts at its top, and the pressed button may be gone: go on from the heading.
   useEffect(() => {
@@ -80,32 +148,21 @@ export default function LunaAssistant({ appearance }) {
   }, [screen]);
 
   if (!known) return null;
+  const Screen = SCREENS[view];
   return (
     <div className="lunaAs">
-      {active ? (
-        <nav className="lunaAs__nav" aria-label={t("lunaAssistant.switch.assistant")}>
-          {TABS.map(({ view: name, icon: Icon }) => (
-            <button
-              key={name}
-              type="button"
-              aria-current={view === name || (name === "reports" && view === "report") ? "page" : undefined}
-              onClick={() => setView(name)}
-            >
-              <Icon size={16} aria-hidden="true" />
-              {t(`lunaAssistant.nav.${name}`)}
-            </button>
-          ))}
-        </nav>
-      ) : null}
+      {active ? <Nav /> : null}
       <div className="lunaAs__scroll" ref={scrollerRef}>
-        {!active ? (
+        {ownOnly ? (
+          <AssistantDrafts ownOnly />
+        ) : !active ? (
           <AssistantConsent appearance={appearance} />
-        ) : view === "permissions" ? (
-          <AssistantPermissions />
-        ) : view === "reports" ? (
-          <AssistantReports />
         ) : view === "report" ? (
           <AssistantReport key={reportId} />
+        ) : Screen ? (
+          <Screen />
+        ) : creationId ? (
+          <StrategyDetail key={creationId} />
         ) : (
           <AssistantHome />
         )}

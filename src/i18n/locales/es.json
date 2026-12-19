@@ -2362,7 +2362,12 @@
     },
     "nav": {
       "home": "Resumen",
-      "reports": "Informes",
+      "stats": "Estadísticas",
+      "reports": "Informes de IA",
+      "plan": "Plan de contenido",
+      "ideas": "Tus ideas",
+      "drafts": "Borradores",
+      "credits": "Créditos",
       "permissions": "Permisos"
     },
     "scopes": {
@@ -2605,8 +2610,10 @@
       "LIMIT_DAY": "Has usado los informes de hoy.",
       "LIMIT_MONTH": "Has usado los informes de este mes.",
       "LIMIT_FAILED_ATTEMPTS": "Hoy ha habido demasiados intentos fallidos.",
+      "LIMIT_FAILED_ATTEMPTS_MONTH": "Este mes ha habido demasiados intentos fallidos.",
       "LUNA_REPORTS_UNAVAILABLE": "Ahora no se puede crear un informe nuevo.",
       "LUNA_REPORTS_BUDGET_REACHED": "Este mes los informes nuevos están en pausa para todos.",
+      "LUNA_FREE_BUDGET_REACHED": "El volumen gratuito de este mes se ha agotado, así que ahora solo los usuarios VIP pueden crear algo nuevo. No se han gastado créditos.",
       "LUNA_REPORT_DATA_INSUFFICIENT": "Hay muy pocos datos para un informe. No se envió nada a la IA y no se usó tu límite.",
       "LUNA_REPORT_NOT_FOUND": "Este informe ya no existe.",
       "LUNA_CLIENT_NONCE_CONFLICT": "Esta solicitud ya se envió. Inténtalo de nuevo.",
@@ -2621,6 +2628,255 @@
       "off": "El asistente está desactivado en este momento: Lun no lee nada ni crea informes. Los permisos que diste antes se mantienen hasta que los retires.",
       "none": "Lun no tiene ningún permiso.",
       "withdrawn": "Permiso retirado. Los informes basados en él se han eliminado."
+    },
+    "creations": {
+      "tools": "Herramientas de creación",
+      "preparing": "Lun está escribiendo para ti…",
+      "preparingHint": "Suele tardar hasta dos minutos. Puedes cerrar la ventana: el resultado te esperará aquí.",
+      "unavailable": "Ahora no se puede crear nada nuevo. Todo lo guardado está disponible.",
+      "byAi": "El texto lo escribió la IA y puede contener errores. Revísalo antes de usarlo.",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "copyFailed": "No se pudo copiar",
+      "create": "Crear",
+      "save": "Guardar",
+      "edit": "Editar",
+      "toDraft": "Escribir un borrador",
+      "deleteBody": "Esta acción no se puede deshacer y no devuelve el límite usado.",
+      "personal": {
+        "NONE": "Lun no tenía datos personales tuyos para esto, por eso los consejos son generales.",
+        "LITTLE": "Todavía hay pocos datos personales, por eso parte de los consejos es general. Lun no ha inventado nada sobre ti."
+      },
+      "quota": {
+        "plans": "Estrategias y planes de contenido",
+        "texts": "Ideas y borradores"
+      },
+      "errors": {
+        "plans_day": "Has usado las estrategias y los planes de hoy.",
+        "plans_month": "Has usado las estrategias y los planes de este mes.",
+        "texts_day": "Has usado las ideas y los borradores de hoy.",
+        "texts_month": "Has usado las ideas y los borradores de este mes.",
+        "LUNA_CREATIONS_UNAVAILABLE": "Ahora no se puede crear nada nuevo.",
+        "LUNA_CREATION_IN_PROGRESS": "Lun ya está escribiendo para ti. Espera a que termine.",
+        "LUNA_CREATION_NOT_FOUND": "Este elemento ya no existe.",
+        "LUNA_CREATION_CHANGED": "Se modificó en otra ventana. Se muestra la versión nueva: revísala y guarda otra vez.",
+        "LUNA_PLAN_TOO_LARGE": "El plan es demasiado grande. Elige menos días o menos publicaciones.",
+        "LUNA_REPORTS_BUDGET_REACHED": "Este mes la creación está en pausa para todos.",
+        "LUNA_BUSY": "Lun tiene mucho trabajo ahora. Inténtalo de nuevo en un minuto."
+      },
+      "failures": {
+        "AI_UNAVAILABLE": "La IA no pudo escribir el texto.",
+        "AI_TIMEOUT": "La IA no respondió a tiempo.",
+        "AI_INVALID_RESPONSE": "La respuesta de la IA no superó nuestra revisión.",
+        "CONSENT_CHANGED": "Los permisos cambiaron mientras tanto, por eso se detuvo.",
+        "INTERRUPTED": "La preparación se interrumpió."
+      },
+      "titles": {
+        "STRATEGY": "Estrategia del perfil",
+        "PLAN": "Plan de contenido",
+        "IDEAS": "Ideas para publicar",
+        "DRAFT": "Borradores"
+      },
+      "new": {
+        "STRATEGY": "Nueva estrategia",
+        "PLAN": "Nuevo plan de contenido",
+        "IDEAS": "Nuevas ideas",
+        "DRAFT": "Nuevo borrador"
+      },
+      "lead": {
+        "STRATEGY": "Elige un objetivo y Lun te propondrá temas y pasos para tu propia página.",
+        "PLAN": "Un plan para 7, 14 o 30 días: qué publicar, en qué formato y para qué.",
+        "IDEAS": "Ideas para publicaciones, historias, vídeos y directos con los datos que has permitido.",
+        "DRAFT": "Textos, títulos, guiones y hashtags que puedes editar y usar."
+      },
+      "empty": {
+        "PLAN": "Todavía no hay planes",
+        "IDEAS": "Todavía no hay ideas guardadas",
+        "DRAFT": "Todavía no hay borradores"
+      },
+      "saved": {
+        "STRATEGY": "Estrategias guardadas",
+        "PLAN": "Planes guardados",
+        "IDEAS": "Ideas guardadas",
+        "DRAFT": "Borradores guardados"
+      },
+      "deleteOne": {
+        "STRATEGY": "Eliminar la estrategia",
+        "PLAN": "Eliminar el plan",
+        "IDEAS": "Eliminar estas ideas",
+        "DRAFT": "Eliminar el borrador"
+      },
+      "deleteAll": {
+        "PLAN": "Eliminar todos los planes",
+        "IDEAS": "Eliminar todas las ideas",
+        "DRAFT": "Eliminar todos los borradores"
+      },
+      "goals": {
+        "PROFILE_GROWTH": "Desarrollar mi perfil personal",
+        "AUDIENCE_ACTIVITY": "Un público más activo",
+        "PROFESSIONAL_PROFILE": "Desarrollar mi perfil profesional",
+        "BUSINESS": "Promocionar mi negocio",
+        "INTERESTING_CONTENT": "Contenido interesante",
+        "PERSONAL_BRAND": "Marca personal",
+        "CUSTOM": "Mi propio objetivo"
+      },
+      "formats": {
+        "POST": "Publicación",
+        "PHOTO": "Publicación con foto",
+        "STORY": "Historia",
+        "VIDEO": "Vídeo",
+        "LIVE": "En directo"
+      },
+      "styles": {
+        "FRIENDLY": "Cercano",
+        "PROFESSIONAL": "Profesional",
+        "EMOTIONAL": "Emotivo",
+        "INFORMATIVE": "Informativo",
+        "CREATIVE": "Creativo",
+        "HUMOROUS": "Humorístico",
+        "PROMOTIONAL": "Publicitario",
+        "CUSTOM": "Mi propio estilo"
+      },
+      "types": {
+        "POST_TEXT": "Texto de publicación",
+        "TITLES": "Títulos",
+        "PHOTO_CAPTION": "Descripción de foto",
+        "VIDEO_DESCRIPTION": "Descripción de vídeo",
+        "STORY_TEXT": "Texto de historia",
+        "VIDEO_SCRIPT": "Guion de vídeo corto",
+        "LIVE_IDEAS": "Ideas para un directo",
+        "HASHTAGS": "Etiquetas",
+        "CALLS_TO_ACTION": "Llamadas a la acción"
+      },
+      "purposes": {
+        "ENGAGE": "Iniciar una conversación",
+        "INFORM": "Contar algo útil",
+        "INSPIRE": "Inspirar",
+        "ENTERTAIN": "Entretener",
+        "CONNECT": "Conocerse mejor",
+        "PROMOTE": "Mostrar un servicio o producto"
+      },
+      "form": {
+        "type": "Qué escribir",
+        "goal": "Objetivo",
+        "customGoal": "Tu objetivo",
+        "days": "Duración",
+        "perWeek": "Publicaciones por semana",
+        "entries": "Entradas del plan: {{entries}}",
+        "tooLarge": "Serían {{entries}} entradas y el máximo es {{max}}. Elige menos días o menos publicaciones.",
+        "startDate": "Primer día",
+        "datesHint": "La fecha es solo un recordatorio para ti. Nada se publica automáticamente.",
+        "formats": "Formatos preferidos",
+        "format": "Formato",
+        "count": "Número de ideas",
+        "topic": "Tema",
+        "topicOptional": "Tema (opcional)",
+        "topicHint": "¿De qué debe tratar?",
+        "style": "Estilo",
+        "customStyle": "Tu estilo",
+        "any": "Que elija Lun",
+        "sent": "Al pulsar «Crear», tus deseos y los datos que has permitido se envían a la IA."
+      },
+      "item": {
+        "date": "Fecha",
+        "topic": "Tema",
+        "idea": "La idea",
+        "title": "Título",
+        "description": "Descripción breve",
+        "purpose": "Objetivo de la publicación",
+        "designTip": "Consejo de diseño",
+        "callToAction": "Llamada a la acción",
+        "hashtags": "Etiquetas",
+        "edit": "Editar entrada",
+        "delete": "Eliminar entrada",
+        "done": "Hecho: {{title}}"
+      },
+      "plan": {
+        "view": "Vista del plan",
+        "calendar": "Calendario",
+        "list": "Lista",
+        "progress": "Hecho: {{done}} de {{total}}",
+        "entries": "entradas – {{entries}}",
+        "empty": "No quedan entradas en este plan",
+        "notPublished": "El plan no publica nada: cada publicación la creas tú.",
+        "autoSaved": "El plan y tus cambios están guardados."
+      },
+      "strategy": {
+        "pillars": "Temas principales",
+        "steps": "Próximos pasos",
+        "noPromise": "Son consejos, no una promesa: nadie puede garantizar más seguidores, popularidad o ingresos.",
+        "toPlan": "Preparar un plan de contenido"
+      },
+      "draft": {
+        "own": "Has editado este texto, por eso es tuyo y se queda aunque retires los permisos.",
+        "ownLink": "Mis borradores editados: {{drafts}}",
+        "text": "Texto",
+        "unsaved": "Hay cambios sin guardar",
+        "saved": "Guardado",
+        "edited": "Editado",
+        "toEditor": "Pasar al editor de publicaciones",
+        "toEditorHint": "El texto se abre en el editor normal de tu página. Solo tú puedes publicarlo."
+      },
+      "transfer": {
+        "title": "¿Sustituir tu publicación sin terminar?",
+        "description": "En el editor ya hay un texto tuyo. Se sustituirá por el borrador de Lun; las fotos y los vídeos añadidos se quedan.",
+        "confirm": "Sustituir el texto",
+        "cancel": "Conservar mi texto"
+      }
+    },
+    "credits": {
+      "title": "Tus Luna Credits",
+      "available": "Disponibles ahora",
+      "monthly": "Créditos gratuitos del mes",
+      "monthlyUsed": "Usados este mes: {{used}} de {{limit}}",
+      "monthlyLeft": "Créditos mensuales restantes",
+      "purchased": "Comprados",
+      "renews": "Los créditos mensuales se renuevan el {{date}}.",
+      "rules": "Primero se usan los créditos mensuales y después los comprados. Los mensuales que no uses no se acumulan; los comprados se conservan.",
+      "off": "Luna Credits no se usa en este momento.",
+      "open": "Saldo, precios e historial",
+      "cost": "Coste: {{credits}} Luna Credits",
+      "left": "Tu saldo: {{credits}}",
+      "refundHint": "Si no hay resultado, los créditos se devuelven.",
+      "returned": "Los créditos se han devuelto. Puedes intentarlo de nuevo.",
+      "insufficient": "No tienes suficientes Luna Credits: se necesitan {{required}} y tu saldo es {{available}}.",
+      "prices": "Cuánto cuesta",
+      "from": "desde {{credits}}",
+      "pricesHint": "Verás el coste exacto antes de crear algo. El chat normal, las estadísticas, la consulta y la edición no gastan créditos.",
+      "failed": "Intentos fallidos",
+      "failedIn": {
+        "day": "Hoy",
+        "month": "Este mes"
+      },
+      "failedOf": "{{used}} de {{limit}}",
+      "failedHint": "Si la IA no da resultado, los créditos se devuelven, pero el número de esos intentos es limitado.",
+      "packages": "Paquetes de créditos",
+      "soon": "Próximamente",
+      "packagesHint": "Todavía no se pueden comprar créditos. Los precios son provisionales.",
+      "history": "Historial",
+      "operations": {
+        "REPORT": "Informe de IA",
+        "STRATEGY": "Estrategia de crecimiento",
+        "PLAN": "Plan de contenido",
+        "IDEAS": "Ideas para publicar",
+        "DRAFT": "Borrador",
+        "VIDEO_SCRIPT": "Guion de vídeo"
+      },
+      "entries": {
+        "SPEND": "Gasto",
+        "REFUND": "Devolución",
+        "MONTHLY_GRANT": "Créditos mensuales",
+        "MONTHLY_EXPIRY": "Créditos mensuales sin usar",
+        "PURCHASE": "Paquete comprado"
+      },
+      "historyTypes": {
+        "USAGE": "Gastos",
+        "ACCRUALS": "Añadidos"
+      },
+      "historyEmpty": {
+        "USAGE": "Aún no has gastado créditos.",
+        "ACCRUALS": "Aún no se ha añadido nada."
+      }
     }
   },
   "luna": {

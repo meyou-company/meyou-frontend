@@ -15,6 +15,24 @@
 - The minimum age for this feature.
 - How long the record of given permissions is kept. The draft says: until the account is deleted.
 
+## Proposal for stage 5 (not approved, not used anywhere)
+
+The text `2026-12-19.2` speaks only of reports. It does not cover the strategy, content plans, ideas and drafts: the data is
+the same and goes to the same provider, but for new purposes, together with the wishes the user types, and the results are
+stored. So the backend keeps this generation switched off until a new version is approved. Nothing below is in the app.
+
+Steps after the approval: put the text into all 8 languages, raise the version in the backend and here together (everybody
+is asked again), then set `LUNA_CREATIONS_CONSENT_TEXT` on the server to the new version.
+
+| Key                         | Proposed text (`uk`) |
+| --------------------------- | -------------------- |
+| `consent.aiTitle`           | ШІ-інструменти та OpenAI |
+| `consent.aiBody`            | Лише коли ви самі запускаєте звіт, стратегію, контент-план, ідеї або чернетку, дозволені тексти й числа та ваші побажання надсилаються до OpenAI – зовнішнього постачальника ШІ. Для нових порад можуть використовуватися також попередні поради Луна. |
+| `consent.withdrawBody`      | Один або всі дозволи можна відкликати будь-коли. Звіти, стратегії, контент-плани (також змінені вами), ідеї, невідредаговані чернетки та щоденні показники, створені на їх основі, буде видалено з LUNMEYO. Чернетки, які ви відредагували, і тексти, перенесені в редактор або опубліковані, залишаться вашими. Дані, уже передані OpenAI, звідси видалити неможливо. |
+
+The texts of the withdrawal dialogs and `permissions.offBody` need the same addition. Both stores of the app (Web and Mobile)
+have to change together, because the version is shared.
+
 ## Українська (`uk`)
 
 ### `intro`
