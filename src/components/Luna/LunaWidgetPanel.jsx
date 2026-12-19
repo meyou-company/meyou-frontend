@@ -308,6 +308,17 @@ function LunaThread({ paused, dir }) {
     if (el) el.scrollTop = el.scrollHeight;
   }, [conversationId]);
 
+  // The keyboard takes a part of the chat away and gives it back: the last message stays in sight.
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el || !mobile || typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver(() => {
+      if (stickToBottomRef.current) el.scrollTop = el.scrollHeight;
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [mobile]);
+
   // Every conversation has its own draft; it also survives closing the panel.
   useEffect(() => {
     const before = draftOfRef.current;
@@ -1027,6 +1038,8 @@ function LunaPanel({ onClose }) {
   };
 
   return (
+    <>
+    <div className="lunaPageCover" aria-hidden="true" />
     <div className="lunaOverlay" onClick={onClose} role="presentation">
       <aside
         ref={panelRef}
@@ -1094,6 +1107,7 @@ function LunaPanel({ onClose }) {
         />
       </aside>
     </div>
+    </>
   );
 }
 

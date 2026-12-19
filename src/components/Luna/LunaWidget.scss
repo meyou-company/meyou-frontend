@@ -58,6 +58,17 @@
   animation: lunaFabHello 1.1s ease-out 1;
 }
 
+/* Phones in both orientations. */
+$luna-phone: "(max-width: 768px), (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse)";
+
+$luna-bg: #fbf8ff;
+$luna-bg-dark: #1c1230;
+
+.lunaOverlay,
+.lunaPageCover {
+  --luna-bg: #{$luna-bg};
+}
+
 .lunaOverlay {
   position: fixed;
   inset: 0;
@@ -70,7 +81,6 @@
 
 .lunaPanel {
   position: relative;
-  --luna-bg: #fbf8ff;
   --luna-bg-soft: #f1e9fd;
   --luna-bar: rgba(255, 255, 255, 0.94);
   --luna-card: #fff;
@@ -115,9 +125,41 @@
   outline: none;
 }
 
+html[data-theme="dark"] .lunaOverlay,
+body.dark .lunaOverlay,
+html[data-theme="dark"] .lunaPageCover,
+body.dark .lunaPageCover {
+  --luna-bg: #{$luna-bg-dark};
+}
+
+/* With the keyboard open iOS shows more of the page than the layout viewport, and cuts everything `fixed` at its
+   edge: the overlay cannot reach under the translucent keyboard. This sheet belongs to the document itself, so it
+   can; past the end of the document the canvas takes over. Phones only; calls (z-index 12000) stay above. */
+.lunaPageCover {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 10039;
+  background: var(--luna-bg);
+}
+
+@media #{$luna-phone} {
+  .lunaPageCover {
+    display: block;
+  }
+
+  html:has(> body > .lunaPageCover) {
+    background: $luna-bg;
+  }
+
+  html[data-theme="dark"]:has(> body > .lunaPageCover),
+  html:has(> body.dark > .lunaPageCover) {
+    background: $luna-bg-dark;
+  }
+}
+
 html[data-theme="dark"] .lunaPanel,
 body.dark .lunaPanel {
-  --luna-bg: #1c1230;
   --luna-bg-soft: #26183f;
   --luna-bar: rgba(25, 16, 43, 0.95);
   --luna-card: #2a1b46;
@@ -1555,12 +1597,17 @@ body.dark .lunaMenu__item--danger:focus-visible {
   }
 }
 
-@media (max-width: 768px) {
+@media #{$luna-phone} {
+  /* The chat is the whole screen. */
   .lunaOverlay {
-    align-items: stretch;
+    align-items: flex-start;
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    background: var(--luna-bg);
   }
 
   .lunaPanel {
+    container: luna / size;
+    flex: 1 1 100%;
     width: 100%;
     max-width: 100%;
     height: calc(100dvh - var(--luna-keyboard, 0px) - var(--luna-viewport-top, 0px));
@@ -1587,12 +1634,40 @@ body.dark .lunaMenu__item--danger:focus-visible {
 
   .lunaComposer {
     gap: 4px;
-    padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    /* The open keyboard already covers the home indicator: no second gap above it. */
+    padding: 8px 8px calc(8px + max(0px, env(safe-area-inset-bottom, 0px) - var(--luna-keyboard, 0px) - var(--luna-viewport-top, 0px)));
   }
 
   .lunaComposer textarea {
     font-size: 16px;
     padding: 10px 12px;
+  }
+}
+
+/* Landscape phone: a long text must not push its own field out of the screen. */
+@container luna (max-height: 340px) {
+  .lunaComposer textarea {
+    max-height: max(44px, 28cqh);
+  }
+}
+
+/* Landscape phone with the keyboard open: what is left belongs to the chat and the field. */
+@container luna (max-height: 260px) {
+  .lunaPanel .lunaPanel__head,
+  .lunaPanel .lunaAsMode,
+  .lunaPanel .lunaAs__nav {
+    display: none;
+  }
+}
+
+/* Only a strip is left: it is for the field. */
+@container luna (max-height: 120px) {
+  .lunaPanel .lunaMessages {
+    padding-block: 0;
+  }
+
+  .lunaPanel .lunaComposer {
+    padding-block: 3px;
   }
 }
 

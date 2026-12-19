@@ -49,6 +49,30 @@ describe('LunaWidgetPanel', () => {
     expect(lunaApi.sendMessage).not.toHaveBeenCalled();
   });
 
+  it('keeps the last message in sight when the keyboard resizes the chat, unless older ones are read', () => {
+    let resized;
+    vi.stubGlobal('ResizeObserver', class {
+      constructor(callback) { resized = callback; }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    });
+    window.matchMedia = vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+    const { unmount } = render(<LunaPanel onClose={() => {}} />);
+    expect(document.querySelectorAll('.lunaPageCover')).toHaveLength(1);
+    const chat = screen.getByRole('log');
+    Object.defineProperties(chat, { scrollHeight: { value: 3000 }, clientHeight: { value: 150 } });
+    act(() => resized([]));
+    expect(chat.scrollTop).toBe(3000);
+    chat.scrollTop = 1000;
+    fireEvent.scroll(chat);
+    act(() => resized([]));
+    expect(chat.scrollTop).toBe(1000);
+    unmount();
+    expect(document.querySelector('.lunaPageCover')).toBeNull();
+    vi.unstubAllGlobals();
+  });
+
   it('shows loading instead of the greeting until the history is known', () => {
     useLunaStore.setState({ messages: [], supportsConversations: false, loading: true });
     render(<LunaPanel onClose={() => {}} />);
