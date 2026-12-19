@@ -1,15 +1,16 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import profileIcons from '../../constants/profileIcons';
 
-import { usersApi } from '../../services/usersApi';
 import { authApi } from '../../services/auth';
 import { subscriptionsApi } from '../../services/subscriptionsApi';
 
 import { getProfileRouteHandle } from '../../utils/profileFriendNav';
 import { isUserVip } from '../../utils/isUserVip';
+import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
+import { useUserSearch } from '../../hooks/useUserSearch';
 import { usePresenceStore } from '../../zustand/usePresenceStore';
 
 import OnlineStatus from '../Presence/OnlineStatus';
@@ -20,12 +21,10 @@ import './ExploreContent.scss';
 
 const DEFAULT_AVATAR = '/foon2.png';
 const DEFAULT_SORT = 'popular';
-const SEARCH_DELAY = 300;
 
-const normalizeUsers = (response) => {
-  const payload = response?.data ?? response;
-  return Array.isArray(payload) ? payload : (payload?.users ?? []);
-};
+/** Without a response (offline, timeout, postponed session refresh) the reason is always the connection. */
+const getSearchErrorReason = (error, t) =>
+  error?.response ? getApiErrorMessage(error) : t('errors.NETWORK_ERROR');
 
 export default function ExploreContent({ onBack, onOpenProfile }) {
   const navigate = useNavigate();
@@ -34,16 +33,12 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
   const [query, setQuery] = useState('');
   const [sortBy, setSortBy] = useState(DEFAULT_SORT);
   const [viewMode, setViewMode] = useState('grid'); // "list" | "grid"
-  const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(false);
   const [subscribedIds, setSubscribedIds] = useState(new Set());
   const [subscribeLoadingId, setSubscribeLoadingId] = useState(null);
   const [filterOpen, setFilterOpen] = useState(false);
   const [filterParams, setFilterParams] = useState({});
   const [currentUser, setCurrentUser] = useState(null);
   const [currentUserLoading, setCurrentUserLoading] = useState(true);
-  const [resultCount, setResultCount] = useState(null);
-  const [hasSearched, setHasSearched] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -70,9 +65,6 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
     };
   }, []);
 
-  const lastReqId = useRef(0);
-  const skipNextSearch = useRef(false);
-
   const TABS = useMemo(
     () => [
       { id: 'popular', label: t('explore.tabs.popular') },
@@ -83,7 +75,7 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
     [t]
   );
 
-  const buildSearchParams = useCallback(() => {
+  const searchParams = useMemo(() => {
     const params = {
       sort: sortBy,
     };
@@ -107,10 +99,8 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
     }
     if (filterParams.gender) params.gender = filterParams.gender;
     if (filterParams.maritalStatus) params.maritalStatus = filterParams.maritalStatus;
-    if (filterParams.ageEnabled) {
-      if (filterParams.ageMin != null) params.ageMin = filterParams.ageMin;
-      if (filterParams.ageMax != null) params.ageMax = filterParams.ageMax;
-    }
+    // Any age bound leaves out profiles without a birth date, so it is sent only when the user has set it.
+    if (filterParams.ageMax != null) params.ageMax = filterParams.ageMax;
 
     const interests = filterParams.interestsEnabled
       ? currentUser?.interests
@@ -153,33 +143,16 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
     [t]
   );
 
-  const searchUsers = useCallback(
-    async (reqId) => {
-      try {
-        setLoading(true);
-
-        const res = await usersApi.search(buildSearchParams());
-
-        // якщо прилетіла стара відповідь — ігноруємо
-        if (reqId !== lastReqId.current) return;
-
-        const list = normalizeUsers(res);
-
-        usePresenceStore.getState().hydrateMany(list);
-        setUsers(list);
-        setResultCount(list.length);
-        setHasSearched(true);
-        updateSubscribedIds(list);
-      } catch (e) {
-        if (reqId !== lastReqId.current) return;
-        console.error('SEARCH ERROR:', e?.response?.status, e?.response?.data, e);
-        setUsers([]);
-      } finally {
-        if (reqId === lastReqId.current) setLoading(false);
-      }
+  const handlePage = useCallback(
+    (list) => {
+      usePresenceStore.getState().hydrateMany(list);
+      updateSubscribedIds(list);
     },
-    [buildSearchParams, updateSubscribedIds]
+    [updateSubscribedIds]
   );
+
+  const { status, users, total, hasMore, error, moreStatus, moreError, loadMore, retry } =
+    useUserSearch(searchParams, { enabled: !currentUserLoading, onPage: handlePage });
 
   const handleSubscribe = useCallback(
     async (user) => {
@@ -225,15 +198,11 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
     setQuery('');
     setSortBy(DEFAULT_SORT);
     setFilterParams({});
-  }, []);
+    retry();
+  }, [retry]);
 
   const handleResetFilters = useCallback(() => {
-    skipNextSearch.current = true;
-
     setFilterParams({});
-    setUsers([]);
-    setResultCount(null);
-    setHasSearched(false);
   }, []);
 
   useEffect(() => {
@@ -257,26 +226,7 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
     };
   }, []);
 
-  useEffect(() => {
-    if (currentUserLoading) return;
-
-    if (skipNextSearch.current) {
-      skipNextSearch.current = false;
-      return;
-    }
-
-    const reqId = ++lastReqId.current;
-
-    const timer = setTimeout(() => {
-      searchUsers(reqId);
-    }, SEARCH_DELAY);
-
-    return () => clearTimeout(timer);
-  }, [query, filterParams, sortBy, searchUsers, currentUserLoading]);
-
-  const hasResults = users.length > 0;
-  const showEmptyState = hasSearched && !loading && !hasResults;
-  const showResults = !loading && hasResults;
+  const showResults = users.length > 0;
 
   return (
     <div className="explore-content">
@@ -428,16 +378,32 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
       </div>
 
       <div className="explore-content__content">
-        {loading && (
+        {status === 'loading' && (
           <div className="explore-content__emptyState">
             <p className="explore-content__emptyText">{t('explore.loading')}</p>
           </div>
         )}
 
-        {showEmptyState && (
+        {status === 'error' && (
+          <div className="explore-content__emptyState explore-content__errorState" role="alert">
+            <p className="explore-content__emptyText">{t('explore.loadError')}</p>
+            <p className="explore-content__errorReason">{getSearchErrorReason(error, t)}</p>
+            <button type="button" className="explore-content__moreBtn" onClick={retry}>
+              {t('explore.retry')}
+            </button>
+          </div>
+        )}
+
+        {status === 'success' && !showResults && (
           <div className="explore-content__emptyState">
             <p className="explore-content__emptyText">{t('explore.nothingFound')}</p>
           </div>
+        )}
+
+        {showResults && typeof total === 'number' && (
+          <p className="explore-content__resultCount" role="status">
+            {t('search.filters.resultCount', { count: total })}
+          </p>
         )}
 
         {showResults && (
@@ -545,6 +511,29 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
             })}
           </ul>
         )}
+
+        {showResults && moreStatus === 'error' && (
+          <div className="explore-content__more" role="alert">
+            <p className="explore-content__errorReason">{getSearchErrorReason(moreError, t)}</p>
+            <button type="button" className="explore-content__moreBtn" onClick={loadMore}>
+              {t('explore.retry')}
+            </button>
+          </div>
+        )}
+
+        {showResults && hasMore && moreStatus !== 'error' && (
+          <div className="explore-content__more">
+            <button
+              type="button"
+              className="explore-content__moreBtn"
+              onClick={loadMore}
+              disabled={moreStatus === 'loading'}
+              aria-busy={moreStatus === 'loading'}
+            >
+              {moreStatus === 'loading' ? t('explore.loading') : t('explore.loadMore')}
+            </button>
+          </div>
+        )}
       </div>
 
       <SearchFilterModal
@@ -556,7 +545,7 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
         }}
         onReset={handleResetFilters}
         initialParams={filterParams}
-        resultCount={loading ? null : resultCount}
+        resultCount={total}
       />
     </div>
   );
