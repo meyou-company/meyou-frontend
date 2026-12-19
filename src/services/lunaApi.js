@@ -26,6 +26,28 @@ export const lunaApi = {
     return data;
   },
 
+  async renameConversation(id, title) {
+    const { data } = await api.patch(apiPath(`/luna/conversations/${id}`), { title });
+    return data;
+  },
+
+  /** In the body, not in the URL: addresses stay in proxy and server logs. */
+  async searchAll({ q, cursor, signal }) {
+    const { data } = await api.post(
+      apiPath("/luna/search"),
+      { q, ...(cursor ? { cursor } : {}) },
+      { signal },
+    );
+    return data;
+  },
+
+  async messagesAround(id, messageId) {
+    const { data } = await api.get(apiPath(`/luna/conversations/${id}/messages`), {
+      params: { around: messageId },
+    });
+    return data;
+  },
+
   async clearConversation(id) {
     const { data } = await api.delete(apiPath(`/luna/conversations/${id}/messages`));
     return data;

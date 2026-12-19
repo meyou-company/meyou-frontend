@@ -339,6 +339,19 @@ body.dark .lunaMenu__item--danger:focus-visible {
   outline: 2px solid var(--luna-accent);
 }
 
+.lunaOlder {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  padding: 6px 14px;
+  border-top: 1px solid var(--luna-line);
+  color: var(--luna-muted);
+  font-size: 13px;
+}
+
 .lunaSheet {
   position: absolute;
   left: 0;
@@ -390,12 +403,14 @@ body.dark .lunaMenu__item--danger:focus-visible {
   background: var(--luna-hover);
 }
 
-.lunaSheet__new {
+.lunaSheet__new,
+.lunaSheet__all,
+.lunaSheet__more,
+.lunaOlder button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 40px;
-  margin-inline-start: auto;
   padding: 0 12px;
   border: 1px solid var(--luna-field-line);
   border-radius: 999px;
@@ -405,6 +420,69 @@ body.dark .lunaMenu__item--danger:focus-visible {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+}
+
+.lunaSheet__new {
+  margin-inline-start: auto;
+}
+
+.lunaSheet__all {
+  flex-shrink: 0;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0 12px 8px;
+}
+
+.lunaSheet__more {
+  justify-content: center;
+  min-height: 44px;
+  width: calc(100% - 24px);
+  margin: 8px 12px;
+}
+
+.lunaOlder button {
+  color: var(--luna-text);
+}
+
+.lunaSheet__field {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.lunaSheet__field .lunaSheet__search {
+  flex: 1;
+  border-color: var(--luna-accent);
+  /* By the side of the panel: the field itself turns with the language of the typed text. */
+  padding-right: 48px;
+
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+.lunaPanel[dir="rtl"] .lunaSheet__field .lunaSheet__search {
+  padding-right: 12px;
+  padding-left: 48px;
+}
+
+.lunaSheet__clear {
+  position: absolute;
+  inset-block: 0 8px;
+  inset-inline-end: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--luna-muted);
+  cursor: pointer;
+}
+
+.lunaSheet__scroll.is-stale {
+  opacity: 0.5;
 }
 
 .lunaSheet button:disabled {
@@ -496,6 +574,10 @@ body.dark .lunaMenu__item--danger:focus-visible {
   text-align: right;
 }
 
+.lunaSheet__from {
+  font-weight: 700;
+}
+
 .lunaSheet__title,
 .lunaSheet__preview {
   overflow: hidden;
@@ -567,6 +649,48 @@ body.dark .lunaMenu__item--danger:focus-visible {
   cursor: pointer;
   background: transparent;
   color: inherit;
+}
+
+.lunaRename__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--luna-field-line);
+  border-radius: 12px;
+  background: var(--luna-field);
+  color: inherit;
+  font: inherit;
+  /* iOS zooms the page when a smaller field gets the focus. */
+  font-size: 16px;
+}
+
+.lunaRename__count {
+  margin: 4px 4px 12px;
+  color: var(--luna-muted);
+  font-size: 12px;
+  text-align: end;
+}
+
+.lunaRename__count.is-over,
+.lunaRename__error {
+  color: var(--luna-danger);
+  font-weight: 700;
+}
+
+.lunaRename__error {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.lunaConfirm__actions .lunaConfirm__primary {
+  background: #6d28d9;
+  color: #fff;
+}
+
+.lunaConfirm__primary:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .lunaConfirm__danger {

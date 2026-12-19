@@ -2902,7 +2902,18 @@
     "historyFilter": "Название или последнее сообщение",
     "lastWeek": "Последние 7 дней",
     "earlier": "Ранее",
-    "you": "Вы"
+    "you": "Вы",
+    "renameChat": "Переименовать",
+    "renameChatTitle": "Переименовать чат",
+    "renameChatLabel": "Название чата",
+    "chatActions": "Действия с чатом",
+    "searchAll": "Поиск во всех чатах",
+    "searchAllPlaceholder": "Названия, ваши сообщения и ответы",
+    "searchAllHint": "Введите не менее 2 символов.",
+    "clearSearch": "Очистить поиск",
+    "showMore": "Показать ещё",
+    "olderPart": "Более ранняя часть чата",
+    "toLatest": "К последним сообщениям"
   },
   "lunmeyo": {
     "tabs": {

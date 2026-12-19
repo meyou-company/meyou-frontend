@@ -2411,7 +2411,18 @@
     "historyFilter": "Başlık veya son mesaj",
     "lastWeek": "Son 7 gün",
     "earlier": "Daha eski",
-    "you": "Siz"
+    "you": "Siz",
+    "renameChat": "Yeniden adlandır",
+    "renameChatTitle": "Sohbeti yeniden adlandır",
+    "renameChatLabel": "Sohbet başlığı",
+    "chatActions": "Sohbet işlemleri",
+    "searchAll": "Tüm sohbetlerde ara",
+    "searchAllPlaceholder": "Başlıklar, mesajların ve yanıtlar",
+    "searchAllHint": "En az 2 karakter yazın.",
+    "clearSearch": "Aramayı temizle",
+    "showMore": "Daha fazla göster",
+    "olderPart": "Sohbetin eski bölümü",
+    "toLatest": "Son mesajlara git"
   },
   "lunmeyo": {
     "tabs": {

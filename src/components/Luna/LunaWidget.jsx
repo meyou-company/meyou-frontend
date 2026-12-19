@@ -140,7 +140,7 @@ export default function LunaWidget() {
   useEffect(() => {
     if (!isOpen) return undefined;
     const onKey = (event) => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || event.isComposing) return;
       // Close the top layer only: dialog, then history/search, then the panel.
       const { confirm, cancelConfirm, sheet, setSheet } = useLunaStore.getState();
       if (confirm) cancelConfirm();

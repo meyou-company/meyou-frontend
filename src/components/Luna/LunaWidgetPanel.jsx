@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import {
-  LuHistory, LuMessageSquarePlus, LuMic, LuPalette, LuPaperclip, LuPause,
+  LuArrowDown, LuHistory, LuMessageSquarePlus, LuMessagesSquare, LuMic, LuPalette, LuPaperclip, LuPause,
   LuPlay, LuPlus, LuSearch, LuSend, LuSquare, LuTrash2, LuX,
 } from "react-icons/lu";
 import EmojiPickerButton from "../EmojiPicker/EmojiPickerButton";
@@ -16,11 +16,12 @@ import {
 import { getApiErrorMessage, isLunaRetryAllowed } from "../../utils/getApiErrorMessage";
 import { lunaApi } from "../../services/lunaApi";
 import { copyText } from "../../utils/copyText";
-import { placeLunaMenu } from "../../utils/lunaMenu";
 import { getLocaleDirection } from "../../i18n/config";
 import LunaMessage from "./LunaMessage";
 import LunaRunner from "./LunaRunner";
-import { LunaHistorySheet, LunaSearchSheet } from "./LunaSheets";
+import LunaRename from "./LunaRename";
+import { LunaHistorySheet, LunaSearchAllSheet, LunaSearchSheet } from "./LunaSheets";
+import { useLunaMenu } from "./useLunaMenu";
 import "./LunaWidget.scss";
 
 const GREET_KEY = "lunmeyo.luna.chatHello";
@@ -32,6 +33,7 @@ const LUNA_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const LUNA_TEXTAREA_MAX_PX = 132;
 const LUNA_STICK_THRESHOLD_PX = 80;
 const LUNA_NOTICE_MS = 2000;
+const LUNA_HIGHLIGHT_MS = 3000;
 const FOCUSABLE = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), [tabindex="0"]';
 
 /** With a touch screen, focus would open the keyboard over the chat. */
@@ -164,7 +166,12 @@ function LunaNotice({ notice, onDone }) {
 function LunaThread({ paused, dir }) {
   const { t } = useTranslation();
   const appearance = useChosenAppearance();
-  const messages = useLunaStore((s) => s.messages);
+  const inFound = useLunaStore((s) => Boolean(s.found) && s.found.conversationId === s.conversationId);
+  const messages = useLunaStore((s) =>
+    s.found && s.found.conversationId === s.conversationId ? s.found.messages : s.messages,
+  );
+  const showLatest = useLunaStore((s) => s.showLatest);
+  const clearHighlight = useLunaStore((s) => s.clearHighlight);
   const sending = useLunaStore((s) => s.sending);
   const mutating = useLunaStore((s) => s.mutating);
   const historyPending = useLunaStore((s) => s.loading && !s.supportsConversations);
@@ -344,13 +351,22 @@ function LunaThread({ paused, dir }) {
   );
   const clearNotice = useCallback(() => setNotice(null), []);
 
+  const showHighlighted = useCallback(() => {
+    const scroller = scrollerRef.current;
+    const el = highlightMessageId && scroller?.querySelector(`[data-luna-msg="${highlightMessageId}"]`);
+    if (!el) return false;
+    stickToBottomRef.current = false;
+    // A message longer than the chat is read from its beginning.
+    el.scrollIntoView({ block: el.offsetHeight > scroller.clientHeight ? "start" : "center" });
+    return true;
+  }, [highlightMessageId]);
+
+  // The found message is marked for a moment; while it is, a refresh of the chat does not move it away.
   useEffect(() => {
-    if (!highlightMessageId || !scrollerRef.current) return;
-    const el = scrollerRef.current.querySelector(
-      `[data-luna-msg="${highlightMessageId}"]`,
-    );
-    el?.scrollIntoView({ block: "center" });
-  }, [highlightMessageId, messages]);
+    if (opening || !showHighlighted()) return undefined;
+    const id = window.setTimeout(clearHighlight, LUNA_HIGHLIGHT_MS);
+    return () => window.clearTimeout(id);
+  }, [opening, showHighlighted, clearHighlight, messages]);
 
   const prompts = [
     ["site", t("luna.promptMessages.site")],
@@ -544,6 +560,7 @@ function LunaThread({ paused, dir }) {
         onLoadCapture={(event) => {
           // A photo that arrives late must not push the last message out of sight.
           const el = event.currentTarget;
+          if (showHighlighted()) return;
           if (stickToBottomRef.current) el.scrollTop = el.scrollHeight;
         }}
         onScroll={(event) => {
@@ -623,6 +640,23 @@ function LunaThread({ paused, dir }) {
           </div>
         ) : null}
       </div>
+      {inFound && !opening ? (
+        <div className="lunaOlder">
+          <span>{t("luna.olderPart")}</span>
+          <button
+            type="button"
+            onClick={() => {
+              stickToBottomRef.current = true;
+              showLatest();
+              // This button is gone now and would take the focus with it.
+              if (hasMouse()) textareaRef.current?.focus({ preventScroll: true });
+            }}
+          >
+            <LuArrowDown size={16} aria-hidden="true" />
+            {t("luna.toLatest")}
+          </button>
+        </div>
+      ) : null}
       <LunaNotice notice={notice} onDone={clearNotice} />
       {/* The direction decides on which side the character lives. */}
       <LunaRunner key={dir} appearance={appearance} paused={paused} />
@@ -851,11 +885,11 @@ function LunaPanel({ onClose }) {
   const createConversation = useLunaStore((s) => s.createConversation);
   const clearConversation = useLunaStore((s) => s.clearConversation);
   const deleteConversation = useLunaStore((s) => s.deleteConversation);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [menuPos, setMenuPos] = useState(null);
   const [changing, setChanging] = useState(false);
-  const menuBtnRef = useRef(null);
-  const menuRef = useRef(null);
+  const canSearchAll = useLunaStore((s) => s.canSearchAll);
+  const {
+    anchorRef: menuBtnRef, menuRef, menuOpen, menuStyle, toggleMenu, closeMenu,
+  } = useLunaMenu({ dir, height: 280 });
   const [paused, setPaused] = useState(() => {
     try {
       return localStorage.getItem(PAUSE_KEY) === "1";
@@ -878,72 +912,6 @@ function LunaPanel({ onClose }) {
     }
   };
 
-  const closeMenu = useCallback(() => setMenuOpen(false), []);
-
-  const positionMenu = useCallback(() => {
-    const rect = menuBtnRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const height = menuRef.current?.offsetHeight || 280;
-    setMenuPos(
-      placeLunaMenu(rect, {
-        width: window.innerWidth,
-        height: window.innerHeight,
-      }, { height, rtl: dir === "rtl" }),
-    );
-  }, [dir]);
-
-  const toggleMenu = () => setMenuOpen((open) => !open);
-
-  useEffect(() => {
-    if (!menuOpen) return undefined;
-    positionMenu();
-    const onPointer = (event) => {
-      const target = event.target;
-      if (!(target instanceof Node)) return;
-      if (menuBtnRef.current?.contains(target)) return;
-      if (menuRef.current?.contains(target)) return;
-      closeMenu();
-    };
-    const onKey = (event) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        closeMenu();
-        menuBtnRef.current?.focus();
-        return;
-      }
-      if (event.key !== "ArrowDown" && event.key !== "ArrowUp" && event.key !== "Home" && event.key !== "End") {
-        return;
-      }
-      const items = [...(menuRef.current?.querySelectorAll('[role="menuitem"]') ?? [])];
-      if (!items.length) return;
-      event.preventDefault();
-      const current = items.indexOf(document.activeElement);
-      let next = 0;
-      if (event.key === "ArrowDown") next = current < 0 ? 0 : (current + 1) % items.length;
-      if (event.key === "ArrowUp") next = current < 0 ? items.length - 1 : (current - 1 + items.length) % items.length;
-      if (event.key === "End") next = items.length - 1;
-      items[next]?.focus();
-    };
-    const onReposition = () => positionMenu();
-    document.addEventListener("mousedown", onPointer);
-    document.addEventListener("touchstart", onPointer);
-    window.addEventListener("keydown", onKey, true);
-    window.addEventListener("resize", onReposition);
-    window.addEventListener("scroll", onReposition, true);
-    requestAnimationFrame(() => {
-      menuRef.current?.querySelector('[role="menuitem"]')?.focus();
-      positionMenu();
-    });
-    return () => {
-      document.removeEventListener("mousedown", onPointer);
-      document.removeEventListener("touchstart", onPointer);
-      window.removeEventListener("keydown", onKey, true);
-      window.removeEventListener("resize", onReposition);
-      window.removeEventListener("scroll", onReposition, true);
-    };
-  }, [menuOpen, closeMenu, positionMenu]);
-
   const runMenuAction = (action) => {
     closeMenu();
     action();
@@ -958,18 +926,7 @@ function LunaPanel({ onClose }) {
           dir={dir}
           role="menu"
           aria-label={t("luna.moreActions")}
-          style={
-            menuPos
-              ? {
-                  position: "fixed",
-                  top: menuPos.top,
-                  left: menuPos.left,
-                  width: menuPos.width,
-                  maxHeight: menuPos.maxHeight,
-                  zIndex: 11050,
-                }
-              : { position: "fixed", visibility: "hidden" }
-          }
+          style={menuStyle}
         >
           {supportsConversations ? (
             <>
@@ -1000,6 +957,17 @@ function LunaPanel({ onClose }) {
                 <LuSearch size={18} className="lunaMenu__icon" aria-hidden="true" />
                 <span className="lunaMenu__label">{t("luna.search")}</span>
               </button>
+              {canSearchAll ? (
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="lunaMenu__item"
+                  onClick={() => runMenuAction(() => setSheet("searchAll"))}
+                >
+                  <LuMessagesSquare size={18} className="lunaMenu__icon" aria-hidden="true" />
+                  <span className="lunaMenu__label">{t("luna.searchAll")}</span>
+                </button>
+              ) : null}
             </>
           ) : null}
           <button
@@ -1105,8 +1073,12 @@ function LunaPanel({ onClose }) {
         ) : (
           <LunaThread paused={paused} dir={dir} />
         )}
-        {sheet === "history" ? <LunaHistorySheet /> : null}
+        {sheet === "history" ? <LunaHistorySheet dir={dir} /> : null}
+        {sheet === "searchAll" ? <LunaSearchAllSheet /> : null}
         {sheet === "search" ? <LunaSearchSheet /> : null}
+        {confirm?.kind === "rename" ? (
+          <LunaRename key={confirm.conversationId} conversationId={confirm.conversationId} />
+        ) : null}
         <LunaConfirm
           confirm={confirm}
           busy={mutating || sending}

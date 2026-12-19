@@ -2415,7 +2415,18 @@
     "historyFilter": "Titre ou dernier message",
     "lastWeek": "7 derniers jours",
     "earlier": "Plus ancien",
-    "you": "Vous"
+    "you": "Vous",
+    "renameChat": "Renommer",
+    "renameChatTitle": "Renommer la discussion",
+    "renameChatLabel": "Titre de la discussion",
+    "chatActions": "Actions de la discussion",
+    "searchAll": "Rechercher dans toutes les discussions",
+    "searchAllPlaceholder": "Titres, vos messages et réponses",
+    "searchAllHint": "Saisissez au moins 2 caractères.",
+    "clearSearch": "Effacer la recherche",
+    "showMore": "Afficher plus",
+    "olderPart": "Partie plus ancienne de la discussion",
+    "toLatest": "Aux derniers messages"
   },
   "lunmeyo": {
     "tabs": {

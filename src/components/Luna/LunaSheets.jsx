@@ -1,7 +1,10 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { LuMessageSquarePlus, LuSearch, LuTrash2, LuX } from "react-icons/lu";
-import { useLunaStore } from "../../zustand/useLunaStore";
+import {
+  LuEllipsisVertical, LuMessageSquarePlus, LuMessagesSquare, LuPencil, LuSearch, LuTrash2, LuX,
+} from "react-icons/lu";
+import { SEARCH_ALL_MIN, useLunaStore } from "../../zustand/useLunaStore";
 import { getApiErrorMessage } from "../../utils/getApiErrorMessage";
 import { conversationDisplayTitle } from "../../utils/lunaConversations";
 import {
@@ -11,6 +14,7 @@ import {
   searchSnippet,
   splitMatches,
 } from "../../utils/lunaHistory";
+import { useLunaMenu } from "./useLunaMenu";
 
 /** A short list needs no filter. */
 const FILTER_FROM = 6;
@@ -53,7 +57,7 @@ function SheetHead({ icon, title, children }) {
   );
 }
 
-export function LunaHistorySheet() {
+export function LunaHistorySheet({ dir }) {
   const { t, i18n } = useTranslation();
   const conversations = useLunaStore((s) => s.conversations);
   const conversationId = useLunaStore((s) => s.conversationId);
@@ -63,7 +67,30 @@ export function LunaHistorySheet() {
   const openConversation = useLunaStore((s) => s.openConversation);
   const requestNewChat = useLunaStore((s) => s.requestNewChat);
   const requestDelete = useLunaStore((s) => s.requestDelete);
+  const requestRename = useLunaStore((s) => s.requestRename);
+  const canRename = useLunaStore((s) => s.canRename);
+  const canSearchAll = useLunaStore((s) => s.canSearchAll);
+  const confirming = useLunaStore((s) => Boolean(s.confirm));
+  const setSheet = useLunaStore((s) => s.setSheet);
+  const runSearchAll = useLunaStore((s) => s.runSearchAll);
   const [query, setQuery] = useState("");
+  const [menuFor, setMenuFor] = useState(null);
+  const { anchorRef, menuRef, menuOpen, menuStyle, setMenuOpen, closeMenu } = useLunaMenu({
+    dir, width: 220, height: 108,
+  });
+  // The dialog of a row gives the focus back to the button of that row.
+  const returnRef = useRef(null);
+  useEffect(() => {
+    if (confirming) return;
+    returnRef.current?.focus({ preventScroll: true });
+    returnRef.current = null;
+  }, [confirming]);
+  const runRowAction = (action) => {
+    const id = menuFor;
+    returnRef.current = anchorRef.current;
+    closeMenu();
+    action(id);
+  };
   const untitled = t("luna.untitled");
   const language = i18n.language;
   const day = new Intl.RelativeTimeFormat(language, { numeric: "auto" });
@@ -94,6 +121,19 @@ export function LunaHistorySheet() {
           aria-label={t("luna.historyFilter")}
           maxLength={120}
         />
+      ) : null}
+      {canSearchAll ? (
+        <button
+          type="button"
+          className="lunaSheet__all"
+          onClick={() => {
+            setSheet("searchAll");
+            if (query.trim()) void runSearchAll(query);
+          }}
+        >
+          <LuMessagesSquare size={16} aria-hidden="true" />
+          {t("luna.searchAll")}
+        </button>
       ) : null}
       {sending ? (
         <p className="lunaSheet__empty" role="status">
@@ -138,21 +178,179 @@ export function LunaHistorySheet() {
                       ) : null}
                       <small>{formatWhen(item.updatedAt, language)}</small>
                     </button>
-                    <button
-                      type="button"
-                      className="lunaSheet__delete"
-                      aria-label={`${t("luna.deleteChat")}: ${title}`}
-                      disabled={busy}
-                      onClick={() => requestDelete(item.id)}
-                    >
-                      <LuTrash2 size={16} />
-                    </button>
+                    {canRename ? (
+                      <button
+                        type="button"
+                        className="lunaSheet__delete"
+                        aria-label={`${t("luna.chatActions")}: ${title}`}
+                        aria-haspopup="menu"
+                        aria-expanded={menuOpen && menuFor === item.id}
+                        disabled={busy}
+                        onClick={(event) => {
+                          anchorRef.current = event.currentTarget;
+                          setMenuFor(item.id);
+                          setMenuOpen(!(menuOpen && menuFor === item.id));
+                        }}
+                      >
+                        <LuEllipsisVertical size={18} />
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        className="lunaSheet__delete"
+                        aria-label={`${t("luna.deleteChat")}: ${title}`}
+                        disabled={busy}
+                        onClick={() => requestDelete(item.id)}
+                      >
+                        <LuTrash2 size={16} />
+                      </button>
+                    )}
                   </li>
                 );
               })}
             </ul>
           </section>
         ))}
+      </div>
+      {menuOpen
+        ? createPortal(
+            <div
+              ref={menuRef}
+              className="lunaMenu"
+              dir={dir}
+              role="menu"
+              aria-label={t("luna.chatActions")}
+              style={menuStyle}
+            >
+              <button
+                type="button"
+                role="menuitem"
+                className="lunaMenu__item"
+                onClick={() => runRowAction(requestRename)}
+              >
+                <LuPencil size={18} className="lunaMenu__icon" aria-hidden="true" />
+                <span className="lunaMenu__label">{t("luna.renameChat")}</span>
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                className="lunaMenu__item lunaMenu__item--danger"
+                onClick={() => runRowAction(requestDelete)}
+              >
+                <LuTrash2 size={18} className="lunaMenu__icon" aria-hidden="true" />
+                <span className="lunaMenu__label">{t("luna.deleteChatConfirm")}</span>
+              </button>
+            </div>,
+            document.body,
+          )
+        : null}
+    </div>
+  );
+}
+
+/** Search in every conversation, unlike `LunaSearchSheet`, which looks in the open one. */
+export function LunaSearchAllSheet() {
+  const { t, i18n } = useTranslation();
+  const { query, items, nextCursor, searching, loadingMore, error } = useLunaStore((s) => s.searchAll);
+  const runSearchAll = useLunaStore((s) => s.runSearchAll);
+  const canSearchAll = useLunaStore((s) => s.canSearchAll);
+  const openFound = useLunaStore((s) => s.openFound);
+  const busy = useLunaStore((s) => s.sending || s.mutating);
+  const inputRef = useRef(null);
+  const tooShort = query.trim().length < SEARCH_ALL_MIN;
+
+  return (
+    <div className="lunaSheet lunaSheet--all" role="dialog" aria-label={t("luna.searchAll")}>
+      <SheetHead icon={<LuMessagesSquare size={16} aria-hidden="true" />} title={t("luna.searchAll")} />
+      <div className="lunaSheet__field">
+        <input
+          ref={inputRef}
+          type="search"
+          className="lunaSheet__search"
+          dir="auto"
+          value={query}
+          onChange={(event) => void runSearchAll(event.target.value)}
+          placeholder={t("luna.searchAllPlaceholder")}
+          aria-label={t("luna.searchAll")}
+          maxLength={120}
+          enterKeyHint="search"
+          autoFocus
+        />
+        {query ? (
+          <button
+            type="button"
+            className="lunaSheet__clear"
+            aria-label={t("luna.clearSearch")}
+            onClick={() => {
+              void runSearchAll("");
+              inputRef.current?.focus();
+            }}
+          >
+            <LuX size={16} />
+          </button>
+        ) : null}
+      </div>
+      <div className="lunaSheet__status" role="status">
+        {searching ? (
+          <p className="lunaSheet__empty">{t("common.loading")}</p>
+        ) : tooShort ? (
+          <p className="lunaSheet__empty">{t("luna.searchAllHint")}</p>
+        ) : !error && !nextCursor && items.length === 0 ? (
+          <p className="lunaSheet__empty">{t("luna.searchEmpty")}</p>
+        ) : null}
+      </div>
+      <div className={`lunaSheet__scroll${searching ? " is-stale" : ""}`} aria-busy={searching}>
+        <ul className="lunaSheet__list">
+          {items.map((item) => {
+            const title = item.conversationTitle.trim() || t("luna.untitled");
+            return (
+              <li key={item.messageId ?? `c-${item.conversationId}`}>
+                <button
+                  type="button"
+                  className="lunaSheet__item"
+                  disabled={busy || searching}
+                  onClick={() => void openFound(item)}
+                >
+                  <span className="lunaSheet__title lunaSheet__from" dir="auto">
+                    {item.messageId ? title : <Marked text={title} query={query} />}
+                  </span>
+                  {item.messageId ? (
+                    <span className="lunaSheet__match" dir="auto">
+                      <Marked text={searchSnippet(item.snippet, query)} query={query} />
+                    </span>
+                  ) : null}
+                  <small>
+                    {item.messageId ? `${t(item.role === "user" ? "luna.you" : "luna.name")} · ` : ""}
+                    {formatWhen(item.date, i18n.language)}
+                  </small>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        {error ? (
+          <div className="lunaSheet__empty" role="alert">
+            {getApiErrorMessage(error, "luna.error")}{" "}
+            {canSearchAll ? (
+              <button
+                type="button"
+                className="lunaRetry"
+                onClick={() => void runSearchAll(query, { more: items.length > 0 })}
+              >
+                {t("luna.retry")}
+              </button>
+            ) : null}
+          </div>
+        ) : nextCursor && !searching ? (
+          <button
+            type="button"
+            className="lunaSheet__more"
+            aria-disabled={loadingMore}
+            onClick={() => void runSearchAll(null, { more: true })}
+          >
+            {t(loadingMore ? "common.loading" : "luna.showMore")}
+          </button>
+        ) : null}
       </div>
     </div>
   );
@@ -167,7 +365,10 @@ export function LunaSearchSheet() {
   const messages = useLunaStore((s) => s.messages);
   const search = useLunaStore((s) => s.search);
   const jumpToMessage = useLunaStore((s) => s.jumpToMessage);
-  // The chat shows the newest 200 messages; an older match opens here instead.
+  const openFound = useLunaStore((s) => s.openFound);
+  const conversationId = useLunaStore((s) => s.conversationId);
+  const canOpenOld = useLunaStore((s) => s.canSearchAll);
+  // The chat shows the newest 200 messages; with an older server an older match opens here instead.
   const [expandedId, setExpandedId] = useState(null);
 
   return (
@@ -212,9 +413,10 @@ export function LunaSearchSheet() {
                 <button
                   type="button"
                   className="lunaSheet__item"
-                  aria-expanded={inChat ? undefined : expanded}
+                  aria-expanded={inChat || canOpenOld ? undefined : expanded}
                   onClick={() => {
-                    if (inChat) jumpToMessage(msg.id);
+                    if (canOpenOld) void openFound({ conversationId, messageId: msg.id });
+                    else if (inChat) jumpToMessage(msg.id);
                     else setExpandedId(expanded ? null : msg.id);
                   }}
                 >

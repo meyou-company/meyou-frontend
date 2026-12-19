@@ -2217,7 +2217,18 @@
     "historyFilter": "العنوان أو آخر رسالة",
     "lastWeek": "آخر 7 أيام",
     "earlier": "أقدم",
-    "you": "أنت"
+    "you": "أنت",
+    "renameChat": "إعادة التسمية",
+    "renameChatTitle": "إعادة تسمية المحادثة",
+    "renameChatLabel": "عنوان المحادثة",
+    "chatActions": "إجراءات المحادثة",
+    "searchAll": "بحث في كل المحادثات",
+    "searchAllPlaceholder": "العناوين ورسائلك والردود",
+    "searchAllHint": "اكتب حرفين على الأقل.",
+    "clearSearch": "مسح البحث",
+    "showMore": "عرض المزيد",
+    "olderPart": "جزء أقدم من المحادثة",
+    "toLatest": "إلى أحدث الرسائل"
   },
   "lunmeyo": {
     "tabs": {

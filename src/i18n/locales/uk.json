@@ -2912,7 +2912,18 @@
     "historyFilter": "Назва або останнє повідомлення",
     "lastWeek": "Останні 7 днів",
     "earlier": "Раніше",
-    "you": "Ви"
+    "you": "Ви",
+    "renameChat": "Перейменувати",
+    "renameChatTitle": "Перейменувати розмову",
+    "renameChatLabel": "Назва розмови",
+    "chatActions": "Дії з розмовою",
+    "searchAll": "Пошук у всіх розмовах",
+    "searchAllPlaceholder": "Назви, ваші повідомлення й відповіді",
+    "searchAllHint": "Введіть щонайменше 2 символи.",
+    "clearSearch": "Очистити пошук",
+    "showMore": "Показати ще",
+    "olderPart": "Давніша частина розмови",
+    "toLatest": "До останніх повідомлень"
   },
   "lunmeyo": {
     "tabs": {
