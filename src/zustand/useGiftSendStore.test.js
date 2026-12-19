@@ -253,31 +253,67 @@ describe('page reload', () => {
   });
 });
 
-describe('API older than clientId', () => {
-  it('the gift is sent without the key, once', async () => {
-    giftsApi.send.mockImplementation(async (body) => {
-      if ('clientId' in body) throw oldApi();
-      return { id: 'g' };
+describe('an error never changes the key', () => {
+  const errors = [
+    ['network', lost, 'unknown'],
+    ['500', () => httpError(500, 'INTERNAL_ERROR'), 'unknown'],
+    ['503 gifts', () => httpError(503, 'GIFTS_TEMPORARILY_UNAVAILABLE'), 'failed'],
+    ['429', () => httpError(429, 'RATE_LIMITED', { retryAfterSeconds: 5 }), 'failed'],
+    ['400', () => httpError(400, 'VALIDATION_ERROR'), 'failed'],
+    ['400 of an API without clientId', oldApi, 'failed'],
+    ['401', () => httpError(401, 'UNAUTHORIZED'), 'failed'],
+    ['403', () => httpError(403, 'USER_BLOCKED'), 'failed'],
+    ['404', () => httpError(404, 'NOT_FOUND'), 'failed'],
+    ['session not refreshed', () => Object.assign(new Error('x'), { isTransientAuthError: true }), 'failed'],
+  ];
+
+  it.each(errors)('%s: closed, page reloaded, chosen again', async (_n, error, status) => {
+    giftsApi.send.mockImplementation(async () => {
+      throw error();
     });
-    const jobs = await finish(store().send([pair('a', 'x')], getUserId));
-    expect(jobs[0].status).toBe('sent');
-    expect(calls()[1]).toEqual({ giftId: 'a', receiverId: 'x' });
+    await finish(store().send([pair('a', 'x'), pair('a', 'y')], getUserId));
+    const keys = Object.fromEntries(store().jobs.map((j) => [j.receiverId, j.clientId]));
+    expect(store().jobs[0].status).toBe(status);
+    store().close();
+    const saved = sessionStorage.getItem(STORAGE_KEY);
+    store().reset();
+    sessionStorage.setItem(STORAGE_KEY, saved);
+
+    const gifts = fakeServer();
+    await finish(store().send([pair('a', 'x'), pair('a', 'y')], getUserId));
+    // Every request of the test, refused ones too, had the key of its pair.
+    calls().forEach((c) => expect(c.clientId).toBe(keys[c.receiverId]));
+    expect([...gifts.keys()].sort()).toEqual(Object.values(keys).sort());
+    expect(store().parked).toEqual([]);
   });
 
-  it('a lost answer there is never repeated', async () => {
-    giftsApi.send.mockImplementation(async (body) => {
-      throw 'clientId' in body ? oldApi() : lost();
+  it('an API that refuses clientId gets no request without it', async () => {
+    giftsApi.send.mockImplementation(async () => {
+      throw oldApi();
     });
     await finish(store().send([pair('a', 'x')], getUserId));
-    expect(calls()).toHaveLength(2);
-    expect(statuses()).toEqual(['unknown']);
-    expect(await store().retry(getUserId)).toBeNull();
+    expect(calls()).toHaveLength(1);
+    expect(calls()[0].clientId).toBeTruthy();
+    expect(statuses()).toEqual(['failed']);
   });
 
-  it('after a lost answer of the new API the key is never dropped', async () => {
+  it('after a lost answer a refused clientId leaves the result unknown, with the key', async () => {
     giftsApi.send.mockRejectedValueOnce(lost()).mockRejectedValue(oldApi());
     await finish(store().send([pair('a', 'x')], getUserId));
-    expect(calls().every((c) => c.clientId)).toBe(true);
+    expect(new Set(calls().map((c) => c.clientId)).size).toBe(1);
+    expect(calls()[0].clientId).toBeTruthy();
     expect(statuses()).toEqual(['unknown']);
+  });
+
+  it('409: the key is replaced only when the person chooses the gift again', async () => {
+    giftsApi.send.mockRejectedValue(httpError(409, 'GIFT_CLIENT_ID_CONFLICT'));
+    await finish(store().send([pair('a', 'x')], getUserId));
+    expect(await store().retry(getUserId)).toBeNull();
+    expect(calls()).toHaveLength(1);
+    store().close();
+    fakeServer();
+    const jobs = await finish(store().send([pair('a', 'x')], getUserId));
+    expect(calls()[1].clientId).not.toBe(calls()[0].clientId);
+    expect(jobs[0].status).toBe('sent');
   });
 });
