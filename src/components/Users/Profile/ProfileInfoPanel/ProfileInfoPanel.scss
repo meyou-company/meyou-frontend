@@ -707,3 +707,37 @@
     }
   }
 }
+
+/* Own profile: six cards (friends / followers / following open their list) */
+.stats.stats--own {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+
+  @media (min-width: 1024px) {
+    gap: 16px 40px;
+  }
+}
+
+.statCard--link {
+  min-width: 0;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    border-color: #ff4fb1;
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #805cff;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

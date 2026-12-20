@@ -52,3 +52,34 @@ export function normalizeConnectionCounts(raw) {
     vip: Number.isFinite(source.vip) ? source.vip : 0,
   };
 }
+
+/** Counters after one confirmed change; `null` (never loaded) stays unknown instead of turning into a zero. */
+export function moveConnectionCounts(counts, tabId, user) {
+  if (!counts) return counts;
+  const next = { ...counts, [tabId]: Math.max(0, counts[tabId] - 1) };
+  // Unfollowed a friend: they still follow me. Followed a follower back: now we are friends.
+  if (tabId === "friends" && user?.isFollowingMe !== false) next.followers += 1;
+  if (tabId === "followers") next.friends += 1;
+  return next;
+}
+
+/** Case, accents and extra spaces do not matter; "İ" and "i" match too. */
+function foldText(value) {
+  return String(value ?? "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Username (with or without "@"), first name, last name, or both in any order. */
+export function matchesConnectionQuery(user, query) {
+  const needle = foldText(query).replace(/^@/, "");
+  if (!needle) return true;
+  const first = foldText(user?.firstName);
+  const last = foldText(user?.lastName);
+  return [foldText(user?.username), `${first} ${last}`.trim(), `${last} ${first}`.trim()].some(
+    (text) => text.includes(needle),
+  );
+}

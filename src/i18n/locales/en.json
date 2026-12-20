@@ -619,7 +619,12 @@
       "emptyVip": "No VIP friends yet",
       "emptySearch": "No one found for this query",
       "loadError": "Could not load the list",
-      "actionError": "Could not update the subscription"
+      "actionError": "Could not update the subscription",
+      "subscribe": "Follow",
+      "refreshError": "Could not refresh the list. Showing the last loaded data.",
+      "emptyHint": "Find interesting people and follow them.",
+      "emptySearchHint": "Check the spelling or try another name.",
+      "searchPartial": "No matches so far: only part of the list has been checked."
     }
   },
   "landing": {

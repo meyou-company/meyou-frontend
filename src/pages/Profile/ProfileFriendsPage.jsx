@@ -4,7 +4,14 @@ import { useTranslation } from "react-i18next";
 import { usersApi } from "../../services/usersApi";
 import { getFriendsFromUser } from "../../utils/profileFriends";
 import { getProfileRouteHandle } from "../../utils/profileFriendNav";
+import { LuCloudOff, LuSearchX, LuUsers } from "react-icons/lu";
 import FriendsListRows from "../../components/Friends/FriendsListRows";
+import {
+  FriendsHeader,
+  FriendsSearchField,
+  FriendsSkeleton,
+  FriendsState,
+} from "../../components/Friends/FriendsParts";
 import "../../components/Friends/FriendsContent.scss";
 
 function matchQuery(user, q) {
@@ -84,34 +91,20 @@ export default function ProfileFriendsPage() {
 
   return (
     <div className="friends-content">
-      <header className="friends-content__header">
-        <button
-          type="button"
-          className="friends-content__backBtn"
-          onClick={() => navigate(`/profile/${usernameNorm}`)}
-          aria-label={t("common.back")}
-        >
-          <img src="/icon1/Vector.png" alt="" aria-hidden="true" className="friends-content__backIcon" />
-        </button>
-        <h1 className="friends-content__title">
-          {t("profile.friendsPage.title", { name: displayName || usernameNorm })}
-        </h1>
-      </header>
+      <FriendsHeader
+        title={t("profile.friendsPage.title", { name: displayName || usernameNorm })}
+        onBack={() => navigate(`/profile/${usernameNorm}`)}
+      />
 
-      <div className="friends-content__searchWrap">
-        <input
-          type="text"
-          className="friends-content__search"
-          placeholder={t("profile.friendsPage.searchPlaceholder")}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          aria-label={t("common.search")}
-        />
-      </div>
+      <FriendsSearchField
+        value={query}
+        onChange={setQuery}
+        placeholder={t("profile.friendsPage.searchPlaceholder")}
+      />
 
-      <div className="friends-content__tabs" role="tablist" aria-label={t("profile.friendsPage.sections")}>
+      <div className="friends-content__tabs friends-content__tabs--single" role="tablist" aria-label={t("profile.friendsPage.sections")}>
         <div
-          className="friends-content__tab friends-content__tabActive friends-content__tabSingle"
+          className="friends-content__tab friends-content__tabActive"
           role="tab"
           aria-selected="true"
         >
@@ -121,15 +114,14 @@ export default function ProfileFriendsPage() {
 
       <div className="friends-content__listWrap">
         {loading ? (
-          <p className="friends-content__empty">{t("common.loading")}</p>
+          <FriendsSkeleton />
         ) : errorMessage ? (
-          <p className="friends-content__empty">{errorMessage}</p>
+          <FriendsState alert icon={<LuCloudOff />} title={errorMessage} />
         ) : filtered.length === 0 ? (
-          <p className="friends-content__empty">
-            {query.trim()
-              ? t("profile.friendsPage.noResults")
-              : t("profile.friendsPage.noFriends")}
-          </p>
+          <FriendsState
+            icon={query.trim() ? <LuSearchX /> : <LuUsers />}
+            title={t(query.trim() ? "profile.friendsPage.noResults" : "profile.friendsPage.noFriends")}
+          />
         ) : (
           <FriendsListRows
             users={filtered}

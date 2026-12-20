@@ -95,14 +95,23 @@ function VisibilityTable({ rows, visibility, onChange }) {
   );
 }
 
+const CONNECTION_STATS = [
+  { tab: 'friends', labelKey: 'profile.info.friendsStat' },
+  { tab: 'followers', labelKey: 'friends.page.tabFollowers' },
+  { tab: 'following', labelKey: 'friends.page.tabFollowing' },
+];
+
 export default function ProfileInfoPanel({
   user,
   isOpen,
   editable = false,
   onUserUpdated,
   id,
-  /** Optional override — same count as profile friends strip / friends page */
+  /** Optional override — same count as profile friends strip */
   friendsCount: friendsCountProp,
+  /** Own profile: counters of the friends-page lists (null until loaded) and the way to each list */
+  connectionCounts = null,
+  onOpenConnections,
   /** Optional override — total from author posts API / feed */
   postsCount: postsCountProp,
 }) {
@@ -652,12 +661,27 @@ export default function ProfileInfoPanel({
         editable={editable}
         canEdit={false}
       >
-        <div className="stats">
-          <div className="statCard">
-            <img src={profileIcons.profileInfoPeople} alt="" />
-            <p className="statText">{friendsCount}</p>
-            <p className="statText">{t('profile.info.friendsStat')}</p>
-          </div>
+        <div className={`stats${onOpenConnections ? ' stats--own' : ''}`}>
+          {onOpenConnections ? (
+            CONNECTION_STATS.map(({ tab, labelKey }) => (
+              <button
+                key={tab}
+                type="button"
+                className="statCard statCard--link"
+                onClick={() => onOpenConnections(tab)}
+              >
+                <img src={profileIcons.profileInfoPeople} alt="" />
+                <span className="statText">{connectionCounts ? connectionCounts[tab] : '—'}</span>
+                <span className="statText">{t(labelKey)}</span>
+              </button>
+            ))
+          ) : (
+            <div className="statCard">
+              <img src={profileIcons.profileInfoPeople} alt="" />
+              <p className="statText">{friendsCount}</p>
+              <p className="statText">{t('profile.info.friendsStat')}</p>
+            </div>
+          )}
           <div className={`statCard statCard--vip ${isVipActive ? 'is-active' : 'is-inactive'}`}>
             <img src={profileIcons.profileInfoVip} alt="" />
             <span className="statText">{t('profile.info.vipStatus')}</span>

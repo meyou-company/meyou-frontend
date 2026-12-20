@@ -73,7 +73,12 @@
       "emptyVip": "Aún no hay amigos VIP",
       "emptySearch": "No se encontró a nadie",
       "loadError": "No se pudo cargar la lista",
-      "actionError": "No se pudo actualizar la suscripción"
+      "actionError": "No se pudo actualizar la suscripción",
+      "subscribe": "Seguir",
+      "refreshError": "No se pudo actualizar la lista. Se muestran los últimos datos cargados.",
+      "emptyHint": "Encuentra personas interesantes y síguelas.",
+      "emptySearchHint": "Revisa la ortografía o prueba con otro nombre.",
+      "searchPartial": "Sin coincidencias por ahora: solo se ha revisado una parte de la lista."
     }
   },
   "landing": {
