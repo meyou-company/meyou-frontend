@@ -621,8 +621,6 @@
       "shareText": "Foto de {{name}}",
       "download": "Guardar en el dispositivo",
       "downloadError": "No se pudo descargar la foto",
-      "showAll": "Mostrar todo",
-      "showLess": "Mostrar menos",
       "userTitle": "Fotos de {{name}}",
       "makeProfile": "Hacer foto de perfil",
       "updated": "Foto actualizada",
@@ -637,7 +635,29 @@
       "visibilityUpdated": "Visibilidad actualizada",
       "profileUpdated": "Foto de perfil actualizada",
       "profileUpdateError": "No se pudo actualizar la foto de perfil",
-      "loadError": "No se pudieron cargar las fotos"
+      "loadError": "No se pudieron cargar las fotos",
+      "add": "Añadir fotos",
+      "profilePhoto": "Foto de perfil",
+      "addHint": "Las fotos nuevas se comparten en una publicación y se guardan aquí",
+      "actions": "Acciones de la foto",
+      "deleteTitle": "¿Eliminar esta foto?",
+      "deleteDescription": "La foto se quitará de la publicación. Las demás fotos y el texto se mantienen.",
+      "deleteLastDescription": "Es el único contenido de la publicación, así que se eliminará entera. No se puede deshacer.",
+      "deleteAvatarDescription": "Se quitará tu foto de perfil.",
+      "visibilityWholePost": "La visibilidad cambia para toda la publicación",
+      "counter": "Foto {{current}} de {{total}}",
+      "preparing": "Preparando la foto…",
+      "saving": "Guardando…",
+      "crop": {
+        "original": "Completa",
+        "square": "1:1",
+        "portrait": "4:5",
+        "landscape": "16:9",
+        "rotate": "Girar",
+        "hint": "Arrastra y pellizca para ajustar la foto",
+        "aspect": "Proporción"
+      },
+      "loadMoreFailed": "No se pudo cargar más"
     }
   },
   "savedPage": {

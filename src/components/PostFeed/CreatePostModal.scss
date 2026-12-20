@@ -945,3 +945,16 @@ html[data-theme="dark"] .createPostModal__actionCard--locationActive {
 .createPostModal__visibilityOption input {
   accent-color: #7c3aed;
 }
+
+body.dark .createPostModal__visibility,
+html[data-theme="dark"] .createPostModal__visibility {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+body.dark .createPostModal__visibilityLegend,
+body.dark .createPostModal__visibilityOption,
+html[data-theme="dark"] .createPostModal__visibilityLegend,
+html[data-theme="dark"] .createPostModal__visibilityOption {
+  color: rgba(255, 255, 255, 0.88);
+}

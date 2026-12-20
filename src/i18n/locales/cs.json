@@ -621,8 +621,6 @@
       "shareText": "Autor fotografie {{name}}",
       "download": "Uložit do zařízení",
       "downloadError": "Nelze stáhnout fotografii",
-      "showAll": "Zobrazit vše",
-      "showLess": "Zobrazit méně",
       "userTitle": "Fotografie od {{name}}",
       "makeProfile": "Udělejte si profilovou fotku",
       "updated": "Fotografie aktualizována",
@@ -637,7 +635,29 @@
       "visibilityUpdated": "Viditelnost aktualizována",
       "profileUpdated": "Profilová fotografie byla aktualizována",
       "profileUpdateError": "Profilovou fotografii se nepodařilo aktualizovat",
-      "loadError": "Fotografie se nepodařilo načíst"
+      "loadError": "Fotografie se nepodařilo načíst",
+      "add": "Přidat fotky",
+      "profilePhoto": "Profilová fotka",
+      "addHint": "Nové fotky se zveřejní jako příspěvek a zůstanou tady",
+      "actions": "Akce s fotkou",
+      "deleteTitle": "Smazat tuto fotku?",
+      "deleteDescription": "Fotka bude z příspěvku odstraněna. Ostatní fotky a text zůstanou.",
+      "deleteLastDescription": "Je to jediný obsah příspěvku, proto bude smazán celý příspěvek. Tuto akci nelze vrátit.",
+      "deleteAvatarDescription": "Profilová fotka bude odstraněna.",
+      "visibilityWholePost": "Viditelnost se změní pro celý příspěvek",
+      "counter": "Fotka {{current}} z {{total}}",
+      "preparing": "Připravujeme fotku…",
+      "saving": "Ukládáme…",
+      "crop": {
+        "original": "Originál",
+        "square": "1:1",
+        "portrait": "4:5",
+        "landscape": "16:9",
+        "rotate": "Otočit",
+        "hint": "Fotku posuňte a přibližte dvěma prsty",
+        "aspect": "Poměr stran"
+      },
+      "loadMoreFailed": "Další položky se nepodařilo načíst"
     }
   },
   "savedPage": {
