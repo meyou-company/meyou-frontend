@@ -33,8 +33,11 @@ globalThis.IntersectionObserver = class {
     observers.delete(this);
   }
 };
-const scrollToEnd = () =>
-  act(async () => [...observers].forEach((o) => o.callback([{ isIntersecting: true }])));
+/** The rows are in the DOM a moment before React starts the observer: without one the scroll would be lost. */
+const scrollToEnd = async () => {
+  await waitFor(() => expect(observers.size).toBeGreaterThan(0));
+  await act(async () => [...observers].forEach((o) => o.callback([{ isIntersecting: true }])));
+};
 
 const person = (tab, n, extra = {}) => ({
   id: `${tab}-${String(n).padStart(4, '0')}`,
@@ -213,6 +216,8 @@ describe('subscribe and unsubscribe', () => {
     await waitFor(() => expect(toastError).toHaveBeenCalledWith('friends.page.actionError', { description: 'reason' }));
     expect(rows()).toHaveLength(2);
     expect(count('tabFollowers')).toBe('2');
+    // The button is locked until the first attempt is over.
+    await waitFor(() => expect(screen.getAllByRole('button', { name: /subscribeBack/ })[0].disabled).toBe(false));
 
     move('followers-0001', 'followers', 'friends');
     api.subscribe.mockRejectedValueOnce({ response: { status: 409 } });
@@ -286,6 +291,7 @@ describe('errors, returning and accounts', () => {
     await waitFor(() => expect(rows()).toHaveLength(3));
     expect(screen.queryByText('presence.online')).toBeNull();
     act(() => usePresenceStore.getState().setPresence('friends-0002', { isOnline: true }));
-    expect(screen.getByText('presence.online')).toBeTruthy();
+    // The rows may subscribe to the store a moment after they are shown.
+    expect(await screen.findByText('presence.online')).toBeTruthy();
   });
 });

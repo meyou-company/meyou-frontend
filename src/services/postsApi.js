@@ -172,6 +172,16 @@ export const postsApi = {
     }
   },
 
+  /** One page of an author's posts (newest first). Errors are not hidden: 403 / 404 mean the profile is unavailable. */
+  async listByAuthorPage(authorId, { page = 1, limit = 20 } = {}) {
+    const { data } = await api.get(`/posts/users/${encodeURIComponent(authorId)}/posts`, {
+      params: { page, limit },
+    });
+    const items = extractPostsList(data);
+    const total = Number(data?.total ?? data?.meta?.total);
+    return { items, hasMore: Number.isFinite(total) ? page * limit < total : items.length >= limit };
+  },
+
   /**
    * Пости автора + total з бекенду (`GET /posts/users/:id/posts` → { items, total }).
    */
@@ -356,6 +366,9 @@ export const postsApi = {
     }
     if (payload.media !== undefined) {
       body.media = Array.isArray(payload.media) ? payload.media : [];
+    }
+    if (payload.imageUrl !== undefined) {
+      body.imageUrl = payload.imageUrl;
     }
     if (payload.location !== undefined) {
       body.location = String(payload.location ?? '').trim();

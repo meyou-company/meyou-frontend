@@ -604,8 +604,6 @@
       "shareText": "صورة من {{name}}",
       "download": "حفظ على الجهاز",
       "downloadError": "تعذّر تنزيل الصورة",
-      "showAll": "عرض الكل",
-      "showLess": "عرض أقل",
       "userTitle": "صور من {{name}}",
       "makeProfile": "تعيين كصورة للملف الشخصي",
       "updated": "تم تحديث الصورة",
@@ -620,7 +618,29 @@
       "visibilityUpdated": "تم تحديث الظهور",
       "profileUpdated": "تم تحديث صورة الملف الشخصي",
       "profileUpdateError": "تعذّر تحديث صورة الملف الشخصي",
-      "loadError": "تعذّر تحميل الصور"
+      "loadError": "تعذّر تحميل الصور",
+      "add": "إضافة صور",
+      "profilePhoto": "صورة الملف الشخصي",
+      "addHint": "تُنشر الصور الجديدة كمنشور وتُحفظ هنا",
+      "actions": "إجراءات الصورة",
+      "deleteTitle": "حذف هذه الصورة؟",
+      "deleteDescription": "ستُزال الصورة من المنشور. تبقى الصور الأخرى والنص.",
+      "deleteLastDescription": "هذا هو المحتوى الوحيد في المنشور، لذا سيُحذف المنشور بالكامل. لا يمكن التراجع عن ذلك.",
+      "deleteAvatarDescription": "ستُزال صورة ملفك الشخصي.",
+      "visibilityWholePost": "تتغير الرؤية للمنشور بأكمله",
+      "counter": "الصورة {{current}} من {{total}}",
+      "preparing": "جارٍ تجهيز الصورة…",
+      "saving": "جارٍ الحفظ…",
+      "crop": {
+        "original": "الأصلي",
+        "square": "1:1",
+        "portrait": "4:5",
+        "landscape": "16:9",
+        "rotate": "تدوير",
+        "hint": "اسحب الصورة وكبّرها بإصبعين لضبطها",
+        "aspect": "نسبة الأبعاد"
+      },
+      "loadMoreFailed": "تعذّر تحميل المزيد"
     }
   },
   "savedPage": {

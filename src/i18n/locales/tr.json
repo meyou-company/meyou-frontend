@@ -621,8 +621,6 @@
       "shareText": "Fotoğraf: {{name}}",
       "download": "Cihaza kaydet",
       "downloadError": "Fotoğraf indirilemedi",
-      "showAll": "Tümünü göster",
-      "showLess": "Daha az göster",
       "userTitle": "Fotoğraflar: {{name}}",
       "makeProfile": "Profil fotoğrafı yap",
       "updated": "Fotoğraf güncellendi",
@@ -637,7 +635,29 @@
       "visibilityUpdated": "Görünürlük güncellendi",
       "profileUpdated": "Profil fotoğrafı güncellendi",
       "profileUpdateError": "Profil fotoğrafı güncellenemedi",
-      "loadError": "Fotoğraflar yüklenemedi"
+      "loadError": "Fotoğraflar yüklenemedi",
+      "add": "Fotoğraf ekle",
+      "profilePhoto": "Profil fotoğrafı",
+      "addHint": "Yeni fotoğraflar gönderi olarak paylaşılır ve burada saklanır",
+      "actions": "Fotoğraf işlemleri",
+      "deleteTitle": "Bu fotoğraf silinsin mi?",
+      "deleteDescription": "Fotoğraf gönderiden kaldırılacak. Diğer fotoğraflar ve metin kalır.",
+      "deleteLastDescription": "Bu, gönderinin tek içeriği; gönderinin tamamı silinecek. Bu işlem geri alınamaz.",
+      "deleteAvatarDescription": "Profil fotoğrafın kaldırılacak.",
+      "visibilityWholePost": "Görünürlük tüm gönderi için değişir",
+      "counter": "Fotoğraf {{current}} / {{total}}",
+      "preparing": "Fotoğraf hazırlanıyor…",
+      "saving": "Kaydediliyor…",
+      "crop": {
+        "original": "Orijinal",
+        "square": "1:1",
+        "portrait": "4:5",
+        "landscape": "16:9",
+        "rotate": "Döndür",
+        "hint": "Fotoğrafı sürükleyip iki parmakla yakınlaştırın",
+        "aspect": "En-boy oranı"
+      },
+      "loadMoreFailed": "Daha fazlası yüklenemedi"
     }
   },
   "savedPage": {

@@ -48,7 +48,7 @@ export async function cropImageToFile(imageSrc, cropPixels, fileName = "avatar.j
   return new File([blob], fileName, { type: "image/jpeg" });
 }
 
-function loadImage(src) {
+export function loadImage(src) {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.crossOrigin = "anonymous";

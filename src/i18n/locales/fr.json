@@ -621,8 +621,6 @@
       "shareText": "Photo de {{name}}",
       "download": "Enregistrer sur l'appareil",
       "downloadError": "Impossible de télécharger la photo",
-      "showAll": "Afficher tout",
-      "showLess": "Afficher moins",
       "userTitle": "Photos par {{name}}",
       "makeProfile": "Créer une photo de profil",
       "updated": "Photo mise à jour",
@@ -637,7 +635,29 @@
       "visibilityUpdated": "Visibilité mise à jour",
       "profileUpdated": "Photo de profil mise à jour",
       "profileUpdateError": "Impossible de mettre à jour la photo de profil",
-      "loadError": "Impossible de charger les photos"
+      "loadError": "Impossible de charger les photos",
+      "add": "Ajouter des photos",
+      "profilePhoto": "Photo de profil",
+      "addHint": "Les nouvelles photos sont publiées dans une publication et conservées ici",
+      "actions": "Actions sur la photo",
+      "deleteTitle": "Supprimer cette photo ?",
+      "deleteDescription": "La photo sera retirée de la publication. Les autres photos et le texte restent.",
+      "deleteLastDescription": "C’est le seul contenu de la publication : toute la publication sera supprimée. Action irréversible.",
+      "deleteAvatarDescription": "Votre photo de profil sera supprimée.",
+      "visibilityWholePost": "La visibilité change pour toute la publication",
+      "counter": "Photo {{current}} sur {{total}}",
+      "preparing": "Préparation de la photo…",
+      "saving": "Enregistrement…",
+      "crop": {
+        "original": "Original",
+        "square": "1:1",
+        "portrait": "4:5",
+        "landscape": "16:9",
+        "rotate": "Pivoter",
+        "hint": "Faites glisser et pincez pour ajuster la photo",
+        "aspect": "Proportions"
+      },
+      "loadMoreFailed": "Impossible de charger plus"
     }
   },
   "savedPage": {

@@ -1,1032 +1,1035 @@
-.profilePhotos {
-  position: relative;
-  isolation: isolate;
-  width: min(100%, 1200px);
-  margin: 0 auto;
-  padding: 18px clamp(24px, 4vw, 56px) 64px;
-  color: #121017;
-  overflow-x: clip;
-}
-
-.profilePhotosPage {
-  position: relative;
-  isolation: isolate;
-}
-
-.profilePhotosPage::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 3% 8%, rgba(245, 140, 207, 0.34) 0 18px, transparent 19px),
-    radial-gradient(circle at 9% 2%, rgba(245, 140, 207, 0.26) 0 21px, transparent 22px),
-    radial-gradient(circle at 97% 0%, rgba(245, 140, 207, 0.32) 0 32px, transparent 33px),
-    radial-gradient(circle at 99% 36%, rgba(245, 140, 207, 0.28) 0 28px, transparent 29px),
-    radial-gradient(circle at 1% 58%, rgba(245, 140, 207, 0.26) 0 18px, transparent 19px),
-    radial-gradient(circle at 94% 71%, rgba(245, 140, 207, 0.25) 0 27px, transparent 28px),
-    radial-gradient(circle at 2% 96%, rgba(245, 140, 207, 0.27) 0 18px, transparent 19px),
-    linear-gradient(#fff, #fff);
-  background-blend-mode: normal;
-}
-
-.profilePhotos::before {
-  content: none;
-}
-
-.profilePhotosPage .profile-header {
-  position: relative;
-  z-index: 2;
-  background: transparent;
-}
-
-.profilePhotosPage .profile-header .topRow {
-  background: transparent;
-}
-
-.profilePhotos > * {
-  position: relative;
-  z-index: 1;
-}
-
-.profilePhotos__hiddenInput {
-  display: none;
-}
-
-.profilePhotos__head {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 26px;
-  margin-bottom: 32px;
-}
-
-.profilePhotos__back {
-  width: 52px;
-  height: 52px;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  display: inline-grid;
-  place-items: center;
-  padding: 0;
-}
-
-.profilePhotos__back img {
-  width: 34px;
-  height: 34px;
-  object-fit: contain;
-  display: block;
-}
-
-.profilePhotos__title {
-  margin: 0;
-  font-size: 28px;
-  line-height: 1.1;
-  font-weight: 300;
-  letter-spacing: 0;
-}
-
-.profilePhotos__addBtn {
-  min-width: 238px;
-  height: 70px;
-  border: 1px solid rgba(28, 20, 52, 0.32);
-  border-radius: 44px;
-  background: linear-gradient(115deg, #4f83ff 0%, #7f55e7 48%, #ff4fc2 100%);
-  box-shadow: 0 14px 24px rgba(116, 76, 220, 0.42);
-  color: #fff;
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: 0;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  white-space: nowrap;
-}
-
-.profilePhotos__addBtn span {
-  font-size: 25px;
-  line-height: 1;
-}
-
-.profilePhotos__grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  justify-content: start;
-  gap: 20px;
-}
-
-.profilePhotos__card {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: 14px;
-  overflow: visible;
-  background: #cdcdcd;
-  min-width: 0;
-}
-
-.profilePhotos__vipBadge {
-  position: absolute;
-  left: 8px;
-  bottom: 8px;
-  z-index: 1;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(20, 12, 40, 0.72);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  pointer-events: none;
-}
-
-.profilePhotos__card--skeleton {
-  overflow: hidden;
-}
-
-.profilePhotos__imageBtn {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  padding: 0;
-  border-radius: inherit;
-  overflow: hidden;
-  display: block;
-  background: #cdcdcd;
-  cursor: pointer;
-}
-
-.profilePhotos__image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.profilePhotos__menuBtn {
-  position: absolute;
-  top: 10px;
-  right: 8px;
-  z-index: 3;
-  width: 22px;
-  height: 34px;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: #181024;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.profilePhotos__menuBtn span,
-.profilePhotos__dots {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  font-size: 18px;
-  line-height: 0.55;
-  font-weight: 900;
-  letter-spacing: 0;
-}
-
-.profilePhotos__dots {
-  position: absolute;
-  top: 10px;
-  right: 8px;
-  color: #181024;
-}
-
-.profilePhotos__menu {
-  position: absolute;
-  top: 46px;
-  right: 0;
-  left: auto;
-  z-index: 10;
-  width: min(240px, calc(100vw - 32px));
-  padding: 16px 18px;
-  border: 1px solid rgba(124, 82, 196, 0.32);
-  border-radius: 18px;
-  background: #eadcff;
-  box-shadow: 0 18px 32px rgba(88, 54, 140, 0.16);
-  transform: none;
-  display: grid;
-  gap: 14px;
-  white-space: nowrap;
-}
-
-.profilePhotos__menu button {
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: #050209;
-  font: inherit;
-  font-size: 15px;
-  line-height: 1.1;
-  font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.profilePhotos__menu button img {
-  width: 18px;
-  height: 18px;
-  flex: 0 0 18px;
-  object-fit: contain;
-}
-
-.profilePhotos__showAll,
-.profilePhotosActionSheet {
-  display: none;
-}
-
-.profilePhotos__empty {
-  grid-column: 1 / -1;
-  min-height: 320px;
-  margin: 0;
-  display: grid;
-  place-items: center;
-  color: rgba(18, 16, 23, 0.62);
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.profilePhotos__grid--empty {
-  display: block;
-}
-
-.profilePhotosViewer {
-  position: fixed;
-  top: 102px;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 260;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(10, 8, 16, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.profilePhotosViewer__panel {
-  position: relative;
-  width: min(980px, 100%);
-  max-height: calc(100dvh - 96px);
-  border-radius: 26px;
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
-  padding: 54px 24px 24px;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: 18px;
-}
-
-.profilePhotosViewer__close {
-  position: absolute;
-  top: 12px;
-  right: 16px;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  background: transparent;
-  color: #111;
-  font-size: 42px;
-  line-height: 1;
-  font-weight: 500;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.profilePhotosViewer__close img {
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
-  display: block;
-}
-
-.profilePhotosViewer__image {
-  justify-self: center;
-  max-width: 100%;
-  max-height: min(68dvh, 720px);
-  border-radius: 18px;
-  object-fit: contain;
-  background: #111;
-}
-
-.profilePhotosViewer__media {
-  min-width: 0;
-  min-height: 0;
-  display: grid;
-  place-items: center;
-}
-
-.profilePhotosViewer__nav {
-  position: absolute;
-  top: 50%;
-  width: 46px;
-  height: 46px;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(234, 220, 255, 0.92);
-  color: #20122f;
-  cursor: pointer;
-  transform: translateY(-50%);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.profilePhotosViewer__nav img {
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
-  display: block;
-}
-
-.profilePhotosViewer__nav:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.profilePhotosViewer__nav--prev {
-  left: 18px;
-}
-
-.profilePhotosViewer__nav--next {
-  right: 18px;
-}
-
-.profilePhotosViewer__nav--prev img {
-  transform: rotate(180deg);
-}
-
-.profilePhotosViewer__nav--next img {
-  transform: none;
-}
-
-.profilePhotosViewer__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-
-.profilePhotosViewer__actions button {
-  min-height: 42px;
-  border: 0;
-  border-radius: 999px;
-  padding: 10px 16px;
-  background: #eadcff;
-  color: #120b1d;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.profilePhotosViewer__actions button:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-.profilePhotosViewer__actionIcon {
-  display: block;
-  width: 18px;
-  height: 18px;
-  flex: 0 0 18px;
-  object-fit: contain;
-}
-
-@media (min-width: 768px) {
-  .profilePhotosViewer--visitor .profilePhotosViewer__panel {
-    height: min(760px, calc(100dvh - 150px));
-  }
-
-  .profilePhotosViewer--visitor .profilePhotosViewer__media {
-    position: relative;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    align-self: stretch;
-    overflow: hidden;
-    box-sizing: border-box;
-  }
-
-  .profilePhotosViewer--visitor .profilePhotosViewer__image {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    min-height: 0;
-    max-width: none;
-    max-height: none;
-    display: block;
-    object-fit: contain;
-  }
-}
-
-@media (max-width: 1023px) {
-  .profilePhotos {
-    padding: 18px 22px 46px;
-  }
-
-  .profilePhotos__head {
-    column-gap: 22px;
-    margin-bottom: 36px;
-  }
-
-  .profilePhotos__back {
-    width: 42px;
-    height: 42px;
-  }
-
-  .profilePhotos__back img {
-    width: 28px;
-    height: 28px;
-  }
-
-  .profilePhotos__title {
-    font-size: 22px;
-  }
-
-  .profilePhotos__addBtn {
-    min-width: 154px;
-    height: 38px;
-    border-radius: 22px;
-    box-shadow: 0 12px 22px rgba(116, 76, 220, 0.5);
-    font-size: 14px;
-    gap: 6px;
-  }
-
-  .profilePhotos__addBtn span {
-    font-size: 14px;
-  }
-
-  .profilePhotos__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .profilePhotos__card {
-    border-radius: 10px;
-    aspect-ratio: 1 / 1;
-    min-width: 0;
-    min-height: 0;
-  }
-
-  .profilePhotos__menuBtn {
-    top: 5px;
-    right: 4px;
-    height: 24px;
-  }
-
-  .profilePhotos__menuBtn span,
-  .profilePhotos__dots {
-    font-size: 14px;
-  }
-
-  .profilePhotos__dots {
-    top: 5px;
-    right: 4px;
-  }
-
-  .profilePhotos__menu {
-    top: 38px;
-    right: 0;
-    left: auto;
-    width: 210px;
-    padding: 14px 16px;
-    border-radius: 16px;
-    gap: 12px;
-  }
-
-  .profilePhotos__menu button {
-    font-size: 13px;
-  }
-}
-
-@media (max-width: 520px) {
-  .profilePhotos {
-    padding: 12px 23px 40px;
-  }
-
-  .profilePhotos__head {
-    grid-template-columns: 42px minmax(0, 1fr) auto;
-    column-gap: 17px;
-    margin-bottom: 38px;
-  }
-
-  .profilePhotos__back {
-    width: 38px;
-    height: 38px;
-  }
-
-  .profilePhotos__back img {
-    width: 25px;
-    height: 25px;
-  }
-
-  .profilePhotos__title {
-    font-size: 17px;
-  }
-
-  .profilePhotos__addBtn {
-    min-width: 145px;
-    max-width: 145px;
-    height: 38px;
-    font-size: 12px;
-  }
-
-  .profilePhotos__grid {
-    grid-template-columns: repeat(4, minmax(0, 82px));
-    justify-content: center;
-    gap: clamp(4px, 1.4vw, 8px);
-    overflow-x: visible;
-    padding-bottom: 0;
-  }
-
-  .profilePhotos__card {
-    min-width: 0;
-    min-height: 0;
-    width: min(82px, 100%);
-    justify-self: stretch;
-  }
-
-  .profilePhotosViewer {
-    top: 85px;
-    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
-    padding: 12px;
-  }
-
-  .profilePhotosViewer__panel {
-    max-height: calc(100dvh - 173px - env(safe-area-inset-bottom, 0px));
-    border-radius: 20px;
-    padding: 48px 12px 14px;
-    gap: 12px;
-    overflow: hidden;
-  }
-
-  .profilePhotosViewer__close {
-    top: 10px;
-    right: 12px;
-    width: 38px;
-    height: 38px;
-    font-size: 36px;
-  }
-
-  .profilePhotosViewer__close img {
-    width: 23px;
-    height: 23px;
-  }
-
-  .profilePhotosViewer__image {
-    max-height: calc(100dvh - 347px - env(safe-area-inset-bottom, 0px));
-    min-height: 0;
-    border-radius: 14px;
-  }
-
-  .profilePhotosViewer__nav {
-    width: 38px;
-    height: 38px;
-  }
-
-  .profilePhotosViewer__nav img {
-    width: 22px;
-    height: 22px;
-  }
-
-  .profilePhotosViewer__nav--prev {
-    left: 8px;
-  }
-
-  .profilePhotosViewer__nav--next {
-    right: 8px;
-  }
-
-  .profilePhotosViewer__actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .profilePhotosViewer__actions button {
-    min-height: 38px;
-    padding: 8px 10px;
-    font-size: 12px;
-  }
-}
-
-@media (max-width: 380px) {
-  .profilePhotos {
-    padding-inline: 12px;
-  }
-
-  .profilePhotos__head {
-    grid-template-columns: 34px minmax(0, 1fr);
-    row-gap: 14px;
-  }
-
-  .profilePhotos__addBtn {
-    grid-column: 2 / 3;
-    justify-self: start;
-  }
-
-  .profilePhotosViewer__close {
-    top: 8px;
-    right: 8px;
-    width: 34px;
-    height: 34px;
-    font-size: 32px;
-  }
-
-  .profilePhotosViewer__close img {
-    width: 21px;
-    height: 21px;
-  }
-}
-
-@media (max-width: 767px) {
-  .profilePhotosViewer {
-    inset: 0;
-    z-index: 10000;
-    padding: 0;
-    background: #050505;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-
-  .profilePhotosViewer__panel {
-    width: 100vw;
-    height: 100dvh;
-    max-height: none;
-    padding: env(safe-area-inset-top, 0px) 0 0;
-    border-radius: 0;
-    background: #050505;
-    box-shadow: none;
-    grid-template-rows: minmax(0, 1fr) auto;
-    gap: 0;
-    overflow: hidden;
-  }
-
-  .profilePhotosViewer__media {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    touch-action: none;
-    background: #050505;
-  }
-
-  .profilePhotosViewer__image {
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    max-height: none;
-    min-height: 0;
-    border-radius: 0;
-    object-fit: contain;
-    background: transparent;
-    user-select: none;
-    -webkit-user-drag: none;
-  }
-
-  .profilePhotosViewer__nav {
-    display: none;
-  }
-
-  .profilePhotosViewer__close {
-    top: calc(env(safe-area-inset-top, 0px) + 10px);
-    right: 10px;
-    z-index: 2;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.58);
-  }
-
-  .profilePhotosViewer__close img {
-    width: 22px;
-    height: 22px;
-    filter: brightness(0) invert(1);
-  }
-
-  .profilePhotosViewer__actions {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    padding: 12px 10px calc(12px + env(safe-area-inset-bottom, 0px));
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
-    background: #101010;
-  }
-
-  .profilePhotosViewer__actions button {
-    min-width: 0;
-    min-height: 62px;
-    padding: 7px 4px;
-    border: 1px solid rgba(255, 255, 255, 0.34);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
-    font-size: 10px;
-    line-height: 1.2;
-    white-space: normal;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    overflow-wrap: anywhere;
-  }
-
-  .profilePhotosViewer__actionIcon {
-    display: block;
-    width: 20px;
-    height: 20px;
-    flex: 0 0 20px;
-    object-fit: contain;
-    filter: brightness(0) invert(1);
-  }
-
-  .profilePhotosViewer__visibilityAction {
-    grid-column: 1 / -1;
-    min-height: 36px;
-    flex-direction: row;
-  }
-}
-
-@media (max-width: 520px) and (max-height: 700px) {
-  .profilePhotosViewer__actions button {
-    min-height: 54px;
-    padding: 5px 3px;
-    font-size: 9px;
-  }
-
-  .profilePhotosViewer__actionIcon {
-    width: 18px;
-    height: 18px;
-    flex-basis: 18px;
+/* «Мої фото» (/profile/photos) та «Фото {ім'я}» (/profile/:user/photos): дизайн мобільного застосунку */
+
+.profilePhotos,
+.photoMenu,
+.photoViewer,
+.photoCrop {
+  --ph-gradient: linear-gradient(120deg, #4f6bff 0%, #b05cff 52%, #ff4fb1 100%);
+  --ph-glow: 0 8px 22px rgba(176, 92, 255, 0.38);
+  --ph-text: #121017;
+  --ph-muted: rgba(18, 16, 23, 0.66);
+  --ph-surface: rgba(255, 255, 255, 0.78);
+  --ph-surface-border: rgba(128, 92, 255, 0.16);
+  --ph-surface-shadow: 0 6px 20px rgba(91, 42, 153, 0.08);
+  --ph-icon: #6b35c9;
+  --ph-clear: rgba(107, 53, 201, 0.12);
+  --ph-halo: linear-gradient(135deg, rgba(79, 107, 255, 0.16), rgba(255, 79, 177, 0.2));
+  --ph-outline: rgba(107, 53, 201, 0.34);
+  --ph-skeleton: rgba(107, 53, 201, 0.13);
+  --ph-error: #a50025;
+  --ph-sheet: #fff;
+  --ph-line: rgba(0, 0, 0, 0.1);
+  --ph-danger: #d12a4f;
+
+  button {
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
 body.dark .profilePhotos,
-html[data-theme="dark"] .profilePhotos {
-  color: rgba(255, 255, 255, 0.94);
+body.dark .photoMenu,
+html[data-theme="dark"] .profilePhotos,
+html[data-theme="dark"] .photoMenu {
+  --ph-text: rgba(255, 255, 255, 0.94);
+  --ph-muted: rgba(255, 255, 255, 0.68);
+  --ph-surface: rgba(255, 255, 255, 0.07);
+  --ph-surface-border: rgba(255, 255, 255, 0.1);
+  --ph-surface-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  --ph-icon: #d9c8ff;
+  --ph-clear: rgba(255, 255, 255, 0.14);
+  --ph-halo: linear-gradient(135deg, rgba(79, 107, 255, 0.3), rgba(255, 79, 177, 0.3));
+  --ph-outline: rgba(255, 255, 255, 0.28);
+  --ph-skeleton: rgba(255, 255, 255, 0.12);
+  --ph-error: #ff9aa8;
+  --ph-sheet: #241a36;
+  --ph-line: rgba(255, 255, 255, 0.12);
+  --ph-danger: #ff7a95;
 }
 
-body.dark .profilePhotosPage::before,
-html[data-theme="dark"] .profilePhotosPage::before {
-  background:
-    radial-gradient(circle at 3% 8%, rgba(245, 140, 207, 0.18) 0 18px, transparent 19px),
-    radial-gradient(circle at 9% 2%, rgba(245, 140, 207, 0.14) 0 21px, transparent 22px),
-    radial-gradient(circle at 97% 0%, rgba(245, 140, 207, 0.16) 0 32px, transparent 33px),
-    radial-gradient(circle at 99% 36%, rgba(245, 140, 207, 0.14) 0 28px, transparent 29px),
-    radial-gradient(circle at 1% 58%, rgba(245, 140, 207, 0.13) 0 18px, transparent 19px),
-    radial-gradient(circle at 94% 71%, rgba(245, 140, 207, 0.12) 0 27px, transparent 28px),
-    radial-gradient(circle at 2% 96%, rgba(245, 140, 207, 0.13) 0 18px, transparent 19px),
-    linear-gradient(#0f0f12, #0f0f12);
-}
+.profilePhotos {
+  --photo-gap: 6px;
+  --photo-radius: 14px;
 
-body.dark .profilePhotos__back img,
-html[data-theme="dark"] .profilePhotos__back img {
-  filter: brightness(0) invert(1);
-}
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 24px;
+  color: var(--ph-text);
 
-body.dark .profilePhotos__card,
-body.dark .profilePhotos__imageBtn,
-html[data-theme="dark"] .profilePhotos__card,
-html[data-theme="dark"] .profilePhotos__imageBtn {
-  background: #3a3742;
-}
-
-body.dark .profilePhotos__menuBtn,
-body.dark .profilePhotos__dots,
-html[data-theme="dark"] .profilePhotos__menuBtn,
-html[data-theme="dark"] .profilePhotos__dots {
-  color: rgba(255, 255, 255, 0.92);
-}
-
-body.dark .profilePhotos__menu,
-html[data-theme="dark"] .profilePhotos__menu {
-  background: #3b304d;
-  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.28);
-}
-
-body.dark .profilePhotos__menu button,
-html[data-theme="dark"] .profilePhotos__menu button {
-  color: rgba(255, 255, 255, 0.94);
-}
-
-body.dark .profilePhotos__menu button img,
-body.dark .profilePhotosViewer__actionIcon,
-html[data-theme="dark"] .profilePhotos__menu button img,
-html[data-theme="dark"] .profilePhotosViewer__actionIcon {
-  filter: brightness(0) invert(1);
-}
-
-body.dark .profilePhotos__empty,
-html[data-theme="dark"] .profilePhotos__empty {
-  color: rgba(255, 255, 255, 0.64);
-}
-
-body.dark .profilePhotosViewer__panel,
-html[data-theme="dark"] .profilePhotosViewer__panel {
-  background: rgba(22, 19, 28, 0.96);
-}
-
-body.dark .profilePhotosViewer__close,
-html[data-theme="dark"] .profilePhotosViewer__close {
-  color: #ffffff;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.24);
-}
-
-body.dark .profilePhotosViewer__close img,
-html[data-theme="dark"] .profilePhotosViewer__close img {
-  filter: brightness(0) invert(1);
-}
-
-body.dark .profilePhotosViewer__nav,
-body.dark .profilePhotosViewer__actions button,
-html[data-theme="dark"] .profilePhotosViewer__nav,
-html[data-theme="dark"] .profilePhotosViewer__actions button {
-  background: #3b304d;
-  color: rgba(255, 255, 255, 0.94);
-}
-
-body.dark .profilePhotosViewer__nav img,
-html[data-theme="dark"] .profilePhotosViewer__nav img {
-  filter: brightness(0) invert(1);
-}
-
-@media (max-width: 767px) {
-  body.dark .profilePhotosViewer__panel,
-  html[data-theme="dark"] .profilePhotosViewer__panel {
-    background: #050505;
-  }
-
-  body.dark .profilePhotosViewer__actions button,
-  html[data-theme="dark"] .profilePhotosViewer__actions button {
-    background: rgba(255, 255, 255, 0.08);
+  button:focus-visible {
+    outline: 2px solid #805cff;
+    outline-offset: 2px;
   }
 }
 
-@media (max-width: 767px) {
-  .profilePhotos {
-    width: 100%;
-    padding-inline: 16px;
-  }
+.profilePhotos__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
 
-  .profilePhotos__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    justify-content: stretch;
-    gap: 10px;
-    width: 100%;
-    overflow: visible;
-  }
+/* Back · centred title · balancing space */
+.profilePhotos__head {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
 
-  .profilePhotos__card {
-    width: 100%;
-    min-width: 0;
-    min-height: 0;
-    aspect-ratio: 1 / 1;
-    border-radius: 10px;
-  }
+.profilePhotos[dir="rtl"] .profilePhotos__back img {
+  transform: scaleX(-1);
+}
 
-  .profilePhotos__grid:not(.is-expanded) .profilePhotos__card:nth-child(n + 7) {
-    display: none;
-  }
+.profilePhotos__back {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
 
-  .profilePhotos__showAll {
-    width: fit-content;
-    min-height: 38px;
-    margin: 18px auto 0;
-    padding: 8px 18px;
-    border: 1px solid rgba(22, 14, 35, 0.32);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.92);
-    color: #17111f;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    display: block;
-  }
-
-  .profilePhotos__menu--desktop {
-    display: none;
-  }
-
-  .profilePhotosActionSheet {
-    position: fixed;
-    inset: 0;
-    z-index: 10100;
-    display: flex;
-    align-items: flex-end;
-    justify-content: stretch;
-    background: rgba(8, 5, 14, 0.55);
-  }
-
-  .profilePhotosActionSheet__panel {
-    width: 100%;
-    max-height: min(70dvh, 560px);
-    padding: 10px 18px calc(18px + env(safe-area-inset-bottom, 0px));
-    border-radius: 22px 22px 0 0;
-    background: #f3eaff;
-    box-shadow: 0 -18px 42px rgba(31, 18, 52, 0.22);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .profilePhotosActionSheet__handle {
-    width: 42px;
-    height: 4px;
-    margin: 0 auto 10px;
-    border-radius: 999px;
-    background: rgba(33, 23, 48, 0.25);
-    flex: 0 0 auto;
-  }
-
-  .profilePhotosActionSheet__panel button {
-    width: 100%;
-    min-height: 52px;
-    border: 0;
-    border-bottom: 1px solid rgba(69, 46, 99, 0.12);
-    padding: 10px 6px;
-    background: transparent;
-    color: #17111f;
-    font: inherit;
-    font-size: 16px;
-    font-weight: 400;
-    text-align: left;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .profilePhotosActionSheet__panel button:last-child {
-    border-bottom: 0;
-  }
-
-  .profilePhotosActionSheet__panel button:disabled {
-    opacity: 0.55;
-    cursor: wait;
-  }
-
-  .profilePhotosActionSheet__panel button img {
-    width: 22px;
-    height: 22px;
-    flex: 0 0 22px;
+  img {
+    width: 18px;
+    height: 26px;
     object-fit: contain;
   }
 
-  .profilePhotosViewer__actions {
-    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  &:active {
+    transform: scale(0.9);
+  }
+}
+
+.profilePhotos__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.photosButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ph-gradient);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+
+  &:active {
+    opacity: 0.85;
+    transform: scale(0.98);
   }
 
-  .profilePhotosViewer__actions button {
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.photosButton--outline {
+  border: 1px solid var(--ph-outline);
+  background: transparent;
+  color: inherit;
+}
+
+/* -------------------------
+   Top card: profile photo, «Add photos»
+------------------------- */
+.photosHero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 14px;
+  margin-bottom: 18px;
+  padding: 16px;
+  border: 1px solid var(--ph-surface-border);
+  border-radius: 26px;
+  background: var(--ph-surface);
+  box-shadow: var(--ph-surface-shadow);
+}
+
+.photosHero__ring {
+  --photo-radius: 50%;
+
+  flex-shrink: 0;
+  width: 90px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--ph-gradient);
+}
+
+.photosHero__texts {
+  flex: 1;
+  min-width: 0;
+}
+
+.photosHero__title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.photosHero__hint {
+  margin: 0;
+  color: var(--ph-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.photosHero__menu {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ph-clear);
+  color: var(--ph-icon);
+  cursor: pointer;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.photosHero__add {
+  flex: 1 0 100%;
+  min-height: 50px;
+  box-shadow: var(--ph-glow);
+  font-size: 16px;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2.5;
+  }
+}
+
+/* -------------------------
+   Gallery by months
+------------------------- */
+.photosMonth__title {
+  margin: 10px 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.photosRow {
+  display: grid;
+  grid-template-columns: repeat(var(--photo-columns), minmax(0, 1fr));
+  gap: var(--photo-gap);
+  margin-bottom: var(--photo-gap);
+}
+
+.photosRow--end .photoCard--big {
+  grid-column: -3 / -1;
+  grid-row: 1 / span 2;
+}
+
+.photoCard {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  border-radius: var(--photo-radius);
+  background: #cdcdcd;
+  overflow: hidden;
+}
+
+body.dark .photoCard,
+html[data-theme="dark"] .photoCard {
+  background: #3a3742;
+}
+
+.photoCard--big {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.photoCard__open {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  -webkit-touch-callout: none;
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.profilePhotos .photoCard__open:focus-visible {
+  outline-offset: -3px;
+}
+
+.photoCard__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition:
+    opacity 0.18s ease,
+    transform 0.35s ease;
+
+  &.is-loaded {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) {
+  .photoCard__open:hover .photoCard__image {
+    transform: scale(1.04);
+  }
+}
+
+.photoCard__broken {
+  width: 24px;
+  height: 24px;
+  color: var(--ph-muted);
+}
+
+.photoCard__vip {
+  position: absolute;
+  inset-inline-start: 8px;
+  bottom: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 55%, #fbbf24 100%);
+  color: #3b2300;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+/* 44px target, 28px visible disc */
+.photoCard__menu {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+
+  svg {
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    padding: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    background: rgba(15, 10, 25, 0.55);
+    transition: background 0.2s ease;
+  }
+
+  &:hover svg {
+    background: rgba(15, 10, 25, 0.8);
+  }
+}
+
+.profilePhotos .photoCard__menu:focus-visible {
+  outline-offset: -6px;
+}
+
+/* -------------------------
+   Loading, empty, errors
+------------------------- */
+.photosSkeleton {
+  animation: photos-pulse 1.5s ease-in-out infinite;
+}
+
+.photosSkeleton__text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.photosSkeleton__line,
+.photosSkeleton__tile {
+  display: block;
+  background: var(--ph-skeleton);
+}
+
+.photosSkeleton__line {
+  width: 140px;
+  height: 16px;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+
+.photosSkeleton__tile {
+  aspect-ratio: 1;
+  border-radius: var(--photo-radius);
+}
+
+.photosState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.photosState__icon {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--ph-halo);
+  color: var(--ph-icon);
+
+  svg {
+    width: 34px;
+    height: 34px;
+    stroke-width: 1.75;
+  }
+}
+
+.photosState__text {
+  max-width: 320px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.photosMore {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px;
+}
+
+.photosMore--failed {
+  border: 0;
+  background: transparent;
+  color: var(--ph-error);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.photosMore__spinner,
+.photoViewer__spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--ph-skeleton);
+  border-top-color: #b05cff;
+  border-radius: 50%;
+  animation: photos-spin 0.8s linear infinite;
+}
+
+/* -------------------------
+   Actions: sheet on phones, menu beside the button on wider screens
+------------------------- */
+.photoMenu {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  color: var(--ph-text);
+}
+
+.photoMenu__panel {
+  position: absolute;
+  min-width: 230px;
+  max-width: 320px;
+  padding: 6px;
+  border: 1px solid var(--ph-surface-border);
+  border-radius: 18px;
+  background: var(--ph-sheet);
+  box-shadow: 0 18px 44px rgba(31, 18, 52, 0.26);
+  outline: none;
+}
+
+.photoMenu__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    background: var(--ph-clear);
+  }
+
+  &.is-danger {
+    color: var(--ph-danger);
+  }
+}
+
+.photoMenu__texts {
+  min-width: 0;
+
+  small {
+    display: block;
+    margin-top: 2px;
+    color: var(--ph-muted);
+    font-size: 12px;
     font-weight: 400;
   }
 }
 
-body.dark .profilePhotosActionSheet__panel,
-html[data-theme="dark"] .profilePhotosActionSheet__panel {
-  background: #241d2e;
-  color: rgba(255, 255, 255, 0.94);
+.photoActionIcon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }
 
-body.dark .profilePhotosActionSheet__panel button,
-html[data-theme="dark"] .profilePhotosActionSheet__panel button {
-  color: rgba(255, 255, 255, 0.94);
-  border-bottom-color: rgba(255, 255, 255, 0.12);
+.photoMenu--sheet {
+  background: rgba(8, 5, 14, 0.55);
+  animation: photos-fade 0.2s ease-out;
+
+  .photoMenu__panel {
+    inset: auto 0 0;
+    max-width: none;
+    max-height: 80dvh;
+    padding: 8px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+    border: 0;
+    border-radius: 16px 16px 0 0;
+    overflow-y: auto;
+    animation: photos-rise 0.26s ease-out;
+  }
+
+  .photoMenu__item {
+    min-height: 56px;
+    padding: 8px 0;
+    gap: 16px;
+    border-radius: 0;
+    font-size: 16px;
+
+    & + .photoMenu__item {
+      border-top: 1px solid var(--ph-line);
+    }
+  }
 }
 
-body.dark .profilePhotosActionSheet__panel button img,
-html[data-theme="dark"] .profilePhotosActionSheet__panel button img {
-  filter: brightness(0) invert(1);
+.photoMenu__handle {
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 8px;
+  border-radius: 2px;
+  background: var(--ph-outline);
 }
 
-body.dark .profilePhotos__showAll,
-html[data-theme="dark"] .profilePhotos__showAll {
-  border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(28, 24, 35, 0.94);
-  color: rgba(255, 255, 255, 0.94);
+/* -------------------------
+   Full-screen viewer (black in both themes)
+------------------------- */
+.photoViewer {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #000;
+  color: #fff;
+  outline: none;
+  overflow: hidden;
+  animation: photos-fade 0.2s ease-out;
+
+  button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+.photoViewer__stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.photoViewer__slide,
+.photoViewer__zoom {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.is-moving .photoViewer__slide,
+.is-moving .photoViewer__zoom {
+  transition: none;
+}
+
+.photoViewer__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+
+  &.is-loaded {
+    opacity: 1;
+  }
+}
+
+.photoViewer .photoViewer__spinner,
+.photoCrop .photoViewer__spinner {
+  border-color: rgba(255, 255, 255, 0.2);
+  border-top-color: #fff;
+}
+
+.photoViewer__error {
+  margin: 0;
+  padding: 0 24px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.photoViewer__top {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  inset-inline: 16px;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.photoViewer__counter {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(12, 8, 20, 0.62);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.photoViewer__round {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(60, 54, 72, 0.62);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  &:hover {
+    background: rgba(98, 90, 114, 0.82);
+  }
+}
+
+.photoViewer__close {
+  margin-inline-start: auto;
+  pointer-events: auto;
+}
+
+.photoViewer__nav {
+  position: absolute;
+  top: calc(50% - 26px);
+  width: 52px;
+  height: 52px;
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}
+
+.photoViewer__nav--prev {
+  inset-inline-start: 20px;
+}
+
+.photoViewer__nav--next {
+  inset-inline-end: 20px;
+}
+
+/* Phones turn photos with a swipe, as in the app. */
+@media (hover: none) and (max-width: 767px) {
+  .photoViewer__nav {
+    display: none;
+  }
+}
+
+.photoViewer__actions {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 8px max(12px, env(safe-area-inset-bottom, 0px));
+  background: rgba(12, 8, 20, 0.62);
+
+  button {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    /* As wide as the longest word. */
+    min-width: min-content;
+    max-width: 110px;
+    min-height: 56px;
+    padding: 6px 2px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 14px;
+    text-align: center;
+    overflow-wrap: break-word;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: wait;
+    }
+  }
+
+  .is-danger .photoActionIcon {
+    color: #ff4fb1;
+  }
+}
+
+@media (max-width: 379px) {
+  .photoViewer__actions {
+    gap: 0;
+    padding-inline: 4px;
+
+    button {
+      padding-inline: 1px;
+      font-size: 9.5px;
+      line-height: 12px;
+    }
+  }
+}
+
+.photoViewer--bare .photoViewer__top,
+.photoViewer--bare .photoViewer__nav,
+.photoViewer--bare .photoViewer__actions {
+  visibility: hidden;
+}
+
+/* -------------------------
+   Crop and rotate
+------------------------- */
+.photoCrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10100;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  background: #000;
+  color: #fff;
+  outline: none;
+  animation: photos-fade 0.2s ease-out;
+
+  button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+.photoCrop__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+}
+
+.photoCrop__cancel {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+.photoCrop__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.photoCrop__done {
+  min-height: 40px;
+  padding: 8px 18px;
+}
+
+.photoCrop__area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 12px 20px;
+}
+
+.photoCrop__preparing {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.photoCrop__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 16px 16px;
+}
+
+.photoCrop__hint {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.photoCrop__zoom {
+  width: min(100%, 320px);
+  accent-color: #b05cff;
+}
+
+/* The hint is about fingers; a mouse has the wheel and the slider. */
+@media (hover: hover) and (pointer: fine) {
+  .photoCrop__hint {
+    display: none;
+  }
+}
+
+.photoCrop__tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.photoCrop__chip {
+  display: grid;
+  place-items: center;
+  min-width: 52px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &.is-active {
+    border-color: transparent;
+    background: var(--ph-gradient) border-box;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+/* -------------------------
+   Wider screens
+------------------------- */
+@media (min-width: 768px) {
+  .profilePhotos {
+    --photo-gap: 8px;
+  }
+
+  .profilePhotos__head {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .profilePhotos__title {
+    font-size: 26px;
+    text-align: start;
+  }
+
+  .photosHero {
+    flex-wrap: nowrap;
+    gap: 18px;
+    margin-bottom: 24px;
+    padding: 18px 22px;
+  }
+
+  .photosHero__ring {
+    width: 102px;
+  }
+
+  .photosHero__title {
+    font-size: 19px;
+  }
+
+  .photosHero__hint {
+    font-size: 14px;
+  }
+
+  .photosHero__menu {
+    order: 1;
+  }
+
+  .photosHero__add {
+    flex: 0 0 auto;
+    padding-inline: 28px;
+  }
+
+  .photosMonth__title {
+    margin: 18px 0 12px;
+    font-size: 19px;
+  }
+
+  .photoViewer__actions {
+    gap: 8px;
+
+    button {
+      max-width: 140px;
+      font-size: 13px;
+      line-height: 17px;
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .profilePhotos {
+    --photo-gap: 10px;
+    --photo-radius: 16px;
+  }
+}
+
+@keyframes photos-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes photos-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes photos-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes photos-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photosSkeleton,
+  .photoMenu--sheet,
+  .photoMenu--sheet .photoMenu__panel,
+  .photoViewer,
+  .photoCrop {
+    animation: none;
+  }
+
+  .photoViewer__slide,
+  .photoViewer__zoom,
+  .photoCard__image {
+    transition: none;
+  }
 }

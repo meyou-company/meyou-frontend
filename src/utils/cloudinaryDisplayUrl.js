@@ -82,7 +82,10 @@ function stripLeadingTransforms(afterUpload) {
  * @param {number} width
  */
 function applyWidthTransform(url, width) {
-  const chain = buildTransformChain(width);
+  return applyTransform(url, buildTransformChain(width));
+}
+
+function applyTransform(url, chain) {
   const queryIndex = url.indexOf('?');
   const pathPart = queryIndex === -1 ? url : url.slice(0, queryIndex);
   const query = queryIndex === -1 ? '' : url.slice(queryIndex);
@@ -140,6 +143,17 @@ export function cloudinaryDisplayUrlForWidth(url, width) {
   if (!isOptimizablePublicCloudinaryImageUrl(canonical)) return canonical;
   if (!Number.isFinite(width) || width <= 0) return canonical;
   return applyWidthTransform(canonical, Math.round(width));
+}
+
+/**
+ * A square cut from the centre of the photo, never enlarged beyond the original: a sharp tile of any proportions.
+ * @param {string} url
+ * @param {number} size side in device pixels
+ */
+export function cloudinarySquareUrl(url, size) {
+  if (!isOptimizablePublicCloudinaryImageUrl(url)) return url || '';
+  const side = Math.round(size);
+  return applyTransform(url.trim(), `f_auto,q_auto,c_lfill,g_center,w_${side},h_${side}`);
 }
 
 /**
