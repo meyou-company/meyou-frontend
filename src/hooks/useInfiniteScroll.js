@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 
-export function useInfiniteScroll(callback, enabled = true) {
+/** `rearm`: when it changes, the sentinel is checked again (a short page may leave it in view). */
+export function useInfiniteScroll(callback, enabled = true, rearm = undefined) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -19,7 +20,7 @@ export function useInfiniteScroll(callback, enabled = true) {
     if (el) observer.observe(el);
 
     return () => observer.disconnect();
-  }, [callback, enabled]);
+  }, [callback, enabled, rearm]);
 
   return ref;
 }

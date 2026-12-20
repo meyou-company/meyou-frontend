@@ -3,6 +3,12 @@ import { getApiErrorCode } from "./getApiErrorMessage";
 
 const LIVE_ERROR_HINTS = [
   {
+    // Removed, the host account is hidden, or a private profile: trying again does not help.
+    key: "liveErrors.unavailable",
+    codes: ["LIVE_STREAM_NOT_FOUND", "LIVE_STREAM_ACCESS_DENIED"],
+    pattern: /live stream not found/i,
+  },
+  {
     key: "liveErrors.ended",
     codes: ["LIVE_STREAM_NOT_ACTIVE", "LIVE_STREAM_ENDED", "STREAM_ENDED", "LIVE_ENDED"],
     pattern: /(stream|live|эфир|ефір).*(ended|finished|closed|заверш|законч|закінч)/i,

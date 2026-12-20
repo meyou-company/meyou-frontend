@@ -1029,9 +1029,7 @@
     "settingsTitle": "Paramètres des notifications",
     "settingsSubtitle": "Choisissez les notifications que vous souhaitez recevoir",
     "groups": {
-      "activity": "Activité",
-      "system": "Système",
-      "delivery": "Mode de réception"
+      "activity": "Activité"
     },
     "messages": {
       "newFollower": "{{name}} a commencé à vous suivre",
@@ -1047,7 +1045,15 @@
       "giftReceived": "{{name}} vous a envoyé un cadeau",
       "feedbackReply": "L'administration a répondu à votre demande",
       "feedbackReplyBody": "Vous avez reçu une réponse à votre suggestion.",
-      "groupCallStarted": "Un salon vidéo a démarré dans le groupe LunMeYo"
+      "groupCallStarted": "Un salon vidéo a démarré dans le groupe LunMeYo",
+      "liveTagged": "{{name}} vous a identifié(e) dans un direct",
+      "newFollowerVip": "{{name}} est désormais votre abonné(e) VIP",
+      "moderationWarn": "L’administration vous a adressé un avertissement. Motif : {{reason}}",
+      "moderationSuspend": "Votre compte est restreint. Motif : {{reason}}",
+      "moderationSuspendUntil": "Votre compte est restreint jusqu’au {{until}}. Motif : {{reason}}",
+      "securityRefreshReuse": "Nous avons détecté la réutilisation d’un ancien jeton de connexion sur l’un de vos appareils et avons fermé cette session pour protéger votre compte. Si ce n’était pas vous, changez votre mot de passe et vérifiez vos sessions actives.",
+      "securityTitle": "Sécurité du compte",
+      "moderationTitle": "Message de l’administration"
     },
     "items": {
       "follow": {
@@ -1059,30 +1065,26 @@
         "desc": "Lorsqu'une personne aime vos publications"
       },
       "comment": {
-        "title": "Commentaires",
-        "desc": "Commentaires sur vos publications"
+        "title": "Commentaires et réponses",
+        "desc": "Commentaires sur vos publications et réponses à vos commentaires"
       },
-      "mention": {
-        "title": "Mentions",
-        "desc": "Lorsque vous êtes mentionné dans des publications ou des commentaires"
+      "share": {
+        "title": "Partages",
+        "desc": "Quand quelqu’un partage votre publication ou vous envoie une publication"
       },
-      "post": {
-        "title": "Nouvelles publications",
-        "desc": "Nouvelles publications des personnes que vous suivez"
-      },
-      "system": {
-        "title": "Notifications système",
-        "desc": "Sécurité, mises à jour et événements importants"
-      },
-      "push": {
-        "title": "Notifications push",
-        "desc": "Notifications dans l'application"
-      },
-      "email": {
-        "title": "Notifications par e-mail",
-        "desc": "Recevoir les notifications par e-mail"
+      "live": {
+        "title": "Directs et salons de groupe",
+        "desc": "Lorsqu’un direct démarre, qu’on vous y identifie ou qu’un salon s’ouvre dans le groupe"
       }
-    }
+    },
+    "loadError": "Impossible de charger les notifications",
+    "loadMoreFailed": "Impossible de charger plus de notifications",
+    "readFailed": "Impossible de marquer la notification comme lue",
+    "markAllFailed": "Impossible de marquer toutes les notifications comme lues",
+    "settingsLoadError": "Impossible de charger les paramètres",
+    "settingsSaveFailed": "Impossible d’enregistrer le paramètre",
+    "bellUnread": "Notifications, non lues : {{count}}",
+    "tabsLabel": "Filtre des notifications"
   },
   "settings": {
     "languageTitle": "Langue",
@@ -1434,7 +1436,8 @@
     "chatUnavailable": "Impossible de se connecter au chat du direct.",
     "sendMessage": "Impossible d’envoyer le commentaire.",
     "chatHistory": "Impossible de charger les commentaires précédents.",
-    "generic": "Une erreur est survenue pendant le direct. Réessayez."
+    "generic": "Une erreur est survenue pendant le direct. Réessayez.",
+    "unavailable": "Ce direct n’est pas disponible : il a été supprimé ou son accès est fermé."
   },
   "errors": {
     "generic": "Une erreur s’est produite. Réessayez.",

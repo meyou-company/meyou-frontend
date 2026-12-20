@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
+import { BRAND_LOGO_SRC } from '../../constants/brand';
+import { notificationLink } from '../../utils/notificationLink';
+import { notificationText, notificationTitle } from '../../utils/notificationText';
 import { formatTime } from '../../utils/utils';
 import { getNotificationDate } from '../../utils/getNotificationDate';
 import { replaceLunmeyoTokensForPreview } from '../../utils/lunmeyoToken';
@@ -17,7 +20,7 @@ function NotificationListImage({ url, profile, alt = '' }) {
 
 export default function NotificationItem({ item, onRead }) {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const previewText = item.metadata?.previewText ?? item.previewText;
   const previewImage = item.metadata?.previewImage ?? item.previewImage;
@@ -26,7 +29,9 @@ export default function NotificationItem({ item, onRead }) {
   const follow = useFollowingStore((s) => s.follow);
   const unfollow = useFollowingStore((s) => s.unfollow);
 
-  const isSubscribed = isFollowing(item.actor.id);
+  const actor = item.actor;
+  const isSubscribed = Boolean(actor) && isFollowing(actor.id);
+  const link = notificationLink(item);
 
   const [loadingFollow, setLoadingFollow] = useState(false);
 
@@ -38,20 +43,20 @@ export default function NotificationItem({ item, onRead }) {
         .open(item.target.feedbackId ? { feedbackId: item.target.feedbackId } : { view: 'list' });
     }
     const navigationOptions =
-      item.target.type === 'live'
+      item.target.type === 'live' && actor
         ? {
             state: {
               mode: 'viewer',
               host: {
-                id: item.actor.id,
-                username: item.actor.username,
-                name: item.actor.name,
-                avatarUrl: item.actor.avatar,
+                id: actor.id,
+                username: actor.username,
+                name: actor.name,
+                avatarUrl: actor.avatar,
               },
             },
           }
         : undefined;
-    navigate(buildLink(item), navigationOptions);
+    if (link) navigate(link, navigationOptions);
   };
 
   const handleFollow = async (e) => {
@@ -62,9 +67,9 @@ export default function NotificationItem({ item, onRead }) {
 
     try {
       if (isSubscribed) {
-        await unfollow(item.actor.id);
+        await unfollow(actor.id);
       } else {
-        await follow(item.actor.id);
+        await follow(actor.id);
       }
       if (!item.readAt) {
         await onRead(item.id);
@@ -74,31 +79,18 @@ export default function NotificationItem({ item, onRead }) {
     }
   };
 
-  const action = renderAction(item, isSubscribed, handleFollow, loadingFollow, t);
-  const actorName = item.actor.username || item.actor.name;
-  const translatedMessage =
-    item.type === 'liveStarted'
-      ? t('liveNotifications.started', {
-          name: actorName,
-          defaultValue: `${actorName} started a live stream`,
-        })
-      : item.type === 'groupCallStarted'
-        ? t(
-            item.metadata?.mediaType === 'AUDIO'
-              ? 'messenger.calls.groupAudioStarted'
-              : 'messenger.calls.groupVideoStarted'
-          )
-        : t(`notifications.messages.${item.type}`, {
-            name: `${actorName} `,
-          });
-  const message = item.type === 'system' && item.body ? item.body : translatedMessage;
+  const action = renderAction(item, actor, isSubscribed, handleFollow, loadingFollow, t);
+  const title = notificationTitle(item, t);
+  const message = notificationText(item, t, i18n.language);
   return (
-    <div className={`notification ${!item.readAt ? 'unread' : ''}`}>
+    <div
+      className={`notification ${!item.readAt ? 'unread' : ''} ${title ? 'notification--official' : ''}`}
+    >
       <div className="notification__avatar" onClick={handleClick}>
         <NotificationListImage
-          url={item.actor.avatar}
+          url={actor?.avatar ?? BRAND_LOGO_SRC}
           profile={CLOUDINARY_DISPLAY_PROFILE.AVATAR_SM}
-          alt={item.actor.name}
+          alt={actor?.name ?? ''}
         />
         {!item.readAt && <span className="notification__dot" />}
       </div>
@@ -106,13 +98,16 @@ export default function NotificationItem({ item, onRead }) {
       <div className="notification__content">
         <div className="notification__main" onClick={handleClick}>
           <div className="notification__texts">
-            <p className="notification__text"> {message}</p>
+            {title && <p className="notification__title">{title}</p>}
+            <p className="notification__text" dir="auto">
+              {message}
+            </p>
           </div>
 
           {item.type === 'feedbackReply' ? (
             <p className="notification__comment">{t('notifications.messages.feedbackReplyBody')}</p>
           ) : previewText ? (
-            <p className="notification__comment">
+            <p className="notification__comment" dir="auto">
               “{replaceLunmeyoTokensForPreview(previewText, t('lunmeyo.sticker')) || previewText}”
             </p>
           ) : null}
@@ -141,52 +136,11 @@ export default function NotificationItem({ item, onRead }) {
   );
 }
 
-function buildLink(item) {
-  const params = new URLSearchParams();
-
-  params.set('post', item.target.postId);
-
-  if (item.target.commentId) {
-    params.set('comment', item.target.commentId);
-  }
-
-  if (item.target.parentCommentId) {
-    params.set('parentComment', item.target.parentCommentId);
-  }
-  switch (item.target.type) {
-    case 'post':
-      return `/post/${item.target.postId}`;
-
-    case 'comment':
-      return `/post/${item.target.postId}?focus=comments&comment=${item.target.commentId}&parentComment=${item.target.parentCommentId}`;
-
-    case 'profile':
-      return `/profile/${item.actor.username}`;
-
-    case 'conversation':
-      return item.target.conversationId ? `/messages/${item.target.conversationId}` : '/messages';
-
-    case 'live':
-      return item.target.liveStreamId ? `/live/${item.target.liveStreamId}` : '/live';
-
-    case 'gifts':
-      return '/my-gifts';
-
-    case 'feedback':
-      return item.target.feedbackId
-        ? `/first-page?feedback=${encodeURIComponent(item.target.feedbackId)}`
-        : '/first-page';
-
-    default:
-      return '/notifications';
-  }
-}
-
-function renderAction(item, isSubscribed, onFollow, loading, t) {
-  if (item.type !== 'newFollower') return null;
+function renderAction(item, actor, isSubscribed, onFollow, loading, t) {
+  if (item.type !== 'newFollower' || !actor) return null;
 
   return (
-    <button className="follow-btn" onClick={onFollow} disabled={loading}>
+    <button type="button" className="follow-btn" onClick={onFollow} disabled={loading}>
       {loading
         ? t('common.loading')
         : isSubscribed

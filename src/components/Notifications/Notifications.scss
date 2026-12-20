@@ -176,6 +176,16 @@ $bp-desktop: 1440px;
   gap: clamp(16px, 4vw, 50px);
 }
 
+.notifications .group > button {
+  padding: 4px 2px 6px;
+  border-bottom: 2px solid transparent;
+
+  &.active {
+    border-bottom-color: $chip-bg-active;
+    font-weight: 700;
+  }
+}
+
 .tabs > button:last-child {
   justify-self: end;
   text-align: right;
@@ -190,7 +200,28 @@ $bp-desktop: 1440px;
   color: #777;
 }
 
+.notifications__error {
+  padding: 24px 20px;
+  text-align: center;
+  font-size: 15px;
+  color: #444;
+
+  button {
+    margin-top: 12px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #7b61ff, #ff4fb1);
+    color: white;
+    cursor: pointer;
+  }
+}
+
 body.dark {
+  .notifications__error {
+    color: #ddd;
+  }
+
   .divider-top,
   .divider-bottom {
     background: rgba(255, 255, 255, 0.5);
@@ -226,6 +257,10 @@ body.dark {
     background: rgba(255, 255, 255, 0.1);
     border: none;
 
+    &--official {
+      border-inline-start: 4px solid #e0a100;
+    }
+
     &.unread {
       background: #280247;
     }
@@ -234,7 +269,8 @@ body.dark {
       background: #ff4fb124;
     }
 
-    &__text {
+    &__text,
+    &__title {
       color: white;
     }
 
@@ -323,6 +359,22 @@ body.dark {
 
     overflow-wrap: anywhere;
     word-break: break-word;
+  }
+
+  &__title {
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #262626;
+  }
+
+  /* Warnings and security notices: the line breaks of the administrator stay. */
+  &--official {
+    border-inline-start: 4px solid #e0a100;
+  }
+
+  &--official &__text {
+    white-space: pre-line;
   }
 
   &__comment {

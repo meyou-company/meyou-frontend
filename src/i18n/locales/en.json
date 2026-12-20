@@ -1575,9 +1575,7 @@
     "settingsTitle": "Notification settings",
     "settingsSubtitle": "Choose which notifications you want to receive",
     "groups": {
-      "activity": "Activity",
-      "system": "System",
-      "delivery": "Delivery method"
+      "activity": "Activity"
     },
     "messages": {
       "newFollower": "{{name}} started following you",
@@ -1593,7 +1591,15 @@
       "giftReceived": "{{name}} sent you a gift",
       "feedbackReply": "The administration replied to your request",
       "feedbackReplyBody": "You received a reply to your suggestion.",
-      "groupCallStarted": "A video room started in the LunMeYo group"
+      "groupCallStarted": "A video room started in the LunMeYo group",
+      "liveTagged": "{{name}} tagged you in a live stream",
+      "newFollowerVip": "{{name}} became your VIP follower",
+      "moderationWarn": "The administration has issued you a warning. Reason: {{reason}}",
+      "moderationSuspend": "Your account is restricted. Reason: {{reason}}",
+      "moderationSuspendUntil": "Your account is restricted until {{until}}. Reason: {{reason}}",
+      "securityRefreshReuse": "We detected an old sign-in token being reused on one of your devices and ended that session to protect your account. If this wasn’t you, change your password and review your active sessions.",
+      "securityTitle": "Account security",
+      "moderationTitle": "Message from the administration"
     },
     "items": {
       "follow": {
@@ -1605,30 +1611,26 @@
         "desc": "When someone likes your posts"
       },
       "comment": {
-        "title": "Comments",
-        "desc": "Comments on your posts"
+        "title": "Comments and replies",
+        "desc": "Comments on your posts and replies to your comments"
       },
-      "mention": {
-        "title": "Mentions",
-        "desc": "When you are mentioned in posts or comments"
+      "share": {
+        "title": "Shares",
+        "desc": "When someone shares your post or sends a post to you"
       },
-      "post": {
-        "title": "New posts",
-        "desc": "New posts from people you follow"
-      },
-      "system": {
-        "title": "System notifications",
-        "desc": "Security, updates and important events"
-      },
-      "push": {
-        "title": "Push notifications",
-        "desc": "In-app notifications"
-      },
-      "email": {
-        "title": "Email notifications",
-        "desc": "Receive notifications by email"
+      "live": {
+        "title": "Live streams and group rooms",
+        "desc": "When a live stream starts, you are tagged in one, or a room opens in the group"
       }
-    }
+    },
+    "loadError": "Could not load notifications",
+    "loadMoreFailed": "Could not load more notifications",
+    "readFailed": "Could not mark the notification as read",
+    "markAllFailed": "Could not mark all notifications as read",
+    "settingsLoadError": "Could not load the settings",
+    "settingsSaveFailed": "Could not save the setting",
+    "bellUnread": "Notifications, unread: {{count}}",
+    "tabsLabel": "Notification filter"
   },
   "settings": {
     "languageTitle": "Language",
@@ -1980,7 +1982,8 @@
     "chatUnavailable": "Could not connect to the live chat.",
     "sendMessage": "Could not send the comment.",
     "chatHistory": "Could not load previous comments.",
-    "generic": "Something went wrong with the live stream. Please try again."
+    "generic": "Something went wrong with the live stream. Please try again.",
+    "unavailable": "This live stream is unavailable: it was removed or access to it is closed."
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",

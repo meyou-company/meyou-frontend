@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
+
 import NotificationsTabs from './NotificationsTabs';
 import NotificationItem from './NotificationItem';
 import NotificationSettings from './Settings/NotificationSettings';
@@ -20,10 +22,29 @@ export default function Notifications({ onGoBack }) {
   const [filter, setFilter] = useState('all');
   const [settingsOpen, setSettingsOpen] = useState(false);
 
-  const { items, meta, loadingInitial, loadingMore, hasMore, loadMore, markAsRead, markAllRead } =
-    useNotifications();
+  const {
+    items,
+    loadingInitial,
+    loading,
+    loadingMore,
+    hasMore,
+    error,
+    refresh,
+    loadMore,
+    markAsRead,
+    markAllRead,
+  } = useNotifications();
 
-  const loadMoreRef = useInfiniteScroll(loadMore, hasMore);
+  // After a failed page the next attempt is the Retry button, not the scroll position.
+  const loadMoreRef = useInfiniteScroll(loadMore, hasMore && !error && !loading, items.length);
+
+  const handleRead = async (id) => {
+    if (!(await markAsRead(id))) toast.error(t('notifications.readFailed'));
+  };
+
+  const handleReadAll = async () => {
+    if (!(await markAllRead())) toast.error(t('notifications.markAllFailed'));
+  };
 
   const filtered = useMemo(() => {
     return items.filter((n) => {
@@ -31,14 +52,6 @@ export default function Notifications({ onGoBack }) {
       return true;
     });
   }, [items, filter]);
-
-  const visibleHasMore = useMemo(() => {
-    if (filter === 'unread') {
-      return filtered.length >= meta.limit && hasMore;
-    }
-
-    return hasMore;
-  }, [filter, filtered.length, hasMore, meta.limit]);
 
   const grouped = useMemo(() => {
     return filtered.reduce((acc, item) => {
@@ -64,17 +77,25 @@ export default function Notifications({ onGoBack }) {
 
       <main className="notifications__content">
         <div className="divider-top" />
-        <NotificationsTabs onChange={setFilter} onMarkAllRead={markAllRead} />
+        <NotificationsTabs active={filter} onChange={setFilter} onMarkAllRead={handleReadAll} />
 
         <div className="divider-bottom" />
 
         {loadingInitial && <GlobalLoader />}
 
-        {!loadingInitial && items.length === 0 && (
+        {error === 'list' && (
+          <LoadError
+            text={t('notifications.loadError')}
+            retryLabel={t('common.retry')}
+            onRetry={refresh}
+          />
+        )}
+
+        {!loadingInitial && !error && items.length === 0 && (
           <div className="notifications__empty">{t('notifications.empty')}</div>
         )}
 
-        {!loadingInitial && items.length > 0 && filtered.length === 0 && filter === 'unread' && (
+        {!error && !hasMore && items.length > 0 && filtered.length === 0 && (
           <div className="notifications__empty">{t('notifications.emptyUnread')}</div>
         )}
 
@@ -83,19 +104,36 @@ export default function Notifications({ onGoBack }) {
             <h4 className="h">{day}</h4>
 
             {items.map((item) => (
-              <NotificationItem key={item.id} item={item} onRead={markAsRead} />
+              <NotificationItem key={item.id} item={item} onRead={handleRead} />
             ))}
           </div>
         ))}
 
         <div ref={loadMoreRef} style={{ height: 1 }} />
 
-        {visibleHasMore && loadingMore && (
-          <div className="notifications__loading-more">{t('common.loading')}</div>
+        {loadingMore && <div className="notifications__loading-more">{t('common.loading')}</div>}
+
+        {error === 'more' && (
+          <LoadError
+            text={t('notifications.loadMoreFailed')}
+            retryLabel={t('common.retry')}
+            onRetry={loadMore}
+          />
         )}
 
         {settingsOpen && <NotificationSettings onClose={() => setSettingsOpen(false)} />}
       </main>
+    </div>
+  );
+}
+
+function LoadError({ text, retryLabel, onRetry }) {
+  return (
+    <div className="notifications__error" role="alert">
+      <p>{text}</p>
+      <button type="button" onClick={() => onRetry()}>
+        {retryLabel}
+      </button>
     </div>
   );
 }

@@ -1029,9 +1029,7 @@
     "settingsTitle": "Ajustes de notificaciones",
     "settingsSubtitle": "Elige qué notificaciones quieres recibir",
     "groups": {
-      "activity": "Actividad",
-      "system": "Sistema",
-      "delivery": "Método de entrega"
+      "activity": "Actividad"
     },
     "messages": {
       "newFollower": "{{name}} comenzó a seguirte",
@@ -1047,7 +1045,15 @@
       "giftReceived": "{{name}} te envió un regalo",
       "feedbackReply": "La administración respondió a tu solicitud",
       "feedbackReplyBody": "Recibiste una respuesta a tu sugerencia.",
-      "groupCallStarted": "Ha comenzado una sala de vídeo en el grupo de LunMeYo"
+      "groupCallStarted": "Ha comenzado una sala de vídeo en el grupo de LunMeYo",
+      "liveTagged": "{{name}} te etiquetó en una transmisión en vivo",
+      "newFollowerVip": "{{name}} ahora es tu seguidor(a) VIP",
+      "moderationWarn": "La administración te ha enviado una advertencia. Motivo: {{reason}}",
+      "moderationSuspend": "Tu cuenta está restringida. Motivo: {{reason}}",
+      "moderationSuspendUntil": "Tu cuenta está restringida hasta el {{until}}. Motivo: {{reason}}",
+      "securityRefreshReuse": "Detectamos la reutilización de un token de inicio de sesión antiguo en uno de tus dispositivos y cerramos esa sesión para proteger tu cuenta. Si no fuiste tú, cambia tu contraseña y revisa tus sesiones activas.",
+      "securityTitle": "Seguridad de la cuenta",
+      "moderationTitle": "Mensaje de la administración"
     },
     "items": {
       "follow": {
@@ -1059,30 +1065,26 @@
         "desc": "Cuando alguien da Me gusta a tus publicaciones"
       },
       "comment": {
-        "title": "Comentarios",
-        "desc": "Comentarios en tus publicaciones"
+        "title": "Comentarios y respuestas",
+        "desc": "Comentarios en tus publicaciones y respuestas a tus comentarios"
       },
-      "mention": {
-        "title": "Menciones",
-        "desc": "Cuando te mencionan en publicaciones o comentarios"
+      "share": {
+        "title": "Compartidos",
+        "desc": "Cuando alguien comparte tu publicación o te envía una publicación"
       },
-      "post": {
-        "title": "Nuevas publicaciones",
-        "desc": "Nuevas publicaciones de las personas que sigues"
-      },
-      "system": {
-        "title": "Notificaciones del sistema",
-        "desc": "Seguridad, actualizaciones y eventos importantes"
-      },
-      "push": {
-        "title": "Notificaciones push",
-        "desc": "Notificaciones en la aplicación"
-      },
-      "email": {
-        "title": "Notificaciones por correo electrónico",
-        "desc": "Recibir notificaciones por correo electrónico"
+      "live": {
+        "title": "Directos y salas de grupo",
+        "desc": "Cuando empieza un directo, te etiquetan en uno o se abre una sala en el grupo"
       }
-    }
+    },
+    "loadError": "No se pudieron cargar las notificaciones",
+    "loadMoreFailed": "No se pudieron cargar más notificaciones",
+    "readFailed": "No se pudo marcar la notificación como leída",
+    "markAllFailed": "No se pudieron marcar todas las notificaciones como leídas",
+    "settingsLoadError": "No se pudo cargar la configuración",
+    "settingsSaveFailed": "No se pudo guardar la configuración",
+    "bellUnread": "Notificaciones, sin leer: {{count}}",
+    "tabsLabel": "Filtro de notificaciones"
   },
   "settings": {
     "languageTitle": "Idioma",
@@ -1434,7 +1436,8 @@
     "chatUnavailable": "No se pudo conectar al chat de la transmisión.",
     "sendMessage": "No se pudo enviar el comentario.",
     "chatHistory": "No se pudieron cargar los comentarios anteriores.",
-    "generic": "Se produjo un error en la transmisión. Inténtalo de nuevo."
+    "generic": "Se produjo un error en la transmisión. Inténtalo de nuevo.",
+    "unavailable": "Este directo no está disponible: se eliminó o el acceso está cerrado."
   },
   "errors": {
     "generic": "Algo salió mal. Inténtalo de nuevo.",

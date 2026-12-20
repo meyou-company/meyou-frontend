@@ -1029,9 +1029,7 @@
     "settingsTitle": "Nastavení oznámení",
     "settingsSubtitle": "Vyberte, která oznámení chcete dostávat",
     "groups": {
-      "activity": "Aktivita",
-      "system": "Systémová",
-      "delivery": "Způsob doručení"
+      "activity": "Aktivita"
     },
     "messages": {
       "newFollower": "{{name}} vás začal(a) sledovat",
@@ -1047,7 +1045,15 @@
       "giftReceived": "{{name}} vám poslal(a) dárek",
       "feedbackReply": "Administrace odpověděla na váš požadavek",
       "feedbackReplyBody": "Obdrželi jste odpověď na svůj návrh.",
-      "groupCallStarted": "Ve skupině LunMeYo začala videomístnost"
+      "groupCallStarted": "Ve skupině LunMeYo začala videomístnost",
+      "liveTagged": "{{name}} vás označil(a) v živém vysílání",
+      "newFollowerVip": "{{name}} je nyní vaším VIP sledujícím",
+      "moderationWarn": "Administrace vám udělila varování. Důvod: {{reason}}",
+      "moderationSuspend": "Váš účet je omezen. Důvod: {{reason}}",
+      "moderationSuspendUntil": "Váš účet je omezen do {{until}}. Důvod: {{reason}}",
+      "securityRefreshReuse": "Zjistili jsme opakované použití starého přihlašovacího tokenu na jednom z vašich zařízení a tuto relaci jsme ukončili, abychom ochránili váš účet. Pokud jste to nebyli vy, změňte heslo a zkontrolujte aktivní relace.",
+      "securityTitle": "Zabezpečení účtu",
+      "moderationTitle": "Zpráva od administrace"
     },
     "items": {
       "follow": {
@@ -1059,30 +1065,26 @@
         "desc": "Když někdo označí vaše příspěvky jako To se mi líbí"
       },
       "comment": {
-        "title": "Komentáře",
-        "desc": "Komentáře k vašim příspěvkům"
+        "title": "Komentáře a odpovědi",
+        "desc": "Komentáře k vašim příspěvkům a odpovědi na vaše komentáře"
       },
-      "mention": {
-        "title": "Zmínky",
-        "desc": "Když jste zmíněni v příspěvcích nebo komentářích"
+      "share": {
+        "title": "Sdílení",
+        "desc": "Když někdo sdílí váš příspěvek nebo vám pošle příspěvek"
       },
-      "post": {
-        "title": "Nové příspěvky",
-        "desc": "Nové příspěvky od lidí, které sledujete"
-      },
-      "system": {
-        "title": "Systémová oznámení",
-        "desc": "Zabezpečení, aktualizace a důležité události"
-      },
-      "push": {
-        "title": "Push oznámení",
-        "desc": "Oznámení v aplikaci"
-      },
-      "email": {
-        "title": "E-mailová oznámení",
-        "desc": "Dostávat oznámení e-mailem"
+      "live": {
+        "title": "Živá vysílání a skupinové místnosti",
+        "desc": "Když začne živé vysílání, někdo vás v něm označí nebo se ve skupině otevře místnost"
       }
-    }
+    },
+    "loadError": "Oznámení se nepodařilo načíst",
+    "loadMoreFailed": "Další oznámení se nepodařilo načíst",
+    "readFailed": "Oznámení se nepodařilo označit jako přečtené",
+    "markAllFailed": "Všechna oznámení se nepodařilo označit jako přečtená",
+    "settingsLoadError": "Nastavení se nepodařilo načíst",
+    "settingsSaveFailed": "Nastavení se nepodařilo uložit",
+    "bellUnread": "Oznámení, nepřečtených: {{count}}",
+    "tabsLabel": "Filtr oznámení"
   },
   "settings": {
     "languageTitle": "Jazyk",
@@ -1434,7 +1436,8 @@
     "chatUnavailable": "K chatu živého přenosu se nepodařilo připojit.",
     "sendMessage": "Komentář se nepodařilo odeslat.",
     "chatHistory": "Předchozí komentáře se nepodařilo načíst.",
-    "generic": "Při živém přenosu došlo k chybě. Zkuste to znovu."
+    "generic": "Při živém přenosu došlo k chybě. Zkuste to znovu.",
+    "unavailable": "Toto živé vysílání není dostupné: bylo odstraněno nebo je k němu uzavřen přístup."
   },
   "errors": {
     "generic": "Něco se pokazilo. Zkuste to znovu.",
