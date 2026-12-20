@@ -13,6 +13,7 @@ const notificationTypeMap = {
   LIVE: 'liveStarted',
   LIVE_STARTED: 'liveStarted',
   LIVE_STREAM_STARTED: 'liveStarted',
+  LIVE_STREAM_TAGGED: 'liveTagged',
   SYSTEM: 'system',
   GIFT_RECEIVED: 'giftReceived',
   FEEDBACK_REPLY: 'feedbackReply',
@@ -24,36 +25,63 @@ export function mapType(type, metadata = {}) {
   const eventType = String(
     metadata.eventType || metadata.type || metadata.notificationType || metadata.event || ''
   ).toUpperCase();
-  const isLiveStarted = [rawType, eventType].some((value) =>
-    value.includes('LIVE') && (value.includes('START') || value === 'LIVE')
+  const isLiveStarted = [rawType, eventType].some(
+    (value) => value.includes('LIVE') && (value.includes('START') || value === 'LIVE')
   );
 
   return isLiveStarted ? 'liveStarted' : notificationTypeMap[rawType] || 'system';
 }
 
+/** Notices from LunMeYo itself: the staff member behind them is never shown, whatever the server sent. */
+const OFFICIAL_TYPES = new Set(['SYSTEM', 'FEEDBACK_REPLY']);
+
+/** For a server that does not send `messageKey` yet: the same rules as its `notification-i18n.ts`. */
+function deriveMessageKey(type, metadata) {
+  if (type === 'FOLLOW' && metadata.actorVip === true) return 'newFollowerVip';
+  if (type === 'GROUP_CALL_STARTED' && metadata.mediaType === 'AUDIO') return 'groupAudioStarted';
+  if (type === 'SYSTEM') {
+    if (metadata.security === 'refresh_reuse_detected') return 'securityRefreshReuse';
+    if (metadata.message && metadata.moderation === 'warn') return 'moderationWarn';
+    if (metadata.message && metadata.moderation === 'suspend') {
+      return metadata.until ? 'moderationSuspendUntil' : 'moderationSuspend';
+    }
+    return null;
+  }
+  const kind = mapType(type, metadata);
+  return kind === 'system' ? null : kind;
+}
+
+/**
+ * Socket events carry an envelope; `notification` is `null` in it for `refresh: true` and `notification.read_all`.
+ * A bare notification (no envelope) is accepted too.
+ */
 export function unwrapRealtimeNotificationEnvelope(envelope) {
-  if (!envelope || typeof envelope !== 'object') {
-    return { notification: null, unreadCountApprox: undefined };
-  }
-  if (envelope.notification && typeof envelope.notification === 'object') {
-    return {
-      notification: envelope.notification,
-      unreadCountApprox: envelope.unreadCountApprox,
-    };
-  }
+  if (!envelope || typeof envelope !== 'object') return { notification: null };
+  const { notification, notificationId, unreadCountApprox, userId, at } = envelope;
   return {
-    notification: envelope,
-    unreadCountApprox: envelope.unreadCountApprox,
+    notification:
+      notification && typeof notification === 'object'
+        ? notification
+        : envelope.id && envelope.type
+          ? envelope
+          : null,
+    notificationId: notificationId ?? notification?.id ?? envelope.id,
+    unreadCountApprox,
+    refresh: envelope.refresh === true,
+    userId,
+    at,
   };
 }
 
 export function mapNotification(n) {
-  const actor = n.actor || {};
-  const post = { ...n.post, id: n.post?.id || n.metadata?.postId || n.postId || n.target?.postId };
   const metadata = n.metadata || {};
-
-  const actorName =
-    [actor.firstName, actor.lastName].filter(Boolean).join(' ') || actor.username || 'Пользователь';
+  const official = OFFICIAL_TYPES.has(n.type);
+  const actor = official ? null : n.actor;
+  const post = { ...n.post, id: n.post?.id || metadata.postId || n.postId || n.target?.postId };
+  const actorName = actor
+    ? [actor.firstName, actor.lastName].filter(Boolean).join(' ') || actor.username || ''
+    : '';
+  const messageKey = n.messageKey || deriveMessageKey(n.type, metadata);
 
   return {
     id: n.id,
@@ -62,9 +90,21 @@ export function mapNotification(n) {
 
     rawType: n.type,
 
-    title: n.title || 'Уведомление',
+    messageKey,
+    messageParams: {
+      ...(actorName ? { name: actorName } : {}),
+      ...(metadata.moderation
+        ? {
+            ...(metadata.message ? { reason: metadata.message } : {}),
+            ...(metadata.until ? { until: metadata.until } : {}),
+          }
+        : {}),
+      ...n.messageParams,
+    },
 
-    body: n.body || 'Новое уведомление',
+    title: n.title || null,
+
+    body: n.body || null,
 
     createdAt: n.createdAt,
 
@@ -75,12 +115,15 @@ export function mapNotification(n) {
     readAt: n.readAt,
     isRead: Boolean(n.readAt),
 
-    actor: {
-      id: actor.id,
-      name: actorName,
-      username: actor.username,
-      avatar: typeof actor.avatarUrl === 'string' ? actor.avatarUrl : profileIcons.user,
-    },
+    /** `null`: hidden by the server, or a notice of the administration. */
+    actor: actor
+      ? {
+          id: actor.id,
+          name: actorName,
+          username: actor.username,
+          avatar: typeof actor.avatarUrl === 'string' ? actor.avatarUrl : profileIcons.user,
+        }
+      : null,
 
     post: {
       id: post.id,
@@ -88,14 +131,14 @@ export function mapNotification(n) {
       media: post.media || [],
     },
 
-    target: buildTarget(n, post, metadata),
+    target: buildTarget(n, post, metadata, actor),
     metadata,
     previewText: getPreviewText(n),
     previewImage: getPreviewImage(post, n),
   };
 }
 
-function buildTarget(n, post, metadata) {
+function buildTarget(n, post, metadata, actor) {
   const liveStreamId =
     metadata.liveStreamId || metadata.streamId || metadata.liveId || n.liveStreamId;
   if (liveStreamId) {
@@ -143,7 +186,8 @@ function buildTarget(n, post, metadata) {
     case 'FOLLOW':
       return {
         type: 'profile',
-        userId: n.actorId,
+        userId: actor?.id,
+        username: actor?.username,
       };
 
     case 'MESSAGE':

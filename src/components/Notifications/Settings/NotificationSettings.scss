@@ -257,6 +257,27 @@
   color: #666;
 }
 
+.ns-error {
+  padding: 32px 24px;
+
+  text-align: center;
+  font-size: 15px;
+  color: #444;
+
+  button {
+    margin-top: 14px;
+    padding: 10px 20px;
+
+    border: none;
+    border-radius: 999px;
+
+    background: linear-gradient(135deg, #8b5cf6, #d946ef);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}
+
 /* ================= DARK THEME ================= */
 
 html[data-theme='dark'] {
@@ -317,7 +338,8 @@ html[data-theme='dark'] {
     color: #a7a7a7;
   }
 
-  .ns-loading {
+  .ns-loading,
+  .ns-error {
     color: #c6c6c6;
   }
 }
@@ -435,6 +457,9 @@ html[data-theme='dark'] {
 
   .ns-groups {
     padding: 0 10px 14px;
+
+    /* Above the bottom navigation and the Luna button. */
+    padding-bottom: 100px;
   }
 
   .ns-item {

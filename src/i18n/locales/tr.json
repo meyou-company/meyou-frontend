@@ -1029,9 +1029,7 @@
     "settingsTitle": "Bildirim ayarları",
     "settingsSubtitle": "Hangi bildirimleri almak istediğini seç",
     "groups": {
-      "activity": "Etkinlik",
-      "system": "Sistem",
-      "delivery": "İletim yöntemi"
+      "activity": "Etkinlik"
     },
     "messages": {
       "newFollower": "{{name}} sizi takip etmeye başladı",
@@ -1047,7 +1045,15 @@
       "giftReceived": "{{name}} size bir hediye gönderdi",
       "feedbackReply": "Yönetim talebinize yanıt verdi",
       "feedbackReplyBody": "Önerinize bir yanıt aldınız.",
-      "groupCallStarted": "LunMeYo grubunda bir video odası başladı"
+      "groupCallStarted": "LunMeYo grubunda bir video odası başladı",
+      "liveTagged": "{{name}} seni bir canlı yayında etiketledi",
+      "newFollowerVip": "{{name}} artık VIP takipçiniz",
+      "moderationWarn": "Yönetim size bir uyarı gönderdi. Neden: {{reason}}",
+      "moderationSuspend": "Hesabınız kısıtlandı. Neden: {{reason}}",
+      "moderationSuspendUntil": "Hesabınız {{until}} tarihine kadar kısıtlandı. Neden: {{reason}}",
+      "securityRefreshReuse": "Cihazlarınızdan birinde eski bir oturum açma belirtecinin yeniden kullanıldığını tespit ettik ve hesabınızı korumak için bu oturumu sonlandırdık. Bu siz değilseniz şifrenizi değiştirin ve etkin oturumlarınızı gözden geçirin.",
+      "securityTitle": "Hesap güvenliği",
+      "moderationTitle": "Yönetimden mesaj"
     },
     "items": {
       "follow": {
@@ -1059,30 +1065,26 @@
         "desc": "Biri gönderilerinizi beğendiğinde"
       },
       "comment": {
-        "title": "Yorumlar",
-        "desc": "Gönderilerinize yapılan yorumlar"
+        "title": "Yorumlar ve yanıtlar",
+        "desc": "Gönderilerinize yapılan yorumlar ve yorumlarınıza gelen yanıtlar"
       },
-      "mention": {
-        "title": "Bahsetmeler",
-        "desc": "Gönderilerde veya yorumlarda sizden bahsedildiğinde"
+      "share": {
+        "title": "Paylaşımlar",
+        "desc": "Biri gönderinizi paylaştığında veya size bir gönderi gönderdiğinde"
       },
-      "post": {
-        "title": "Yeni gönderiler",
-        "desc": "Takip ettiğiniz kişilerin yeni gönderileri"
-      },
-      "system": {
-        "title": "Sistem bildirimleri",
-        "desc": "Güvenlik, güncellemeler ve önemli olaylar"
-      },
-      "push": {
-        "title": "Anlık bildirimler",
-        "desc": "Uygulama içi bildirimler"
-      },
-      "email": {
-        "title": "E-posta bildirimleri",
-        "desc": "Bildirimleri e-posta ile alın"
+      "live": {
+        "title": "Canlı yayınlar ve grup odaları",
+        "desc": "Bir canlı yayın başladığında, bir yayında etiketlendiğinizde veya grupta bir oda açıldığında"
       }
-    }
+    },
+    "loadError": "Bildirimler yüklenemedi",
+    "loadMoreFailed": "Daha fazla bildirim yüklenemedi",
+    "readFailed": "Bildirim okundu olarak işaretlenemedi",
+    "markAllFailed": "Tüm bildirimler okundu olarak işaretlenemedi",
+    "settingsLoadError": "Ayarlar yüklenemedi",
+    "settingsSaveFailed": "Ayar kaydedilemedi",
+    "bellUnread": "Bildirimler, okunmamış: {{count}}",
+    "tabsLabel": "Bildirim filtresi"
   },
   "settings": {
     "languageTitle": "Dil",
@@ -1434,7 +1436,8 @@
     "chatUnavailable": "Canlı yayın sohbetine bağlanılamadı.",
     "sendMessage": "Yorum gönderilemedi.",
     "chatHistory": "Önceki yorumlar yüklenemedi.",
-    "generic": "Canlı yayında bir hata oluştu. Lütfen tekrar deneyin."
+    "generic": "Canlı yayında bir hata oluştu. Lütfen tekrar deneyin.",
+    "unavailable": "Bu canlı yayın kullanılamıyor: kaldırılmış veya erişime kapatılmış."
   },
   "errors": {
     "generic": "Bir şeyler ters gitti. Tekrar dene.",

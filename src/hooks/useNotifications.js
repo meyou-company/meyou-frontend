@@ -1,104 +1,41 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { notificationsApi } from '../services/notificationsApi';
-import { useNotificationsStore } from '../zustand/useNotificationsStore';
+import { useEffect } from 'react';
+import { useAuthStore } from '../zustand/useAuthStore';
 import { useFollowingStore } from '../zustand/useFollowingStore';
+import { useNotificationsStore } from '../zustand/useNotificationsStore';
 
-const LIMIT = 10;
-
+/** The notifications page: the shared store, read from the start whenever the page opens or the account changes. */
 export function useNotifications() {
-  const [items, setItems] = useState([]);
-  const [meta, setMeta] = useState({ page: 1, total: 0, limit: LIMIT });
-  const [loadingInitial, setLoadingInitial] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
-
-  const markAllAsReadStore = useNotificationsStore((s) => s.markAllAsRead);
-  const markAsReadStore = useNotificationsStore((s) => s.markAsRead);
+  const userId = useAuthStore((s) => s.user?.id);
+  const items = useNotificationsStore((s) => s.items);
+  const loaded = useNotificationsStore((s) => s.loaded);
+  const loading = useNotificationsStore((s) => s.loading);
+  const loadingMore = useNotificationsStore((s) => s.loadingMore);
+  const hasMore = useNotificationsStore((s) => s.hasMore);
+  const error = useNotificationsStore((s) => s.error);
+  const refresh = useNotificationsStore((s) => s.refresh);
+  const loadMore = useNotificationsStore((s) => s.loadMore);
+  const markAsRead = useNotificationsStore((s) => s.markAsRead);
+  const markAllRead = useNotificationsStore((s) => s.markAllAsRead);
+  const fetchUnreadCount = useNotificationsStore((s) => s.fetchUnreadCount);
   const fetchFollowing = useFollowingStore((s) => s.fetchFollowing);
 
-  const fetchingRef = useRef(false);
-
-  const hasMore = meta.page < Math.ceil((meta.total || 0) / (meta.limit || LIMIT));
-
-  const fetchPage = useCallback(async (page = 1, replace = false) => {
-    if (fetchingRef.current) return;
-    fetchingRef.current = true;
-
-    if (replace) setLoadingInitial(true);
-    else setLoadingMore(true);
-
-    try {
-      const res = await notificationsApi.list({
-        page,
-        limit: LIMIT,
-      });
-
-      const newItems = (res.data ?? []).filter(
-        (n) => n.rawType !== 'MESSAGE' && n.type !== 'message',
-      );
-      const nextMeta = res.meta ?? { page, total: 0, limit: LIMIT };
-
-      setItems((prev) => {
-        if (replace) return newItems;
-
-        const map = new Map();
-
-        [...prev, ...newItems].forEach((n) => map.set(n.id, n));
-
-        return Array.from(map.values());
-      });
-
-      setMeta(nextMeta);
-    } finally {
-      fetchingRef.current = false;
-      setLoadingInitial(false);
-      setLoadingMore(false);
-    }
-  }, []);
-
-  const loadMore = useCallback(() => {
-    if (!hasMore || fetchingRef.current) return;
-    fetchPage(meta.page + 1);
-  }, [hasMore, meta.page, fetchPage]);
-
-  const refresh = useCallback(() => {
-    return fetchPage(1, true);
-  }, [fetchPage]);
-
-  const markAsRead = useCallback(
-    async (id) => {
-      await markAsReadStore(id);
-
-      const now = new Date().toISOString();
-      setItems((prev) => prev.map((n) => (n.id === id ? { ...n, readAt: n.readAt ?? now } : n)));
-    },
-    [markAsReadStore]
-  );
-
-  const markAllRead = useCallback(async () => {
-    await markAllAsReadStore();
-
-    const now = new Date().toISOString();
-
-    setItems((prev) => prev.map((n) => ({ ...n, readAt: n.readAt ?? now })));
-  }, [markAllAsReadStore]);
-
   useEffect(() => {
-    fetchFollowing();
-  }, [fetchFollowing]);
-
-  useEffect(() => {
-    refresh();
-  }, []);
+    if (!userId) return;
+    void refresh();
+    void fetchUnreadCount();
+    void fetchFollowing();
+  }, [userId, refresh, fetchUnreadCount, fetchFollowing]);
 
   return {
-    items,
-    meta,
-    loadingInitial,
+    items: loaded ? items : [],
+    loadingInitial: !loaded && error !== 'list',
+    loading,
     loadingMore,
     hasMore,
+    error,
+    refresh,
     loadMore,
     markAsRead,
     markAllRead,
-    refresh,
   };
 }
