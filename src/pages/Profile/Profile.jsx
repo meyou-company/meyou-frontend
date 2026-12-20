@@ -156,7 +156,8 @@ export default function Profile() {
   const [subscriptionLoading, setSubscriptionLoading] = useState(false);
   /** Mutual friends preview for the own-profile «Друзі» card. */
   const [followingList, setFollowingList] = useState([]);
-  const [classifiedFriendsCount, setClassifiedFriendsCount] = useState(null);
+  /** Own counters of the friends-page lists; null until the server answered. */
+  const [connectionCounts, setConnectionCounts] = useState(null);
   const [friendsLoadState, setFriendsLoadState] = useState("loading");
   const [friendsRetry, setFriendsRetry] = useState(0);
   const [secondaryReady, setSecondaryReady] = useState(false);
@@ -202,7 +203,7 @@ export default function Profile() {
   useEffect(() => {
     if (!isOwnProfile || !user?.id) {
       setFollowingList([]);
-      setClassifiedFriendsCount(null);
+      setConnectionCounts(null);
       return undefined;
     }
     if (!secondaryReady) return undefined;
@@ -216,7 +217,7 @@ export default function Profile() {
         const counts = normalizeConnectionCounts(data?.counts);
         if (cancelled) return;
         setFollowingList(Array.isArray(items) ? items : []);
-        setClassifiedFriendsCount(counts.friends);
+        setConnectionCounts(counts);
         setFriendsLoadState("ready");
       })
       .catch(() => {
@@ -455,6 +456,11 @@ export default function Profile() {
     if (username) navigate(`/profile/${username}`);
   }, [navigate]);
   const onShowMore = useCallback(() => navigate("/friends"), [navigate]);
+  /** A counter of my profile opens its own list. */
+  const onOpenConnections = useCallback(
+    (tab) => navigate(tab === "friends" ? "/friends" : `/friends?tab=${tab}`),
+    [navigate],
+  );
   /** На сторінці друга: «Показать больше» веде до списку його друзів */
   const onShowMoreFriendFriends = useCallback(() => {
     if (profileUser?.username) navigate(`/profile/${profileUser.username}/friends`);
@@ -632,7 +638,8 @@ export default function Profile() {
           postsAuthorId={profileUser.id}
           loadSecondary={secondaryReady}
           followingList={followingList}
-          classifiedFriendsCount={classifiedFriendsCount}
+          connectionCounts={connectionCounts}
+          onOpenConnections={onOpenConnections}
           friendsLoadState={friendsLoadState}
           onRetryFriends={() => setFriendsRetry(value => value + 1)}
           onOpenUser={onOpenUser}

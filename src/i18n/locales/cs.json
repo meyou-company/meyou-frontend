@@ -73,7 +73,12 @@
       "emptyVip": "Zatím žádní VIP přátelé",
       "emptySearch": "Nikdo nebyl nalezen",
       "loadError": "Seznam se nepodařilo načíst",
-      "actionError": "Odběr se nepodařilo aktualizovat"
+      "actionError": "Odběr se nepodařilo aktualizovat",
+      "subscribe": "Sledovat",
+      "refreshError": "Seznam se nepodařilo obnovit. Zobrazují se naposledy načtená data.",
+      "emptyHint": "Najděte zajímavé lidi a začněte je sledovat.",
+      "emptySearchHint": "Zkontrolujte pravopis nebo zkuste jiné jméno.",
+      "searchPartial": "Zatím žádná shoda: prohledána byla jen část seznamu."
     }
   },
   "landing": {

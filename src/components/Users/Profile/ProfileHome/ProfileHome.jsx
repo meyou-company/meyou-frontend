@@ -79,8 +79,10 @@ export default function ProfileHome({
   loadSecondary = true,
   /** Список взаємних друзів (GET /subscriptions/connections?tab=friends) для блоку «Друзі» */
   followingList,
-  /** Classified friends count from connections — not following/followers totals. */
-  classifiedFriendsCount,
+  /** Counters of the friends-page lists (friends / followers / following / vip); null until loaded. */
+  connectionCounts = null,
+  /** Open /friends on the given list */
+  onOpenConnections,
   friendsLoadState = "ready",
   onRetryFriends,
   /** Відкрити профіль користувача за username (клік по аватару друга) */
@@ -279,6 +281,7 @@ export default function ProfileHome({
     if (h) onOpenUser?.(h);
   };
   const hasFriends = friends.length > 0;
+  const classifiedFriendsCount = connectionCounts?.friends ?? null;
   const displayFriendsCount = getOwnProfileFriendsCount(
     classifiedFriendsCount,
     friends.length,
@@ -796,7 +799,8 @@ export default function ProfileHome({
           user={user}
           isOpen={isInfoOpen}
           editable
-          friendsCount={displayFriendsCount}
+          connectionCounts={connectionCounts}
+          onOpenConnections={onOpenConnections}
           postsCount={profilePostsCount}
           onEditProfile={onEditProfile}
           onUserUpdated={refreshMe}

@@ -73,7 +73,12 @@
       "emptyVip": "Henüz VIP arkadaş yok",
       "emptySearch": "Bu arama için kimse bulunamadı",
       "loadError": "Liste yüklenemedi",
-      "actionError": "Abonelik güncellenemedi"
+      "actionError": "Abonelik güncellenemedi",
+      "subscribe": "Takip et",
+      "refreshError": "Liste yenilenemedi. Son yüklenen veriler gösteriliyor.",
+      "emptyHint": "İlgini çeken kişileri bul ve takip et.",
+      "emptySearchHint": "Yazımı kontrol edin veya başka bir isim deneyin.",
+      "searchPartial": "Henüz eşleşme yok: listenin yalnızca bir kısmı kontrol edildi."
     }
   },
   "landing": {

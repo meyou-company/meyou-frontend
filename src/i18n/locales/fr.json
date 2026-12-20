@@ -73,7 +73,12 @@
       "emptyVip": "Pas encore d’amis VIP",
       "emptySearch": "Personne trouvé pour cette recherche",
       "loadError": "Impossible de charger la liste",
-      "actionError": "Impossible de mettre à jour l’abonnement"
+      "actionError": "Impossible de mettre à jour l’abonnement",
+      "subscribe": "Suivre",
+      "refreshError": "Impossible d’actualiser la liste. Les dernières données chargées sont affichées.",
+      "emptyHint": "Trouvez des personnes intéressantes et suivez-les.",
+      "emptySearchHint": "Vérifiez l’orthographe ou essayez un autre nom.",
+      "searchPartial": "Aucun résultat pour l’instant : seule une partie de la liste a été vérifiée."
     }
   },
   "landing": {

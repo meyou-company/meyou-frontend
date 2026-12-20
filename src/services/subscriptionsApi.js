@@ -40,8 +40,9 @@ export const subscriptionsApi = {
   /**
    * Classified friends-page lists (exclusive tabs, VIP via Follow.isVip).
    * @param {{ tab?: 'friends'|'followers'|'following'|'vip', take?: number, cursor?: string }} params
+   * @param {{ signal?: AbortSignal }} [config]
    */
-  getConnections(params = {}) {
-    return api.get("/subscriptions/connections", { params });
+  getConnections(params = {}, config = {}) {
+    return api.get("/subscriptions/connections", { ...config, params });
   },
 };
