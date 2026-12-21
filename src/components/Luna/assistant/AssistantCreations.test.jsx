@@ -193,11 +193,29 @@ describe("drafts", () => {
     expect(screen.getByText("Saved").getAttribute("role")).toBe("status");
   });
 
+  it("warns when the draft was changed elsewhere, and can show that version", async () => {
+    show("drafts");
+    await open();
+    fireEvent.change(screen.getByLabelText("Text"), { target: { value: "Mine" } });
+    expect(screen.queryByText(/changed on another device/)).toBeNull();
+    api.editCreation.mockRejectedValue({ response: { status: 409, data: { code: "LUNA_CREATION_CHANGED" } } });
+    api.getCreation.mockResolvedValue({
+      creation: draft({ revision: 2, content: { title: "Morning", text: "Theirs", hashtags: [] } }),
+    });
+    await act(async () => fireEvent.click(button("Save")));
+    expect(screen.getByLabelText("Text").value).toBe("Mine");
+    expect(screen.getByText(/changed on another device/)).toBeTruthy();
+    expect(screen.queryByText(en.lunaAssistant.creations.errors.LUNA_CREATION_CHANGED)).toBeNull();
+    fireEvent.click(button("Show the saved version"));
+    expect(screen.getByLabelText("Text").value).toBe("Theirs");
+    expect(screen.queryByText(/changed on another device/)).toBeNull();
+  });
+
   it("goes to the post editor only after a tap", async () => {
     show("drafts");
     await open();
     expect(transfer.getState().offer).toBeNull();
-    fireEvent.click(button("Move to the post editor"));
+    fireEvent.click(button("Use in a post"));
     expect(screen.getByTestId("path").textContent).toBe("/profile");
     expect(transfer.getState().offer).toEqual({ userId: "a", text: "Good <b>morning</b>\n\n#coffee" });
   });
@@ -209,7 +227,7 @@ describe("drafts", () => {
     expect(api.listCreations).toHaveBeenCalledWith("DRAFT", undefined);
     expect(screen.queryByRole("button", { name: "New draft" })).toBeNull();
     fireEvent.click(button("Back"));
-    expect(button("Choose permissions")).toBeTruthy();
+    expect(button("Connect the personal assistant")).toBeTruthy();
   });
 });
 

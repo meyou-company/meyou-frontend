@@ -6,7 +6,12 @@ import { useAuthStore } from '../../zustand/useAuthStore';
 import { lunaApi } from '../../services/lunaApi';
 
 vi.mock('../../services/lunaApi', () => ({
-  lunaApi: { sendMessage: vi.fn(), getSession: vi.fn(), createConversation: vi.fn() },
+  lunaApi: {
+    sendMessage: vi.fn(),
+    streamMessage: vi.fn(),
+    getSession: vi.fn(),
+    createConversation: vi.fn(),
+  },
 }));
 
 const reply = {
@@ -68,7 +73,34 @@ describe('LunaRunner', () => {
     return { ...view, stage: view.container.querySelector('.lunaStage') };
   };
 
-  it('thinks while the request is in flight and is glad about the answer, without extra requests', async () => {
+  it.each([
+    ['MOON', 'done', { ...reply, outcome: 'stopped' }, 'idle'],
+    ['ROBOT', 'done', { ...reply, outcome: 'stopped' }, 'idle'],
+    ['MOON', 'cancelled', {}, 'idle'],
+    ['ROBOT', 'cancelled', {}, 'idle'],
+    ['MOON', 'done', { ...reply, outcome: 'interrupted' }, 'idle'],
+    ['ROBOT', 'done', { ...reply, outcome: 'complete' }, 'joy'],
+    ['MOON', 'withdrawn', {}, 'sad'],
+  ])('%s: a stream that ends with %s %j leaves the mood %s', async (appearance, event, data, mood) => {
+    let finish;
+    const end = new Promise((resolve) => (finish = resolve));
+    lunaApi.streamMessage.mockImplementation(async function* () {
+      yield { event: 'accepted', data: {} };
+      yield { event: 'delta', data: { text: 'he' } };
+      await end;
+      yield { event, data };
+    });
+    useLunaStore.setState({ canStream: true, canStop: true });
+    const { stage } = mount({ appearance });
+    await act(async () => void useLunaStore.getState().send('hi'));
+    expect(stage.dataset.mood).toBe('think');
+    await act(async () => finish());
+    expect(stage.dataset.mood).toBe(mood);
+    runFrames(900);
+    expect(frames.size).toBe(0); // at rest, nothing keeps running
+  });
+
+  it('thinks while the request is in flight and is glad about the answer', async () => {
     let answer;
     lunaApi.sendMessage.mockReturnValue(new Promise((resolve) => (answer = resolve)));
     const { stage } = mount();
@@ -78,15 +110,17 @@ describe('LunaRunner', () => {
     await act(async () => void useLunaStore.getState().send('hi'));
     expect(stage.dataset.mood).toBe('think');
     runFrames(600);
+    expect(stage.dataset.big).toBe('');
     expect(frames.size).toBe(1);
 
     await act(async () => answer(reply));
     expect(stage.dataset.mood).toBe('joy');
     runFrames(900);
     expect(stage.dataset.face).toBe('happy');
+    expect(stage.dataset.big).toBeUndefined();
     expect(frames.size).toBe(0);
     expect(lunaApi.sendMessage).toHaveBeenCalledTimes(1);
-    expect(lunaApi.getSession).not.toHaveBeenCalled();
+    expect(lunaApi.getSession.mock.calls).toEqual([['c1']]); // titles and limits after the answer
   });
 
   it('gets sad and stops on an error, then thinks again on retry', async () => {

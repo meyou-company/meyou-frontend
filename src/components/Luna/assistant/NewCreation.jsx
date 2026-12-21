@@ -66,6 +66,7 @@ export default function NewCreation({ kind, preset, onClose }) {
   const limits = useLunaCreationsStore((s) => s.limits);
   const creating = useLunaCreationsStore((s) => s.creating);
   const createError = useLunaCreationsStore((s) => s.createError);
+  const pending = useLunaCreationsStore((s) => Boolean(s.pending));
   const { create, clearCreateError, loadList } = useLunaCreationsStore.getState();
   const [form, setForm] = useState(() => ({
     goal: kind === "PLAN" || kind === "STRATEGY" ? "INTERESTING_CONTENT" : "",
@@ -93,7 +94,7 @@ export default function NewCreation({ kind, preset, onClose }) {
   const tooLarge = kind === "PLAN" && limits?.maxPlanItems !== undefined && entries > limits.maxPlanItems;
   const request = requestOf(kind, form);
   const blocked =
-    limits?.available === false || Boolean(usedUpLimit(limits?.[creationGroup(kind)])) || tooLarge || price?.blocked;
+    limits?.available === false || pending || Boolean(usedUpLimit(limits?.[creationGroup(kind)])) || tooLarge || price?.blocked;
 
   return (
     <Dialog
@@ -203,6 +204,7 @@ export default function NewCreation({ kind, preset, onClose }) {
         <CreditCost operation={operation} size={size} onLeave={onClose} />
       )}
       {limits?.available === false ? <Note>{t(`${K}.unavailable`)}</Note> : null}
+      {pending && !createError ? <Note>{t(`${K}.errors.LUNA_CREATION_IN_PROGRESS`)}</Note> : null}
       {price?.blocked ? null : <ErrorNote error={createError} area="creations" />}
     </Dialog>
   );

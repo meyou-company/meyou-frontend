@@ -6,5 +6,5 @@ export function useLunaAssistantMode() {
   useEffect(() => {
     void useLunaAssistantStore.getState().load();
   }, []);
-  return useLunaAssistantStore((s) => s.mode === "assistant" && Boolean(s.assistant?.available));
+  return useLunaAssistantStore((s) => s.mode === "assistant");
 }

@@ -8,9 +8,11 @@ import {
   readStoredConversationId,
   writeStoredConversationId,
 } from "../utils/lunaConversations";
+import { normalizeLunaAppearance } from "../utils/lunaAssets";
 import { getLunaErrorMeta } from "../utils/getApiErrorMessage";
 import { AUTH_SESSION_CLEARED_EVENT } from "../services/api";
 import { useAuthStore } from "./useAuthStore";
+import { isLunaTurnStopped, isUnknownRoute, runLunaTurn } from "./lunaTurn";
 
 function nonce() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
@@ -61,9 +63,30 @@ function cancelSearchAll() {
   searchAllAbort = null;
 }
 
-/** The server was rolled back: it does not know the route any more. */
-function isUnknownRoute(error) {
-  return error?.response?.status === 404 && !isMissingConversation(error);
+/** The connection of the answer that is being written. Closing it does not stop the answer. */
+let turnAbort = null;
+const NO_TEXT = { text: "", stopping: false, recovering: false, note: null };
+const LIVE_TEXT_MS = 50;
+
+/** Words arrive faster than they can be drawn: passes the text on at most every 50 ms. */
+function liveTextWriter(show) {
+  let text = "";
+  let timer = null;
+  const flush = () => {
+    clearTimeout(timer);
+    timer = null;
+    if (text) show(text);
+  };
+  return {
+    add(part) {
+      const first = !text;
+      text += part;
+      if (first) flush();
+      else timer ??= setTimeout(flush, LIVE_TEXT_MS);
+    },
+    flush,
+    cancel: () => clearTimeout(timer),
+  };
 }
 
 /** A turn the user can still retry: a refresh must not drop it from the screen. */
@@ -94,12 +117,18 @@ export const useLunaStore = create((set, get) => ({
   isOpen: false,
   appearance: null,
   demo: false,
+  /** Message limits of the chat as the server says them. They have nothing to do with Luna Credits. */
+  quota: null,
   messages: [],
   conversations: [],
   conversationId: null,
   supportsConversations: false,
   canRename: false,
   canSearchAll: false,
+  canStream: false,
+  canStop: false,
+  /** The answer that is being written: `clientNonce`, `text`, `stopping`, `recovering`, `note` (a text key). */
+  live: null,
   searchAll: NO_SEARCH_ALL,
   /** Part of a conversation around a found old message, shown instead of its latest messages. */
   found: null,
@@ -136,17 +165,23 @@ export const useLunaStore = create((set, get) => ({
     searchGeneration += 1;
     foundGeneration += 1;
     cancelSearchAll();
+    turnAbort?.abort();
+    turnAbort = null;
     writeStoredConversationId(null);
     set({
       isOpen: false,
       appearance: null,
       demo: false,
+      quota: null,
       messages: [],
       conversations: [],
       conversationId: null,
       supportsConversations: false,
       canRename: false,
       canSearchAll: false,
+      canStream: false,
+      canStop: false,
+      live: null,
       searchAll: NO_SEARCH_ALL,
       found: null,
       loading: false,
@@ -308,6 +343,13 @@ export const useLunaStore = create((set, get) => ({
         get().conversationId || undefined,
       );
       if (epoch !== lunaSessionEpoch) return;
+      // A refresh that started earlier must not bring the old character back.
+      if (!get().openingId) lunaLoadGeneration += 1;
+      if (get().sending || hasRetryableTurn(get())) {
+        // The session does not know the message that is on its way, and may be about another conversation.
+        set({ appearance: normalizeLunaAppearance(session.appearance), loading: false });
+        return;
+      }
       const messages = session.messages ?? [];
       set({
         ...applyLunaSession(session),
@@ -583,10 +625,10 @@ export const useLunaStore = create((set, get) => ({
   async send(text, imageFile) {
     const trimmed = String(text ?? "").trim();
     if ((!trimmed && !imageFile) || get().sending || get().mutating || get().openingId) return;
-    const epoch = lunaSessionEpoch;
     const clientNonce = nonce();
-    // Before the first session response the tab still knows which thread was open.
-    const conversationId = get().conversationId || readStoredConversationId();
+    // An unanswered message of before: the server has taken it back, the user goes on without it.
+    const answered = get().messages.filter((m) => !m.failed);
+    get().messages.forEach((m) => m.failed && revokeBlobUrl(m.imageUrl));
     const optimistic = {
       id: `tmp-${clientNonce}`,
       role: "user",
@@ -599,32 +641,107 @@ export const useLunaStore = create((set, get) => ({
       pending: true,
     };
     set({
-      sending: true,
-      error: null,
-      errorMeta: null,
       lastNonce: clientNonce,
       lastText: trimmed,
       lastImage: imageFile || null,
-      found: null,
       highlightMessageId: null,
-      messages: [...get().messages, optimistic],
+      messages: [...answered, optimistic],
+    });
+    await get().runTurn();
+  },
+  async retry() {
+    const { lastNonce, messages, sending, mutating, openingId, error } = get();
+    // Another conversation is about to replace this one: the answer would end up in it.
+    if (sending || mutating || openingId) return;
+    const turnId = `tmp-${lastNonce}`;
+    if (!messages.some((m) => m.id === turnId && m.failed)) {
+      // The error came from loading the session, not from a message.
+      await get().load();
+      return;
+    }
+    // The same key gives back an answer that was saved after all. The key of a stopped message only says "stopped".
+    const clientNonce = isLunaTurnStopped(error) ? nonce() : lastNonce;
+    set({
+      lastNonce: clientNonce,
+      messages: messages.map((m) =>
+        m.id === turnId ? { ...m, id: `tmp-${clientNonce}`, failed: false, pending: true } : m,
+      ),
+    });
+    await get().runTurn();
+  },
+  /** After a turn: titles, their order and the limits are the server's; the messages on the screen stay. */
+  async refreshList() {
+    const epoch = lunaSessionEpoch;
+    const { conversationId, conversations } = get();
+    if (!conversationId) return;
+    try {
+      const session = await lunaApi.getSession(conversationId);
+      if (epoch !== lunaSessionEpoch || !session) return;
+      set((state) => ({
+        quota: session.quota ?? null,
+        // Renamed, deleted or loaded again meanwhile: this list is the older one.
+        ...(state.conversations === conversations && !state.mutating && Array.isArray(session.conversations)
+          ? { conversations: session.conversations }
+          : {}),
+      }));
+    } catch {
+      // The next opening reads it again.
+    }
+  },
+  /** Sends the last message (`lastNonce`, `lastText`, `lastImage`), which is already on the screen. */
+  async runTurn() {
+    const epoch = lunaSessionEpoch;
+    const { lastNonce: clientNonce, lastText, lastImage, canStream } = get();
+    const turnId = `tmp-${clientNonce}`;
+    const photoUrl = get().messages.find((m) => m.id === turnId)?.imageUrl;
+    // Before the first session response the tab still knows which thread was open.
+    const conversationId = get().conversationId || readStoredConversationId();
+    const abort = new AbortController();
+    turnAbort = abort;
+    set({
+      sending: true,
+      error: null,
+      errorMeta: null,
+      found: null,
+      live: canStream ? { ...NO_TEXT, clientNonce } : null,
+    });
+    const showText = liveTextWriter((text) => {
+      if (epoch === lunaSessionEpoch) get().patchLive({ text });
     });
     try {
-      const result = await lunaApi.sendMessage({
-        text: trimmed,
-        clientNonce,
-        imageFile,
-        conversationId: conversationId || undefined,
-      });
+      const result = await runLunaTurn(
+        {
+          text: lastText,
+          clientNonce,
+          imageFile: lastImage || undefined,
+          conversationId: conversationId || undefined,
+        },
+        {
+          stream: canStream,
+          signal: abort.signal,
+          wasStopped: () => Boolean(get().live?.stopping),
+          onText: showText.add,
+          onRecover: () => {
+            showText.flush();
+            if (epoch === lunaSessionEpoch) get().patchLive({ recovering: true });
+          },
+          onUnsupported: () => {
+            if (epoch === lunaSessionEpoch) set({ canStream: false, canStop: false, live: null });
+          },
+        },
+      );
       if (epoch !== lunaSessionEpoch) return;
-      revokeBlobUrl(optimistic.imageUrl);
+      revokeBlobUrl(photoUrl);
       set((state) => {
-        const withoutTemp = state.messages.filter((m) => m.id !== optimistic.id);
-        const next = [...withoutTemp];
-        if (result.userMessage) next.push(result.userMessage);
-        if (result.assistantMessage) next.push(result.assistantMessage);
+        const next = state.messages.filter((m) => m.id !== turnId);
+        const add = (message) => {
+          if (message && !next.some((m) => m.id === message.id)) next.push(message);
+        };
+        add(result.userMessage);
+        add(result.assistantMessage && { ...result.assistantMessage, outcome: result.outcome });
         return {
           sending: false,
+          live: null,
           demo: Boolean(result.demo),
           conversationId: result.conversationId || state.conversationId,
           messages: next,
@@ -637,82 +754,47 @@ export const useLunaStore = create((set, get) => ({
       });
       // Sent before the history arrived (slow network): that load was skipped, fetch it now.
       if (!get().supportsConversations) void get().load(result.conversationId);
+      else void get().refreshList();
     } catch (error) {
       if (epoch !== lunaSessionEpoch) return;
+      showText.flush();
       set((state) => ({
         sending: false,
-        error,
-        errorMeta: getLunaErrorMeta(error),
-        messages: state.messages.map((m) =>
-          m.id === optimistic.id ? { ...m, pending: false, failed: true } : m,
-        ),
-      }));
-    }
-  },
-  async retry() {
-    const { lastText, lastNonce, lastImage, messages, sending } = get();
-    if (sending) return;
-    const turnId = `tmp-${lastNonce}`;
-    const turn = messages.find((m) => m.id === turnId && m.failed);
-    if (!turn) {
-      // The error came from loading the session, not from a message.
-      await get().load();
-      return;
-    }
-    const epoch = lunaSessionEpoch;
-    const conversationId = get().conversationId || readStoredConversationId();
-    set({
-      sending: true,
-      error: null,
-      errorMeta: null,
-      found: null,
-      messages: messages.map((m) =>
-        m.id === turnId ? { ...m, failed: false, pending: true } : m,
-      ),
-    });
-    try {
-      const result = await lunaApi.sendMessage({
-        text: lastText,
-        clientNonce: lastNonce,
-        imageFile: lastImage || undefined,
-        conversationId: conversationId || undefined,
-      });
-      if (epoch !== lunaSessionEpoch) return;
-      revokeBlobUrl(turn.imageUrl);
-      set((state) => {
-        const cleaned = state.messages.filter((m) => m.id !== turnId);
-        const next = [...cleaned];
-        if (result.userMessage && !next.some((m) => m.id === result.userMessage.id)) {
-          next.push(result.userMessage);
-        }
-        if (
-          result.assistantMessage &&
-          !next.some((m) => m.id === result.assistantMessage.id)
-        ) {
-          next.push(result.assistantMessage);
-        }
-        return {
-          sending: false,
-          demo: Boolean(result.demo),
-          conversationId: result.conversationId || state.conversationId,
-          messages: next,
-        };
-      });
-      if (result.conversationId) writeStoredConversationId(result.conversationId);
-      broadcastLunaSync({
-        type: "conversation",
-        conversationId: result.conversationId || conversationId,
-      });
-    } catch (error) {
-      if (epoch !== lunaSessionEpoch) return;
-      set((state) => ({
-        sending: false,
+        // Text the server did not save must not stay; only when its fate is unknown it does, next to "try again".
+        live: error.keepText && state.live?.text ? { ...NO_TEXT, clientNonce, text: state.live.text } : null,
         error,
         errorMeta: getLunaErrorMeta(error),
         messages: state.messages.map((m) =>
           m.id === turnId ? { ...m, pending: false, failed: true } : m,
         ),
       }));
+    } finally {
+      showText.cancel();
+      if (turnAbort === abort) turnAbort = null;
+    }
+  },
+  patchLive(patch) {
+    set((state) => (state.live ? { live: { ...state.live, ...patch } } : state));
+  },
+  /** Asks the server to stop writing. What was saved is decided by the last event of the answer, not here. */
+  async stopGeneration() {
+    const { live, sending, canStop } = get();
+    if (!live || !sending || !canStop || live.stopping) return;
+    const epoch = lunaSessionEpoch;
+    const { clientNonce } = live;
+    const isCurrent = () =>
+      epoch === lunaSessionEpoch && get().sending && get().live?.clientNonce === clientNonce;
+    get().patchLive({ stopping: true, note: null });
+    try {
+      const { status } = await lunaApi.cancelMessage(clientNonce);
+      // The server may not have reached the one that writes: the answer can still be completed.
+      if (status === "unconfirmed" && isCurrent()) {
+        get().patchLive({ stopping: false, note: "luna.stopUnconfirmed" });
+      }
+    } catch (error) {
+      if (!isCurrent()) return;
+      if (isUnknownRoute(error)) set({ canStop: false });
+      get().patchLive({ stopping: false, note: "luna.stopFailed" });
     }
   },
   /**

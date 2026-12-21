@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import {
   LuCalendarDays, LuChartColumn, LuCoins, LuFileText, LuLayoutDashboard, LuLightbulb, LuMessageCircle, LuPenLine, LuShieldCheck,
   LuSparkles,
@@ -8,6 +9,7 @@ import { useCredits } from "../../../hooks/useLunaCredits";
 import { useLunaAssistantStore } from "../../../zustand/useLunaAssistantStore";
 import { useLunaCreationsStore } from "../../../zustand/useLunaCreationsStore";
 import { useLunaCreditsStore } from "../../../zustand/useLunaCreditsStore";
+import { useLunaStore } from "../../../zustand/useLunaStore";
 import AssistantConsent from "./AssistantConsent";
 import AssistantCredits from "./AssistantCredits";
 import AssistantDrafts from "./AssistantDrafts";
@@ -18,6 +20,7 @@ import AssistantPlans from "./AssistantPlans";
 import { AssistantReport, AssistantReports } from "./AssistantReports";
 import AssistantStats from "./AssistantStats";
 import { StrategyDetail } from "./AssistantStrategy";
+import { ErrorNote, Skeleton } from "./AssistantUi";
 import "./LunaAssistant.scss";
 
 const TABS = [
@@ -32,13 +35,11 @@ const TABS = [
 ];
 const RECHECK_MS = 5000;
 
-/** Chat or personal assistant. Not there at all while the server has the assistant switched off. */
+/** Chat or personal assistant: the two sections of the one Luna space. */
 export function LunaModeSwitch() {
   const { t } = useTranslation();
-  const available = useLunaAssistantStore((s) => Boolean(s.assistant?.available));
   const mode = useLunaAssistantStore((s) => s.mode);
   const setMode = useLunaAssistantStore((s) => s.setMode);
-  if (!available) return null;
   return (
     <div className="lunaAsMode" role="group" aria-label={t("lunaAssistant.switch.label")}>
       <button type="button" aria-pressed={mode === "chat"} onClick={() => setMode("chat")}>
@@ -118,17 +119,49 @@ function Nav() {
   );
 }
 
+/** Not read yet, could not be read, or switched off by the server: then nothing of the user is shown. */
+function NotReady() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const assistant = useLunaAssistantStore((s) => s.assistant);
+  const error = useLunaAssistantStore((s) => s.error);
+  if (!assistant) return error ? null : <Skeleton cards={2} />;
+  const { scopes, restrictedContent } = assistant.consent ?? {};
+  return (
+    <section className="lunaAs__card">
+      <p>{t("lunaAssistant.errors.LUNA_ASSISTANT_DISABLED")}</p>
+      {scopes?.length || restrictedContent ? (
+        <button
+          type="button"
+          className="lunaAs__btn"
+          onClick={() => {
+            useLunaStore.getState().close();
+            navigate("/settings/privacy");
+          }}
+        >
+          <LuShieldCheck size={16} aria-hidden="true" />
+          {t("lunaAssistant.home.managePermissions")}
+        </button>
+      ) : null}
+    </section>
+  );
+}
+
 export default function LunaAssistant({ appearance }) {
-  // Gone at sign-out, a moment before the panel closes.
-  const known = useLunaAssistantStore((s) => Boolean(s.assistant));
-  const active = useLunaAssistantStore((s) => s.assistant?.status === "ACTIVE" && Boolean(s.assistant.consent));
+  const available = useLunaAssistantStore((s) => Boolean(s.assistant?.available));
+  const active = useLunaAssistantStore(
+    (s) => Boolean(s.assistant?.available) && s.assistant.status === "ACTIVE" && Boolean(s.assistant.consent),
+  );
+  const loading = useLunaAssistantStore((s) => s.loading);
+  const error = useLunaAssistantStore((s) => s.error);
+  const load = useLunaAssistantStore((s) => s.load);
   const view = useLunaAssistantStore((s) => s.view);
   const reportId = useLunaAssistantStore((s) => s.reportId);
   const creationId = useLunaCreationsStore((s) => s.openId);
   const ownDrafts = useLunaAssistantStore((s) => Boolean(s.assistant?.available && s.assistant.ownDrafts));
   const ownOnly = !active && ownDrafts && view === "drafts";
   const scrollerRef = useRef(null);
-  const screen = active || ownOnly ? `${view}:${reportId ?? creationId ?? ""}` : "consent";
+  const screen = active || ownOnly ? `${view}:${reportId ?? creationId ?? ""}` : available ? "consent" : "off";
   const shownRef = useRef(screen);
   useRecheckOnReturn();
   useEffect(() => {
@@ -147,13 +180,16 @@ export default function LunaAssistant({ appearance }) {
     }
   }, [screen]);
 
-  if (!known) return null;
   const Screen = SCREENS[view];
   return (
     <div className="lunaAs">
       {active ? <Nav /> : null}
       <div className="lunaAs__scroll" ref={scrollerRef}>
-        {ownOnly ? (
+        {/* Without a connection what is already here stays, with one manual retry. */}
+        <ErrorNote error={error} onRetry={loading ? undefined : () => void load()} />
+        {!available ? (
+          <NotReady />
+        ) : ownOnly ? (
           <AssistantDrafts ownOnly />
         ) : !active ? (
           <AssistantConsent appearance={appearance} />

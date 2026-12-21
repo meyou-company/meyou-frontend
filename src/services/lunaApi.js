@@ -1,4 +1,38 @@
 import { api, apiPath } from "./api";
+import { createSseReader } from "../utils/lunaSse";
+
+/** A photo is uploaded before the answer starts. */
+const STREAM_START_MS = 60_000;
+/** The server sends at least an empty line every 10 seconds. */
+const STREAM_SILENCE_MS = 25_000;
+const LAST_EVENTS = ["done", "cancelled", "withdrawn", "error"];
+
+function messageBody({ text, clientNonce, imageFile, conversationId }) {
+  if (!imageFile) return { text, clientNonce, ...(conversationId ? { conversationId } : {}) };
+  const body = new FormData();
+  if (text) body.append("text", text);
+  if (clientNonce) body.append("clientNonce", clientNonce);
+  if (conversationId) body.append("conversationId", conversationId);
+  body.append("image", imageFile);
+  return body;
+}
+
+/** Looks like any other network error; `streamLost` = the server had already begun to answer. */
+function networkError(streamLost) {
+  return Object.assign(new Error("Network Error"), { code: "ERR_NETWORK", streamLost });
+}
+
+/** With `responseType: "stream"` the body of an error has not been read yet. */
+async function readErrorBody(error) {
+  const body = error?.response?.data;
+  if (typeof body?.getReader !== "function") return;
+  const text = await new Response(body).text().catch(() => "");
+  try {
+    error.response.data = JSON.parse(text);
+  } catch {
+    error.response.data = null;
+  }
+}
 
 export const lunaApi = {
   async getSession(conversationId) {
@@ -65,23 +99,71 @@ export const lunaApi = {
     return data;
   },
 
-  async sendMessage({ text, clientNonce, imageFile, conversationId }) {
-    if (imageFile) {
-      const body = new FormData();
-      if (text) body.append("text", text);
-      if (clientNonce) body.append("clientNonce", clientNonce);
-      if (conversationId) body.append("conversationId", conversationId);
-      body.append("image", imageFile);
-      const { data } = await api.post(apiPath("/luna/messages"), body, {
-        timeout: 60000,
-      });
-      return data;
+  async sendMessage(message) {
+    const { data } = await api.post(
+      apiPath("/luna/messages"),
+      messageBody(message),
+      message.imageFile ? { timeout: 60000 } : undefined,
+    );
+    return data;
+  },
+
+  /**
+   * Events of an answer that is being written, up to and including the last one. Goes through `api`, so signing in,
+   * the renewal of the session and error reports are the same as everywhere else.
+   */
+  async *streamMessage(message, signal) {
+    const abort = new AbortController();
+    const stop = () => abort.abort();
+    signal.addEventListener("abort", stop);
+    let timer = setTimeout(stop, STREAM_START_MS);
+    const heard = () => {
+      clearTimeout(timer);
+      timer = setTimeout(stop, STREAM_SILENCE_MS);
+    };
+    let reader = null;
+    try {
+      let response;
+      try {
+        response = await api.post(apiPath("/luna/messages/stream"), messageBody(message), {
+          adapter: "fetch",
+          responseType: "stream",
+          headers: { Accept: "text/event-stream" },
+          timeout: 0, // would also limit the time of reading
+          signal: abort.signal,
+        });
+      } catch (error) {
+        await readErrorBody(error);
+        throw abort.signal.aborted ? networkError(false) : error;
+      }
+      reader = response.data.getReader();
+      const decoder = new TextDecoder();
+      let events = [];
+      const read = createSseReader((event) => events.push(event));
+      for (;;) {
+        heard();
+        try {
+          const { done, value } = await reader.read();
+          if (done) throw networkError(true);
+          read(decoder.decode(value, { stream: true }));
+        } catch {
+          throw networkError(true);
+        }
+        for (const event of events) {
+          yield event;
+          if (LAST_EVENTS.includes(event.event)) return;
+        }
+        events = [];
+      }
+    } finally {
+      clearTimeout(timer);
+      signal.removeEventListener("abort", stop);
+      reader?.cancel().catch(() => {});
     }
-    const { data } = await api.post(apiPath("/luna/messages"), {
-      text,
-      clientNonce,
-      ...(conversationId ? { conversationId } : {}),
-    });
+  },
+
+  async cancelMessage(clientNonce) {
+    const { data } = await api.post(apiPath(`/luna/messages/${clientNonce}/cancel`));
     return data;
   },
 

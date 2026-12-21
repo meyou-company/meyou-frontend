@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const CODES = {
   scopes: ["PROFILE", "POSTS", "STORIES", "VIDEOS", "AUDIENCE", "RESTRICTED_CONTENT"],
   "consent.data": ["PROFILE", "POSTS", "STORIES", "VIDEOS", "AUDIENCE", "RESTRICTED_CONTENT"],
-  "intro.points": ["PROFILE", "POSTS", "STORIES", "VIDEOS", "AUDIENCE", "ADVICE"],
+  "intro.points": ["PROFILE", "POSTS", "STORIES", "VIDEOS", "AUDIENCE", "ADVICE", "PLAN", "DRAFT"],
   never: [
     "MESSENGER", "GROUP_CHATS", "MESSAGE_ATTACHMENTS", "VOICE_MESSAGES", "CALLS", "WALLET", "PAYMENTS", "BANK_DETAILS",
     "BALANCE_AND_INCOME", "PASSWORDS", "SESSIONS_AND_TOKENS", "API_KEYS", "CONTACT_DETAILS", "OTHER_USERS_PRIVATE_DATA",
@@ -44,6 +44,8 @@ const CODES = {
     "LUNA_ASSISTANT_DISABLED", "LUNA_ASSISTANT_CONSENT_REQUIRED", "LUNA_ASSISTANT_CONSENT_OUTDATED",
     "CONSENT_CHANGED_ELSEWHERE",
   ],
+  "creations.draft": ["conflict", "useSaved", "toEditor"],
+  credits: ["plans", "perMonth", "currentPlan", "upTo", "budget", "budgetHint"],
   "creations.goals": [
     "PROFILE_GROWTH", "AUDIENCE_ACTIVITY", "PROFESSIONAL_PROFILE", "BUSINESS", "INTERESTING_CONTENT", "PERSONAL_BRAND",
     "CUSTOM",

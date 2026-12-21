@@ -26,13 +26,26 @@ function DraftEditor({ draft }) {
   const saved = { title: draft.content.title, text: draft.content.text, hashtags: draft.content.hashtags.join(" ") };
   const value = unsaved ?? saved;
   const dirty = Object.keys(saved).some((name) => value[name] !== saved[name]);
-  const change = (name) => (next) => keepUnsaved(draft.id, { ...value, [name]: next });
+  // Typed on top of a version that is no longer the saved one.
+  const conflict = dirty && unsaved && unsaved.revision !== draft.revision;
+  const change = (name) => (next) =>
+    keepUnsaved(draft.id, { ...value, revision: dirty && unsaved ? unsaved.revision : draft.revision, [name]: next });
   const tooLong = isDraftTooLong(value.text);
   const whole = draftAsText({ text: value.text, hashtags: parseHashtags(value.hashtags) });
 
   return (
     <>
       {draft.own || draft.editedAt ? <Note>{t(`${K}.draft.own`)}</Note> : <BasedNote content={draft.content} />}
+      {conflict ? (
+        <div role="alert">
+          <Note tone="warn">
+            <p>{t(`${K}.draft.conflict`)}</p>
+            <button type="button" className="lunaAs__btn lunaAs__btn--small" onClick={() => keepUnsaved(draft.id, null)}>
+              {t(`${K}.draft.useSaved`)}
+            </button>
+          </Note>
+        </div>
+      ) : null}
       <section className="lunaAs__card" lang={draft.language}>
         <TextField label={t(`${K}.item.title`)} value={value.title} onChange={change("title")} maxLength={200} disabled={saving} />
         <TextField

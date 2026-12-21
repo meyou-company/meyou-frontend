@@ -1555,6 +1555,8 @@
     "LUNA_UPLOAD_FAILED": "Görsel yüklenemedi. Lütfen tekrar deneyin.",
     "LUNA_MESSAGE_SAVE_FAILED": "Mesaj kaydedilemedi. Lütfen tekrar deneyin.",
     "LUNA_REQUEST_IN_PROGRESS": "Bu istek zaten işleniyor.",
+    "LUNA_STOPPED": "Yanıtı başlamadan durdurdunuz.",
+    "LUNA_WITHDRAWN": "Yanıt, güvenlik filtresi tarafından geri çekildi. Mesajınızı farklı şekilde ifade etmeyi deneyin.",
     "PHONE_ALREADY_EXISTS": "Bu telefon numarası zaten alınmış.",
     "ACCOUNT_SUSPENDED_TEMP": "Hesabınız topluluk kurallarını ihlal ettiği için geçici olarak kısıtlandı. Erişim kısıtlama bitince geri gelir{{until}}.",
     "ACCOUNT_SUSPENDED_INDEFINITE": "Hesabınıza erişim kısıtlı. Bunun hata olduğunu düşünüyorsanız destekle iletişime geçin.",
@@ -2415,11 +2417,13 @@
         "STORIES": "Hikâyelerinizin nasıl izlendiğini göstermek",
         "VIDEOS": "Videolarınızın sonuçlarını karşılaştırmak",
         "AUDIENCE": "Kitlenizin etkinliğini izlemek",
-        "ADVICE": "İçeriğiniz için kişisel öneriler hazırlamak"
+        "ADVICE": "İçeriğiniz için kişisel öneriler hazırlamak",
+        "PLAN": "7, 14 veya 30 gün için strateji ve içerik planı hazırlamak",
+        "DRAFT": "Fikirler önermek ve gönderi, hikâye ve senaryo taslakları yazmak"
       },
       "honest": "Lun metinler, biçimler ve sayılarla çalışır. Fotoğraf ve videolarınızda ne olduğunu incelemez.",
       "off": "Bu isteğe bağlıdır. Siz seçene kadar hiçbir şeye izin verilmez ve normal sohbet bu olmadan da çalışır.",
-      "start": "İzinleri seç",
+      "start": "Kişisel asistanı bağla",
       "later": "Şimdi değil"
     },
     "consent": {
@@ -2842,8 +2846,10 @@
         "unsaved": "Kaydedilmemiş değişiklikler var",
         "saved": "Kaydedildi",
         "edited": "Düzenlendi",
-        "toEditor": "Gönderi düzenleyicisine aktar",
-        "toEditorHint": "Metin, sayfanızdaki normal düzenleyicide açılır. Yalnızca siz yayımlayabilirsiniz."
+        "toEditor": "Gönderide kullan",
+        "toEditorHint": "Metin, sayfanızdaki normal düzenleyicide açılır. Yalnızca siz yayımlayabilirsiniz.",
+        "conflict": "Bu taslak başka bir cihazda değiştirildi. Burada kaydedilmemiş metniniz var: kaydederseniz yeni sürümün yerini alır.",
+        "useSaved": "Kaydedilmiş sürümü göster"
       },
       "transfer": {
         "title": "Yarım kalan gönderiniz değiştirilsin mi?",
@@ -2904,7 +2910,13 @@
       "historyEmpty": {
         "USAGE": "Henüz kredi harcamadınız.",
         "ACCRUALS": "Henüz bir şey eklenmedi."
-      }
+      },
+      "plans": "Free ve VIP",
+      "perMonth": "Ayda {{credits}}",
+      "currentPlan": "Planınız",
+      "upTo": "en fazla {{size}} – {{credits}}",
+      "budget": "Ortak aylık sınır",
+      "budgetHint": "Yapay zekânın tüm platform için aylık çalışması sınırlıdır. %80’i kullanıldığında yalnızca VIP kullanıcılar yeni içerik oluşturabilir; %100’e ulaşıldığında oluşturma, sonraki aya kadar herkes için durdurulur. Bu durumda kredi düşülmez."
     }
   },
   "luna": {
@@ -2991,7 +3003,32 @@
     "clearSearch": "Aramayı temizle",
     "showMore": "Daha fazla göster",
     "olderPart": "Sohbetin eski bölümü",
-    "toLatest": "Son mesajlara git"
+    "toLatest": "Son mesajlara git",
+    "stopGeneration": "Yanıtı durdur",
+    "stopping": "Durduruluyor…",
+    "recovering": "Bağlantı koptu. Yanıt geri getiriliyor…",
+    "stopUnconfirmed": "Durdurma doğrulanamadı. Yanıt yine de tamamlanabilir.",
+    "stopFailed": "Yanıt durdurulamadı. Tekrar deneyin.",
+    "stoppedNote": "Bu yanıtı durdurdunuz.",
+    "interruptedNote": "Yanıt yarıda kesildi.",
+    "menu": "Luna menüsü",
+    "credits": "Yapay zekâ kredileri",
+    "permissions": "İzinler ve gizlilik",
+    "chatLimit": "Sohbet mesaj sınırı",
+    "limitDay": "Bugün: {{used}} / {{limit}}",
+    "limitMonth": "Bu ay: {{used}} / {{limit}}",
+    "writing": "Lun yazıyor…",
+    "welcome": {
+      "title": "Lun ile tanışın",
+      "lead": "LUNMEYO’daki yapay zekâ yardımcınız: sohbet arkadaşı, editör ve danışman bir arada.",
+      "chat": "Sohbet eder ve sorularınızı yanıtlar",
+      "texts": "Metinler, açıklamalar ve fikirler için yardım eder",
+      "profile": "Profilinizi analiz eder – yalnızca sizin izninizle",
+      "audience": "Kitlenizi nasıl büyüteceğinizi önerir",
+      "content": "İçeriği sizinle birlikte planlar ve oluşturur",
+      "privacy": "Sohbet, profilinize erişmeden çalışır. Karakteri istediğiniz zaman değiştirebilirsiniz: sohbetleriniz ve ayarlarınız kalır."
+    },
+    "textLimit": "En fazla {{max}} karakter"
   },
   "lunmeyo": {
     "tabs": {

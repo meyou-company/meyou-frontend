@@ -3,11 +3,26 @@ import { useTranslation } from "react-i18next";
 import { useCredits } from "../../../hooks/useLunaCredits";
 import { useLunaCreditsStore } from "../../../zustand/useLunaCreditsStore";
 import { formatChange, formatCount, formatDateTime, known } from "../../../utils/lunaAssistant";
-import { CREDIT_HISTORY, CREDIT_PRICES, CREDITS_NAME, PACKAGE_NAMES, creditStop, formatPrice } from "../../../utils/lunaCredits";
+import {
+  CREDIT_HISTORY, CREDIT_PRICES, CREDIT_TIERS, CREDITS_NAME, PACKAGE_NAMES, TIER_MONTHLY_CREDITS, TIER_NAMES, creditStop,
+  formatPrice,
+} from "../../../utils/lunaCredits";
 import { ErrorNote, Note, Skeleton } from "./AssistantUi";
 import { CreditStop, MonthlyUsage } from "./CreditsUi";
 
 const K = "lunaAssistant.credits";
+
+/** "up to 5 – 4, up to 10 – 6"; a long list of steps (a plan) only says where it begins. */
+function priceText(t, language, steps) {
+  const count = (value) => formatCount(language, value);
+  if (steps.length === 1) return count(steps[0].credits);
+  if (steps.length > 3) return t(`${K}.from`, { credits: count(steps[0].credits) });
+  return new Intl.ListFormat(language, { type: "unit" }).format(
+    steps.map(({ upTo, credits }) =>
+      upTo === null ? count(credits) : t(`${K}.upTo`, { size: count(upTo), credits: count(credits) }),
+    ),
+  );
+}
 
 function Prices() {
   const { t, i18n } = useTranslation();
@@ -16,18 +31,50 @@ function Prices() {
     <section className="lunaAs__card">
       <h3>{t(`${K}.prices`)}</h3>
       <ul className="lunaAs__facts">
-        {CREDIT_PRICES.filter((operation) => prices?.[operation]?.length).map((operation) => {
-          const [first, ...larger] = prices[operation];
-          const credits = formatCount(i18n.language, first.credits);
+        {CREDIT_PRICES.filter((operation) => prices?.[operation]?.length).map((operation) => (
+          <li key={operation}>
+            <span>{t(`${K}.operations.${operation}`)}</span>
+            <strong>{priceText(t, i18n.language, prices[operation])}</strong>
+          </li>
+        ))}
+      </ul>
+      <p className="lunaAs__muted">{t(`${K}.pricesHint`)}</p>
+    </section>
+  );
+}
+
+/** What Free and VIP get. Says nothing about buying: that is not possible here. */
+function Plans() {
+  const { t, i18n } = useTranslation();
+  const { tier, monthly } = useCredits();
+  return (
+    <section className="lunaAs__card">
+      <h3>{t(`${K}.plans`)}</h3>
+      <ul className="lunaAs__plans">
+        {CREDIT_TIERS.map((name) => {
+          const mine = tier === name;
+          // The own number is always the one of the server.
+          const credits = formatCount(i18n.language, mine ? monthly.limit : TIER_MONTHLY_CREDITS[name]);
           return (
-            <li key={operation}>
-              <span>{t(`${K}.operations.${operation}`)}</span>
-              <strong>{larger.length ? t(`${K}.from`, { credits }) : credits}</strong>
+            <li key={name} className={mine ? "is-mine" : undefined}>
+              <strong>{TIER_NAMES[name]}</strong>
+              <span>{t(`${K}.perMonth`, { credits })}</span>
+              {mine ? <em>{t(`${K}.currentPlan`)}</em> : null}
             </li>
           );
         })}
       </ul>
-      <p className="lunaAs__muted">{t(`${K}.pricesHint`)}</p>
+    </section>
+  );
+}
+
+/** The monthly budget of the whole platform. */
+function Budget() {
+  const { t } = useTranslation();
+  return (
+    <section className="lunaAs__card">
+      <h3>{t(`${K}.budget`)}</h3>
+      <p className="lunaAs__muted">{t(`${K}.budgetHint`)}</p>
     </section>
   );
 }
@@ -184,7 +231,9 @@ export default function AssistantCredits() {
             <p className="lunaAs__muted">{t(`${K}.rules`)}</p>
           </section>
           <Prices />
+          <Plans />
           <FailedAttempts />
+          <Budget />
           <Packages />
           <History />
         </>

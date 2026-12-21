@@ -2123,6 +2123,8 @@
     "LUNA_UPLOAD_FAILED": "Could not upload the image. Please try again.",
     "LUNA_MESSAGE_SAVE_FAILED": "Could not save your message. Please try again.",
     "LUNA_REQUEST_IN_PROGRESS": "This request is already being processed.",
+    "LUNA_STOPPED": "You stopped the answer before it began.",
+    "LUNA_WITHDRAWN": "The answer was withdrawn by the safety filter. Try putting your message differently.",
     "ACCOUNT_SUSPENDED_TEMP": "Your account is temporarily restricted for violating community rules. Access will return after the restriction ends{{until}}.",
     "ACCOUNT_SUSPENDED_INDEFINITE": "Access to your account is restricted. If you believe this is a mistake, contact support.",
     "ACCOUNT_SUSPENDED_SUPPORT": "Contact support",
@@ -2961,11 +2963,13 @@
         "STORIES": "Show how your Stories are viewed",
         "VIDEOS": "Compare the results of your videos",
         "AUDIENCE": "Follow the activity of your audience",
-        "ADVICE": "Prepare personal recommendations for your content"
+        "ADVICE": "Prepare personal recommendations for your content",
+        "PLAN": "Make a strategy and a content plan for 7, 14 or 30 days",
+        "DRAFT": "Suggest ideas and write drafts of posts, stories and scripts"
       },
       "honest": "Lun works with texts, formats and numbers. It does not look at what is in your photos and videos.",
       "off": "This is voluntary. Nothing is allowed until you choose it yourself, and the normal chat works without it.",
-      "start": "Choose permissions",
+      "start": "Connect the personal assistant",
       "later": "Not now"
     },
     "consent": {
@@ -3388,8 +3392,10 @@
         "unsaved": "There are unsaved changes",
         "saved": "Saved",
         "edited": "Edited",
-        "toEditor": "Move to the post editor",
-        "toEditorHint": "The text opens in the normal editor on your page. Only you can publish it."
+        "toEditor": "Use in a post",
+        "toEditorHint": "The text opens in the normal editor on your page. Only you can publish it.",
+        "conflict": "This draft was changed on another device. Here is your unsaved text: saving it will replace the new version.",
+        "useSaved": "Show the saved version"
       },
       "transfer": {
         "title": "Replace your unfinished post?",
@@ -3450,7 +3456,13 @@
       "historyEmpty": {
         "USAGE": "You have not spent any credits yet.",
         "ACCRUALS": "Nothing has been added yet."
-      }
+      },
+      "plans": "Free and VIP",
+      "perMonth": "{{credits}} per month",
+      "currentPlan": "Your plan",
+      "upTo": "up to {{size}} – {{credits}}",
+      "budget": "Shared monthly limit",
+      "budgetHint": "The AI can only do a limited amount of work for the whole platform each month. Once 80% is used, only VIP users can create something new; at 100% creating is paused for everyone until the next month. No credits are taken then."
     }
   },
   "luna": {
@@ -3537,7 +3549,32 @@
     "clearSearch": "Clear search",
     "showMore": "Show more",
     "olderPart": "Older part of the chat",
-    "toLatest": "Go to latest messages"
+    "toLatest": "Go to latest messages",
+    "stopGeneration": "Stop generating",
+    "stopping": "Stopping…",
+    "recovering": "The connection was lost. Getting the answer back…",
+    "stopUnconfirmed": "Could not confirm the stop. The answer may still be completed.",
+    "stopFailed": "Could not stop the answer. Try again.",
+    "stoppedNote": "You stopped this answer.",
+    "interruptedNote": "The answer was cut off.",
+    "menu": "Luna menu",
+    "credits": "AI credits",
+    "permissions": "Permissions and privacy",
+    "chatLimit": "Chat message limit",
+    "limitDay": "Today: {{used}} of {{limit}}",
+    "limitMonth": "This month: {{used}} of {{limit}}",
+    "writing": "Lun is writing…",
+    "welcome": {
+      "title": "Meet Lun",
+      "lead": "Your AI helper in LUNMEYO: someone to talk to, an editor and an adviser in one place.",
+      "chat": "Chats and answers your questions",
+      "texts": "Helps with texts, captions and ideas",
+      "profile": "Analyses your profile – only with your consent",
+      "audience": "Suggests how to grow your audience",
+      "content": "Plans and creates content with you",
+      "privacy": "The chat works without access to your profile. You can change the character at any time: your chats and settings stay."
+    },
+    "textLimit": "Up to {{max}} characters"
   },
   "lunmeyo": {
     "tabs": {

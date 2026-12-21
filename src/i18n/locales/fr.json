@@ -1555,6 +1555,8 @@
     "LUNA_UPLOAD_FAILED": "Impossible d’envoyer l’image. Réessayez.",
     "LUNA_MESSAGE_SAVE_FAILED": "Impossible d’enregistrer le message. Réessayez.",
     "LUNA_REQUEST_IN_PROGRESS": "Cette requête est déjà en cours de traitement.",
+    "LUNA_STOPPED": "Vous avez arrêté la réponse avant son début.",
+    "LUNA_WITHDRAWN": "La réponse a été retirée par le filtre de sécurité. Essayez de formuler votre message autrement.",
     "PHONE_ALREADY_EXISTS": "Ce numéro de téléphone est déjà pris.",
     "ACCOUNT_SUSPENDED_TEMP": "Votre compte est temporairement restreint pour violation des règles de la communauté. L'accès sera rétabli à la fin de la restriction{{until}}.",
     "ACCOUNT_SUSPENDED_INDEFINITE": "L'accès à votre compte est restreint. Si vous pensez qu'il s'agit d'une erreur, contactez le support.",
@@ -2419,11 +2421,13 @@
         "STORIES": "Montrer comment vos stories sont vues",
         "VIDEOS": "Comparer les résultats de vos vidéos",
         "AUDIENCE": "Suivre l’activité de votre audience",
-        "ADVICE": "Préparer des recommandations personnelles pour votre contenu"
+        "ADVICE": "Préparer des recommandations personnelles pour votre contenu",
+        "PLAN": "Préparer une stratégie et un plan de contenu sur 7, 14 ou 30 jours",
+        "DRAFT": "Proposer des idées et rédiger des brouillons de publications, de stories et de scripts"
       },
       "honest": "Lun travaille avec des textes, des formats et des chiffres. Il n’analyse pas ce que montrent vos photos et vidéos.",
       "off": "C’est facultatif. Rien n’est autorisé tant que vous ne l’avez pas choisi, et le chat habituel fonctionne sans cela.",
-      "start": "Choisir les autorisations",
+      "start": "Connecter l’assistant personnel",
       "later": "Pas maintenant"
     },
     "consent": {
@@ -2846,8 +2850,10 @@
         "unsaved": "Modifications non enregistrées",
         "saved": "Enregistré",
         "edited": "Modifié",
-        "toEditor": "Envoyer vers l’éditeur de publication",
-        "toEditorHint": "Le texte s’ouvre dans l’éditeur habituel de votre page. Vous seul pouvez le publier."
+        "toEditor": "Utiliser dans une publication",
+        "toEditorHint": "Le texte s’ouvre dans l’éditeur habituel de votre page. Vous seul pouvez le publier.",
+        "conflict": "Ce brouillon a été modifié sur un autre appareil. Voici votre texte non enregistré : l’enregistrer remplacera la nouvelle version.",
+        "useSaved": "Afficher la version enregistrée"
       },
       "transfer": {
         "title": "Remplacer votre publication inachevée ?",
@@ -2908,7 +2914,13 @@
       "historyEmpty": {
         "USAGE": "Vous n’avez pas encore utilisé de crédits.",
         "ACCRUALS": "Rien n’a encore été ajouté."
-      }
+      },
+      "plans": "Free et VIP",
+      "perMonth": "{{credits}} par mois",
+      "currentPlan": "Votre formule",
+      "upTo": "jusqu’à {{size}} – {{credits}}",
+      "budget": "Limite mensuelle commune",
+      "budgetHint": "Le travail de l’IA pour toute la plateforme est limité chaque mois. Après 80 % d’utilisation, seuls les utilisateurs VIP peuvent créer du nouveau contenu ; à 100 %, la création est suspendue pour tout le monde jusqu’au mois suivant. Aucun crédit n’est alors débité."
     }
   },
   "luna": {
@@ -2995,7 +3007,32 @@
     "clearSearch": "Effacer la recherche",
     "showMore": "Afficher plus",
     "olderPart": "Partie plus ancienne de la discussion",
-    "toLatest": "Aux derniers messages"
+    "toLatest": "Aux derniers messages",
+    "stopGeneration": "Arrêter la génération",
+    "stopping": "Arrêt en cours…",
+    "recovering": "La connexion a été perdue. Récupération de la réponse…",
+    "stopUnconfirmed": "Impossible de confirmer l'arrêt. La réponse peut encore se terminer.",
+    "stopFailed": "Impossible d'arrêter la réponse. Réessayez.",
+    "stoppedNote": "Vous avez arrêté cette réponse.",
+    "interruptedNote": "La réponse a été interrompue.",
+    "menu": "Menu de Luna",
+    "credits": "Crédits IA",
+    "permissions": "Autorisations et confidentialité",
+    "chatLimit": "Limite de messages du chat",
+    "limitDay": "Aujourd’hui : {{used}} sur {{limit}}",
+    "limitMonth": "Ce mois-ci : {{used}} sur {{limit}}",
+    "writing": "Lun écrit…",
+    "welcome": {
+      "title": "Faites connaissance avec Lun",
+      "lead": "Votre assistant IA dans LUNMEYO : un interlocuteur, un rédacteur et un conseiller au même endroit.",
+      "chat": "Discute et répond à vos questions",
+      "texts": "Aide pour les textes, les légendes et les idées",
+      "profile": "Analyse votre profil – uniquement avec votre accord",
+      "audience": "Suggère comment développer votre audience",
+      "content": "Planifie et crée du contenu avec vous",
+      "privacy": "Le chat fonctionne sans accès à votre profil. Vous pouvez changer de personnage à tout moment : vos discussions et réglages restent."
+    },
+    "textLimit": "{{max}} caractères maximum"
   },
   "lunmeyo": {
     "tabs": {

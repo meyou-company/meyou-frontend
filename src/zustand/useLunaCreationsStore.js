@@ -25,7 +25,7 @@ const initialState = () => ({
   createError: null,
   saving: false,
   saveError: null,
-  /** Text of a draft that is typed but not saved, by id: leaving the screen must not lose it. */
+  /** Text of a draft that is typed but not saved, by id: leaving the screen must not lose it. `revision`: its base. */
   unsaved: {},
 });
 
@@ -61,13 +61,15 @@ export const useLunaCreationsStore = create((set, get) => {
   };
 
   const receive = (creation) => {
-    const { pending, openId } = get();
+    const { pending, openId, current } = get();
     const { id, kind, status } = creation;
     const mine = pending?.id === id;
+    // A read that was overtaken by a change must not bring the older version back.
+    const older = current?.id === id && (current.revision ?? 0) > (creation.revision ?? 0);
     set({
       ...(status === "PENDING" ? { pending: { id, kind } } : mine ? { pending: null } : {}),
       ...(mine && status === "FAILED" ? { failed: creation } : {}),
-      ...(openId === id ? { current: creation, currentError: null } : {}),
+      ...(openId === id && !older ? { current: creation, currentError: null } : {}),
     });
   };
 
@@ -120,25 +122,32 @@ export const useLunaCreationsStore = create((set, get) => {
         return { unsaved: value ? { ...rest, [id]: value } : rest };
       }),
 
-    async loadList(kind, { more = false } = {}) {
+    /** `keepPending`: the read follows a start; only the poll of that creation may end it. */
+    async loadList(kind, { more = false, keepPending = false } = {}) {
       const cursor = more ? get().lists[kind]?.nextCursor : undefined;
       if (more && !cursor) return;
       const current = guard();
       const request = (listRequests[kind] = (listRequests[kind] ?? 0) + 1);
       const newest = () => current() && request === listRequests[kind];
+      const before = get().pending;
       patch("listLoading", kind, true);
       patch("listError", kind, null);
       try {
         const page = await lunaAssistantApi.listCreations(kind, cursor);
         if (!newest()) return;
-        const before = more ? (get().lists[kind]?.items ?? []) : [];
-        const known = new Set(before.map((c) => c.id));
+        const old = more ? (get().lists[kind]?.items ?? []) : [];
+        const known = new Set(old.map((c) => c.id));
         patch("lists", kind, {
-          items: [...before, ...(page.items ?? []).filter((c) => !known.has(c.id))],
+          items: [...old, ...(page.items ?? []).filter((c) => !known.has(c.id))],
           nextCursor: page.nextCursor ?? null,
         });
         const pending = page.items?.find((c) => c.status === "PENDING");
-        set({ limits: page.limits ?? null, ...(pending ? { pending: { id: pending.id, kind } } : {}) });
+        // Finished or deleted meanwhile, perhaps on another device. Only when nothing was started after this request.
+        const ended = !more && !keepPending && before?.kind === kind && get().pending === before;
+        set({
+          limits: page.limits ?? null,
+          ...(pending ? { pending: { id: pending.id, kind } } : ended ? { pending: null } : {}),
+        });
       } catch (error) {
         if (newest() && !assistant().handleAccessError(error)) patch("listError", kind, error);
       } finally {
@@ -165,7 +174,9 @@ export const useLunaCreationsStore = create((set, get) => {
       } catch (error) {
         if (!current() || assistant().handleAccessError(error)) return false;
         if (errorCode(error) === "LUNA_CREATION_NOT_FOUND") {
+          const shown = get().openId === id;
           forget(id);
+          if (shown) set({ saveError: error }); // the list says why it is closed
           return false;
         }
         if (get().openId === id) set({ currentError: error });
@@ -188,7 +199,7 @@ export const useLunaCreationsStore = create((set, get) => {
         set({ creating: false, openId: creation.id, current: creation, currentError: null });
         assistant().setView(VIEW_OF_KIND[creation.kind]);
         receive(creation);
-        void get().loadList(creation.kind);
+        void get().loadList(creation.kind, { keepPending: true });
         return true;
       } catch (error) {
         if (!current()) return false;

@@ -7,6 +7,14 @@ import { fileURLToPath } from "node:url";
 const localesDir = join(dirname(fileURLToPath(import.meta.url)), "../i18n/locales");
 const files = ["en", "uk", "ru", "fr", "es", "tr", "cs", "ar"];
 const lunaKeys = [
+  "menu",
+  "credits",
+  "permissions",
+  "chatLimit",
+  "limitDay",
+  "limitMonth",
+  "writing",
+  "textLimit",
   "fabLabel",
   "fabAria",
   "name",
@@ -74,8 +82,17 @@ const lunaKeys = [
   "showMore",
   "olderPart",
   "toLatest",
+  "stopGeneration",
+  "stopping",
+  "recovering",
+  "stopUnconfirmed",
+  "stopFailed",
+  "stoppedNote",
+  "interruptedNote",
 ];
 const errorKeys = [
+  "LUNA_STOPPED",
+  "LUNA_WITHDRAWN",
   "LUNA_MESSAGE_EMPTY",
   "LUNA_MESSAGE_TOO_LONG",
   "LUNA_APPEARANCE_REQUIRED",
@@ -97,6 +114,9 @@ describe("luna i18n", () => {
       const json = JSON.parse(readFileSync(join(localesDir, `${name}.json`), "utf8"));
       for (const key of lunaKeys) {
         assert.ok(json.luna?.[key], `${name}.luna.${key}`);
+      }
+      for (const key of ["title", "lead", "chat", "texts", "profile", "audience", "content", "privacy"]) {
+        assert.ok(json.luna.welcome[key], `${name}.luna.welcome.${key}`);
       }
       assert.ok(json.luna.prompts.site, `${name}.luna.prompts.site`);
       assert.ok(json.luna.promptMessages.chat, `${name}.luna.promptMessages.chat`);

@@ -45,7 +45,7 @@ export function useLunaMenu({ dir, width, height: estimatedHeight }) {
       if (event.key !== "ArrowDown" && event.key !== "ArrowUp" && event.key !== "Home" && event.key !== "End") {
         return;
       }
-      const items = [...(menuRef.current?.querySelectorAll('[role="menuitem"]') ?? [])];
+      const items = [...(menuRef.current?.querySelectorAll('[role="menuitem"]:not(:disabled)') ?? [])];
       if (!items.length) return;
       event.preventDefault();
       const current = items.indexOf(document.activeElement);
@@ -62,7 +62,7 @@ export function useLunaMenu({ dir, width, height: estimatedHeight }) {
     window.addEventListener("resize", onReposition);
     window.addEventListener("scroll", onReposition, true);
     requestAnimationFrame(() => {
-      menuRef.current?.querySelector('[role="menuitem"]')?.focus();
+      menuRef.current?.querySelector('[role="menuitem"]:not(:disabled)')?.focus();
       positionMenu();
     });
     return () => {

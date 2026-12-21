@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LuArrowLeft, LuBan, LuCheck, LuLightbulb, LuPenLine } from "react-icons/lu";
+import { LuArrowLeft, LuBan, LuCalendarDays, LuCheck, LuLightbulb, LuPenLine } from "react-icons/lu";
 import { useLunaAssistantStore } from "../../../zustand/useLunaAssistantStore";
 import {
   LUNA_CONSENT_LEGAL_REVIEW_PENDING, LUNA_CONSENT_TEXT_VERSION, LUNA_CONTENT_SCOPES, LUNA_RESTRICTED, LUNA_SCOPES,
@@ -79,6 +79,7 @@ function OwnDraftsLink() {
 
 function Intro({ appearance, onStart, onLater }) {
   const { t } = useTranslation();
+  const creations = useLunaAssistantStore((s) => Boolean(s.assistant?.creationsAvailable));
   return (
     <div className="lunaAs__intro">
       <img src={lunaAvatarSrc(appearance)} alt="" width="104" height="104" />
@@ -95,6 +96,18 @@ function Intro({ appearance, onStart, onLater }) {
           <LuLightbulb size={20} aria-hidden="true" className="lunaAs__scopeIcon" />
           {t("lunaAssistant.intro.points.ADVICE")}
         </li>
+        {creations ? (
+          <>
+            <li>
+              <LuCalendarDays size={20} aria-hidden="true" className="lunaAs__scopeIcon" />
+              {t("lunaAssistant.intro.points.PLAN")}
+            </li>
+            <li>
+              <LuPenLine size={20} aria-hidden="true" className="lunaAs__scopeIcon" />
+              {t("lunaAssistant.intro.points.DRAFT")}
+            </li>
+          </>
+        ) : null}
       </ul>
       <Note>{t("lunaAssistant.intro.honest")}</Note>
       <p className="lunaAs__muted">{t("lunaAssistant.intro.off")}</p>

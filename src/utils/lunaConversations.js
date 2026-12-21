@@ -39,6 +39,16 @@ export function hasUnsentDraft(text, hasPhoto) {
   return Boolean(String(text ?? "").trim() || hasPhoto);
 }
 
+/** Very old browsers cannot read an answer in parts: they get it whole, as before. */
+function canReadStreams() {
+  return (
+    typeof ReadableStream === "function" &&
+    typeof TextDecoder === "function" &&
+    typeof Response === "function" &&
+    "body" in Response.prototype
+  );
+}
+
 export function applyLunaSession(session, extra = {}) {
   const supports = supportsLunaConversations(session);
   const conversation = session?.conversation ?? null;
@@ -47,6 +57,7 @@ export function applyLunaSession(session, extra = {}) {
   return {
     appearance: normalizeLunaAppearance(session?.appearance),
     demo: Boolean(session?.demo),
+    quota: session?.quota ?? null,
     messages: session?.messages ?? [],
     conversations: supports ? session.conversations : [],
     conversationId: conversation?.id ?? null,
@@ -54,6 +65,8 @@ export function applyLunaSession(session, extra = {}) {
     // An older server does not list its features: then the actions are not shown at all.
     canRename: supports && session.features?.renameConversation === true,
     canSearchAll: supports && session.features?.globalSearch === true,
+    canStream: supports && session.features?.streaming === true && canReadStreams(),
+    canStop: supports && session.features?.stopGeneration === true,
     ...extra,
   };
 }

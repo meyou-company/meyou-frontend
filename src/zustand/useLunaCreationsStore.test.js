@@ -58,6 +58,23 @@ describe("creating", () => {
     expect(await get().create(ask)).toBe(false); // one at a time
   });
 
+  it("is not blocked by something that ended on another device, but by what was just started", async () => {
+    store.setState({ pending: { id: "p1", kind: "PLAN" } });
+    api.listCreations.mockResolvedValue({ items: [plan()], nextCursor: null, limits: null });
+    await get().loadList("IDEAS");
+    expect(get().pending).toEqual({ id: "p1", kind: "PLAN" });
+    await get().loadList("PLAN");
+    expect(get().pending).toBeNull();
+
+    const old = deferred();
+    api.listCreations.mockReturnValue(old.promise);
+    const reading = get().loadList("PLAN");
+    store.setState({ pending: { id: "p2", kind: "PLAN" } });
+    old.resolve({ items: [plan()], nextCursor: null, limits: null });
+    await reading;
+    expect(get().pending).toEqual({ id: "p2", kind: "PLAN" });
+  });
+
   it("repeats the same request after a lost answer and a new one for another choice", async () => {
     api.createCreation.mockRejectedValue(lost);
     await get().create(ask);
