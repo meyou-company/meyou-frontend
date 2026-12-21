@@ -1481,6 +1481,37 @@ body.dark .lunaAs__input {
   font-weight: 700;
 }
 
+/* Free and VIP next to each other. */
+.lunaAs__plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid var(--luna-line);
+    border-radius: 14px;
+  }
+
+  .is-mine {
+    border-color: var(--luna-accent);
+  }
+
+  span {
+    font-size: 13px;
+  }
+
+  em {
+    color: var(--luna-accent);
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 700;
+  }
+}
+
 .lunaAs__packages {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));

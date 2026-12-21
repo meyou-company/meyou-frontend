@@ -49,7 +49,7 @@ describe('useLunaStore behaviour', () => {
     });
   });
 
-  it('retries the failed turn with the same nonce and keeps older failed turns', async () => {
+  it('retries the failed turn with the same nonce; a new message goes on without it', async () => {
     lunaApi.sendMessage.mockRejectedValue(apiError(503, 'LUNA_AI_UNAVAILABLE', { retryable: true }));
     await store().send('first');
     await store().send('second');
@@ -60,10 +60,25 @@ describe('useLunaStore behaviour', () => {
 
     expect(lunaApi.sendMessage.mock.calls[2][0]).toMatchObject({ text: 'second', clientNonce: nonce });
     expect(store().messages.map((m) => [m.text, Boolean(m.failed)])).toEqual([
-      ['first', true],
       ['second', false],
       ['re: second', false],
     ]);
+  });
+
+  it('reads titles and limits again after an answer and leaves the messages alone', async () => {
+    lunaApi.sendMessage.mockResolvedValue(turn('hello'));
+    lunaApi.getSession.mockResolvedValue({
+      ...session(),
+      messages: [],
+      quota: { dailyUsed: 3, dailyLimit: 30, monthlyUsed: 9, monthlyLimit: 300 },
+    });
+    useLunaStore.setState({ supportsConversations: true });
+    await store().send('hello');
+    await vi.waitFor(() => expect(store().quota).toMatchObject({ dailyUsed: 3 }));
+    expect(store().messages.map((m) => m.text)).toEqual(['hello', 're: hello']);
+    lunaApi.getSession.mockRejectedValue(apiError(503, 'X'));
+    await store().refreshList();
+    expect(store().error).toBeNull();
   });
 
   it('keeps a failed turn and its error when the same conversation is refreshed', async () => {

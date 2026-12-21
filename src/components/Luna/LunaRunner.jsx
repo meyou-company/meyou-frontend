@@ -51,8 +51,9 @@ function useLunaMood() {
 }
 
 /**
- * Luna in its own strip between the messages and the composer. The strip always keeps its height, clips the
- * character and ignores the pointer, so nothing moves, gets covered or scrolls because of it.
+ * Luna in its own strip between the messages and the composer. From the question until it is back on its place the
+ * character is larger and the strip higher (`data-big`), so it never covers a message or the composer. The strip clips
+ * the character and ignores the pointer.
  */
 export default function LunaRunner({ appearance, paused }) {
   const mood = useLunaMood();
@@ -93,6 +94,9 @@ export default function LunaRunner({ appearance, paused }) {
       style.setProperty("--air", clamp01(pose.lift / 0.26).toFixed(3));
       faceRef.current.style.setProperty("--cell", String(cells.indexOf(pose.face)));
       stage.dataset.face = pose.face;
+      const done = still || runner.resting;
+      if (runner.mode === "think") stage.dataset.big = "";
+      else if (done) delete stage.dataset.big;
     };
     const measure = () => {
       const size = actor.offsetWidth;

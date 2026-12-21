@@ -85,6 +85,14 @@ it("finds the price by size and names none without prices", () => {
   expect(creditPrice(prices, "OTHER")).toBeNull();
 });
 
+it("a long list of prices only says where it begins", async () => {
+  api.getCredits.mockResolvedValue(
+    credits(93, 0, { prices: { ...prices, PLAN: [2, 4, 8, 30].map((upTo, i) => ({ upTo, credits: 7 + i })) } }),
+  );
+  await show("credits");
+  expect(screen.getByText("from 7")).toBeTruthy();
+});
+
 it("names the renewal as a day of the server", () => {
   expect(formatRenewal("fr", "2027-01-01T00:00:00Z")).toBe("1er janvier");
   expect(formatRenewal("uk", "2027-02-01T00:00:00Z")).toBe("1 лютого");
@@ -101,7 +109,10 @@ describe("credits screen", () => {
     const meter = screen.getByRole("meter");
     expect(meter.getAttribute("aria-valuetext")).toBe("Used this month: 40 of 100");
     expect(screen.getByText("Monthly credits renew on January 1.")).toBeTruthy();
-    expect(screen.getAllByText("from 4")).toBeTruthy();
+    expect(screen.getByText("up to 5 – 4, up to 10 – 6")).toBeTruthy();
+    const free = screen.getByText("Your plan").closest("li");
+    expect(free.textContent).toContain("100 per month");
+    expect(screen.getByText("500 per month").closest("li").textContent).not.toContain("Your plan");
     expect(screen.getByText("Starter").closest("li").textContent).toContain("€1.99");
     expect(screen.getByText("Coming soon")).toBeTruthy();
     expect(screen.queryByRole("button", { name: /Starter|Buy/ })).toBeNull();
@@ -115,7 +126,8 @@ describe("credits screen", () => {
     await show("credits");
     expect(screen.getByText("2 of 5")).toBeTruthy();
     expect(screen.getByText("11 of 30")).toBeTruthy();
-    expect(screen.getByText(/only VIP users can create/)).toBeTruthy();
+    // Why it is stopped now, and the general explanation of the shared budget.
+    expect(screen.getAllByText(/only VIP users can create/)).toHaveLength(2);
     expect(screen.getByText("Video script").closest("li").textContent).toContain("3");
   });
 

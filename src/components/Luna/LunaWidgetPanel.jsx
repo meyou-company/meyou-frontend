@@ -1,16 +1,14 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import {
-  LuArrowDown, LuHistory, LuMessageSquarePlus, LuMessagesSquare, LuMic, LuPalette, LuPaperclip, LuPause,
-  LuPlay, LuPlus, LuSearch, LuSend, LuSquare, LuTrash2, LuX,
+  LuArrowDown, LuMic, LuPaperclip, LuPlus, LuSend, LuSquare, LuX,
 } from "react-icons/lu";
 import EmojiPickerButton from "../EmojiPicker/EmojiPickerButton";
 import { useAuthStore } from "../../zustand/useAuthStore";
 import { useLunaStore } from "../../zustand/useLunaStore";
 import { useLunaAssistantMode } from "../../hooks/useLunaAssistantMode";
 import {
-  LUNA_APPEARANCE, lunaAvatarSrc, lunaFabAvatarSrc, lunaGreetingSrc, lunaStickerSrc, lunaThinkSrc,
+  lunaFabAvatarSrc, lunaGreetingSrc, lunaStickerSrc, lunaThinkSrc,
   normalizeLunaAppearance,
   prefersReducedMotion,
 } from "../../utils/lunaAssets";
@@ -21,7 +19,9 @@ import { getLocaleDirection } from "../../i18n/config";
 import LunaLiveReply from "./LunaLiveReply";
 import LunaMessage from "./LunaMessage";
 import LunaRunner from "./LunaRunner";
+import LunaPicker from "./LunaPicker";
 import LunaRename from "./LunaRename";
+import LunaSpaceMenu from "./LunaSpaceMenu";
 import LunaAssistant, { LunaModeSwitch } from "./assistant/LunaAssistant";
 import { LunaHistorySheet, LunaSearchAllSheet, LunaSearchSheet } from "./LunaSheets";
 import { useLunaMenu } from "./useLunaMenu";
@@ -34,6 +34,8 @@ const LUNA_MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 const LUNA_MAX_AUDIO_MS = 60_000;
 const LUNA_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const LUNA_TEXTAREA_MAX_PX = 132;
+/** Limit of the server for one message. */
+const LUNA_TEXT_MAX = 2000;
 const LUNA_DOUBLE_CLICK_MS = 500;
 const LUNA_STICK_THRESHOLD_PX = 80;
 const LUNA_NOTICE_MS = 2000;
@@ -96,63 +98,6 @@ function LunaSticker({ appearance, stickerId, className }) {
   if (!src) return null;
   return <img className={className} src={src} alt="" />;
 }
-function LunaPicker({ current, onPicked, onCancel }) {
-  const { t } = useTranslation();
-  const chooseAppearance = useLunaStore((s) => s.chooseAppearance);
-  const loading = useLunaStore((s) => s.loading);
-  const error = useLunaStore((s) => s.error);
-  const [picked, setPicked] = useState(current || LUNA_APPEARANCE.MOON);
-
-  return (
-    <div className="lunaPicker">
-      <h2>{t("luna.pickerTitle")}</h2>
-      <div className="lunaPicker__cards">
-        {[
-          { id: LUNA_APPEARANCE.MOON, title: "luna.moonTitle", hint: "luna.moonHint" },
-          { id: LUNA_APPEARANCE.ROBOT, title: "luna.robotTitle", hint: "luna.robotHint" },
-        ].map((card) => (
-          <button
-            key={card.id}
-            type="button"
-            className={`lunaPicker__card${picked === card.id ? " is-on" : ""}`}
-            aria-pressed={picked === card.id}
-            onClick={() => setPicked(card.id)}
-          >
-            <img src={lunaAvatarSrc(card.id)} alt="" />
-            <strong>{t(card.title)}</strong>
-            <p>{t(card.hint)}</p>
-          </button>
-        ))}
-      </div>
-      {error ? (
-        <p className="lunaBubble lunaBubble--system lunaPicker__error" role="alert">
-          {getApiErrorMessage(error, "luna.error")}
-        </p>
-      ) : null}
-      <button
-        type="button"
-        className="lunaPicker__start"
-        disabled={loading}
-        onClick={async () => {
-          try {
-            await chooseAppearance(picked);
-          } catch {
-            return; // shown above from the store
-          }
-          onPicked?.();
-        }}
-      >
-        {t("luna.pickerStart")}
-      </button>
-      {onCancel ? (
-        <button type="button" className="lunaPicker__cancel" disabled={loading} onClick={onCancel}>
-          {t("luna.cancel")}
-        </button>
-      ) : null}
-    </div>
-  );
-}
-
 /** Short "Copied" over the composer; the region stays mounted, so that screen readers announce it. */
 function LunaNotice({ notice, onDone }) {
   useEffect(() => {
@@ -186,6 +131,8 @@ function LunaThread({ paused, dir }) {
   const retry = useLunaStore((s) => s.retry);
   const greetingPlayed = useLunaStore((s) => s.greetingPlayed);
   const markGreetingPlayed = useLunaStore((s) => s.markGreetingPlayed);
+  /** Conversation (or its found part) in which the end is out of sight. */
+  const [awayIn, setAwayIn] = useState(null);
   const canStop = useLunaStore((s) => s.sending && s.canStop && Boolean(s.live));
   const stopping = useLunaStore((s) => Boolean(s.live?.stopping));
   const stopGeneration = useLunaStore((s) => s.stopGeneration);
@@ -345,16 +292,16 @@ function LunaThread({ paused, dir }) {
     if (el) el.scrollTop = el.scrollHeight;
   }, [conversationId]);
 
-  // The keyboard takes a part of the chat away and gives it back: the last message stays in sight.
+  // The keyboard and the growing character take a part of the chat away and give it back: the last message stays in sight.
   useEffect(() => {
     const el = scrollerRef.current;
-    if (!el || !mobile || typeof ResizeObserver === "undefined") return undefined;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
     const observer = new ResizeObserver(() => {
       if (stickToBottomRef.current) el.scrollTop = el.scrollHeight;
     });
     observer.observe(el);
     return () => observer.disconnect();
-  }, [mobile]);
+  }, []);
 
   // Every conversation has its own draft; it also survives closing the panel.
   useEffect(() => {
@@ -619,8 +566,9 @@ function LunaThread({ paused, dir }) {
             liveTopRef.current =
               el.querySelector("[data-luna-live] .lunaBubble__md")?.getBoundingClientRect().top ?? null;
           }
-          stickToBottomRef.current =
-            el.scrollHeight - el.scrollTop - el.clientHeight < LUNA_STICK_THRESHOLD_PX;
+          const nearEnd = el.scrollHeight - el.scrollTop - el.clientHeight < LUNA_STICK_THRESHOLD_PX;
+          stickToBottomRef.current = nearEnd;
+          setAwayIn(nearEnd ? null : (conversationId ?? ""));
         }}
       >
         {opening || (showIntro && historyPending) ? (
@@ -689,6 +637,24 @@ function LunaThread({ paused, dir }) {
           </div>
         ) : null}
       </div>
+      {awayIn === (conversationId ?? "") && !inFound && !opening && !showIntro ? (
+        <div className="lunaToEnd">
+          <button
+            type="button"
+            aria-label={t("luna.toLatest")}
+            title={t("luna.toLatest")}
+            onClick={() => {
+              const el = scrollerRef.current;
+              stickToBottomRef.current = true;
+              setAwayIn(null);
+              el.scrollTop = el.scrollHeight;
+              if (hasMouse()) textareaRef.current?.focus({ preventScroll: true });
+            }}
+          >
+            <LuArrowDown size={20} aria-hidden="true" />
+          </button>
+        </div>
+      ) : null}
       {inFound && !opening ? (
         <div className="lunaOlder">
           <span>{t("luna.olderPart")}</span>
@@ -716,6 +682,11 @@ function LunaThread({ paused, dir }) {
             <LuX size={18} />
           </button>
         </div>
+      ) : null}
+      {text.length >= LUNA_TEXT_MAX ? (
+        <p className="lunaTextLimit" role="status">
+          {t("luna.textLimit", { max: LUNA_TEXT_MAX })}
+        </p>
       ) : null}
       {recording || transcribing ? (
         <div className="lunaRecordBar" aria-live="polite">
@@ -800,7 +771,7 @@ function LunaThread({ paused, dir }) {
             }}
             placeholder={t("luna.placeholder")}
             rows={1}
-            maxLength={2000}
+            maxLength={LUNA_TEXT_MAX}
           />
         </div>
         {mobile ? micButton : null}
@@ -940,22 +911,16 @@ function LunaPanel({ onClose }) {
   const mutating = useLunaStore((s) => s.mutating);
   const sending = useLunaStore((s) => s.sending);
   const assistantMode = useLunaAssistantMode();
-  // The menu offers the chat actions only while the chat is on the screen.
-  const supportsConversations = useLunaStore((s) => s.supportsConversations) && !assistantMode;
+  const supportsConversations = useLunaStore((s) => s.supportsConversations);
   const sheet = useLunaStore((s) => s.sheet);
   const confirm = useLunaStore((s) => s.confirm);
-  const setSheet = useLunaStore((s) => s.setSheet);
-  const requestNewChat = useLunaStore((s) => s.requestNewChat);
-  const requestClear = useLunaStore((s) => s.requestClear);
   const cancelConfirm = useLunaStore((s) => s.cancelConfirm);
   const createConversation = useLunaStore((s) => s.createConversation);
   const clearConversation = useLunaStore((s) => s.clearConversation);
   const deleteConversation = useLunaStore((s) => s.deleteConversation);
   const [changing, setChanging] = useState(false);
-  const canSearchAll = useLunaStore((s) => s.canSearchAll);
-  const {
-    anchorRef: menuBtnRef, menuRef, menuOpen, menuStyle, toggleMenu, closeMenu,
-  } = useLunaMenu({ dir, height: 280 });
+  const menu = useLunaMenu({ dir, height: 420 });
+  const menuBtnRef = menu.anchorRef;
   const [paused, setPaused] = useState(() => {
     try {
       return localStorage.getItem(PAUSE_KEY) === "1";
@@ -977,109 +942,6 @@ function LunaPanel({ onClose }) {
       /* ignore */
     }
   };
-
-  const runMenuAction = (action) => {
-    closeMenu();
-    action();
-  };
-
-  const menu = menuOpen
-    ? createPortal(
-        <div
-          id="luna-menu-portal"
-          ref={menuRef}
-          className="lunaMenu"
-          dir={dir}
-          role="menu"
-          aria-label={t("luna.moreActions")}
-          style={menuStyle}
-        >
-          {supportsConversations ? (
-            <>
-              <button
-                type="button"
-                role="menuitem"
-                className="lunaMenu__item"
-                onClick={() => runMenuAction(requestNewChat)}
-              >
-                <LuMessageSquarePlus size={18} className="lunaMenu__icon" aria-hidden="true" />
-                <span className="lunaMenu__label">{t("luna.newChat")}</span>
-              </button>
-              <button
-                type="button"
-                role="menuitem"
-                className="lunaMenu__item"
-                onClick={() => runMenuAction(() => setSheet("history"))}
-              >
-                <LuHistory size={18} className="lunaMenu__icon" aria-hidden="true" />
-                <span className="lunaMenu__label">{t("luna.history")}</span>
-              </button>
-              <button
-                type="button"
-                role="menuitem"
-                className="lunaMenu__item"
-                onClick={() => runMenuAction(() => setSheet("search"))}
-              >
-                <LuSearch size={18} className="lunaMenu__icon" aria-hidden="true" />
-                <span className="lunaMenu__label">{t("luna.search")}</span>
-              </button>
-              {canSearchAll ? (
-                <button
-                  type="button"
-                  role="menuitem"
-                  className="lunaMenu__item"
-                  onClick={() => runMenuAction(() => setSheet("searchAll"))}
-                >
-                  <LuMessagesSquare size={18} className="lunaMenu__icon" aria-hidden="true" />
-                  <span className="lunaMenu__label">{t("luna.searchAll")}</span>
-                </button>
-              ) : null}
-            </>
-          ) : null}
-          <button
-            type="button"
-            role="menuitem"
-            className="lunaMenu__item"
-            onClick={() => runMenuAction(() => setChanging(true))}
-          >
-            <LuPalette size={18} className="lunaMenu__icon" aria-hidden="true" />
-            <span className="lunaMenu__label">{t("luna.changeLook")}</span>
-          </button>
-          {showPause ? (
-            <button
-              type="button"
-              role="menuitem"
-              className="lunaMenu__item"
-              onClick={() => runMenuAction(togglePause)}
-            >
-              {paused ? (
-                <LuPlay size={18} className="lunaMenu__icon" aria-hidden="true" />
-              ) : (
-                <LuPause size={18} className="lunaMenu__icon" aria-hidden="true" />
-              )}
-              <span className="lunaMenu__label">
-                {t(paused ? "luna.resumeAnimation" : "luna.pauseAnimation")}
-              </span>
-            </button>
-          ) : null}
-          {supportsConversations ? (
-            <>
-              <div className="lunaMenu__sep" role="separator" />
-              <button
-                type="button"
-                role="menuitem"
-                className="lunaMenu__item lunaMenu__item--danger"
-                onClick={() => runMenuAction(requestClear)}
-              >
-                <LuTrash2 size={18} className="lunaMenu__icon" aria-hidden="true" />
-                <span className="lunaMenu__label">{t("luna.clearChat")}</span>
-              </button>
-            </>
-          ) : null}
-        </div>,
-        document.body,
-      )
-    : null;
 
   const onConfirm = () => {
     if (!confirm) return;
@@ -1106,7 +968,7 @@ function LunaPanel({ onClose }) {
           <img className="lunaPanel__headAvatar" src={lunaFabAvatarSrc(appearance)} alt="" />
           <div className="lunaPanel__titles">
             <span className="lunaPanel__name">{t("luna.name")}</span>
-            <span className="lunaPanel__sub">{t("luna.subtitle")}</span>
+            <span className="lunaPanel__sub">{t(sending ? "luna.writing" : "luna.subtitle")}</span>
           </div>
           {appearance ? (
             <div className="lunaPanel__menuWrap">
@@ -1114,15 +976,25 @@ function LunaPanel({ onClose }) {
                 ref={menuBtnRef}
                 type="button"
                 className="lunaPanel__menu"
-                aria-label={t("luna.moreActions")}
+                aria-label={t("luna.menu")}
                 aria-haspopup="menu"
-                aria-expanded={menuOpen}
+                aria-expanded={menu.menuOpen}
                 aria-controls="luna-menu-portal"
-                onClick={toggleMenu}
+                onClick={menu.toggleMenu}
               >
                 ···
               </button>
-              {menu}
+              {menu.menuOpen ? (
+                <LunaSpaceMenu
+                  dir={dir}
+                  menu={menu}
+                  onChangeLook={() => setChanging(true)}
+                  onLeavePicker={() => setChanging(false)}
+                  onClosePanel={onClose}
+                  paused={paused}
+                  onTogglePause={showPause ? togglePause : null}
+                />
+              ) : null}
             </div>
           ) : null}
           <button type="button" className="lunaPanel__iconBtn" onClick={onClose} aria-label={t("luna.close")}>

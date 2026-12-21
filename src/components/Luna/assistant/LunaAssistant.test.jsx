@@ -1,3 +1,4 @@
+import { MemoryRouter } from "react-router-dom";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import LunaAssistant, { LunaModeSwitch } from "./LunaAssistant";
@@ -68,7 +69,11 @@ const ready = {
 };
 const show = (assistant) => {
   store.setState({ assistant, mode: "assistant" });
-  return render(<LunaAssistant appearance="MOON" />);
+  return render(
+    <MemoryRouter>
+      <LunaAssistant appearance="MOON" />
+    </MemoryRouter>,
+  );
 };
 const button = (name) => screen.getByRole("button", { name });
 
@@ -87,17 +92,44 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe("switch", () => {
-  it("is not shown while the server has the assistant switched off", () => {
+  it("is always there, also while the server has the assistant switched off", () => {
     store.setState({ assistant: state([], { available: false }) });
-    const { container } = render(<LunaModeSwitch />);
-    expect(container.innerHTML).toBe("");
+    render(<LunaModeSwitch />);
+    fireEvent.click(button("My assistant"));
+    expect(store.getState().mode).toBe("assistant");
+    expect(button("My assistant").getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(button("AI chat"));
+    expect(store.getState().mode).toBe("chat");
+  });
+});
+
+describe("not ready", () => {
+  it("says that the assistant is switched off and shows nothing of the user", () => {
+    show(state([], { available: false }));
+    expect(screen.getByText(en.lunaAssistant.errors.LUNA_ASSISTANT_DISABLED)).toBeTruthy();
+    expect(screen.queryByRole("navigation")).toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("offers the permissions while there is a consent to withdraw", () => {
+    show(state(["POSTS"], { available: false }));
+    expect(button(en.lunaAssistant.home.managePermissions)).toBeTruthy();
+  });
+
+  it("can be asked again when it could not be read", async () => {
+    show(null);
+    act(() => store.setState({ error: new Error("network"), loading: false }));
+    api.getState.mockResolvedValue(state());
+    await act(async () => fireEvent.click(button(en.luna.retry)));
+    expect(api.getState).toHaveBeenCalled();
+    expect(button("Connect the personal assistant")).toBeTruthy();
   });
 });
 
 describe("consent", () => {
   it("starts with everything off and sends only what was switched on", async () => {
     show(state());
-    fireEvent.click(button("Choose permissions"));
+    fireEvent.click(button("Connect the personal assistant"));
     const switches = screen.getAllByRole("switch");
     expect(switches).toHaveLength(6);
     expect(switches.every((s) => s.getAttribute("aria-checked") === "false")).toBe(true);
@@ -111,7 +143,7 @@ describe("consent", () => {
 
   it("does not include restricted content in “select all”", () => {
     show(state());
-    fireEvent.click(button("Choose permissions"));
+    fireEvent.click(button("Connect the personal assistant"));
     fireEvent.click(button("Select all"));
     const on = screen.getAllByRole("switch").map((s) => s.getAttribute("aria-checked"));
     expect(on).toEqual(["true", "true", "true", "true", "true", "false"]);
@@ -119,7 +151,7 @@ describe("consent", () => {
 
   it("lists what is never read without any switch", () => {
     show(state());
-    fireEvent.click(button("Choose permissions"));
+    fireEvent.click(button("Connect the personal assistant"));
     const card = screen.getByText("Lun never has access to").closest("section");
     expect(within(card).getAllByRole("listitem")).toHaveLength(3);
     expect(within(card).queryByRole("switch")).toBeNull();

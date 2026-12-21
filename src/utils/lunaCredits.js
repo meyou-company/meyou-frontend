@@ -7,6 +7,14 @@ export const CREDIT_HISTORY = ["USAGE", "ACCRUALS"];
 export const CREDITS_NAME = "Luna Credits";
 export const PACKAGE_NAMES = { STARTER: "Starter", PLUS: "Plus", PRO: "Pro", PREMIUM: "Premium" };
 
+export const CREDIT_TIERS = ["FREE", "VIP"];
+export const TIER_NAMES = { FREE: "Free", VIP: "VIP" };
+/**
+ * Approved in docs/LUNA_CREDITS.md of the backend. Only to compare the two plans: the server names no numbers of the
+ * plan the user does not have. Balances and everything that is charged never come from here.
+ */
+export const TIER_MONTHLY_CREDITS = { FREE: 100, VIP: 500 };
+
 /** Price by size (entries of a plan, number of ideas), or null when the server has named none. */
 export function creditPrice(prices, operation, size = 1) {
   const steps = prices?.[operation];

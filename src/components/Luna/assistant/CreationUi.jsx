@@ -4,7 +4,7 @@ import { LuArrowLeft, LuCheck, LuChevronRight, LuCopy, LuSparkles, LuTrash2, LuX
 import { useLunaAssistantStore } from "../../../zustand/useLunaAssistantStore";
 import { useLunaCreationsStore } from "../../../zustand/useLunaCreationsStore";
 import { copyText } from "../../../utils/copyText";
-import { formatCount, formatDateTime, known, usedUpLimit } from "../../../utils/lunaAssistant";
+import { errorCode, formatCount, formatDateTime, known, usedUpLimit } from "../../../utils/lunaAssistant";
 import { creationGroup } from "../../../utils/lunaCreations";
 import { Dialog, ErrorNote, Note, Skeleton } from "./AssistantUi";
 import { useCredits } from "../../../hooks/useLunaCredits";
@@ -285,7 +285,12 @@ export function CreationDetail({ kind, title, children }) {
   const openId = useLunaCreationsStore((s) => s.openId);
   const creation = useLunaCreationsStore((s) => s.current);
   const error = useLunaCreationsStore((s) => s.currentError);
-  const saveError = useLunaCreationsStore((s) => s.saveError);
+  // A draft keeps the text of the user after a change elsewhere and explains it itself.
+  const saveError = useLunaCreationsStore((s) =>
+    s.current?.kind === "DRAFT" && s.unsaved[s.current.id] && errorCode(s.saveError) === "LUNA_CREATION_CHANGED"
+      ? null
+      : s.saveError,
+  );
   const credits = useCredits();
   const { close, refresh, remove } = useLunaCreationsStore.getState();
   const [deleting, setDeleting] = useState(false);

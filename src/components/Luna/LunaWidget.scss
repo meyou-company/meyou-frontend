@@ -17,6 +17,13 @@
   display: none;
 }
 
+/* In an open chat the composer is there. On a wide screen there is room next to it. */
+@media (max-width: 980px) {
+  .lunaFab.is-inChat {
+    display: none;
+  }
+}
+
 .lunaFab:focus-visible {
   outline: 2px solid #8f68dc;
   outline-offset: 3px;
@@ -52,6 +59,11 @@
 .lunaFab--mobile .lunaFab__avatar {
   width: 44px;
   height: 44px;
+}
+
+/* A small sign of life now and then. */
+.lunaFab__avatar {
+  animation: lunaFabHop 30s ease-in-out 1s infinite;
 }
 
 .lunaFab__avatar.is-hello {
@@ -319,7 +331,50 @@ body.dark .lunaPanel {
   overflow: visible;
 }
 
+.lunaMenu__note {
+  margin-inline-start: auto;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.lunaMenu__item:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.lunaMenu__limits {
+  --luna-meter: #7c3aed;
+  display: grid;
+  flex: 0 0 auto;
+  gap: 8px;
+  margin: 6px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(124, 58, 237, 0.08);
+  font-size: 13px;
+
+  [role="meter"] {
+    height: 5px;
+    margin-top: 4px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: rgba(124, 58, 237, 0.18);
+  }
+
+  i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--luna-meter);
+  }
+
+  .is-used {
+    --luna-meter: #e11d48;
+  }
+}
+
 .lunaMenu__sep {
+  flex: 0 0 auto;
   height: 1px;
   margin: 6px 8px;
   background: rgba(28, 18, 48, 0.1);
@@ -336,6 +391,15 @@ body.dark .lunaPanel {
 
 html[data-theme="dark"] .lunaMenu,
 body.dark .lunaMenu {
+  .lunaMenu__limits {
+    --luna-meter: #c4a1ff;
+    background: rgba(170, 121, 244, 0.12);
+  }
+
+  .is-used {
+    --luna-meter: #fb7185;
+  }
+
   background: #241834;
   color: #f6efff;
   border-color: rgba(196, 164, 255, 0.16);
@@ -390,6 +454,37 @@ body.dark .lunaMenu__item--danger:focus-visible {
   gap: 4px 12px;
   padding: 6px 14px;
   border-top: 1px solid var(--luna-line);
+  color: var(--luna-muted);
+  font-size: 13px;
+}
+
+/* Over the end of the messages; takes no room of its own. */
+.lunaToEnd {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 auto;
+  height: 0;
+
+  button {
+    position: absolute;
+    inset-inline-end: 14px;
+    bottom: 10px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--luna-line);
+    border-radius: 50%;
+    background: var(--luna-card);
+    color: var(--luna-accent);
+    box-shadow: 0 6px 18px var(--luna-shadow);
+    cursor: pointer;
+  }
+}
+
+.lunaTextLimit {
+  margin: 0;
+  padding: 6px 16px;
   color: var(--luna-muted);
   font-size: 13px;
 }
@@ -1365,17 +1460,78 @@ body.dark .lunaMenu__item--danger:focus-visible {
 }
 
 .lunaPicker {
-  padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 20px 16px 0;
   overflow: auto;
 }
 
-.lunaPicker h2 {
+.lunaPicker__title {
   margin: 0 0 16px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.lunaPicker__actions {
+  position: sticky;
+  bottom: 0;
+  margin: 16px -16px 0;
+  padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--luna-line);
+  background: var(--luna-bg);
+}
+
+.lunaWelcome {
+  text-align: center;
+
+  img {
+    margin-inline: auto;
+    object-fit: contain;
+  }
+
+  h2 {
+    margin: 8px 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  ul {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0 22px;
+    padding: 0;
+    list-style: none;
+    text-align: start;
+  }
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--luna-accent);
+  }
+}
+
+.lunaWelcome__privacy {
+  margin: 16px 0 0;
+  color: var(--luna-muted);
+  font-size: 13px;
   text-align: center;
 }
 
 .lunaPicker__cards {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
   gap: 12px;
 }
 
@@ -1403,7 +1559,6 @@ body.dark .lunaMenu__item--danger:focus-visible {
 
 .lunaPicker__start {
   width: 100%;
-  margin-top: 16px;
   border: 0;
   background: var(--luna-send);
   color: #fff;
@@ -1431,7 +1586,7 @@ body.dark .lunaMenu__item--danger:focus-visible {
 
 .lunaPicker__error {
   max-width: 100%;
-  margin: 16px 0 0;
+  margin: 0 0 10px;
 }
 
 .lunaSystemError {
@@ -1471,6 +1626,23 @@ body.dark .lunaMenu__item--danger:focus-visible {
 .lunaRetry:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+@keyframes lunaFabHop {
+  0%,
+  3.4%,
+  100% {
+    transform: none;
+  }
+  0.9% {
+    transform: translateY(-4px) rotate(10deg);
+  }
+  1.8% {
+    transform: translateY(-2px) rotate(-6deg);
+  }
+  2.6% {
+    transform: translateY(-1px) rotate(4deg);
+  }
 }
 
 @keyframes lunaFabHello {
@@ -1514,6 +1686,16 @@ body.dark .lunaMenu__item--danger:focus-visible {
   contain: strict;
   pointer-events: none;
   user-select: none;
+  transition: height 0.24s ease;
+}
+
+/* About 1.47 times larger while the answer is prepared; the higher strip leaves room for the highest hop. */
+.lunaStage[data-big] {
+  height: calc(var(--luna-stage) * 1.42);
+
+  .lunaActor {
+    width: calc(var(--luna-stage) * 1.09);
+  }
 }
 
 /* Physical sides on purpose: the x position is measured from the left edge, RTL only moves Luna's place. */
@@ -1523,6 +1705,7 @@ body.dark .lunaMenu__item--danger:focus-visible {
   bottom: 0;
   width: calc(var(--luna-stage) * 0.74);
   aspect-ratio: 1;
+  transition: width 0.24s ease;
 }
 
 .lunaActor__turn,
@@ -1704,10 +1887,16 @@ body.dark .lunaMenu__item--danger:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .lunaFab__avatar,
   .lunaFab__avatar.is-hello,
   .lunaGreet,
   .lunaRecordBar__dot {
     animation: none;
+  }
+
+  .lunaStage,
+  .lunaActor {
+    transition: none;
   }
 }
 

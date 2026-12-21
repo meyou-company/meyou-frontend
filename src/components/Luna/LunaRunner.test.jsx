@@ -100,7 +100,7 @@ describe('LunaRunner', () => {
     expect(frames.size).toBe(0); // at rest, nothing keeps running
   });
 
-  it('thinks while the request is in flight and is glad about the answer, without extra requests', async () => {
+  it('thinks while the request is in flight and is glad about the answer', async () => {
     let answer;
     lunaApi.sendMessage.mockReturnValue(new Promise((resolve) => (answer = resolve)));
     const { stage } = mount();
@@ -110,15 +110,17 @@ describe('LunaRunner', () => {
     await act(async () => void useLunaStore.getState().send('hi'));
     expect(stage.dataset.mood).toBe('think');
     runFrames(600);
+    expect(stage.dataset.big).toBe('');
     expect(frames.size).toBe(1);
 
     await act(async () => answer(reply));
     expect(stage.dataset.mood).toBe('joy');
     runFrames(900);
     expect(stage.dataset.face).toBe('happy');
+    expect(stage.dataset.big).toBeUndefined();
     expect(frames.size).toBe(0);
     expect(lunaApi.sendMessage).toHaveBeenCalledTimes(1);
-    expect(lunaApi.getSession).not.toHaveBeenCalled();
+    expect(lunaApi.getSession.mock.calls).toEqual([['c1']]); // titles and limits after the answer
   });
 
   it('gets sad and stops on an error, then thinks again on retry', async () => {

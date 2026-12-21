@@ -117,6 +117,8 @@ export const useLunaStore = create((set, get) => ({
   isOpen: false,
   appearance: null,
   demo: false,
+  /** Message limits of the chat as the server says them. They have nothing to do with Luna Credits. */
+  quota: null,
   messages: [],
   conversations: [],
   conversationId: null,
@@ -170,6 +172,7 @@ export const useLunaStore = create((set, get) => ({
       isOpen: false,
       appearance: null,
       demo: false,
+      quota: null,
       messages: [],
       conversations: [],
       conversationId: null,
@@ -340,8 +343,10 @@ export const useLunaStore = create((set, get) => ({
         get().conversationId || undefined,
       );
       if (epoch !== lunaSessionEpoch) return;
-      if (get().sending) {
-        // The session does not know the answer that is being written, and may be about another conversation.
+      // A refresh that started earlier must not bring the old character back.
+      if (!get().openingId) lunaLoadGeneration += 1;
+      if (get().sending || hasRetryableTurn(get())) {
+        // The session does not know the message that is on its way, and may be about another conversation.
         set({ appearance: normalizeLunaAppearance(session.appearance), loading: false });
         return;
       }
@@ -621,6 +626,9 @@ export const useLunaStore = create((set, get) => ({
     const trimmed = String(text ?? "").trim();
     if ((!trimmed && !imageFile) || get().sending || get().mutating || get().openingId) return;
     const clientNonce = nonce();
+    // An unanswered message of before: the server has taken it back, the user goes on without it.
+    const answered = get().messages.filter((m) => !m.failed);
+    get().messages.forEach((m) => m.failed && revokeBlobUrl(m.imageUrl));
     const optimistic = {
       id: `tmp-${clientNonce}`,
       role: "user",
@@ -637,7 +645,7 @@ export const useLunaStore = create((set, get) => ({
       lastText: trimmed,
       lastImage: imageFile || null,
       highlightMessageId: null,
-      messages: [...get().messages, optimistic],
+      messages: [...answered, optimistic],
     });
     await get().runTurn();
   },
@@ -660,6 +668,25 @@ export const useLunaStore = create((set, get) => ({
       ),
     });
     await get().runTurn();
+  },
+  /** After a turn: titles, their order and the limits are the server's; the messages on the screen stay. */
+  async refreshList() {
+    const epoch = lunaSessionEpoch;
+    const { conversationId, conversations } = get();
+    if (!conversationId) return;
+    try {
+      const session = await lunaApi.getSession(conversationId);
+      if (epoch !== lunaSessionEpoch || !session) return;
+      set((state) => ({
+        quota: session.quota ?? null,
+        // Renamed, deleted or loaded again meanwhile: this list is the older one.
+        ...(state.conversations === conversations && !state.mutating && Array.isArray(session.conversations)
+          ? { conversations: session.conversations }
+          : {}),
+      }));
+    } catch {
+      // The next opening reads it again.
+    }
   },
   /** Sends the last message (`lastNonce`, `lastText`, `lastImage`), which is already on the screen. */
   async runTurn() {
@@ -727,6 +754,7 @@ export const useLunaStore = create((set, get) => ({
       });
       // Sent before the history arrived (slow network): that load was skipped, fetch it now.
       if (!get().supportsConversations) void get().load(result.conversationId);
+      else void get().refreshList();
     } catch (error) {
       if (epoch !== lunaSessionEpoch) return;
       showText.flush();

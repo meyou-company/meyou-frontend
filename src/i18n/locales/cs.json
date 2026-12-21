@@ -2425,11 +2425,13 @@
         "STORIES": "Ukázat, jak lidé sledují vaše příběhy",
         "VIDEOS": "Porovnat výsledky vašich videí",
         "AUDIENCE": "Sledovat aktivitu publika",
-        "ADVICE": "Připravit osobní doporučení pro váš obsah"
+        "ADVICE": "Připravit osobní doporučení pro váš obsah",
+        "PLAN": "Sestavit strategii a plán obsahu na 7, 14 nebo 30 dní",
+        "DRAFT": "Navrhnout nápady a napsat koncepty příspěvků, příběhů a scénářů"
       },
       "honest": "Lun pracuje s texty, formáty a čísly. Co je na fotkách a videích, neanalyzuje.",
       "off": "Je to dobrovolné. Nic není povoleno, dokud si sami nevyberete, a běžný chat funguje i bez toho.",
-      "start": "Vybrat oprávnění",
+      "start": "Připojit osobního asistenta",
       "later": "Teď ne"
     },
     "consent": {
@@ -2852,8 +2854,10 @@
         "unsaved": "Máte neuložené změny",
         "saved": "Uloženo",
         "edited": "Upraveno",
-        "toEditor": "Přenést do editoru příspěvku",
-        "toEditorHint": "Text se otevře v běžném editoru na vaší stránce. Zveřejnit ho můžete jen vy."
+        "toEditor": "Použít v příspěvku",
+        "toEditorHint": "Text se otevře v běžném editoru na vaší stránce. Zveřejnit ho můžete jen vy.",
+        "conflict": "Tento koncept byl změněn na jiném zařízení. Zde je váš neuložený text: uložením nahradíte novou verzi.",
+        "useSaved": "Zobrazit uloženou verzi"
       },
       "transfer": {
         "title": "Nahradit rozepsaný příspěvek?",
@@ -2914,7 +2918,13 @@
       "historyEmpty": {
         "USAGE": "Zatím jste žádné kredity nevyužili.",
         "ACCRUALS": "Zatím nebylo nic připsáno."
-      }
+      },
+      "plans": "Free a VIP",
+      "perMonth": "{{credits}} měsíčně",
+      "currentPlan": "Váš tarif",
+      "upTo": "do {{size}} – {{credits}}",
+      "budget": "Společný měsíční limit",
+      "budgetHint": "Objem práce AI pro celou platformu je každý měsíc omezený. Po využití 80 % mohou vytvářet nové věci jen uživatelé VIP, po 100 % se vytváření pozastaví pro všechny do dalšího měsíce. Kredity se přitom neodečítají."
     }
   },
   "luna": {
@@ -3008,7 +3018,25 @@
     "stopUnconfirmed": "Zastavení se nepodařilo potvrdit. Odpověď se ještě může dokončit.",
     "stopFailed": "Odpověď se nepodařilo zastavit. Zkuste to znovu.",
     "stoppedNote": "Tuto odpověď jste zastavili.",
-    "interruptedNote": "Odpověď se přerušila."
+    "interruptedNote": "Odpověď se přerušila.",
+    "menu": "Menu Luny",
+    "credits": "AI kredity",
+    "permissions": "Oprávnění a soukromí",
+    "chatLimit": "Limit zpráv v chatu",
+    "limitDay": "Dnes: {{used}} z {{limit}}",
+    "limitMonth": "Tento měsíc: {{used}} z {{limit}}",
+    "writing": "Lun píše…",
+    "welcome": {
+      "title": "Seznamte se s Lunem",
+      "lead": "Váš AI pomocník v LUNMEYO: společník, editor a rádce na jednom místě.",
+      "chat": "Povídá si a odpovídá na otázky",
+      "texts": "Pomáhá s texty, popisky a nápady",
+      "profile": "Analyzuje váš profil – jen s vaším souhlasem",
+      "audience": "Radí, jak rozvíjet publikum",
+      "content": "Plánuje a tvoří obsah společně s vámi",
+      "privacy": "Chat funguje bez přístupu k vašemu profilu. Postavu můžete kdykoli změnit: konverzace i nastavení zůstanou."
+    },
+    "textLimit": "Maximálně {{max}} znaků"
   },
   "lunmeyo": {
     "tabs": {

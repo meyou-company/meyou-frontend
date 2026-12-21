@@ -87,7 +87,7 @@ export const useLunaAssistantStore = create((set, get) => {
       assistant,
       loading: false,
       error: null,
-      ...(assistant?.available ? {} : { mode: "chat", view: "home", reportId: null }),
+      ...(assistant?.available ? {} : { view: "home", reportId: null }),
     });
   };
 
@@ -161,7 +161,6 @@ export const useLunaAssistantStore = create((set, get) => {
     },
 
     setMode(mode) {
-      if (mode === "assistant" && !get().assistant?.available) return;
       set({ mode, actionError: null });
     },
     setView(view) {
@@ -177,7 +176,7 @@ export const useLunaAssistantStore = create((set, get) => {
     /** For the other stores of the assistant: an answer that ends the access ends it everywhere. */
     handleAccessError,
 
-    /** Availability and consent. An older backend has no such route: the assistant simply stays hidden. */
+    /** Availability and consent. An older backend has no such route: the assistant is shown as switched off. */
     async load() {
       const request = ++stateRequest;
       set({ loading: true });

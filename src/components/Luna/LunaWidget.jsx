@@ -44,6 +44,7 @@ function useChosenAppearance() {
 
 function LunaFab({ onOpen, appearance, hidden, panelOpen }) {
   const { t } = useTranslation();
+  const inChat = /^\/messages\/[^/]+/.test(useLocation().pathname);
   const buttonRef = useRef(null);
   const wasOpenRef = useRef(panelOpen);
 
@@ -87,7 +88,7 @@ function LunaFab({ onOpen, appearance, hidden, panelOpen }) {
       type="button"
       className={`lunaFab${mobile ? " lunaFab--mobile" : " lunaFab--desktop"}${
         hidden ? " is-hidden" : ""
-      }`}
+      }${inChat ? " is-inChat" : ""}`}
       aria-label={t("luna.fabAria")}
       onClick={onOpen}
       hidden={hidden}

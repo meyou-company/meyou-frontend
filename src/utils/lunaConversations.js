@@ -57,6 +57,7 @@ export function applyLunaSession(session, extra = {}) {
   return {
     appearance: normalizeLunaAppearance(session?.appearance),
     demo: Boolean(session?.demo),
+    quota: session?.quota ?? null,
     messages: session?.messages ?? [],
     conversations: supports ? session.conversations : [],
     conversationId: conversation?.id ?? null,

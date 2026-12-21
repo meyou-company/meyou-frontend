@@ -43,15 +43,13 @@ beforeEach(() => {
 });
 
 describe("availability", () => {
-  it("stays hidden when the flag is off, and leaves the assistant when it is switched off", async () => {
+  it("is known as switched off, and the user stays where they are", async () => {
     api.getState.mockResolvedValue(state([], { available: false }));
     await get().load();
-    expect(get()).toMatchObject({ mode: "chat", assistant: { available: false } });
-    get().setMode("assistant");
-    expect(get().mode).toBe("chat");
+    expect(get()).toMatchObject({ mode: "assistant", view: "home", assistant: { available: false } });
   });
 
-  it("stays hidden with a backend that does not know the assistant", async () => {
+  it("is switched off with a backend that does not know the assistant", async () => {
     api.getState.mockRejectedValue({ response: { status: 404, data: {} } });
     await get().load();
     expect(get().assistant.available).toBe(false);
@@ -62,7 +60,7 @@ describe("availability", () => {
     store.setState({ latest: report("r1"), reports: [report("r1")] });
     api.getStats.mockRejectedValue(apiError(404, "LUNA_ASSISTANT_DISABLED"));
     await get().loadStats();
-    expect(get()).toMatchObject({ latest: null, reports: null, mode: "chat" });
+    expect(get()).toMatchObject({ latest: null, reports: null, assistant: { available: false } });
   });
 });
 

@@ -2421,11 +2421,13 @@
         "STORIES": "Mostrar cómo se ven tus historias",
         "VIDEOS": "Comparar los resultados de tus vídeos",
         "AUDIENCE": "Seguir la actividad de tu audiencia",
-        "ADVICE": "Preparar recomendaciones personales para tu contenido"
+        "ADVICE": "Preparar recomendaciones personales para tu contenido",
+        "PLAN": "Preparar una estrategia y un plan de contenido para 7, 14 o 30 días",
+        "DRAFT": "Proponer ideas y escribir borradores de publicaciones, historias y guiones"
       },
       "honest": "Lun trabaja con textos, formatos y números. No analiza lo que aparece en tus fotos y vídeos.",
       "off": "Es voluntario. Nada está permitido hasta que tú lo elijas, y el chat normal funciona sin esto.",
-      "start": "Elegir permisos",
+      "start": "Conectar el asistente personal",
       "later": "Ahora no"
     },
     "consent": {
@@ -2848,8 +2850,10 @@
         "unsaved": "Hay cambios sin guardar",
         "saved": "Guardado",
         "edited": "Editado",
-        "toEditor": "Pasar al editor de publicaciones",
-        "toEditorHint": "El texto se abre en el editor normal de tu página. Solo tú puedes publicarlo."
+        "toEditor": "Usar en una publicación",
+        "toEditorHint": "El texto se abre en el editor normal de tu página. Solo tú puedes publicarlo.",
+        "conflict": "Este borrador se cambió en otro dispositivo. Aquí está tu texto sin guardar: si lo guardas, sustituirá la versión nueva.",
+        "useSaved": "Mostrar la versión guardada"
       },
       "transfer": {
         "title": "¿Sustituir tu publicación sin terminar?",
@@ -2910,7 +2914,13 @@
       "historyEmpty": {
         "USAGE": "Aún no has gastado créditos.",
         "ACCRUALS": "Aún no se ha añadido nada."
-      }
+      },
+      "plans": "Free y VIP",
+      "perMonth": "{{credits}} al mes",
+      "currentPlan": "Tu plan",
+      "upTo": "hasta {{size}} – {{credits}}",
+      "budget": "Límite mensual común",
+      "budgetHint": "El trabajo de la IA para toda la plataforma es limitado cada mes. Al usarse el 80 %, solo los usuarios VIP pueden crear algo nuevo; al llegar al 100 %, la creación se detiene para todos hasta el mes siguiente. En ese caso no se descuentan créditos."
     }
   },
   "luna": {
@@ -3004,7 +3014,25 @@
     "stopUnconfirmed": "No se pudo confirmar la detención. Es posible que la respuesta se complete.",
     "stopFailed": "No se pudo detener la respuesta. Inténtalo de nuevo.",
     "stoppedNote": "Detuviste esta respuesta.",
-    "interruptedNote": "La respuesta se interrumpió."
+    "interruptedNote": "La respuesta se interrumpió.",
+    "menu": "Menú de Luna",
+    "credits": "Créditos de IA",
+    "permissions": "Permisos y privacidad",
+    "chatLimit": "Límite de mensajes del chat",
+    "limitDay": "Hoy: {{used}} de {{limit}}",
+    "limitMonth": "Este mes: {{used}} de {{limit}}",
+    "writing": "Lun está escribiendo…",
+    "welcome": {
+      "title": "Conoce a Lun",
+      "lead": "Tu asistente de IA en LUNMEYO: compañero de charla, editor y consejero en un solo lugar.",
+      "chat": "Conversa y responde a tus preguntas",
+      "texts": "Ayuda con textos, pies de foto e ideas",
+      "profile": "Analiza tu perfil, solo con tu consentimiento",
+      "audience": "Sugiere cómo hacer crecer tu audiencia",
+      "content": "Planifica y crea contenido contigo",
+      "privacy": "El chat funciona sin acceso a tu perfil. Puedes cambiar de personaje cuando quieras: tus chats y ajustes se conservan."
+    },
+    "textLimit": "Máximo {{max}} caracteres"
   },
   "lunmeyo": {
     "tabs": {
