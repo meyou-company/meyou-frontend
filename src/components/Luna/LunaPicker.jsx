@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LuCalendarDays, LuMessageCircle, LuPenLine, LuUser, LuUsers } from "react-icons/lu";
+import LunaFigure from "./LunaFigure";
 import { useLunaStore } from "../../zustand/useLunaStore";
 import { LUNA_APPEARANCE, lunaAvatarSrc, lunaStickerSrc } from "../../utils/lunaAssets";
 import { getApiErrorMessage } from "../../utils/getApiErrorMessage";
@@ -34,7 +35,7 @@ export default function LunaPicker({ current, onPicked, onCancel }) {
     <div className="lunaPicker">
       {current ? null : (
         <div className="lunaWelcome">
-          <img src={lunaStickerSrc(picked, "hello")} alt="" width="112" height="112" />
+          <LunaFigure appearance={picked} className="lunaWelcome__figure" src={lunaStickerSrc(picked, "hello")} width="112" height="112" />
           <h2>{t("luna.welcome.title")}</h2>
           <p>{t("luna.welcome.lead")}</p>
           <ul>

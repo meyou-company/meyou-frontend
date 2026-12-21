@@ -1243,7 +1243,12 @@ body.dark .lunaMenu__item--danger:focus-visible {
   padding: 12px;
 }
 
-.lunaEmpty > img {
+.lunaEmpty > .lunaEmpty__figure {
+  width: 72px;
+  height: 72px;
+}
+
+.lunaEmpty > :is(img, .lunaFigure) {
   align-self: center;
 }
 
@@ -1490,6 +1495,13 @@ body.dark .lunaMenu__item--danger:focus-visible {
     object-fit: contain;
   }
 
+  .lunaWelcome__figure {
+    display: block;
+    width: 112px;
+    height: 112px;
+    margin-inline: auto;
+  }
+
   h2 {
     margin: 8px 0;
     font-size: 1.5rem;
@@ -1657,6 +1669,135 @@ body.dark .lunaMenu__item--danger:focus-visible {
   }
 }
 
+/* Still pictures of the Robot: the closed eyes lie exactly over the picture. */
+.lunaFigure {
+  position: relative;
+  display: block;
+  flex: none;
+}
+
+.lunaFigure__float {
+  position: absolute;
+  inset: 0;
+  animation: lunaRobotFloat 3.4s ease-in-out infinite alternate;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: contain;
+  }
+
+  .lunaFigure__blink {
+    opacity: 0;
+    animation: lunaRobotLids 9s linear infinite;
+  }
+}
+
+/* The Robot does not hop on its button: now and then it greets with a soft nod. */
+.lunaFab__avatar.lunaFigure {
+  animation: lunaRobotNod 30s ease-in-out 1s infinite;
+}
+
+.lunaFab__avatar.lunaFigure.is-hello,
+.lunaGreet.lunaFigure {
+  animation: lunaRobotHello 1.4s cubic-bezier(0.33, 0, 0.3, 1) 1;
+}
+
+@keyframes lunaRobotFloat {
+  from {
+    translate: 0 1.5%;
+  }
+  to {
+    translate: 0 -2.5%;
+  }
+}
+
+@keyframes lunaRobotLids {
+  0%,
+  43%,
+  45.2%,
+  91%,
+  93.2%,
+  95.4%,
+  100% {
+    opacity: 0;
+  }
+  43.8%,
+  44.4%,
+  91.8%,
+  92.4%,
+  94%,
+  94.6% {
+    opacity: 1;
+  }
+}
+
+@keyframes lunaRobotEyes {
+  0%,
+  43%,
+  45.2%,
+  91%,
+  93.2%,
+  95.4%,
+  100% {
+    transform: none;
+  }
+  44%,
+  92%,
+  94.2% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes lunaRobotNod {
+  0%,
+  8%,
+  100% {
+    transform: none;
+  }
+  1.6% {
+    transform: translateY(-5%) rotate(8deg);
+  }
+  3.6% {
+    transform: translateY(-6%) rotate(-7deg);
+  }
+  5.6% {
+    transform: translateY(-3%) rotate(4deg);
+  }
+}
+
+@keyframes lunaRobotHello {
+  0% {
+    transform: translateY(14%);
+    opacity: 0;
+  }
+  35% {
+    transform: translateY(-6%) rotate(9deg);
+    opacity: 1;
+  }
+  62% {
+    transform: translateY(-4%) rotate(-7deg);
+  }
+  82% {
+    transform: translateY(-1%) rotate(3deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes lunaRobotGlow {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes lunaSlideIn {
   from {
     transform: translateX(48px);
@@ -1770,8 +1911,67 @@ body.dark .lunaMenu__item--danger:focus-visible {
   background: rgba(8, 4, 16, 0.35);
 }
 
-.lunaStage--robot .lunaActor__shadow {
-  display: none;
+.lunaStage--robot {
+  .lunaActor__shadow {
+    display: none;
+  }
+
+  /* Own animations use `translate` and wrappers: they never stop or jump when the runner takes over. */
+  .lunaActor__body {
+    animation: lunaRobotFloat 2.6s ease-in-out infinite alternate;
+  }
+
+  .lunaActor__halo,
+  .lunaActor__face,
+  .lunaActor__blink {
+    position: absolute;
+    inset: 0;
+  }
+
+  .lunaActor__halo {
+    opacity: 0.45;
+    transition: opacity 0.5s ease;
+  }
+
+  .lunaActor__part--glow {
+    animation: lunaRobotGlow 1.9s ease-in-out infinite alternate;
+  }
+
+  .lunaActor__face {
+    transform: translateX(calc(var(--look, 0) * 2.2%));
+  }
+
+  .lunaActor__part--eyes {
+    clip-path: inset(0 0 41.4% 0);
+    transform: scaleY(calc(1 - var(--lids, 0) * 0.9));
+  }
+
+  .lunaActor__part--mouth {
+    clip-path: inset(58.6% 0 0 0);
+    opacity: calc(1 - var(--lids, 0) * 0.85);
+  }
+
+  .lunaActor__blink,
+  .lunaActor__part--eyes {
+    transform-origin: 50% 52.5%;
+  }
+
+  &:not([data-face="joy"], [data-face="strain"]) .lunaActor__blink {
+    animation: lunaRobotEyes 7s linear infinite;
+  }
+
+  &[data-mood="think"] .lunaActor__halo {
+    opacity: 0.8;
+  }
+
+  &[data-writing] .lunaActor__halo,
+  &[data-mood="joy"] .lunaActor__halo {
+    opacity: 1;
+  }
+
+  &[data-still] :is(.lunaActor__body, .lunaActor__blink, .lunaActor__part--glow) {
+    animation: none;
+  }
 }
 
 @media (max-width: 768px) {
@@ -1889,7 +2089,11 @@ body.dark .lunaMenu__item--danger:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .lunaFab__avatar,
   .lunaFab__avatar.is-hello,
+  .lunaFab__avatar.lunaFigure,
+  .lunaFigure__float,
+  .lunaFigure__float .lunaFigure__blink,
   .lunaGreet,
+  .lunaGreet.lunaFigure,
   .lunaRecordBar__dot {
     animation: none;
   }
@@ -1901,6 +2105,8 @@ body.dark .lunaMenu__item--danger:focus-visible {
 }
 
 .lunaPanel.is-paused .lunaFab__avatar.is-hello,
+.lunaPanel.is-paused .lunaFigure__float,
+.lunaPanel.is-paused .lunaFigure__blink,
 .lunaPanel.is-paused .lunaGreet {
   animation: none;
 }

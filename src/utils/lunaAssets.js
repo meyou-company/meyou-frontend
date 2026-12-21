@@ -36,8 +36,8 @@ const STICKER_FILES = {
     joy: "/luna/moon/hello.png",
   },
   ROBOT: {
-    hello: "/luna/robot/hello.png",
-    joy: "/luna/robot/hello.png",
+    hello: "/luna/robot/avatar.webp",
+    joy: "/luna/robot/avatar.webp",
   },
 };
 
@@ -73,9 +73,9 @@ export function lunaFolder(appearance) {
 
 export function lunaAvatarSrc(appearance) {
   const look = normalizeLunaAppearance(appearance);
-  if (look === LUNA_APPEARANCE.ROBOT) return "/luna/robot/avatar.png";
+  if (look === LUNA_APPEARANCE.ROBOT) return "/luna/robot/avatar.webp";
   if (look === LUNA_APPEARANCE.MOON) return "/luna/moon/avatar.png";
-  return `/luna/${lunaFolder(appearance)}/avatar.png`;
+  return "/luna/moon/avatar.png";
 }
 
 /** Optimized asset for the floating Luna FAB (~44–84px display). */
@@ -86,7 +86,12 @@ export function lunaFabAvatarSrc(appearance) {
   return `/luna/${lunaFolder(appearance)}/avatar-widget.webp`;
 }
 
-/** Cut-out parts and expressions made from avatar.png by scripts/generate-luna-sprites.mjs. */
+/** Closed eyes that lie exactly over the pictures of the Robot. The Moon does not blink. */
+export function lunaBlinkSrc(appearance) {
+  return normalizeLunaAppearance(appearance) === LUNA_APPEARANCE.ROBOT ? "/luna/robot/blink.webp" : null;
+}
+
+/** Cut-out parts and expressions made from the original picture by scripts/generate-luna-sprites.mjs. */
 export function lunaRunnerSpriteSrc(appearance) {
   return `/luna/${lunaFolder(appearance)}/runner-sprite.webp`;
 }
