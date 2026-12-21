@@ -677,11 +677,11 @@ export default function ProfileHome({
                 <p className="bio bioLocation">
                   {profileCity ? (
                     <span className="bioLocation__city">
-                      {profileCity}{profileCountry ? "," : "."}
+                      {profileCity}{profileCountry ? "," : null}
                     </span>
                   ) : null}
                   {profileCity && profileCountry ? " " : null}
-                  {profileCountry ? <span className="bioLocation__country">{profileCountry}.</span> : null}
+                  {profileCountry ? <span className="bioLocation__country">{profileCountry}</span> : null}
                 </p>
               )}
             </div>
