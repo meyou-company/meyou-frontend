@@ -18,6 +18,7 @@ import { copyText } from "../../utils/copyText";
 import { getLocaleDirection } from "../../i18n/config";
 import LunaLiveReply from "./LunaLiveReply";
 import LunaMessage from "./LunaMessage";
+import LunaFigure from "./LunaFigure";
 import LunaRunner from "./LunaRunner";
 import LunaPicker from "./LunaPicker";
 import LunaRename from "./LunaRename";
@@ -578,12 +579,12 @@ function LunaThread({ paused, dir }) {
             {greetingSrc ? (
               <img className="lunaGreet" src={greetingSrc} alt="" />
             ) : (
-              <img
-                className={greetOnce && !reduce ? "lunaGreet" : undefined}
+              <LunaFigure
+                appearance={appearance}
+                className={greetOnce && !reduce ? "lunaGreet" : "lunaEmpty__figure"}
                 src={lunaFabAvatarSrc(appearance)}
                 width="72"
                 height="72"
-                alt=""
               />
             )}
             <p>{t("luna.emptyHello")}</p>
@@ -674,7 +675,7 @@ function LunaThread({ paused, dir }) {
       ) : null}
       <LunaNotice notice={notice} onDone={clearNotice} />
       {/* The direction decides on which side the character lives. */}
-      <LunaRunner key={dir} appearance={appearance} paused={paused} />
+      <LunaRunner key={`${dir}-${appearance}`} appearance={appearance} paused={paused} />
       {photoUrl ? (
         <div className="lunaPreview">
           <img src={photoUrl} alt="" />

@@ -61,6 +61,8 @@ export default function LunaRunner({ appearance, paused }) {
   const still = paused || reduced;
   const look = normalizeLunaAppearance(appearance) || LUNA_APPEARANCE.MOON;
   const cells = LUNA_RUNNER_CELLS[look];
+  const robot = look === LUNA_APPEARANCE.ROBOT;
+  const writing = useLunaStore((s) => Boolean(s.sending && s.live?.text));
   const stageRef = useRef(null);
   const actorRef = useRef(null);
   const turnRef = useRef(null);
@@ -69,7 +71,7 @@ export default function LunaRunner({ appearance, paused }) {
   const runnerRef = useRef(null);
   const trackRef = useRef({ max: 0, home: 0, size: 0 });
   const wakeRef = useRef(null);
-  runnerRef.current ??= createLunaRunner();
+  runnerRef.current ??= createLunaRunner({ hover: robot });
 
   useLayoutEffect(() => {
     const stage = stageRef.current;
@@ -81,9 +83,11 @@ export default function LunaRunner({ appearance, paused }) {
     const draw = (pose) => {
       const { size } = trackRef.current;
       actor.style.transform = `translate3d(${pose.x.toFixed(1)}px, 0, 0)`;
-      // Facing 0 is the middle of a turn: never fully flat, it would blink.
-      const facing = Math.abs(pose.facing) < 0.15 ? 0.15 * (Math.sign(pose.facing) || 1) : pose.facing;
-      turnRef.current.style.transform = `scaleX(${facing.toFixed(3)})`;
+      if (!robot) {
+        // Facing 0 is the middle of a turn: never fully flat, it would blink.
+        const facing = Math.abs(pose.facing) < 0.15 ? 0.15 * (Math.sign(pose.facing) || 1) : pose.facing;
+        turnRef.current.style.transform = `scaleX(${facing.toFixed(3)})`;
+      }
       const style = poseRef.current.style;
       style.setProperty("--lift", `${(-pose.lift * size).toFixed(1)}px`);
       style.setProperty("--tilt", `${pose.tilt.toFixed(1)}deg`);
@@ -91,6 +95,11 @@ export default function LunaRunner({ appearance, paused }) {
       style.setProperty("--hold", pose.hold.toFixed(3));
       style.setProperty("--wave", pose.wave.toFixed(3));
       style.setProperty("--stride", pose.stride.toFixed(3));
+      if (robot) {
+        // The Robot does not turn over: only its face moves to the side it looks at.
+        style.setProperty("--look", Math.sin((pose.facing * Math.PI) / 2).toFixed(3));
+        style.setProperty("--lids", pose.lids.toFixed(3));
+      }
       style.setProperty("--air", clamp01(pose.lift / 0.26).toFixed(3));
       faceRef.current.style.setProperty("--cell", String(cells.indexOf(pose.face)));
       stage.dataset.face = pose.face;
@@ -140,8 +149,9 @@ export default function LunaRunner({ appearance, paused }) {
       observer?.disconnect();
       wakeRef.current = null;
     };
-  }, [still, cells]);
+  }, [still, cells, robot]);
 
+  useLayoutEffect(() => runnerRef.current.setWriting(writing), [writing]);
   useLayoutEffect(() => {
     runnerRef.current.setMode(mood);
     if (still || !runnerRef.current.resting) wakeRef.current?.();
@@ -161,6 +171,7 @@ export default function LunaRunner({ appearance, paused }) {
       ref={stageRef}
       className={`lunaStage lunaStage--${look.toLowerCase()}`}
       data-mood={mood}
+      data-writing={writing || undefined}
       data-still={still || undefined}
       aria-hidden="true"
     >
@@ -175,7 +186,20 @@ export default function LunaRunner({ appearance, paused }) {
             {cells.includes("disc") ? part("disc") : null}
             <div className="lunaActor__body">
               {cells.includes("footL") ? [part("footL"), part("footR")] : null}
-              <span ref={faceRef} className="lunaActor__part" />
+              {robot ? (
+                <>
+                  <span className="lunaActor__halo">{part("glow")}</span>
+                  {part("body")}
+                  <span ref={faceRef} className="lunaActor__face">
+                    <span className="lunaActor__blink">
+                      <span className="lunaActor__part lunaActor__part--eyes" />
+                    </span>
+                    <span className="lunaActor__part lunaActor__part--mouth" />
+                  </span>
+                </>
+              ) : (
+                <span ref={faceRef} className="lunaActor__part" />
+              )}
               {cells.includes("armL") ? [part("armL"), part("armR")] : null}
             </div>
           </div>

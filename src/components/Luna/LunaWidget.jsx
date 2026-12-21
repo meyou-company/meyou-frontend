@@ -13,6 +13,7 @@ import {
 import { bindLunaTabSync } from "../../utils/lunaConversations";
 import { WidgetChunkErrorBoundary } from "../WidgetChunkErrorBoundary";
 import { lazyWidget } from "../../utils/lazyWidget";
+import LunaFigure from "./LunaFigure";
 import "./LunaWidget.scss";
 
 const FAB_HELLO_KEY = "lunmeyo.luna.fabHello";
@@ -93,10 +94,10 @@ function LunaFab({ onOpen, appearance, hidden, panelOpen }) {
       onClick={onOpen}
       hidden={hidden}
     >
-      <img
+      <LunaFigure
+        appearance={appearance}
         className={`lunaFab__avatar${hello ? " is-hello" : ""}`}
         src={lunaFabAvatarSrc(appearance)}
-        alt=""
         decoding="async"
       />
       {!mobile ? <span>{t("luna.fabLabel")}</span> : null}

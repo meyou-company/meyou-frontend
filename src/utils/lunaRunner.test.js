@@ -105,4 +105,47 @@ describe("luna runner", () => {
       expect(cells).toEqual(expect.arrayContaining(["happy", "think", "strain", "joy", "sad"]));
     }
   });
+
+  describe("the Robot", () => {
+    const robot = (seed) => createLunaRunner({ random: seeded(seed), hover: true });
+
+    it("moves without jumps, is never squashed and stays in the strip through all states", () => {
+      const runner = robot(7);
+      const poses = [];
+      for (const [mode, seconds] of [["think", 12], ["joy", 6], ["think", 3], ["sad", 8], ["think", 2], ["idle", 6]]) {
+        runner.setMode(mode);
+        poses.push(...play(runner, seconds));
+      }
+      poses.slice(1).forEach((pose, i) => {
+        const before = poses[i];
+        expect(Math.abs(pose.x - before.x)).toBeLessThan(4);
+        expect(Math.abs(pose.lift - before.lift)).toBeLessThan(0.03);
+        expect(Math.abs(pose.tilt - before.tilt)).toBeLessThan(2);
+        // The expression changes only behind closed eyes.
+        if (pose.face !== before.face) expect(pose.lids).toBeGreaterThan(0.8);
+      });
+      expect(poses.every((p) => p.squash === 0 && p.stride === 0 && p.x >= 0 && p.x <= 300)).toBe(true);
+      expect(poses.at(-1)).toMatchObject({ x: 0, lift: 0, tilt: 0, lids: expect.closeTo(0, 5), face: "happy" });
+      expect(runner.resting).toBe(true);
+    });
+
+    it("looks thoughtful while it waits and happy while the answer is written", () => {
+      const runner = robot(3);
+      runner.setMode("think");
+      expect(new Set(play(runner, 20).slice(30).map((p) => p.face))).toEqual(new Set(["think"]));
+      runner.setWriting(true);
+      expect(new Set(play(runner, 20).slice(30).map((p) => p.face))).toEqual(new Set(["happy"]));
+    });
+
+    it("rests on the right (RTL)", () => {
+      const rtl = { ...TRACK, home: 300 };
+      const runner = robot(5);
+      expect(runner.step(0, rtl)).toMatchObject({ x: 300, facing: -1 });
+      runner.setMode("think");
+      play(runner, 3, rtl);
+      runner.setMode("sad");
+      expect(play(runner, 12, rtl).at(-1)).toMatchObject({ x: 300, facing: -1, face: "sad" });
+      expect(runner.resting).toBe(true);
+    });
+  });
 });

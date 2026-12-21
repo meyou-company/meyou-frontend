@@ -184,4 +184,15 @@ describe('LunaRunner', () => {
     expect(container.querySelector('.lunaActor').style.getPropertyValue('--sprite')).toContain('/luna/robot/');
     expect(container.querySelector('.lunaActor__part--armL')).toBeNull();
   });
+
+  it('draws the Robot from a body, a face with eyelids and a glow; the Moon has none of them', () => {
+    const { stage, unmount } = mount({ appearance: 'ROBOT' });
+    for (const name of ['body', 'glow', 'disc', 'eyes', 'mouth']) {
+      expect(stage.querySelector(`.lunaActor__part--${name}`)).toBeTruthy();
+    }
+    act(() => useLunaStore.setState({ sending: true, live: { text: 'he' } }));
+    expect(stage.dataset.writing).toBe('true');
+    unmount();
+    expect(mount().stage.querySelector('.lunaActor__blink, .lunaActor__part--glow')).toBeNull();
+  });
 });
