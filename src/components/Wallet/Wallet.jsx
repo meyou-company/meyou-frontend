@@ -1,50 +1,54 @@
+import { useId } from "react";
 import { useTranslation } from "react-i18next";
+import { LuChevronRight, LuCrown } from "react-icons/lu";
+import { Link } from "react-router-dom";
 import profileIcons from "../../constants/profileIcons";
-import WalletTooltip from "./WalletTooltip";
+import { useOwnVipEnabled } from "../../hooks/useOwnVipEnabled";
+import { getApiErrorMessage } from "../../utils/getApiErrorMessage";
+import { formatTerm, VIP_TERMS } from "./walletTerms";
 import "./Wallet.scss";
 
+const RULES = ["rulesOnce", "rulesNoRefund", "rulesNoRemove", "rulesModeration"];
+
+/**
+ * «My balance», the web version of Mobile `WalletScreen`. The server has no balance, payments, referral links or
+ * payouts yet, so every amount is «—» (never a zero), nothing is requested from routes that do not exist and there are
+ * no buttons without an effect. The only real state is the VIP switch of my own profile.
+ */
 export default function Wallet({ onGoBack, onGoNotifications }) {
   const { t } = useTranslation();
 
   return (
     <div className="wallet">
-      <Header
-        t={t}
-        onGoBack={onGoBack}
-        onGoNotifications={onGoNotifications}
-      />
+      <header className="wallet__topbar">
+        <button type="button" className="wallet__iconBtn" onClick={onGoBack} aria-label={t("common.back")}>
+          <img className="wallet__backIcon" src={profileIcons.arrowLeftBlack} alt="" />
+        </button>
+        <h1 className="wallet__title">{t("profile.myBalance")}</h1>
+        <button
+          type="button"
+          className="wallet__iconBtn"
+          onClick={onGoNotifications}
+          aria-label={t("navigation.notifications")}
+        >
+          <img className="wallet__bellIcon" src={profileIcons.bellBlack} alt="" />
+        </button>
+      </header>
 
       <main className="wallet__content">
-        <div className="wallet-banner wallet-banner--info" role="status">
-          <span className="wallet-banner__icon" aria-hidden="true">
-            i
-          </span>
-          <div className="wallet-banner__copy">
-            <p className="wallet-banner__title">{t("walletPage.infoTitle")}</p>
-            <p className="wallet-banner__text">{t("walletPage.infoText")}</p>
+        <Balance />
+        <div className="wallet__columns">
+          <div className="wallet__column">
+            <Earnings />
+            <Card title={t("walletPage.payoutTitle")}>
+              <p className="wallet__text">{t("walletPage.payoutText")}</p>
+            </Card>
           </div>
-        </div>
-
-        <Balances t={t} />
-        <History t={t} />
-
-        <div className="wallet-banner wallet-banner--dev" role="note">
-          <span className="wallet-banner__icon" aria-hidden="true">
-            ⚠️
-          </span>
-          <div className="wallet-banner__copy">
-            <p className="wallet-banner__title wallet-banner__title--full">
-              {t("walletPage.devBannerTitle")}
-            </p>
-            <p className="wallet-banner__title wallet-banner__title--short">
-              {t("walletPage.devBannerTitleShort")}
-            </p>
-            <p className="wallet-banner__text wallet-banner__text--full">
-              {t("walletPage.devBannerText")}
-            </p>
-            <p className="wallet-banner__text wallet-banner__text--short">
-              {t("walletPage.devBannerTextShort")}
-            </p>
+          <div className="wallet__column">
+            <Card title={t("walletPage.historyTitle")}>
+              <p className="wallet__text">{t("walletPage.historyText")}</p>
+            </Card>
+            <Rules />
           </div>
         </div>
       </main>
@@ -52,194 +56,151 @@ export default function Wallet({ onGoBack, onGoNotifications }) {
   );
 }
 
-const Header = ({ t, onGoBack, onGoNotifications }) => (
-  <header className="wallet__topbar">
-    <button
-      type="button"
-      className="wallet__back wallet__back--mobile"
-      onClick={onGoBack}
-      aria-label={t("walletPage.back")}
-    >
-      <img
-        className="wallet__back-icon"
-        src={profileIcons.arrowLeftBlack}
-        alt=""
-      />
-    </button>
+/** The four amounts. All unknown until the server has a balance. */
+function Balance() {
+  const { t } = useTranslation();
+  return (
+    <section className="wallet__balance" aria-label={t("profile.myBalance")}>
+      <div className="wallet-hero">
+        <Amount label={t("walletPage.available")} large />
+        <div className="wallet-hero__notice" role="note">
+          <p className="wallet-hero__noticeTitle">{t("walletPage.offTitle")}</p>
+          <p className="wallet-hero__noticeText">{t("walletPage.offText")}</p>
+        </div>
+      </div>
+      <Tiles keys={["pending", "total", "withdrawable"]} />
+    </section>
+  );
+}
 
-    <button
-      type="button"
-      className="wallet__back wallet__back--tablet"
-      onClick={onGoBack}
-      aria-label={t("walletPage.back")}
-    >
-      <img
-        className="wallet__back-icon"
-        src={profileIcons.arrowLeftBlack}
-        alt=""
-      />
-    </button>
+function Earnings() {
+  const { t } = useTranslation();
+  const { vipEnabled, failure, retry } = useOwnVipEnabled();
 
-    <h1 className="wallet__title">{t("walletPage.title")}</h1>
-
-    <button
-      type="button"
-      className="wallet__bell"
-      aria-label={t("walletPage.notifications")}
-      onClick={onGoNotifications}
-    >
-      <img src={profileIcons.bellBlack} alt="" />
-    </button>
-  </header>
-);
-
-const Balances = ({ t }) => (
-  <section className="wallet__balances">
-    <Card
-      modifier="spend"
-      label={t("walletPage.spendLabel")}
-      labelTooltip={`${t("walletPage.spendTooltip")} ${t("walletPage.topUpTooltip")}`}
-      value={t("walletPage.spendValue")}
-      button={t("walletPage.topUp")}
-      buttonType="primary"
-      hint={t("walletPage.spendHint")}
-    />
-
-    <Card
-      modifier="earned"
-      label={t("walletPage.earnedLabel")}
-      labelTooltip={`${t("walletPage.earnedTooltip")} ${t("walletPage.withdrawTooltip")}`}
-      value={t("walletPage.earnedValue")}
-      button={t("walletPage.withdraw")}
-      buttonType="outline"
-      hint={t("walletPage.earnedHint")}
-    />
-  </section>
-);
-
-const Card = ({
-  modifier,
-  label,
-  labelTooltip,
-  value,
-  button,
-  buttonType,
-  hint,
-}) => (
-  <div className={`wallet-card wallet-card--${modifier}`}>
-    <div className="wallet-card__header">
-      <WalletTooltip title={label} text={labelTooltip}>
-        <span className="wallet-card__label">{label}</span>
-      </WalletTooltip>
-    </div>
-
-    <div className="wallet-card__body">
-      <p className="wallet-card__value">{value}</p>
-
-      <button
-        type="button"
-        className={`wallet-card__action wallet-card__action--${buttonType}`}
-      >
-        {button}
-      </button>
-    </div>
-
-    <p className="wallet-card__hint">{hint}</p>
-  </div>
-);
-
-const History = ({ t }) => (
-  <section className="wallet-history">
-    <div className="wallet-history__header">
-      <WalletTooltip
-        title={t("walletPage.historyTitle")}
-        text={t("walletPage.historyTooltip")}
-        placement="bottom"
-      >
-        <h2 className="wallet-history__title">{t("walletPage.historyTitle")}</h2>
-      </WalletTooltip>
-    </div>
-
-    <Tabs
-      className="wallet-tabs wallet-tabs--main"
-      activeClass="wallet-tab--active"
-      itemClass="wallet-tab"
-      items={[
-        t("walletPage.filterAll"),
-        t("walletPage.filterIncome"),
-        t("walletPage.filterExpense"),
-      ]}
-    />
-
-    <Tabs
-      className="wallet-tabs wallet-tabs--filters"
-      activeClass="wallet-chip--active"
-      itemClass="wallet-chip"
-      items={[
-        t("walletPage.filterGifts"),
-        t("walletPage.filterVip"),
-        t("walletPage.filterTopUp"),
-      ]}
-    />
-
-    <div className="wallet-history__list">
-      <Item
-        type="gift"
-        title={t("walletPage.itemGiftTitle")}
-        date={t("walletPage.yesterdayAt", { time: "20:28" })}
-        amount="+3.00"
-      />
-      <Item
-        type="vip"
-        title={t("walletPage.itemVipTitle")}
-        date={t("walletPage.yesterdayAt", { time: "13:08" })}
-        amount="+2.00"
-      />
-      <Item
-        type="topup"
-        title={t("walletPage.itemTopUpTitle")}
-        date={t("walletPage.itemTopUpDate")}
-        amount="+30.00"
-      />
-    </div>
-  </section>
-);
-
-const Tabs = ({ className, items, itemClass, activeClass }) => (
-  <div className={className}>
-    {items.map((item, i) => (
-      <button
-        key={item}
-        type="button"
-        className={`${itemClass} ${i === 0 ? activeClass : ""}`}
-      >
-        {item}
-      </button>
-    ))}
-  </div>
-);
-
-const Item = ({ type, title, date, amount }) => {
-  const iconMap = {
-    gift: profileIcons.giftIcon,
-    vip: profileIcons.starIcon,
-    topup: profileIcons.plusIcon,
-  };
+  let body;
+  if (vipEnabled) {
+    body = (
+      <>
+        <Tiles keys={["subscribers", "payments", "earned"]} />
+        <PerSubscriber />
+        {/* No link is made up: nobody would count a plain profile link as a referral. */}
+        <div className="wallet-referral">
+          <h3 className="wallet__strong">{t("walletPage.referralTitle")}</h3>
+          <p className="wallet__text">{t("walletPage.referralText")}</p>
+        </div>
+      </>
+    );
+  } else if (vipEnabled === false) {
+    body = (
+      <>
+        <p className="wallet__text">{t("walletPage.vipOff")}</p>
+        <Link className="wallet__primaryBtn" to="/settings/vip-access">
+          {t("walletPage.vipEnable")}
+        </Link>
+      </>
+    );
+  } else if (failure) {
+    body = (
+      <div className="wallet__state" role="alert">
+        <p className="wallet__text">{getApiErrorMessage(failure.error)}</p>
+        <button type="button" className="wallet__primaryBtn" onClick={retry}>
+          {t("common.retry")}
+        </button>
+      </div>
+    );
+  } else {
+    body = (
+      <div className="wallet__state" role="status">
+        <span className="wallet__spinner" aria-hidden="true" />
+        <span className="wallet__text">{t("common.loading")}</span>
+      </div>
+    );
+  }
 
   return (
-    <article className="wallet-item">
-      <div className={`wallet-item__icon-wrapper wallet-item__icon-wrapper--${type}`}>
-        <img src={iconMap[type]} alt="" className="wallet-item__icon" />
-      </div>
-
-      <div className="wallet-item__body">
-        <div className="wallet-item__title">{title}</div>
-        <div className="wallet-item__meta">{date}</div>
-      </div>
-
-      <div className="wallet-item__amount wallet-item__amount--positive">
-        {amount}
-      </div>
-    </article>
+    <Card title={t("walletPage.vipTitle")} icon={<LuCrown className="wallet-card__crown" aria-hidden="true" />}>
+      {body}
+    </Card>
   );
-};
+}
+
+/** What the profile owner earns from one new paying VIP subscriber (a term, not a balance). */
+function PerSubscriber() {
+  const { t, i18n } = useTranslation();
+  return (
+    <div className="wallet-earn">
+      <div className="wallet-earn__head">
+        <div className="wallet-earn__copy">
+          <h3 className="wallet__strong">{t("walletPage.perSubscriberTitle")}</h3>
+          <bdi className="wallet-earn__value">{formatTerm(i18n.language, VIP_TERMS.ownerCents)}</bdi>
+        </div>
+        <span className="wallet-earn__icon" aria-hidden="true">
+          <LuCrown />
+        </span>
+      </div>
+      <p className="wallet-earn__text">{t("walletPage.perSubscriberText")}</p>
+    </div>
+  );
+}
+
+/** The rules, and the existing VIP list: its people open their profile, where a report can be sent. */
+function Rules() {
+  const { t } = useTranslation();
+  return (
+    <Card title={t("walletPage.rulesTitle")}>
+      <p className="wallet__text">{t("walletPage.rulesHint")}</p>
+      <ul className="wallet-rules">
+        {RULES.map((key) => (
+          <li key={key}>{t(`walletPage.${key}`)}</li>
+        ))}
+      </ul>
+      <Link className="wallet-row" to="/friends?tab=vip">
+        <span className="wallet-row__copy">
+          <span className="wallet__strong">{t("friends.page.tabVip")}</span>
+          <span className="wallet__text">{t("walletPage.reportHint")}</span>
+        </span>
+        <LuChevronRight className="wallet-row__arrow" aria-hidden="true" />
+      </Link>
+    </Card>
+  );
+}
+
+function Card({ title, icon, children }) {
+  const titleId = useId();
+  return (
+    <section className="wallet-card" aria-labelledby={titleId}>
+      <h2 id={titleId} className="wallet-card__title">
+        {icon}
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function Tiles({ keys }) {
+  const { t } = useTranslation();
+  return (
+    <div className="wallet-tiles">
+      {keys.map((key) => (
+        <div key={key} className="wallet-tile">
+          <Amount label={t(`walletPage.${key}`)} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** A value the server does not have yet: «—», read aloud as «not available yet». */
+function Amount({ label, large = false }) {
+  const { t } = useTranslation();
+  return (
+    <div className={`wallet-amount${large ? " wallet-amount--large" : ""}`}>
+      <span className="wallet-amount__label">{label}</span>
+      <span className="wallet-amount__value" aria-hidden="true">
+        —
+      </span>
+      <span className="wallet__srOnly">{t("walletPage.unknown")}</span>
+    </div>
+  );
+}
