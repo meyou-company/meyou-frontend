@@ -2503,7 +2503,10 @@
         "MUSIC_REJECTED": "Morceau refusé",
         "MUSIC_BLOCKED": "Morceau bloqué",
         "FEEDBACK_STATUS_CHANGED": "Statut du retour modifié",
-        "ACTION_DENIED": "Tentative refusée"
+        "ACTION_DENIED": "Tentative refusée",
+        "EVIDENCE_VIEWED": "Preuve consultée",
+        "EVIDENCE_MEDIA_OPENED": "Fichier de preuve ouvert",
+        "EVIDENCE_HOLD_SET": "Durée de conservation de la preuve modifiée"
       },
       "targets": {
         "USER": "Utilisateur",
@@ -2511,7 +2514,8 @@
         "STORY_REPORT": "Signalement de story",
         "MESSAGE_REPORT": "Signalement de message",
         "MUSIC_TRACK": "Morceau de musique",
-        "FEEDBACK": "Retour"
+        "FEEDBACK": "Retour",
+        "EVIDENCE": "Preuve"
       }
     },
     "evidence": {

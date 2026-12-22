@@ -2507,7 +2507,10 @@
         "MUSIC_REJECTED": "Skladba zamítnuta",
         "MUSIC_BLOCKED": "Skladba zablokována",
         "FEEDBACK_STATUS_CHANGED": "Změněn stav zpětné vazby",
-        "ACTION_DENIED": "Pokus zamítnut"
+        "ACTION_DENIED": "Pokus zamítnut",
+        "EVIDENCE_VIEWED": "Zobrazen důkaz",
+        "EVIDENCE_MEDIA_OPENED": "Otevřen soubor důkazu",
+        "EVIDENCE_HOLD_SET": "Změněna doba uchování důkazu"
       },
       "targets": {
         "USER": "Uživatel",
@@ -2515,7 +2518,8 @@
         "STORY_REPORT": "Stížnost na příběh",
         "MESSAGE_REPORT": "Stížnost na zprávu",
         "MUSIC_TRACK": "Hudební skladba",
-        "FEEDBACK": "Zpětná vazba"
+        "FEEDBACK": "Zpětná vazba",
+        "EVIDENCE": "Důkaz"
       }
     },
     "evidence": {

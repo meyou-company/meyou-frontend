@@ -2503,7 +2503,10 @@
         "MUSIC_REJECTED": "Pista rechazada",
         "MUSIC_BLOCKED": "Pista bloqueada",
         "FEEDBACK_STATUS_CHANGED": "Estado del comentario cambiado",
-        "ACTION_DENIED": "Intento rechazado"
+        "ACTION_DENIED": "Intento rechazado",
+        "EVIDENCE_VIEWED": "Prueba consultada",
+        "EVIDENCE_MEDIA_OPENED": "Archivo de prueba abierto",
+        "EVIDENCE_HOLD_SET": "Plazo de conservación de la prueba modificado"
       },
       "targets": {
         "USER": "Usuario",
@@ -2511,7 +2514,8 @@
         "STORY_REPORT": "Denuncia de historia",
         "MESSAGE_REPORT": "Denuncia de mensaje",
         "MUSIC_TRACK": "Pista de música",
-        "FEEDBACK": "Comentario"
+        "FEEDBACK": "Comentario",
+        "EVIDENCE": "Prueba"
       }
     },
     "evidence": {

@@ -2499,7 +2499,10 @@
         "MUSIC_REJECTED": "Parça reddedildi",
         "MUSIC_BLOCKED": "Parça engellendi",
         "FEEDBACK_STATUS_CHANGED": "Geri bildirim durumu değişti",
-        "ACTION_DENIED": "Deneme reddedildi"
+        "ACTION_DENIED": "Deneme reddedildi",
+        "EVIDENCE_VIEWED": "Kanıt görüntülendi",
+        "EVIDENCE_MEDIA_OPENED": "Kanıt dosyası açıldı",
+        "EVIDENCE_HOLD_SET": "Kanıt saklama süresi değiştirildi"
       },
       "targets": {
         "USER": "Kullanıcı",
@@ -2507,7 +2510,8 @@
         "STORY_REPORT": "Hikâye şikâyeti",
         "MESSAGE_REPORT": "Mesaj şikâyeti",
         "MUSIC_TRACK": "Müzik parçası",
-        "FEEDBACK": "Geri bildirim"
+        "FEEDBACK": "Geri bildirim",
+        "EVIDENCE": "Kanıt"
       }
     },
     "evidence": {

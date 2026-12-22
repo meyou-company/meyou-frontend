@@ -3045,7 +3045,10 @@
         "MUSIC_REJECTED": "Track rejected",
         "MUSIC_BLOCKED": "Track blocked",
         "FEEDBACK_STATUS_CHANGED": "Feedback status changed",
-        "ACTION_DENIED": "Attempt refused"
+        "ACTION_DENIED": "Attempt refused",
+        "EVIDENCE_VIEWED": "Evidence viewed",
+        "EVIDENCE_MEDIA_OPENED": "Evidence file opened",
+        "EVIDENCE_HOLD_SET": "Evidence retention changed"
       },
       "targets": {
         "USER": "User",
@@ -3053,7 +3056,8 @@
         "STORY_REPORT": "Story report",
         "MESSAGE_REPORT": "Message report",
         "MUSIC_TRACK": "Music track",
-        "FEEDBACK": "Feedback"
+        "FEEDBACK": "Feedback",
+        "EVIDENCE": "Evidence"
       }
     },
     "evidence": {

@@ -3000,7 +3000,10 @@
         "MUSIC_REJECTED": "Трек відхилено",
         "MUSIC_BLOCKED": "Трек заблоковано",
         "FEEDBACK_STATUS_CHANGED": "Змінено статус звернення",
-        "ACTION_DENIED": "Спроба дії відхилена"
+        "ACTION_DENIED": "Спроба дії відхилена",
+        "EVIDENCE_VIEWED": "Переглянуто доказ",
+        "EVIDENCE_MEDIA_OPENED": "Відкрито файл доказу",
+        "EVIDENCE_HOLD_SET": "Змінено строк зберігання доказу"
       },
       "targets": {
         "USER": "Користувач",
@@ -3008,7 +3011,8 @@
         "STORY_REPORT": "Скарга на Story",
         "MESSAGE_REPORT": "Скарга на повідомлення",
         "MUSIC_TRACK": "Музичний трек",
-        "FEEDBACK": "Звернення"
+        "FEEDBACK": "Звернення",
+        "EVIDENCE": "Доказ"
       }
     },
     "evidence": {

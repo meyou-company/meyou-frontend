@@ -2305,7 +2305,10 @@
         "MUSIC_REJECTED": "تم رفض المقطع",
         "MUSIC_BLOCKED": "تم حظر المقطع",
         "FEEDBACK_STATUS_CHANGED": "تغيّرت حالة الملاحظة",
-        "ACTION_DENIED": "تم رفض المحاولة"
+        "ACTION_DENIED": "تم رفض المحاولة",
+        "EVIDENCE_VIEWED": "تم عرض الدليل",
+        "EVIDENCE_MEDIA_OPENED": "تم فتح ملف الدليل",
+        "EVIDENCE_HOLD_SET": "تم تغيير مدة الاحتفاظ بالدليل"
       },
       "targets": {
         "USER": "مستخدم",
@@ -2313,7 +2316,8 @@
         "STORY_REPORT": "بلاغ عن قصة",
         "MESSAGE_REPORT": "بلاغ عن رسالة",
         "MUSIC_TRACK": "مقطع موسيقي",
-        "FEEDBACK": "ملاحظة"
+        "FEEDBACK": "ملاحظة",
+        "EVIDENCE": "دليل"
       }
     },
     "evidence": {
