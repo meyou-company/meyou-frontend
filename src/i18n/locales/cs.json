@@ -208,8 +208,6 @@
       "requestNew": "Vyžádat nový e-mail",
       "checkFailed": "Odkaz se nepodařilo ověřit. Zkontrolujte připojení a zkuste to znovu.",
       "retry": "Zkusit znovu",
-      "openInApp": "Otevřít v aplikaci LUNMEYO",
-      "orHere": "nebo zadejte nové heslo zde",
       "hint": "Místo kódu můžete otevřít odkaz z e-mailu: platí 15 minut. Pokud v e-mailu kód není, použijte odkaz."
     },
     "verifyResetCode": {

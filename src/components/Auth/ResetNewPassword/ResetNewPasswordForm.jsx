@@ -17,7 +17,6 @@ export default function ResetNewPasswordForm({
   email,
   code,
   token,
-  appHref,
 }) {
   useForceDarkTheme();
   const { t } = useTranslation();
@@ -112,14 +111,6 @@ export default function ResetNewPasswordForm({
       </div>
 
       <h1 className="auth__title">{t("auth.resetPassword.title")}</h1>
-      {appHref && (
-        <p className="resetNew__text">
-          <a className="resetNew__appLink" href={appHref}>
-            {t("auth.resetLink.openInApp")}
-          </a>
-          {t("auth.resetLink.orHere")}
-        </p>
-      )}
 
       <form className="auth__form" onSubmit={onSubmit} noValidate>
         <div className={`authField ${isFieldError("password") ? "is-error" : ""}`}>

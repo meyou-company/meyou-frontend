@@ -208,8 +208,6 @@
       "requestNew": "Yeni e-posta iste",
       "checkFailed": "Bağlantı kontrol edilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.",
       "retry": "Tekrar dene",
-      "openInApp": "LUNMEYO uygulamasında aç",
-      "orHere": "veya yeni şifrenizi buraya girin",
       "hint": "Kod yerine e-postadaki bağlantıyı açabilirsiniz: 15 dakika geçerlidir. E-postada kod yoksa bağlantıyı kullanın."
     },
     "verifyResetCode": {
