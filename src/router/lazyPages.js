@@ -72,6 +72,10 @@ export const ResetNewPasswordPage = lazyPage(
   () => import('../pages/Auth/ResetNewPassword/ResetNewPasswordPage'),
   { moduleId: 'page-reset-password' },
 );
+export const ResetLinkPage = lazyPage(
+  () => import('../pages/Auth/ResetNewPassword/ResetLinkPage'),
+  { moduleId: 'page-reset-link' },
+);
 export const CompleteProfilePage = lazyPage(
   () => import('../pages/Users/Profile/CompleteProfilePage'),
   { moduleId: 'page-complete-profile' },

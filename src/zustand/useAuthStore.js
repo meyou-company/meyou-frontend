@@ -379,8 +379,8 @@ export const useAuthStore = create((set, get) => ({
   resendEmailCode: async () => {
     set({ isAuthLoading: true });
     try {
-      await authApi.resendEmailCode();
-      return { ok: true };
+      const data = await authApi.resendEmailCode();
+      return { ok: true, codeLength: data?.codeLength };
     } catch (e) {
       return { ok: false, error: e };
     } finally {
@@ -403,10 +403,11 @@ export const useAuthStore = create((set, get) => ({
     }
   },
 
-  resetPassword: async ({ email, code, newPassword }) => {
+  resetPassword: async ({ email, code, token, newPassword }) => {
     set({ isAuthLoading: true });
     try {
-      await passwordApi.resetPassword({ email, code, newPassword });
+      if (token) await passwordApi.resetPasswordByLink({ token, newPassword });
+      else await passwordApi.resetPassword({ email, code, newPassword });
       return { ok: true };
     } catch (e) {
       return { ok: false, error: e };
@@ -418,8 +419,8 @@ export const useAuthStore = create((set, get) => ({
   forgotPassword: async (email) => {
     set({ isAuthLoading: true });
     try {
-      await passwordApi.forgotPassword(email);
-      return { ok: true };
+      const data = await passwordApi.forgotPassword(email);
+      return { ok: true, codeLength: data?.codeLength, linkIncluded: data?.linkIncluded };
     } catch (e) {
       return { ok: false, error: e };
     } finally {
