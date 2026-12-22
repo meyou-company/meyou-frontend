@@ -3118,7 +3118,7 @@
       },
       "hold": {
         "title": "Justified extension",
-        "rule": "Up to 12 months from today and never beyond 24 months after capture. The reason is logged.",
+        "rule": "No longer than 12 months after the evidence was saved, even if extended again. The reason is recorded in the log.",
         "period": "Period",
         "days": "{{count}} days",
         "reason": "Reason",
@@ -3126,7 +3126,7 @@
         "save": "Extend",
         "lift": "Cancel extension",
         "saved": "Keeping period changed.",
-        "capped": "Period limited: no longer than 24 months after capture.",
+        "capped": "Period limited: no longer than 12 months after the evidence was saved.",
         "error": "Could not change the period.",
         "active": "A justified extension is active."
       }

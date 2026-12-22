@@ -2576,7 +2576,7 @@
       },
       "hold": {
         "title": "Prórroga justificada",
-        "rule": "Hasta 12 meses desde hoy y nunca más de 24 meses desde que se guardó. El motivo queda registrado.",
+        "rule": "No más de 12 meses desde que se guardó la prueba, aunque se prorrogue de nuevo. El motivo se registra en el historial.",
         "period": "Plazo",
         "days": "{{count}} días",
         "reason": "Motivo",
@@ -2584,7 +2584,7 @@
         "save": "Prorrogar",
         "lift": "Cancelar la prórroga",
         "saved": "Plazo de conservación cambiado.",
-        "capped": "Plazo limitado: no más de 24 meses desde que se guardó.",
+        "capped": "Plazo limitado: no más de 12 meses desde que se guardó la prueba.",
         "error": "No se pudo cambiar el plazo.",
         "active": "Hay una prórroga justificada vigente."
       }
