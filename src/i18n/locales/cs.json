@@ -1469,6 +1469,7 @@
     "unavailable": "Toto živé vysílání není dostupné: bylo odstraněno nebo je k němu uzavřen přístup."
   },
   "errors": {
+    "MFA_UNAVAILABLE": "Dvoufázové ověření je nyní nedostupné.",
     "PRIVILEGED_MFA_SETUP_REQUIRED": "Funkce správy jsou dostupné jen s dvoufázovým ověřením. Nastavte ho a přihlaste se znovu. Běžný účet funguje beze změny.",
     "PRIVILEGED_MFA_SIGN_IN_REQUIRED": "Chcete-li používat funkce správy, přihlaste se znovu s kódem dvoufázového ověření.",
     "generic": "Něco se pokazilo. Zkuste to znovu.",

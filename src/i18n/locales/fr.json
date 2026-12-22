@@ -1469,6 +1469,7 @@
     "unavailable": "Ce direct n’est pas disponible : il a été supprimé ou son accès est fermé."
   },
   "errors": {
+    "MFA_UNAVAILABLE": "L’authentification à deux facteurs est indisponible pour le moment.",
     "PRIVILEGED_MFA_SETUP_REQUIRED": "Les fonctions d’administration ne sont disponibles qu’avec l’authentification à deux facteurs. Configurez-la, puis reconnectez-vous. Votre compte ordinaire fonctionne normalement.",
     "PRIVILEGED_MFA_SIGN_IN_REQUIRED": "Reconnectez-vous avec un code d’authentification à deux facteurs pour utiliser les fonctions d’administration.",
     "generic": "Une erreur s’est produite. Réessayez.",

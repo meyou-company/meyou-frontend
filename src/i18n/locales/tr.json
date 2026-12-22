@@ -1469,6 +1469,7 @@
     "unavailable": "Bu canlı yayın kullanılamıyor: kaldırılmış veya erişime kapatılmış."
   },
   "errors": {
+    "MFA_UNAVAILABLE": "İki adımlı doğrulama şu anda kullanılamıyor.",
     "PRIVILEGED_MFA_SETUP_REQUIRED": "Yönetim işlevleri yalnızca iki faktörlü kimlik doğrulama ile kullanılabilir. Ayarlayın ve yeniden giriş yapın. Normal hesabınız her zamanki gibi çalışır.",
     "PRIVILEGED_MFA_SIGN_IN_REQUIRED": "Yönetim işlevlerini kullanmak için iki faktörlü doğrulama koduyla yeniden giriş yapın.",
     "generic": "Bir şeyler ters gitti. Tekrar dene.",

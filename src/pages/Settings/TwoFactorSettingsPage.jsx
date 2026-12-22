@@ -12,7 +12,11 @@ import {
 import { QRCodeSVG } from 'qrcode.react';
 import { toast } from 'sonner';
 import { authApi } from '../../services/auth';
-import { getApiErrorCode, getApiErrorMessage } from '../../utils/getApiErrorMessage';
+import {
+  getApiErrorCode,
+  getApiErrorMessage,
+  getRetryAfterSeconds,
+} from '../../utils/getApiErrorMessage';
 import { parseOtpauthSecret } from '../../utils/parseOtpauthSecret';
 import MfaCodeField from '../../components/Auth/MfaCodeField';
 import SettingsPasswordInput from '../../components/Settings/SettingsPasswordInput';
@@ -36,6 +40,18 @@ function confirmationErrorMessage(err, t) {
   return getApiErrorMessage(err);
 }
 
+const IDENTITY = 'settings.security.accountManagement';
+const EMAIL_CODE_LENGTH = 6;
+const EMAIL_CODE_COOLDOWN_SEC = 60;
+
+/** What the server asks for before 2FA is set up: 'password' | 'emailCode'; null for any other answer. */
+function requiredIdentity(err) {
+  if (getApiErrorCode(err) !== 'REAUTH_REQUIRED') return null;
+  const required = err?.response?.data?.details?.required;
+  if (!Array.isArray(required)) return null;
+  return required.find((r) => r === 'password' || r === 'emailCode') ?? null;
+}
+
 const EMPTY_STEP_UP = { code: '', password: '', method: 'totp' };
 
 export default function TwoFactorSettingsPage() {
@@ -43,6 +59,7 @@ export default function TwoFactorSettingsPage() {
   const navigate = useNavigate();
   const [status, setStatus] = useState(null);
   const [step, setStep] = useState('status');
+  const [identityKind, setIdentityKind] = useState(null);
   const [otpauthUri, setOtpauthUri] = useState('');
   const [confirmCode, setConfirmCode] = useState('');
   const [confirmError, setConfirmError] = useState('');
@@ -91,16 +108,29 @@ export default function TwoFactorSettingsPage() {
     void loadStatus();
   }, [loadStatus]);
 
+  const openSetup = (data) => {
+    setOtpauthUri(data.otpauthUri);
+    setConfirmCode('');
+    setConfirmError('');
+    setShowManualSecret(false);
+    setStep('scan');
+  };
+
+  /** The first, empty request tells how this account confirms its owner (nothing is counted). */
   const startSetup = async () => {
     try {
-      const data = await authApi.startTotpSetup();
-      setOtpauthUri(data.otpauthUri);
-      setConfirmCode('');
-      setConfirmError('');
-      setShowManualSecret(false);
-      setStep('scan');
+      setSubmitting(true);
+      openSetup(await authApi.startTotpSetup());
     } catch (err) {
-      toast.error(getApiErrorMessage(err));
+      const kind = requiredIdentity(err);
+      if (kind) {
+        setIdentityKind(kind);
+        setStep('identity');
+      } else {
+        toast.error(getApiErrorMessage(err));
+      }
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -214,11 +244,22 @@ export default function TwoFactorSettingsPage() {
             {status?.enrollmentAvailable === false ? (
               <p className="two-factor__warn">{t(`${prefix}.enrollmentOff`)}</p>
             ) : (
-              <button type="button" className="two-factor__cta" onClick={startSetup}>
+              <button type="button" className="two-factor__cta" onClick={startSetup} disabled={submitting}>
                 {t(`${prefix}.startSetup`)}
               </button>
             )}
           </div>
+        ) : null}
+
+        {step === 'identity' ? (
+          <IdentityForm
+            key={identityKind}
+            kind={identityKind}
+            t={t}
+            onKind={setIdentityKind}
+            onConfirmed={openSetup}
+            onCancel={() => setStep('status')}
+          />
         ) : null}
 
         {step === 'scan' ? (
@@ -463,6 +504,141 @@ export default function TwoFactorSettingsPage() {
         ) : null}
       </div>
     </SettingsPageShell>
+  );
+}
+
+/**
+ * The owner confirms it is them before an authenticator is added: an open session alone is not enough. Password, or a
+ * one-time email code for an account without one (Google).
+ */
+function IdentityForm({ kind, t, onKind, onConfirmed, onCancel }) {
+  const [value, setValue] = useState('');
+  const [codeSent, setCodeSent] = useState(false);
+  const [cooldown, setCooldown] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const byPassword = kind === 'password';
+
+  useEffect(() => {
+    if (cooldown <= 0) return undefined;
+    const timer = setTimeout(() => setCooldown((s) => s - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [cooldown]);
+
+  const change = (next) => {
+    setValue(next);
+    setError('');
+  };
+
+  const sendCode = async () => {
+    setBusy(true);
+    change('');
+    try {
+      await authApi.sendTotpSetupCode();
+      setCodeSent(true);
+      setCooldown(EMAIL_CODE_COOLDOWN_SEC);
+    } catch (err) {
+      if (getApiErrorCode(err) === 'VERIFICATION_RESEND_COOLDOWN') {
+        setCodeSent(true);
+        setCooldown(getRetryAfterSeconds(err) ?? EMAIL_CODE_COOLDOWN_SEC);
+      }
+      setError(getApiErrorMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const submit = async (e) => {
+    e.preventDefault();
+    const typed = byPassword ? value : value.replace(/\s+/g, '');
+    if (byPassword ? !typed : typed.length !== EMAIL_CODE_LENGTH) {
+      setError(t(`${IDENTITY}.identity.fillAll`));
+      return;
+    }
+    setBusy(true);
+    setError('');
+    let data;
+    try {
+      data = await authApi.startTotpSetup({ [kind]: typed });
+    } catch (err) {
+      const nextKind = requiredIdentity(err);
+      if (nextKind && nextKind !== kind) {
+        // The account got or lost its password meanwhile.
+        onKind(nextKind);
+        return;
+      }
+      setValue('');
+      setError(
+        getApiErrorCode(err) === 'INVALID_CREDENTIALS'
+          ? t(`${IDENTITY}.errors.wrongPassword`)
+          : getApiErrorMessage(err),
+      );
+      setBusy(false);
+      return;
+    }
+    onConfirmed(data);
+  };
+
+  const sendLabel = codeSent ? 'resendCode' : 'sendCode';
+
+  return (
+    <div className="two-factor__card settings-card">
+      <h2 className="two-factor__card-title">{t(`${IDENTITY}.identity.lead`)}</h2>
+      <form className="two-factor__disable-form two-factor__identity-form" onSubmit={submit} noValidate>
+        {byPassword ? (
+          <SettingsPasswordInput
+            className="two-factor__settings-input"
+            value={value}
+            onChange={(ev) => change(ev.target.value)}
+            placeholder={t(`${IDENTITY}.identity.passwordLabel`)}
+            aria-label={t(`${IDENTITY}.identity.passwordLabel`)}
+            autoComplete="current-password"
+            disabled={busy}
+          />
+        ) : (
+          <>
+            <p className="two-factor__muted">
+              {t(codeSent ? `${IDENTITY}.identity.codeSent` : `${IDENTITY}.identity.emailCodeLead`)}
+            </p>
+            {codeSent ? (
+              <MfaCodeField
+                label={t(`${IDENTITY}.identity.emailCodeLabel`)}
+                value={value}
+                onChange={change}
+                mode="totp"
+                variant="cells"
+                disabled={busy}
+              />
+            ) : null}
+            <button
+              type="button"
+              className="two-factor__secondary"
+              onClick={sendCode}
+              disabled={busy || cooldown > 0}
+            >
+              {cooldown > 0
+                ? t(`${IDENTITY}.identity.resendIn`, { seconds: cooldown })
+                : t(`${IDENTITY}.identity.${sendLabel}`)}
+            </button>
+          </>
+        )}
+        {error ? (
+          <p className="two-factor__warn" role="alert">
+            {error}
+          </p>
+        ) : null}
+        <div className="two-factor__danger-actions">
+          <button type="button" className="two-factor__ghost-btn" onClick={onCancel} disabled={busy}>
+            {t('common.cancel')}
+          </button>
+          {byPassword || codeSent ? (
+            <button type="submit" className="two-factor__cta" disabled={busy}>
+              {t(`${IDENTITY}.continue`)}
+            </button>
+          ) : null}
+        </div>
+      </form>
+    </div>
   );
 }
 
