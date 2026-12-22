@@ -264,3 +264,67 @@ describe('Admin users: account status filter', () => {
     expect(screen.queryByText('PENDING_VERIFICATION')).toBeNull();
   });
 });
+
+describe('Conflict of interest: another administrator needed', () => {
+  it('a story report the admin is a party to: badge in the queue, notice instead of the decision buttons', async () => {
+    const mine = { ...storyReport, conflictOfInterest: true };
+    adminApi.listContentReports.mockResolvedValue({ items: [mine], total: 1 });
+    adminApi.getContentReport.mockResolvedValue(mine);
+    renderReports('/admin/reports?kind=stories');
+
+    expect(await screen.findByTestId('admin-conflict-badge')).toBeTruthy();
+    fireEvent.click(await screen.findByText('story caption'));
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByTestId('admin-conflict-notice').textContent).toBe(
+      'admin.conflict.notice'
+    );
+    expect(within(dialog).queryByText('admin.contentReports.dismiss')).toBeNull();
+    expect(within(dialog).queryByText('admin.contentReports.markReviewed')).toBeNull();
+    expect(adminApi.updateContentReportStatus).not.toHaveBeenCalled();
+  });
+
+  it('a user report the admin is a party to: no review or close buttons', async () => {
+    const mine = {
+      id: 'r-user',
+      reason: 'spam',
+      status: 'OPEN',
+      createdAt: '2026-12-20T10:00:00Z',
+      reporter: user('u1', 'olena'),
+      reportedUser: user('u2', 'taras'),
+      reviewedBy: null,
+      conflictOfInterest: true,
+    };
+    adminApi.listUserReports.mockResolvedValue({ items: [mine], total: 1 });
+    adminApi.getUserReport.mockResolvedValue(mine);
+    renderReports('/admin/reports');
+
+    expect(await screen.findByTestId('admin-conflict-badge')).toBeTruthy();
+    fireEvent.click(await screen.findByText('spam'));
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByTestId('admin-conflict-notice')).toBeTruthy();
+    expect(within(dialog).queryByText('uiText.mark_reviewed')).toBeNull();
+    expect(within(dialog).queryByText('uiText.close_report')).toBeNull();
+  });
+
+  it('own music track: no approve, reject or block', async () => {
+    adminApi.listMusicTracks.mockResolvedValue({
+      items: [
+        {
+          id: 't1',
+          title: 'Mine',
+          artistName: 'Me',
+          moderationStatus: 'PENDING_REVIEW',
+          rightsStatus: 'OWNED',
+          owner: { username: 'boss' },
+          conflictOfInterest: true,
+        },
+      ],
+      total: 1,
+    });
+    render(<AdminMusicModerationPage />);
+    expect(await screen.findByText('Mine')).toBeTruthy();
+    expect(screen.getByText('admin.conflict.musicNotice')).toBeTruthy();
+    expect(screen.queryByText('admin.music.approve')).toBeNull();
+    expect(screen.queryByText('admin.music.block')).toBeNull();
+  });
+});

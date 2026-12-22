@@ -1594,7 +1594,8 @@
     "REAUTH_RATE_LIMITED": "Příliš mnoho pokusů. Zkuste to později.",
     "ACCOUNT_LIFECYCLE_UNAVAILABLE": "Služba je dočasně nedostupná. Nic nebylo změněno — zkuste to později.",
     "ACCOUNT_DELETION_UNAVAILABLE": "Smazání účtu nyní není k dispozici.",
-    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "Deaktivace účtu nyní není k dispozici."
+    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "Deaktivace účtu nyní není k dispozici.",
+    "MODERATION_CONFLICT_OF_INTEREST": "Rozhodnout musí jiný administrátor: jste účastníkem tohoto případu."
   },
   "gifts": {
     "loadMore": "Načíst další",
@@ -2236,7 +2237,8 @@
       "feedback": "Návrhy",
       "reports": "Hlášení",
       "users": "Uživatelé",
-      "music": "Hudba"
+      "music": "Hudba",
+      "audit": "Protokol akcí"
     },
     "feedback": {
       "title": "Návrhy / Feedback",
@@ -2451,6 +2453,62 @@
       "updated": "Stav nahlášení aktualizován",
       "details": "Podrobnosti nahlášení",
       "mediaLabel": "Média"
+    },
+    "conflict": {
+      "label": "Je potřeba jiný administrátor",
+      "notice": "Tuto stížnost jste podali vy, nebo se týká vás či vašeho obsahu. Rozhodnout musí jiný administrátor.",
+      "musicNotice": "Toto je vaše skladba. Rozhodnout musí jiný moderátor nebo administrátor."
+    },
+    "audit": {
+      "title": "Protokol akcí administrátorů",
+      "subtitle": "Kdo, kdy a co provedl. Záznamy nelze měnit ani mazat.",
+      "disabled": "Protokol zatím není na serveru zapnutý: nové akce se nezaznamenávají.",
+      "empty": "Žádné záznamy",
+      "filterAction": "Akce",
+      "filterTarget": "Objekt",
+      "allActions": "Všechny akce",
+      "allTargets": "Všechny objekty",
+      "targetIdPlaceholder": "ID objektu",
+      "checkIntegrity": "Ověřit integritu",
+      "integrityOk": "Protokol je neporušený: ověřeno záznamů — {{count}}.",
+      "integrityBroken": "Integrita protokolu je narušena u záznamu č. {{seq}}. Kontaktujte technický tým.",
+      "when": "Kdy",
+      "who": "Kdo",
+      "action": "Akce",
+      "object": "Objekt",
+      "details": "Podrobnosti",
+      "resultDenied": "Zamítnuto",
+      "until": "do {{date}}",
+      "deniedReason": "střet zájmů: {{reason}}",
+      "denied": {
+        "REPORTER": "administrátor podal stížnost",
+        "SUBJECT": "stížnost se týká administrátora",
+        "OWNER": "vlastní obsah"
+      },
+      "roles": {
+        "ADMIN": "Administrátor",
+        "MODERATOR": "Moderátor",
+        "USER": "Uživatel"
+      },
+      "actions": {
+        "REPORT_STATUS_CHANGED": "Změněn stav stížnosti",
+        "USER_WARNED": "Varování",
+        "USER_SUSPENDED": "Účet pozastaven",
+        "USER_UNSUSPENDED": "Účet obnoven",
+        "MUSIC_APPROVED": "Skladba schválena",
+        "MUSIC_REJECTED": "Skladba zamítnuta",
+        "MUSIC_BLOCKED": "Skladba zablokována",
+        "FEEDBACK_STATUS_CHANGED": "Změněn stav zpětné vazby",
+        "ACTION_DENIED": "Pokus zamítnut"
+      },
+      "targets": {
+        "USER": "Uživatel",
+        "USER_REPORT": "Stížnost na uživatele",
+        "STORY_REPORT": "Stížnost na příběh",
+        "MESSAGE_REPORT": "Stížnost na zprávu",
+        "MUSIC_TRACK": "Hudební skladba",
+        "FEEDBACK": "Zpětná vazba"
+      }
     }
   },
   "lunaAssistant": {

@@ -1594,7 +1594,8 @@
     "REAUTH_RATE_LIMITED": "Demasiados intentos. Inténtalo más tarde.",
     "ACCOUNT_LIFECYCLE_UNAVAILABLE": "El servicio no está disponible temporalmente. No se ha cambiado nada; inténtalo más tarde.",
     "ACCOUNT_DELETION_UNAVAILABLE": "La eliminación de la cuenta no está disponible ahora.",
-    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "La desactivación de la cuenta no está disponible ahora."
+    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "La desactivación de la cuenta no está disponible ahora.",
+    "MODERATION_CONFLICT_OF_INTEREST": "Debe decidir otro administrador: usted es parte de este caso."
   },
   "gifts": {
     "loadMore": "Cargar más",
@@ -2232,7 +2233,8 @@
       "feedback": "Sugerencias",
       "reports": "Denuncias",
       "users": "Usuarios",
-      "music": "Música"
+      "music": "Música",
+      "audit": "Registro de acciones"
     },
     "feedback": {
       "title": "Sugerencias / Feedback",
@@ -2447,6 +2449,62 @@
       "updated": "Estado de la denuncia actualizado",
       "details": "Detalles de la denuncia",
       "mediaLabel": "Medios"
+    },
+    "conflict": {
+      "label": "Se necesita otro administrador",
+      "notice": "Usted presentó esta denuncia, o le concierne a usted o a su contenido. Debe decidir otro administrador.",
+      "musicNotice": "Esta pista es suya. Debe decidir otro moderador o administrador."
+    },
+    "audit": {
+      "title": "Registro de acciones de administradores",
+      "subtitle": "Quién hizo qué y cuándo. Los registros no se pueden cambiar ni eliminar.",
+      "disabled": "El registro aún no está activado en el servidor: las nuevas acciones no se guardan.",
+      "empty": "No hay registros",
+      "filterAction": "Acción",
+      "filterTarget": "Objeto",
+      "allActions": "Todas las acciones",
+      "allTargets": "Todos los objetos",
+      "targetIdPlaceholder": "ID del objeto",
+      "checkIntegrity": "Comprobar integridad",
+      "integrityOk": "El registro está íntegro: {{count}} registros comprobados.",
+      "integrityBroken": "La integridad del registro está rota cerca de la entrada n.º {{seq}}. Contacte al equipo técnico.",
+      "when": "Cuándo",
+      "who": "Quién",
+      "action": "Acción",
+      "object": "Objeto",
+      "details": "Detalles",
+      "resultDenied": "Rechazado",
+      "until": "hasta {{date}}",
+      "deniedReason": "conflicto de intereses: {{reason}}",
+      "denied": {
+        "REPORTER": "el administrador presentó la denuncia",
+        "SUBJECT": "la denuncia es sobre el administrador",
+        "OWNER": "contenido propio"
+      },
+      "roles": {
+        "ADMIN": "Administrador",
+        "MODERATOR": "Moderador",
+        "USER": "Usuario"
+      },
+      "actions": {
+        "REPORT_STATUS_CHANGED": "Estado de la denuncia cambiado",
+        "USER_WARNED": "Advertencia",
+        "USER_SUSPENDED": "Cuenta suspendida",
+        "USER_UNSUSPENDED": "Cuenta restablecida",
+        "MUSIC_APPROVED": "Pista aprobada",
+        "MUSIC_REJECTED": "Pista rechazada",
+        "MUSIC_BLOCKED": "Pista bloqueada",
+        "FEEDBACK_STATUS_CHANGED": "Estado del comentario cambiado",
+        "ACTION_DENIED": "Intento rechazado"
+      },
+      "targets": {
+        "USER": "Usuario",
+        "USER_REPORT": "Denuncia de usuario",
+        "STORY_REPORT": "Denuncia de historia",
+        "MESSAGE_REPORT": "Denuncia de mensaje",
+        "MUSIC_TRACK": "Pista de música",
+        "FEEDBACK": "Comentario"
+      }
     }
   },
   "lunaAssistant": {

@@ -2140,7 +2140,8 @@
     "REAUTH_RATE_LIMITED": "Too many attempts. Please try again later.",
     "ACCOUNT_LIFECYCLE_UNAVAILABLE": "The service is temporarily unavailable. Nothing was changed — please try again later.",
     "ACCOUNT_DELETION_UNAVAILABLE": "Account deletion is not available right now.",
-    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "Account deactivation is not available right now."
+    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "Account deactivation is not available right now.",
+    "MODERATION_CONFLICT_OF_INTEREST": "Another administrator has to decide: you are a party to this case."
   },
   "gifts": {
     "title": "Gifts",
@@ -2774,7 +2775,8 @@
       "feedback": "Feedback",
       "reports": "Reports",
       "users": "Users",
-      "music": "Music"
+      "music": "Music",
+      "audit": "Action log"
     },
     "music": {
       "title": "Music moderation",
@@ -2989,6 +2991,62 @@
       "updated": "Report status updated",
       "details": "Report details",
       "mediaLabel": "Media"
+    },
+    "conflict": {
+      "label": "Another administrator needed",
+      "notice": "You filed this report, or it concerns you or your content. Another administrator has to decide.",
+      "musicNotice": "This is your track. Another moderator or administrator has to decide."
+    },
+    "audit": {
+      "title": "Administrator action log",
+      "subtitle": "Who did what and when. Entries cannot be changed or deleted.",
+      "disabled": "The log is not switched on on the server yet: new actions are not recorded.",
+      "empty": "No entries",
+      "filterAction": "Action",
+      "filterTarget": "Object",
+      "allActions": "All actions",
+      "allTargets": "All objects",
+      "targetIdPlaceholder": "Object ID",
+      "checkIntegrity": "Check integrity",
+      "integrityOk": "The log is intact: {{count}} entries checked.",
+      "integrityBroken": "The log's integrity is broken near entry #{{seq}}. Contact the technical team.",
+      "when": "When",
+      "who": "Who",
+      "action": "Action",
+      "object": "Object",
+      "details": "Details",
+      "resultDenied": "Refused",
+      "until": "until {{date}}",
+      "deniedReason": "conflict of interest: {{reason}}",
+      "denied": {
+        "REPORTER": "the administrator filed the report",
+        "SUBJECT": "the report concerns the administrator",
+        "OWNER": "own content"
+      },
+      "roles": {
+        "ADMIN": "Administrator",
+        "MODERATOR": "Moderator",
+        "USER": "User"
+      },
+      "actions": {
+        "REPORT_STATUS_CHANGED": "Report status changed",
+        "USER_WARNED": "Warning",
+        "USER_SUSPENDED": "Account suspended",
+        "USER_UNSUSPENDED": "Account restored",
+        "MUSIC_APPROVED": "Track approved",
+        "MUSIC_REJECTED": "Track rejected",
+        "MUSIC_BLOCKED": "Track blocked",
+        "FEEDBACK_STATUS_CHANGED": "Feedback status changed",
+        "ACTION_DENIED": "Attempt refused"
+      },
+      "targets": {
+        "USER": "User",
+        "USER_REPORT": "User report",
+        "STORY_REPORT": "Story report",
+        "MESSAGE_REPORT": "Message report",
+        "MUSIC_TRACK": "Music track",
+        "FEEDBACK": "Feedback"
+      }
     }
   },
   "lunaAssistant": {
