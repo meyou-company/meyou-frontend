@@ -11,20 +11,30 @@ import {
   isEmptyErrors,
   PASSWORD_REGEX,
 } from '../../../utils/validationRegister';
-import { getApiErrorMessage } from '../../../utils/getApiErrorMessage';
+import { getApiErrorCode, getApiErrorMessage } from '../../../utils/getApiErrorMessage';
 import { normalizePersonName } from '../../../utils/personName';
 import LanguageSwitcher from '../../LanguageSwitcher/LanguageSwitcher';
 import BrandLogo from '../../BrandLogo/BrandLogo';
 import './RegisterForm.scss';
 
-export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
+/** The server no longer lets this visitor register: the page shows the pre-launch screen instead of the form. */
+const REFUSED_CODES = new Set(['REGISTRATION_CLOSED', 'INVITATION_REQUIRED', 'INVITATION_INVALID']);
+
+/** `invitation`: `{ email, name, token }` of a checked personal invitation (REGISTRATION_MODE=INVITE_ONLY). */
+export default function RegisterForm({
+  invitation,
+  onRegistrationRefused,
+  onBack,
+  onGoLogin,
+  onSuccess,
+}) {
   useForceDarkTheme();
   const { t, i18n } = useTranslation();
   const register = useAuthStore((s) => s.register);
 
   const [form, setForm] = useState({
-    firstName: '',
-    email: '',
+    firstName: invitation?.name || '',
+    email: invitation?.email || '',
     password: '',
     confirmPassword: '',
     acceptPolicy: false,
@@ -147,6 +157,7 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
       confirmPassword: form.confirmPassword,
       acceptedTerms: true,
       language: (i18n.language || 'en').split('-')[0].toLowerCase(),
+      ...(invitation ? { invitationToken: invitation.token } : {}),
     };
 
     setIsSubmitting(true);
@@ -157,6 +168,10 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
       if (!res?.ok) {
         const msg = getApiErrorMessage(res?.error) || t('auth.register.errors.registerFailed');
         toast.error(msg);
+        if (REFUSED_CODES.has(getApiErrorCode(res?.error))) {
+          onRegistrationRefused?.();
+          return;
+        }
         setSubmitError(msg);
         return;
       }
@@ -188,6 +203,8 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
       </div>
 
       <h1 className="auth__title">{t('auth.register.title')}</h1>
+
+      {invitation ? <p className="auth__invitation">{t('prelaunch.invitation.formNote')}</p> : null}
 
       <form className="auth__form" onSubmit={onSubmit} noValidate>
         <div className={`authField ${isFieldError('firstName') ? 'is-error' : ''}`}>
@@ -238,6 +255,7 @@ export default function RegisterForm({ onBack, onGoLogin, onSuccess }) {
               onFocus={onFocus}
               onBlur={onBlur}
               autoComplete="email"
+              readOnly={Boolean(invitation)}
               required
             />
           </div>

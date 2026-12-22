@@ -79,7 +79,8 @@ describe('AdminAuditLogPage', () => {
     expect(suspended.textContent).toContain('repeated spam');
     expect(suspended.textContent).toContain('admin.audit.until');
 
-    expect(screen.queryByText(/delete|edit/i)).toBeNull();
+    // The filter names past actions ("… DELETED"); controls are what must not exist.
+    expect(screen.queryByText(/delete|edit/i, { ignore: 'option' })).toBeNull();
     expect(screen.queryByTestId('admin-audit-disabled')).toBeNull();
   });
 

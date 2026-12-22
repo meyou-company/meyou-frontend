@@ -2161,7 +2161,13 @@
     "EVIDENCE_NOT_FOUND": "Evidence not found.",
     "EVIDENCE_MEDIA_NOT_AVAILABLE": "This file cannot be opened.",
     "EVIDENCE_AUDIT_REQUIRED": "Evidence is unavailable while the admin action log is off.",
-    "EVIDENCE_HOLD_INVALID": "The keeping period cannot be changed this way."
+    "EVIDENCE_HOLD_INVALID": "The keeping period cannot be changed this way.",
+    "REGISTRATION_CLOSED": "Registration is closed for now. If you already have an account, sign in.",
+    "INVITATION_REQUIRED": "For now, registration requires a personal invitation for this email.",
+    "INVITATION_INVALID": "The invitation is not valid or belongs to another email.",
+    "EARLY_ACCESS_CLOSED": "Registration is open: an early access request is no longer needed.",
+    "EARLY_ACCESS_LINK_INVALID": "The link is no longer valid.",
+    "INVITATION_NOT_ACTIVE": "The invitation has already been used or revoked."
   },
   "gifts": {
     "title": "Gifts",
@@ -2788,7 +2794,8 @@
       "reports": "Reports",
       "users": "Users",
       "music": "Music",
-      "audit": "Action log"
+      "audit": "Action log",
+      "earlyAccess": "Early Access"
     },
     "music": {
       "title": "Music moderation",
@@ -3052,7 +3059,11 @@
         "ACTION_DENIED": "Attempt refused",
         "EVIDENCE_VIEWED": "Evidence viewed",
         "EVIDENCE_MEDIA_OPENED": "Evidence file opened",
-        "EVIDENCE_HOLD_SET": "Evidence retention changed"
+        "EVIDENCE_HOLD_SET": "Evidence retention changed",
+        "EARLY_ACCESS_DELETED": "Early access request deleted",
+        "BETA_INVITATION_CREATED": "Invitation created",
+        "BETA_INVITATION_RESENT": "Invitation sent again",
+        "BETA_INVITATION_REVOKED": "Invitation revoked"
       },
       "targets": {
         "USER": "User",
@@ -3061,7 +3072,9 @@
         "MESSAGE_REPORT": "Message report",
         "MUSIC_TRACK": "Music track",
         "FEEDBACK": "Feedback",
-        "EVIDENCE": "Evidence"
+        "EVIDENCE": "Evidence",
+        "EARLY_ACCESS": "Early access request",
+        "BETA_INVITATION": "Invitation"
       }
     },
     "evidence": {
@@ -3129,6 +3142,83 @@
         "capped": "Period limited: no longer than 24 months after capture.",
         "error": "Could not change the period.",
         "active": "A justified extension is active."
+      }
+    },
+    "earlyAccess": {
+      "subtitle": "Requests before the launch and personal invitations to the closed beta.",
+      "tabs": {
+        "requests": "Requests",
+        "invitations": "Beta Invitations"
+      },
+      "stats": {
+        "total": "Total requests",
+        "confirmed": "Email confirmed",
+        "invited": "Invited",
+        "registered": "Registered",
+        "news": "News consent"
+      },
+      "mode": {
+        "CLOSED": "Registration is closed: you can send invitations, but their links work only in invite-only mode.",
+        "INVITE_ONLY": "Registration by invitation only.",
+        "PUBLIC": "Registration is open to everybody: invitations are not needed and new requests are not accepted."
+      },
+      "telegramMissing": "The Telegram link is not configured on the server yet: the button is hidden.",
+      "search": "Search by name or email",
+      "allEmails": "Email: all",
+      "emailConfirmed": "Confirmed",
+      "emailNotConfirmed": "Not confirmed",
+      "allInvitations": "Invitation: all",
+      "status": {
+        "NONE": "Not invited",
+        "PENDING": "Pending",
+        "ACCEPTED": "Accepted",
+        "EXPIRED": "Expired",
+        "REVOKED": "Revoked"
+      },
+      "registration": {
+        "NONE": "No account yet",
+        "EMAIL_NOT_CONFIRMED": "Account email not confirmed",
+        "COMPLETED": "Completed"
+      },
+      "columns": {
+        "select": "Select",
+        "person": "Person",
+        "date": "Requested",
+        "email": "Email",
+        "invitation": "Invitation",
+        "registration": "Registration",
+        "sent": "Sent",
+        "until": "Valid until",
+        "actions": "Actions"
+      },
+      "empty": "No requests found",
+      "emptyInvitations": "No invitations found",
+      "newsYes": "News consent given",
+      "selected": "Selected: {{number}}",
+      "inviteSelected": "Invite selected",
+      "term": "Valid for, days",
+      "confirmInvite": "Send personal invitation emails? Number of people: {{number}}.",
+      "delete": "Delete",
+      "confirmDelete": "Delete the request of {{email}} and its unused invitation? This cannot be undone.",
+      "deleted": "Request deleted",
+      "newInvitation": "New invitation",
+      "emailField": "Email",
+      "nameField": "Name (optional)",
+      "languageField": "Email language",
+      "send": "Create and send",
+      "resend": "Send again",
+      "confirmResend": "Send a new link to {{email}}? The previous one stops working. New term, days: {{days}}.",
+      "revoke": "Revoke",
+      "confirmRevoke": "Revoke the invitation of {{email}}? The link stops working at once.",
+      "revoked": "Invitation revoked",
+      "notSent": "Not sent",
+      "outcome": {
+        "SENT": "Invitation sent",
+        "NOT_DELIVERED": "The invitation was created, but the mail service did not accept the email. Send it again",
+        "ALREADY_INVITED": "There is already a valid invitation",
+        "ALREADY_REGISTERED": "An account with this email already exists",
+        "EMAIL_NOT_CONFIRMED": "The email of the request is not confirmed",
+        "NOT_FOUND": "The request has been deleted"
       }
     }
   },
@@ -3866,6 +3956,71 @@
         "title": "Privacy and safety",
         "body": "Account security settings, blocking, and privacy controls are available in the app. No product can guarantee absolute safety — use the tools provided and stay careful with personal data."
       }
+    }
+  },
+  "prelaunch": {
+    "login": "Sign in",
+    "skip": "Skip",
+    "slogan": "One world. Millions of connections. Endless possibilities.",
+    "title": "Great changes begin with a single encounter",
+    "text": "We are creating a new world of communication, friendship and opportunities. Registration is closed for now, but very soon everything will change.",
+    "beFirst": "Be one of the first!",
+    "beFirstText": "Request early access and get a chance to discover LUNMEYO before the official launch.",
+    "haveAccount": "Already have an account? Sign in",
+    "requestAccess": "Request early access",
+    "home": "Home page",
+    "form": {
+      "name": "Name",
+      "optional": "(optional)",
+      "email": "Email",
+      "emailRequired": "Enter your email",
+      "emailInvalid": "Check the email address",
+      "news": "I want to receive LUNMEYO news by email. I can unsubscribe at any time.",
+      "notice": "We use your name and email only to process this request and to write to you about it. More:",
+      "privacyLink": "Privacy Policy",
+      "noGuarantee": "A request is not a registration and does not guarantee access.",
+      "submit": "I want to be among the first",
+      "sending": "Sending…",
+      "failed": "The request was not saved. Check the details and your connection and try again."
+    },
+    "telegram": {
+      "title": "Be closer to us today",
+      "text": "Join our Telegram community to be the first to hear about news, opportunities and the LUNMEYO launch date.",
+      "button": "Join on Telegram"
+    },
+    "success": {
+      "title": "Thank you!",
+      "text": "Your early access request has been received. You are one step closer to LUNMEYO.",
+      "checkEmail": "To confirm the request, open the email we are sending to",
+      "telegram": "Join our Telegram community for the latest news, the closed beta and the official launch."
+    },
+    "invitation": {
+      "formNote": "You are invited to the closed beta. Register with this email: the invitation works only for it, and Google sign-in must use the same address.",
+      "closed": "Registration is temporarily closed, even with an invitation. Keep the email: the link will work once registration by invitation opens, unless the invitation expires.",
+      "invalid": "This invitation is no longer valid: it was used, revoked, replaced by a newer one or has expired. You can request early access.",
+      "checkFailed": "Could not check the invitation. Check your connection and try again."
+    },
+    "confirm": {
+      "checkingTitle": "Confirming your email…",
+      "checkingText": "This takes a few seconds.",
+      "doneTitle": "Email confirmed",
+      "doneText": "Your early access request is active. We will write when a place in the closed beta opens.",
+      "invalidTitle": "The link is no longer valid",
+      "invalidText": "The link has expired, a newer email replaced it, or the request was deleted.",
+      "failedTitle": "Could not confirm",
+      "failedText": "The server is unavailable right now. Check your connection and try again."
+    },
+    "manage": {
+      "title": "Your early access request",
+      "email": "Email:",
+      "newsOn": "LUNMEYO news: on.",
+      "newsOff": "LUNMEYO news: off.",
+      "withdraw": "Unsubscribe from news",
+      "delete": "Delete the request",
+      "deleteQuestion": "Delete the request with your name, email and any unused invitation? This cannot be undone.",
+      "deleteConfirm": "Yes, delete",
+      "deletedTitle": "Request deleted",
+      "deletedText": "We deleted the data of this request. If you change your mind, just send a new one."
     }
   }
 }

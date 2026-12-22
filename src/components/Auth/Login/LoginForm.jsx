@@ -19,6 +19,12 @@ import "./LoginForm.scss";
 /** Account state refusals: explain them instead of "invalid credentials" (the password was right). */
 const ACCOUNT_STATE_CODES = new Set(["ACCOUNT_DELETED", "ACCOUNT_SUSPENDED"]);
 
+/** `?oauth_error=` of a Google sign-up while registration is not open to everybody. */
+const SIGN_UP_REFUSALS = {
+  registration_closed: "REGISTRATION_CLOSED",
+  invitation_required: "INVITATION_REQUIRED",
+};
+
 function getLoginErrorMessage(error, t) {
   const status = error?.response?.status || error?.status;
   const code = getApiErrorCode(error);
@@ -48,11 +54,15 @@ export default function LoginForm({ onBack, onForgot, onSuccess }) {
     ? location.state.authErrorCode
     : "";
 
+  const signUpRefusal =
+    SIGN_UP_REFUSALS[new URLSearchParams(location.search).get("oauth_error")] || "";
+
   const [form, setForm] = useState({ email: "", password: "" });
   const [touched, setTouched] = useState({ email: false, password: false });
   const [submitError, setSubmitError] = useState(() =>
-    oauthErrorCode ? t(`errors.${oauthErrorCode}`) : "",
+    oauthErrorCode || signUpRefusal ? t(`errors.${oauthErrorCode || signUpRefusal}`) : "",
   );
+  const [offerEarlyAccess, setOfferEarlyAccess] = useState(Boolean(signUpRefusal));
   const [suspendedNotice, setSuspendedNotice] = useState(
     oauthErrorCode === "ACCOUNT_SUSPENDED",
   );
@@ -77,6 +87,7 @@ export default function LoginForm({ onBack, onForgot, onSuccess }) {
     setForm((p) => ({ ...p, [name]: value }));
     setSubmitError("");
     setSuspendedNotice(false);
+    setOfferEarlyAccess(false);
   };
 
   const onBlur = (e) => setTouched((p) => ({ ...p, [e.target.name]: true }));
@@ -89,6 +100,7 @@ export default function LoginForm({ onBack, onForgot, onSuccess }) {
     e.preventDefault();
     setSubmitError("");
     setSuspendedNotice(false);
+    setOfferEarlyAccess(false);
 
     setTouched({ email: true, password: true });
     if (errors.email || errors.password) return;
@@ -205,6 +217,13 @@ export default function LoginForm({ onBack, onForgot, onSuccess }) {
         {submitError ? (
           <div className="auth__error">
             <p>{submitError}</p>
+            {offerEarlyAccess ? (
+              <p className="auth__errorLinks">
+                <Link className="auth__earlyAccess" to="/auth/register">
+                  {t("prelaunch.requestAccess")}
+                </Link>
+              </p>
+            ) : null}
             {suspendedNotice ? (
               <p className="auth__errorLinks">
                 <Link to={PUBLIC_GUIDELINES_PATH}>
