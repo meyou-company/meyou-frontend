@@ -184,6 +184,19 @@ export const adminApi = {
     return data;
   },
 
+  /** Append-only admin audit log (ADMIN only). */
+  async listAuditLog({ action, targetType, targetId, actorId, from, to, page = 1, limit = 30 } = {}) {
+    const { data } = await api.get(apiPath('/admin/audit'), {
+      params: { action, targetType, targetId, actorId, from, to, page, limit },
+    });
+    return data;
+  },
+
+  async getAuditIntegrity() {
+    const { data } = await api.get(apiPath('/admin/audit/integrity'));
+    return data;
+  },
+
   async unbanUser(userId, body) {
     const { data } = await api.post(
       apiPath(`/admin/users/${encodeURIComponent(userId)}/unban`),

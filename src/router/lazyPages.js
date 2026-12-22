@@ -88,6 +88,10 @@ export const MusicDeepLinkPage = lazyPage(
   () => import('../pages/Music/MusicDeepLinkPage'),
   { moduleId: 'page-music-deeplink' },
 );
+export const AdminAuditLogPage = lazyPage(
+  () => import('../pages/Admin/AdminAuditLogPage'),
+  { moduleId: 'page-admin-audit' },
+);
 export const AdminMusicModerationPage = lazyPage(
   () => import('../pages/Admin/AdminMusicModerationPage'),
   { moduleId: 'page-admin-music' },

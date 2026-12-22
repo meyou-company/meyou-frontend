@@ -190,6 +190,7 @@ function AppLayout() {
                   <Route path="reports" element={<LazyPages.AdminReportsPage />} />
                   <Route path="users" element={<LazyPages.AdminUsersPage />} />
                   <Route path="music" element={<LazyPages.AdminMusicModerationPage />} />
+                  <Route path="audit" element={<LazyPages.AdminAuditLogPage />} />
                 </Route>
 
                 <Route path="/legal/privacy" element={<LazyPages.LegalPrivacyPage />} />
