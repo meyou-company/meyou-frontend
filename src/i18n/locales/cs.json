@@ -1594,7 +1594,8 @@
     "REAUTH_RATE_LIMITED": "Příliš mnoho pokusů. Zkuste to později.",
     "ACCOUNT_LIFECYCLE_UNAVAILABLE": "Služba je dočasně nedostupná. Nic nebylo změněno — zkuste to později.",
     "ACCOUNT_DELETION_UNAVAILABLE": "Smazání účtu nyní není k dispozici.",
-    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "Deaktivace účtu nyní není k dispozici."
+    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "Deaktivace účtu nyní není k dispozici.",
+    "MODERATION_CONFLICT_OF_INTEREST": "Rozhodnout musí jiný administrátor: jste účastníkem tohoto případu."
   },
   "gifts": {
     "loadMore": "Načíst další",
@@ -2451,6 +2452,11 @@
       "updated": "Stav nahlášení aktualizován",
       "details": "Podrobnosti nahlášení",
       "mediaLabel": "Média"
+    },
+    "conflict": {
+      "label": "Je potřeba jiný administrátor",
+      "notice": "Tuto stížnost jste podali vy, nebo se týká vás či vašeho obsahu. Rozhodnout musí jiný administrátor.",
+      "musicNotice": "Toto je vaše skladba. Rozhodnout musí jiný moderátor nebo administrátor."
     }
   },
   "lunaAssistant": {

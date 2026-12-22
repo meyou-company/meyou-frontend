@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { adminApi } from '../../services/adminApi';
 import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import { MUSIC_UPLOAD_STATUS_KEY } from '../../components/Music/musicTypes';
+import { ConflictBadge } from './AdminConflict';
 
 const STATUS_FILTERS = ['', 'PENDING_REVIEW', 'APPROVED', 'REJECTED', 'BLOCKED'];
 const LIMIT = 30;
@@ -44,7 +45,11 @@ function MusicActionModal({ pending, onClose, onConfirm }) {
   };
 
   return (
-    <div className="adminModalBackdrop" onClick={submitting ? undefined : onClose} role="presentation">
+    <div
+      className="adminModalBackdrop"
+      onClick={submitting ? undefined : onClose}
+      role="presentation"
+    >
       <form
         className="adminModal"
         role="dialog"
@@ -100,7 +105,9 @@ function MusicActionModal({ pending, onClose, onConfirm }) {
 export default function AdminMusicModerationPage() {
   const { t } = useTranslation();
   const statusLabel = (value) =>
-    MUSIC_UPLOAD_STATUS_KEY[value] ? t(`musicUi.upload.status.${MUSIC_UPLOAD_STATUS_KEY[value]}`) : value;
+    MUSIC_UPLOAD_STATUS_KEY[value]
+      ? t(`musicUi.upload.status.${MUSIC_UPLOAD_STATUS_KEY[value]}`)
+      : value;
   const [status, setStatus] = useState('PENDING_REVIEW');
   const [q, setQ] = useState('');
   const [query, setQuery] = useState('');
@@ -190,27 +197,41 @@ export default function AdminMusicModerationPage() {
               <strong>{row.title}</strong> — {row.artistName}
               <br />
               <small>
-                {statusLabel(row.moderationStatus)} · {row.rightsStatus} · {row.owner?.username || row.ownerId}
+                {statusLabel(row.moderationStatus)} · {row.rightsStatus} ·{' '}
+                {row.owner?.username || row.ownerId}
               </small>
               {row.rejectionReason ? <p>{row.rejectionReason}</p> : null}
             </div>
-            <div className="adminMusic__actions">
-              {row.moderationStatus === 'PENDING_REVIEW' ? (
-                <>
-                  <button type="button" onClick={() => setPending({ track: row, action: 'APPROVE' })}>
-                    {t('admin.music.approve', { defaultValue: 'Approve' })}
+            {row.conflictOfInterest ? (
+              <div className="adminMusic__actions">
+                <ConflictBadge t={t} />
+                <small>{t('admin.conflict.musicNotice')}</small>
+              </div>
+            ) : (
+              <div className="adminMusic__actions">
+                {row.moderationStatus === 'PENDING_REVIEW' ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setPending({ track: row, action: 'APPROVE' })}
+                    >
+                      {t('admin.music.approve', { defaultValue: 'Approve' })}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPending({ track: row, action: 'REJECT' })}
+                    >
+                      {t('admin.music.reject', { defaultValue: 'Reject' })}
+                    </button>
+                  </>
+                ) : null}
+                {row.moderationStatus !== 'BLOCKED' ? (
+                  <button type="button" onClick={() => setPending({ track: row, action: 'BLOCK' })}>
+                    {t('admin.music.block', { defaultValue: 'Block' })}
                   </button>
-                  <button type="button" onClick={() => setPending({ track: row, action: 'REJECT' })}>
-                    {t('admin.music.reject', { defaultValue: 'Reject' })}
-                  </button>
-                </>
-              ) : null}
-              {row.moderationStatus !== 'BLOCKED' ? (
-                <button type="button" onClick={() => setPending({ track: row, action: 'BLOCK' })}>
-                  {t('admin.music.block', { defaultValue: 'Block' })}
-                </button>
-              ) : null}
-            </div>
+                ) : null}
+              </div>
+            )}
           </li>
         ))}
       </ul>

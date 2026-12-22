@@ -1594,7 +1594,8 @@
     "REAUTH_RATE_LIMITED": "Trop de tentatives. Réessayez plus tard.",
     "ACCOUNT_LIFECYCLE_UNAVAILABLE": "Le service est temporairement indisponible. Rien n’a été modifié — réessayez plus tard.",
     "ACCOUNT_DELETION_UNAVAILABLE": "La suppression du compte n’est pas disponible pour le moment.",
-    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "La désactivation du compte n’est pas disponible pour le moment."
+    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "La désactivation du compte n’est pas disponible pour le moment.",
+    "MODERATION_CONFLICT_OF_INTEREST": "Un autre administrateur doit décider : vous êtes partie prenante dans ce dossier."
   },
   "gifts": {
     "loadMore": "Afficher plus",
@@ -2447,6 +2448,11 @@
       "updated": "Statut du signalement mis à jour",
       "details": "Détails du signalement",
       "mediaLabel": "Média"
+    },
+    "conflict": {
+      "label": "Un autre administrateur est requis",
+      "notice": "Vous avez déposé ce signalement, ou il vous concerne, vous ou votre contenu. Un autre administrateur doit décider.",
+      "musicNotice": "Ce morceau vous appartient. Un autre modérateur ou administrateur doit décider."
     }
   },
   "lunaAssistant": {

@@ -1594,7 +1594,8 @@
     "REAUTH_RATE_LIMITED": "Çok fazla deneme. Lütfen daha sonra tekrar deneyin.",
     "ACCOUNT_LIFECYCLE_UNAVAILABLE": "Hizmet geçici olarak kullanılamıyor. Hiçbir şey değiştirilmedi — lütfen daha sonra tekrar deneyin.",
     "ACCOUNT_DELETION_UNAVAILABLE": "Hesap silme şu anda kullanılamıyor.",
-    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "Hesabı devre dışı bırakma şu anda kullanılamıyor."
+    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "Hesabı devre dışı bırakma şu anda kullanılamıyor.",
+    "MODERATION_CONFLICT_OF_INTEREST": "Kararı başka bir yönetici vermeli: bu davada taraf sizsiniz."
   },
   "gifts": {
     "loadMore": "Daha fazla yükle",
@@ -2443,6 +2444,11 @@
       "updated": "Şikâyet durumu güncellendi",
       "details": "Şikâyet ayrıntıları",
       "mediaLabel": "Medya"
+    },
+    "conflict": {
+      "label": "Başka bir yönetici gerekli",
+      "notice": "Bu şikâyeti siz gönderdiniz ya da sizinle veya içeriğinizle ilgili. Kararı başka bir yönetici vermeli.",
+      "musicNotice": "Bu sizin parçanız. Kararı başka bir moderatör veya yönetici vermeli."
     }
   },
   "lunaAssistant": {
