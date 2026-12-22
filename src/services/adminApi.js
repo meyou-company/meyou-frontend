@@ -34,6 +34,34 @@ export const adminApi = {
     return data;
   },
 
+  /** Story / message report queues (`kind`: 'stories' | 'messages'). Only the reported item comes back. */
+  async listContentReports(kind, { status, userId, page = 1, limit = 20 } = {}) {
+    const { data } = await api.get(apiPath(`/admin/reports/${kind}`), {
+      params: {
+        ...(status ? { status } : {}),
+        ...(userId ? { userId } : {}),
+        page,
+        limit,
+      },
+    });
+    return data;
+  },
+
+  async getContentReport(kind, reportId) {
+    const { data } = await api.get(
+      apiPath(`/admin/reports/${kind}/${encodeURIComponent(reportId)}`),
+    );
+    return data;
+  },
+
+  async updateContentReportStatus(kind, reportId, status) {
+    const { data } = await api.patch(
+      apiPath(`/admin/reports/${kind}/${encodeURIComponent(reportId)}/status`),
+      { status },
+    );
+    return data;
+  },
+
   async getFeedbackOverview() {
     const { data } = await api.get(apiPath('/admin/feedback/overview'));
     return data;

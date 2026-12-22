@@ -2386,7 +2386,72 @@
       "approve": "Schválit",
       "reject": "Zamítnout",
       "block": "Zablokovat",
-      "reasonPrompt": "Důvod (nepovinné)"
+      "reasonPrompt": "Důvod (nepovinné)",
+      "confirmApprove": "Schválit „{{title}}“? Skladba bude dostupná k poslechu.",
+      "confirmReject": "Zamítnout „{{title}}“?",
+      "confirmBlock": "Zablokovat „{{title}}“? Skladbu už nebude možné přehrát.",
+      "reasonRequired": "Důvod (povinné)",
+      "reasonTooShort": "Důvod musí mít alespoň 3 znaky"
+    },
+    "contentReports": {
+      "tabs": {
+        "users": "Uživatelé",
+        "stories": "Příběhy",
+        "messages": "Zprávy"
+      },
+      "storiesTitle": "Nahlášené příběhy",
+      "storiesSubtitle": "Zobrazuje se jen nahlášený příběh.",
+      "messagesTitle": "Nahlášené zprávy",
+      "messagesSubtitle": "Zobrazuje se jen nahlášená zpráva, nikdy zbytek konverzace.",
+      "status": {
+        "PENDING": "Čeká",
+        "REVIEWED": "Posouzeno",
+        "DISMISSED": "Zamítnuto"
+      },
+      "author": "Autor",
+      "content": "Nahlášený obsah",
+      "state": {
+        "ACTIVE": "Dostupný",
+        "EXPIRED": "Příběh vypršel",
+        "DELETED": "Smazáno autorem",
+        "DELETED_FOR_EVERYONE": "Odesílatel smazal pro všechny",
+        "UNAVAILABLE": "Již není dostupný"
+      },
+      "mediaRemoved": "Mediální soubor už byl z úložiště odstraněn.",
+      "mediaNotShown": "Náhled médií v administraci zatím není k dispozici.",
+      "noText": "Bez textu",
+      "mediaType": {
+        "IMAGE": "Fotka",
+        "VIDEO": "Videozáznam",
+        "AUDIO": "Zvuk",
+        "DOCUMENT": "Dokument",
+        "FILE": "Soubor"
+      },
+      "attachments": "Přílohy",
+      "conversation": {
+        "label": "Konverzace",
+        "DIRECT": "Soukromý chat",
+        "GROUP": "Skupinový chat"
+      },
+      "visibility": {
+        "label": "Publikum",
+        "PUBLIC": "Všichni",
+        "FOLLOWERS": "Sledující",
+        "FRIENDS": "Přátelé",
+        "CLOSE_FRIENDS": "Blízcí přátelé",
+        "ONLY_ME": "Jen já"
+      },
+      "expiresAt": "Viditelná do",
+      "markReviewed": "Označit jako posouzené",
+      "dismiss": "Zamítnout nahlášení",
+      "reopen": "Vrátit do čekajících",
+      "confirmDismiss": "Zamítnout toto nahlášení? Obsah zůstane beze změny.",
+      "openAuthor": "Karta autora",
+      "empty": "Žádná nahlášení",
+      "loadError": "Nahlášení se nepodařilo načíst",
+      "updated": "Stav nahlášení aktualizován",
+      "details": "Podrobnosti nahlášení",
+      "mediaLabel": "Média"
     }
   },
   "lunaAssistant": {

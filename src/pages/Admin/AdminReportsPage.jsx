@@ -10,6 +10,9 @@ import {
   formatUserSubline,
   profilePath,
 } from './adminUtils';
+import AdminContentReports from './AdminContentReports';
+
+const KINDS = ['users', 'stories', 'messages'];
 
 const STATUS_FILTERS = [
   { id: 'ALL', label: 'All' },
@@ -124,7 +127,8 @@ function ReportDetailModal({ report, onClose, onUpdated }) {
 
 export default function AdminReportsPage() {
   const { t } = useTranslation();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const kind = KINDS.includes(searchParams.get('kind')) ? searchParams.get('kind') : 'users';
   const userIdFilter = searchParams.get('userId')?.trim() || '';
   const openReportId = searchParams.get('reportId')?.trim() || '';
   const [statusFilter, setStatusFilter] = useState('OPEN');
@@ -143,6 +147,7 @@ export default function AdminReportsPage() {
   );
 
   const loadReports = useCallback(async () => {
+    if (kind !== 'users') return;
     try {
       setLoading(true);
       const data = await adminApi.listUserReports({
@@ -161,7 +166,7 @@ export default function AdminReportsPage() {
     } finally {
       setLoading(false);
     }
-  }, [statusFilter, usernameQuery, userIdFilter, page, limit]);
+  }, [kind, statusFilter, usernameQuery, userIdFilter, page, limit]);
 
   useEffect(() => {
     if (!openReportId) return;
@@ -214,99 +219,126 @@ export default function AdminReportsPage() {
         <p>{t("uiText.user_reports_moderation_queue")}</p>
       </header>
 
-      <div className="adminToolbar">
-        <div className="adminToolbar__filters">
-          {STATUS_FILTERS.map((filter) => (
-            <button
-              key={filter.id}
-              type="button"
-              className={`adminFilterBtn${statusFilter === filter.id ? ' is-active' : ''}`}
-              onClick={() => handleFilterChange(filter.id)}
-            >
-              {t(`uiText.${filter.id.toLowerCase()}`)}
-            </button>
-          ))}
-        </div>
-
-        <input
-          type="search"
-          className="adminSearch"
-          placeholder={t("uiText.search_by_username")}
-          value={searchInput}
-          onChange={(e) => setSearchInput(e.target.value)}
-        />
+      <div className="adminToolbar__filters" role="tablist">
+        {KINDS.map((id) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={kind === id}
+            className={`adminFilterBtn${kind === id ? ' is-active' : ''}`}
+            onClick={() => {
+              const next = new URLSearchParams(searchParams);
+              next.delete('reportId');
+              if (id === 'users') next.delete('kind');
+              else next.set('kind', id);
+              setSearchParams(next);
+            }}
+          >
+            {t(`admin.contentReports.tabs.${id}`)}
+          </button>
+        ))}
       </div>
 
-      <div className="adminTableWrap">
-        {loading ? (
-          <div className="adminEmpty">{t('common.loading')}</div>
-        ) : items.length === 0 ? (
-          <div className="adminEmpty">{t('adminAudit.noReports')}</div>
-        ) : (
-          <table className="adminTable">
-            <thead>
-              <tr>
-                <th>{t("uiText.status")}</th>
-                <th>{t("uiText.date")}</th>
-                <th>{t("uiText.reporter")}</th>
-                <th>{t("uiText.reported_user")}</th>
-                <th>{t("uiText.reason")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((report) => (
-                <tr key={report.id} onClick={() => handleRowClick(report)}>
-                  <td>
-                    <span className={`adminStatus adminStatus--${report.status}`}>
-                      {t(`uiText.${report.status.toLowerCase()}`, { defaultValue: report.status })}
-                    </span>
-                  </td>
-                  <td>{formatDate(report.createdAt)}</td>
-                  <td>
-                    <div className="adminUserCell">
-                      <strong>{formatUserLabel(report.reporter)}</strong>
-                      <small>{formatUserSubline(report.reporter)}</small>
-                    </div>
-                  </td>
-                  <td>
-                    <div className="adminUserCell">
-                      <strong>{formatUserLabel(report.reportedUser)}</strong>
-                      <small>{formatUserSubline(report.reportedUser)}</small>
-                    </div>
-                  </td>
-                  <td>{report.reason}</td>
-                </tr>
+      {kind !== 'users' ? (
+        <AdminContentReports kind={kind} userId={userIdFilter} />
+      ) : (
+        <>
+          <div className="adminToolbar">
+            <div className="adminToolbar__filters">
+              {STATUS_FILTERS.map((filter) => (
+                <button
+                  key={filter.id}
+                  type="button"
+                  className={`adminFilterBtn${statusFilter === filter.id ? ' is-active' : ''}`}
+                  onClick={() => handleFilterChange(filter.id)}
+                >
+                  {t(`uiText.${filter.id.toLowerCase()}`)}
+                </button>
               ))}
-            </tbody>
-          </table>
-        )}
-      </div>
+            </div>
 
-      <div className="adminPagination">
-        <span>
-          {t("uiText.page")} {page} / {totalPages} · {total} {t("uiText.total")}
-        </span>
-        <div className="adminPagination__actions">
-          <button
-            type="button"
-            className="adminBtn"
-            disabled={page <= 1 || loading}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-          >
-            {t("uiText.previous")}
-          </button>
-          <button
-            type="button"
-            className="adminBtn"
-            disabled={page >= totalPages || loading}
-            onClick={() => setPage((p) => p + 1)}
-          >
-            {t("uiText.next")}
-          </button>
-        </div>
-      </div>
+            <input
+              type="search"
+              className="adminSearch"
+              placeholder={t("uiText.search_by_username")}
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+            />
+          </div>
 
-      {selectedReport ? (
+          <div className="adminTableWrap">
+            {loading ? (
+              <div className="adminEmpty">{t('common.loading')}</div>
+            ) : items.length === 0 ? (
+              <div className="adminEmpty">{t('adminAudit.noReports')}</div>
+            ) : (
+              <table className="adminTable">
+                <thead>
+                  <tr>
+                    <th>{t("uiText.status")}</th>
+                    <th>{t("uiText.date")}</th>
+                    <th>{t("uiText.reporter")}</th>
+                    <th>{t("uiText.reported_user")}</th>
+                    <th>{t("uiText.reason")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {items.map((report) => (
+                    <tr key={report.id} onClick={() => handleRowClick(report)}>
+                      <td>
+                        <span className={`adminStatus adminStatus--${report.status}`}>
+                          {t(`uiText.${report.status.toLowerCase()}`, { defaultValue: report.status })}
+                        </span>
+                      </td>
+                      <td>{formatDate(report.createdAt)}</td>
+                      <td>
+                        <div className="adminUserCell">
+                          <strong>{formatUserLabel(report.reporter)}</strong>
+                          <small>{formatUserSubline(report.reporter)}</small>
+                        </div>
+                      </td>
+                      <td>
+                        <div className="adminUserCell">
+                          <strong>{formatUserLabel(report.reportedUser)}</strong>
+                          <small>{formatUserSubline(report.reportedUser)}</small>
+                        </div>
+                      </td>
+                      <td>{report.reason}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+
+          <div className="adminPagination">
+            <span>
+              {t("uiText.page")} {page} / {totalPages} · {total} {t("uiText.total")}
+            </span>
+            <div className="adminPagination__actions">
+              <button
+                type="button"
+                className="adminBtn"
+                disabled={page <= 1 || loading}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+              >
+                {t("uiText.previous")}
+              </button>
+              <button
+                type="button"
+                className="adminBtn"
+                disabled={page >= totalPages || loading}
+                onClick={() => setPage((p) => p + 1)}
+              >
+                {t("uiText.next")}
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+
+      {kind === 'users' && selectedReport ? (
         <ReportDetailModal
           report={selectedReport}
           onClose={() => setSelectedReport(null)}
