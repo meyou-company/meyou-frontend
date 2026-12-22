@@ -1565,7 +1565,8 @@
     "REAUTH_RATE_LIMITED": "محاولات كثيرة جدًا. حاول لاحقًا.",
     "ACCOUNT_LIFECYCLE_UNAVAILABLE": "الخدمة غير متاحة مؤقتًا. لم يتم تغيير أي شيء — حاول لاحقًا.",
     "ACCOUNT_DELETION_UNAVAILABLE": "حذف الحساب غير متاح حاليًا.",
-    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "إلغاء تنشيط الحساب غير متاح حاليًا."
+    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "إلغاء تنشيط الحساب غير متاح حاليًا.",
+    "MODERATION_CONFLICT_OF_INTEREST": "يجب أن يتخذ القرار مشرف آخر: أنت طرف في هذه القضية."
   },
   "gifts": {
     "title": "الهدايا",
@@ -2041,7 +2042,8 @@
       "feedback": "الاقتراحات",
       "reports": "بلاغات",
       "users": "مستخدمون",
-      "music": "الموسيقى"
+      "music": "الموسيقى",
+      "audit": "سجل الإجراءات"
     },
     "feedback": {
       "title": "الاقتراحات / Feedback",
@@ -2256,6 +2258,62 @@
       "updated": "تم تحديث حالة البلاغ",
       "details": "تفاصيل البلاغ",
       "mediaLabel": "الوسائط"
+    },
+    "conflict": {
+      "label": "يلزم مشرف آخر",
+      "notice": "أنت من قدّم هذا البلاغ، أو أنه يخصّك أو يخصّ محتواك. يجب أن يتخذ القرار مشرف آخر.",
+      "musicNotice": "هذا المقطع ملكك. يجب أن يتخذ القرار مشرف أو مسؤول آخر."
+    },
+    "audit": {
+      "title": "سجل إجراءات المشرفين",
+      "subtitle": "من فعل ماذا ومتى. لا يمكن تعديل السجلات أو حذفها.",
+      "disabled": "السجل غير مفعّل على الخادم بعد: لا تُسجَّل الإجراءات الجديدة.",
+      "empty": "لا توجد سجلات",
+      "filterAction": "الإجراء",
+      "filterTarget": "العنصر",
+      "allActions": "كل الإجراءات",
+      "allTargets": "كل العناصر",
+      "targetIdPlaceholder": "معرّف العنصر",
+      "checkIntegrity": "التحقق من السلامة",
+      "integrityOk": "السجل سليم: تم فحص {{count}} سجلًا.",
+      "integrityBroken": "سلامة السجل مخترقة قرب السجل رقم {{seq}}. تواصل مع الفريق التقني.",
+      "when": "متى",
+      "who": "من",
+      "action": "الإجراء",
+      "object": "العنصر",
+      "details": "التفاصيل",
+      "resultDenied": "مرفوض",
+      "until": "حتى {{date}}",
+      "deniedReason": "تضارب مصالح: {{reason}}",
+      "denied": {
+        "REPORTER": "المشرف هو مقدّم البلاغ",
+        "SUBJECT": "البلاغ يخصّ المشرف",
+        "OWNER": "محتوى خاص به"
+      },
+      "roles": {
+        "ADMIN": "مشرف",
+        "MODERATOR": "مراقب",
+        "USER": "مستخدم"
+      },
+      "actions": {
+        "REPORT_STATUS_CHANGED": "تغيّرت حالة البلاغ",
+        "USER_WARNED": "تحذير",
+        "USER_SUSPENDED": "تعليق الحساب",
+        "USER_UNSUSPENDED": "استعادة الحساب",
+        "MUSIC_APPROVED": "تمت الموافقة على المقطع",
+        "MUSIC_REJECTED": "تم رفض المقطع",
+        "MUSIC_BLOCKED": "تم حظر المقطع",
+        "FEEDBACK_STATUS_CHANGED": "تغيّرت حالة الملاحظة",
+        "ACTION_DENIED": "تم رفض المحاولة"
+      },
+      "targets": {
+        "USER": "مستخدم",
+        "USER_REPORT": "بلاغ عن مستخدم",
+        "STORY_REPORT": "بلاغ عن قصة",
+        "MESSAGE_REPORT": "بلاغ عن رسالة",
+        "MUSIC_TRACK": "مقطع موسيقي",
+        "FEEDBACK": "ملاحظة"
+      }
     }
   },
   "lunaAssistant": {

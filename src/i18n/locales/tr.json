@@ -1596,7 +1596,8 @@
     "REAUTH_RATE_LIMITED": "Çok fazla deneme. Lütfen daha sonra tekrar deneyin.",
     "ACCOUNT_LIFECYCLE_UNAVAILABLE": "Hizmet geçici olarak kullanılamıyor. Hiçbir şey değiştirilmedi — lütfen daha sonra tekrar deneyin.",
     "ACCOUNT_DELETION_UNAVAILABLE": "Hesap silme şu anda kullanılamıyor.",
-    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "Hesabı devre dışı bırakma şu anda kullanılamıyor."
+    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "Hesabı devre dışı bırakma şu anda kullanılamıyor.",
+    "MODERATION_CONFLICT_OF_INTEREST": "Kararı başka bir yönetici vermeli: bu davada taraf sizsiniz."
   },
   "gifts": {
     "loadMore": "Daha fazla yükle",
@@ -2235,7 +2236,8 @@
       "feedback": "Öneriler",
       "reports": "Bildirimler",
       "users": "Kullanıcılar",
-      "music": "Müzik"
+      "music": "Müzik",
+      "audit": "İşlem günlüğü"
     },
     "feedback": {
       "title": "Öneriler / Feedback",
@@ -2450,6 +2452,62 @@
       "updated": "Şikâyet durumu güncellendi",
       "details": "Şikâyet ayrıntıları",
       "mediaLabel": "Medya"
+    },
+    "conflict": {
+      "label": "Başka bir yönetici gerekli",
+      "notice": "Bu şikâyeti siz gönderdiniz ya da sizinle veya içeriğinizle ilgili. Kararı başka bir yönetici vermeli.",
+      "musicNotice": "Bu sizin parçanız. Kararı başka bir moderatör veya yönetici vermeli."
+    },
+    "audit": {
+      "title": "Yönetici işlem günlüğü",
+      "subtitle": "Kim, ne zaman, ne yaptı. Kayıtlar değiştirilemez veya silinemez.",
+      "disabled": "Günlük sunucuda henüz açık değil: yeni işlemler kaydedilmiyor.",
+      "empty": "Kayıt yok",
+      "filterAction": "İşlem",
+      "filterTarget": "Nesne",
+      "allActions": "Tüm işlemler",
+      "allTargets": "Tüm nesneler",
+      "targetIdPlaceholder": "Nesne kimliği",
+      "checkIntegrity": "Bütünlüğü denetle",
+      "integrityOk": "Günlük sağlam: {{count}} kayıt denetlendi.",
+      "integrityBroken": "Günlüğün bütünlüğü {{seq}} numaralı kayıt civarında bozulmuş. Teknik ekiple iletişime geçin.",
+      "when": "Ne zaman",
+      "who": "Kim",
+      "action": "İşlem",
+      "object": "Nesne",
+      "details": "Ayrıntılar",
+      "resultDenied": "Reddedildi",
+      "until": "{{date}} tarihine kadar",
+      "deniedReason": "çıkar çatışması: {{reason}}",
+      "denied": {
+        "REPORTER": "yönetici şikâyeti gönderdi",
+        "SUBJECT": "şikâyet yöneticiyle ilgili",
+        "OWNER": "kendi içeriği"
+      },
+      "roles": {
+        "ADMIN": "Yönetici",
+        "MODERATOR": "Moderatör",
+        "USER": "Kullanıcı"
+      },
+      "actions": {
+        "REPORT_STATUS_CHANGED": "Şikâyet durumu değişti",
+        "USER_WARNED": "Uyarı",
+        "USER_SUSPENDED": "Hesap askıya alındı",
+        "USER_UNSUSPENDED": "Hesap geri açıldı",
+        "MUSIC_APPROVED": "Parça onaylandı",
+        "MUSIC_REJECTED": "Parça reddedildi",
+        "MUSIC_BLOCKED": "Parça engellendi",
+        "FEEDBACK_STATUS_CHANGED": "Geri bildirim durumu değişti",
+        "ACTION_DENIED": "Deneme reddedildi"
+      },
+      "targets": {
+        "USER": "Kullanıcı",
+        "USER_REPORT": "Kullanıcı şikâyeti",
+        "STORY_REPORT": "Hikâye şikâyeti",
+        "MESSAGE_REPORT": "Mesaj şikâyeti",
+        "MUSIC_TRACK": "Müzik parçası",
+        "FEEDBACK": "Geri bildirim"
+      }
     }
   },
   "lunaAssistant": {

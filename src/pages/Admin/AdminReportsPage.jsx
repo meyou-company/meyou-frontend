@@ -11,6 +11,7 @@ import {
   profilePath,
 } from './adminUtils';
 import AdminContentReports from './AdminContentReports';
+import { ConflictBadge, ConflictNotice } from './AdminConflict';
 
 const KINDS = ['users', 'stories', 'messages'];
 
@@ -103,23 +104,28 @@ function ReportDetailModal({ report, onClose, onUpdated }) {
           >
             {t("uiText.view_profile")}
           </button>
-          <button
-            type="button"
-            className="adminBtn adminBtn--primary"
-            disabled={saving || report.status === 'REVIEWED'}
-            onClick={() => updateStatus('REVIEWED')}
-          >
-            {t("uiText.mark_reviewed")}
-          </button>
-          <button
-            type="button"
-            className="adminBtn adminBtn--danger"
-            disabled={saving || report.status === 'CLOSED'}
-            onClick={() => updateStatus('CLOSED')}
-          >
-            {t("uiText.close_report")}
-          </button>
+          {report.conflictOfInterest ? null : (
+            <>
+              <button
+                type="button"
+                className="adminBtn adminBtn--primary"
+                disabled={saving || report.status === 'REVIEWED'}
+                onClick={() => updateStatus('REVIEWED')}
+              >
+                {t("uiText.mark_reviewed")}
+              </button>
+              <button
+                type="button"
+                className="adminBtn adminBtn--danger"
+                disabled={saving || report.status === 'CLOSED'}
+                onClick={() => updateStatus('CLOSED')}
+              >
+                {t("uiText.close_report")}
+              </button>
+            </>
+          )}
         </div>
+        {report.conflictOfInterest ? <ConflictNotice t={t} /> : null}
       </div>
     </div>
   );
@@ -290,6 +296,7 @@ export default function AdminReportsPage() {
                         <span className={`adminStatus adminStatus--${report.status}`}>
                           {t(`uiText.${report.status.toLowerCase()}`, { defaultValue: report.status })}
                         </span>
+                        {report.conflictOfInterest ? <ConflictBadge t={t} /> : null}
                       </td>
                       <td>{formatDate(report.createdAt)}</td>
                       <td>
