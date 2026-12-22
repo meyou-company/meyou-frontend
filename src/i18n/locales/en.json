@@ -2005,6 +2005,8 @@
     "unavailable": "This live stream is unavailable: it was removed or access to it is closed."
   },
   "errors": {
+    "PRIVILEGED_MFA_SETUP_REQUIRED": "Admin functions are available only with two-factor authentication. Set it up and sign in again. Your regular account works as usual.",
+    "PRIVILEGED_MFA_SIGN_IN_REQUIRED": "Sign in again with a two-factor authentication code to use admin functions.",
     "generic": "Something went wrong. Please try again.",
     "VALIDATION_ERROR": "Please check the entered data.",
     "VALIDATION_EMAIL_INVALID": "Enter a valid email address",
@@ -2770,6 +2772,11 @@
     }
   },
   "admin": {
+    "mfa": {
+      "title": "Two-factor authentication required",
+      "setup": "Set up 2FA",
+      "signIn": "Sign in again"
+    },
     "nav": {
       "dashboard": "Dashboard",
       "feedback": "Feedback",

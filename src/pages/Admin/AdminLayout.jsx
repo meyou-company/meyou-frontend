@@ -5,6 +5,7 @@ import BrandLogo from '../../components/BrandLogo/BrandLogo';
 import { BRAND_NAME } from '../../constants/brand';
 import { adminApi } from '../../services/adminApi';
 import { useAuthStore } from '../../zustand/useAuthStore';
+import AdminMfaGate from './AdminMfaGate';
 import './AdminLayout.scss';
 
 const NAV_ITEMS = [
@@ -115,7 +116,9 @@ export default function AdminLayout() {
       </aside>
 
       <main className="adminShell__main">
-        <Outlet />
+        <AdminMfaGate>
+          <Outlet />
+        </AdminMfaGate>
       </main>
     </div>
   );

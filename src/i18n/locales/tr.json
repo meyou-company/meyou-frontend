@@ -1459,6 +1459,8 @@
     "unavailable": "Bu canlı yayın kullanılamıyor: kaldırılmış veya erişime kapatılmış."
   },
   "errors": {
+    "PRIVILEGED_MFA_SETUP_REQUIRED": "Yönetim işlevleri yalnızca iki faktörlü kimlik doğrulama ile kullanılabilir. Ayarlayın ve yeniden giriş yapın. Normal hesabınız her zamanki gibi çalışır.",
+    "PRIVILEGED_MFA_SIGN_IN_REQUIRED": "Yönetim işlevlerini kullanmak için iki faktörlü doğrulama koduyla yeniden giriş yapın.",
     "generic": "Bir şeyler ters gitti. Tekrar dene.",
     "VALIDATION_ERROR": "Girdiğin bilgileri kontrol et.",
     "CITY_NAME_INVALID": "Geçerli bir şehir adı girin",
@@ -2224,6 +2226,11 @@
     }
   },
   "admin": {
+    "mfa": {
+      "title": "İki faktörlü kimlik doğrulama gerekli",
+      "setup": "2FA'yı ayarla",
+      "signIn": "Yeniden giriş yap"
+    },
     "nav": {
       "dashboard": "Kontrol paneli",
       "feedback": "Öneriler",

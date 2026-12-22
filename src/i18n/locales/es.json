@@ -1459,6 +1459,8 @@
     "unavailable": "Este directo no está disponible: se eliminó o el acceso está cerrado."
   },
   "errors": {
+    "PRIVILEGED_MFA_SETUP_REQUIRED": "Las funciones de administración solo están disponibles con la autenticación en dos pasos. Configúrala e inicia sesión de nuevo. Tu cuenta normal funciona como siempre.",
+    "PRIVILEGED_MFA_SIGN_IN_REQUIRED": "Inicia sesión de nuevo con un código de autenticación en dos pasos para usar las funciones de administración.",
     "generic": "Algo salió mal. Inténtalo de nuevo.",
     "VALIDATION_ERROR": "Revisa los datos introducidos.",
     "CITY_NAME_INVALID": "Introduce un nombre de ciudad válido",
@@ -2228,6 +2230,11 @@
     }
   },
   "admin": {
+    "mfa": {
+      "title": "Se requiere autenticación en dos pasos",
+      "setup": "Configurar 2FA",
+      "signIn": "Iniciar sesión de nuevo"
+    },
     "nav": {
       "dashboard": "Panel",
       "feedback": "Sugerencias",

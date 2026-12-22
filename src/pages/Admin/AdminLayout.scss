@@ -563,6 +563,23 @@
   margin-top: 6px;
 }
 
+.adminMfaGate {
+  max-width: 520px;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.adminMfaGate h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.adminMfaGate p {
+  margin: 0;
+  line-height: 1.5;
+}
+
 /* Conflict of interest: «another administrator needed». */
 .adminStatus--CONFLICT {
   margin-inline-start: 6px;
