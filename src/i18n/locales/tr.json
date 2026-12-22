@@ -1778,7 +1778,7 @@
     "historyText": "VIP ödemeleri, kazançlar ve para çekme işlemleri burada tarih, tutar ve durumuyla listelenecek.",
     "rulesTitle": "VIP abonelik kuralları",
     "rulesHint": "Ödeme başladığında geçerli olacak.",
-    "rulesOnce": "Ödeme tek seferliktir.",
+    "rulesOnce": "VIP abonelik ödemesi tek seferliktir ve aylık ücret içermez. VIP erişimi, abone aboneliğini sürdürdüğü sürece geçerlidir. Abone kendi isteğiyle abonelikten çıkarsa ücreti ödenmiş erişim sona erer ve yeniden etkinleştirmek için yeni bir ödeme gerekir. Kendi isteğiyle abonelikten çıkmak para iadesi için gerekçe değildir.",
     "rulesNoRefund": "Abone aboneliğini iptal ederse parası iade edilmez ve profil sahibinin kazancı korunur.",
     "rulesNoRemove": "Profil sahibi VIP abonesini silemez, yalnızca şikâyet edebilir.",
     "rulesModeration": "Şikâyetleri LUNMEYO inceler ve bir kullanıcının engellenmesine yalnızca LUNMEYO karar verir. Engelleme otomatik para iadesi anlamına gelmez.",

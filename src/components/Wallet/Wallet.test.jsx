@@ -134,6 +134,17 @@ describe("no invented money", () => {
   });
 });
 
+describe("VIP rules", () => {
+  it("paid once, a new payment after leaving, no refund: the approved text", async () => {
+    await changeLanguage("uk");
+    show();
+    const rule = screen.getAllByRole("listitem")[0].textContent;
+    expect(rule).toContain("не передбачає щомісячних списань");
+    expect(rule).toContain("для повторної активації необхідна нова оплата");
+    expect(rule).toContain("не є підставою для повернення коштів");
+  });
+});
+
 describe("navigation", () => {
   it("back, notifications and the VIP list", () => {
     show();

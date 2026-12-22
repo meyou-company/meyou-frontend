@@ -2324,7 +2324,7 @@
     "historyText": "VIP payments, earnings and payouts will be listed here with their date, amount and status.",
     "rulesTitle": "VIP subscription rules",
     "rulesHint": "They will apply once payments start.",
-    "rulesOnce": "The payment is made once.",
+    "rulesOnce": "The payment for a VIP subscription is made once, with no monthly charges. VIP access lasts for as long as the subscriber stays subscribed. If the subscriber chooses to unsubscribe, the paid access ends, and a new payment is needed to activate it again. Choosing to unsubscribe is not grounds for a refund.",
     "rulesNoRefund": "If a subscriber unsubscribes, the money is not refunded and the profile owner keeps the earnings.",
     "rulesNoRemove": "A profile owner cannot remove a VIP subscriber, only report them.",
     "rulesModeration": "LUNMEYO reviews reports, and only LUNMEYO decides whether to block a user. Blocking does not automatically mean a refund.",

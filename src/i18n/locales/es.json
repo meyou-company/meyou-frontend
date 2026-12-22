@@ -1780,7 +1780,7 @@
     "historyText": "Aquí aparecerán los pagos VIP, las ganancias y las retiradas con su fecha, importe y estado.",
     "rulesTitle": "Reglas de la suscripción VIP",
     "rulesHint": "Se aplicarán cuando se active el pago.",
-    "rulesOnce": "El pago es único.",
+    "rulesOnce": "El pago de la suscripción VIP es único y no conlleva cargos mensuales. El acceso VIP se mantiene mientras el suscriptor siga suscrito. Si cancela la suscripción voluntariamente, el acceso pagado finaliza y para volver a activarlo se necesita un nuevo pago. La cancelación voluntaria no da derecho a un reembolso.",
     "rulesNoRefund": "Si un suscriptor cancela la suscripción, no se le devuelve el dinero y el propietario del perfil conserva la ganancia.",
     "rulesNoRemove": "El propietario de un perfil no puede eliminar a un suscriptor VIP, solo denunciarlo.",
     "rulesModeration": "LUNMEYO revisa las denuncias y solo LUNMEYO decide si bloquear a un usuario. El bloqueo no implica un reembolso automático.",

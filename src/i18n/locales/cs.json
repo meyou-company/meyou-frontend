@@ -1782,7 +1782,7 @@
     "historyText": "Zde budou VIP platby, připsané částky a výplaty s datem, částkou a stavem.",
     "rulesTitle": "Pravidla VIP předplatného",
     "rulesHint": "Začnou platit po spuštění plateb.",
-    "rulesOnce": "Platba je jednorázová.",
+    "rulesOnce": "Platba za VIP odběr je jednorázová a nezahrnuje žádné měsíční platby. VIP přístup platí, dokud odběratel zůstává přihlášen k odběru. Pokud odběratel odběr dobrovolně zruší, zaplacený přístup končí a k opětovné aktivaci je nutná nová platba. Dobrovolné zrušení odběru není důvodem k vrácení peněz.",
     "rulesNoRefund": "Když odběratel odběr zruší, peníze se mu nevracejí a výdělek majiteli profilu zůstává.",
     "rulesNoRemove": "Majitel profilu nemůže svého VIP odběratele odebrat, může ho jen nahlásit.",
     "rulesModeration": "Nahlášení posuzuje LUNMEYO a jen LUNMEYO rozhoduje o zablokování uživatele. Zablokování neznamená automatické vrácení peněz.",

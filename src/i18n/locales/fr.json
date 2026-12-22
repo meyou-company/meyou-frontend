@@ -1780,7 +1780,7 @@
     "historyText": "Les paiements VIP, les gains et les versements apparaîtront ici avec leur date, leur montant et leur statut.",
     "rulesTitle": "Règles de l’abonnement VIP",
     "rulesHint": "Elles s’appliqueront après le lancement du paiement.",
-    "rulesOnce": "Le paiement est unique.",
+    "rulesOnce": "Le paiement de l’abonnement VIP est unique et n’entraîne aucun prélèvement mensuel. L’accès VIP reste actif tant que l’abonné reste abonné. S’il se désabonne volontairement, l’accès payé prend fin et un nouveau paiement est nécessaire pour le réactiver. Le désabonnement volontaire ne donne pas droit à un remboursement.",
     "rulesNoRefund": "Si un abonné se désabonne, il n’est pas remboursé et le propriétaire du profil conserve son gain.",
     "rulesNoRemove": "Le propriétaire d’un profil ne peut pas supprimer un abonné VIP, il peut seulement le signaler.",
     "rulesModeration": "LUNMEYO examine les signalements et décide seul du blocage d’un utilisateur. Un blocage n’entraîne pas de remboursement automatique.",
