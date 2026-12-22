@@ -1784,7 +1784,6 @@
           "copyFailed": "Could not copy to clipboard",
           "regenerate": "Generate new backup codes",
           "regenerateConfirm": "This invalidates all previous backup codes. Continue?",
-          "regeneratePrompt": "Enter your current 6-digit authenticator code",
           "regeneratedToast": "New backup codes generated",
           "disableTitle": "Disable two-factor authentication",
           "disableIntro": "You will only need your password to sign in. We recommend keeping 2FA enabled.",

@@ -30,6 +30,8 @@ const AUTH_LINKS = {
     'https://play.google.com/store/apps/details?id=com.azure.authenticator',
 };
 
+const EMPTY_STEP_UP = { code: '', password: '', method: 'totp' };
+
 export default function TwoFactorSettingsPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -42,7 +44,9 @@ export default function TwoFactorSettingsPage() {
   const [backupCodes, setBackupCodes] = useState([]);
   const [disableOpen, setDisableOpen] = useState(false);
   const [instructionsOpen, setInstructionsOpen] = useState(false);
-  const [disableForm, setDisableForm] = useState({ code: '', password: '', method: 'totp' });
+  const [disableForm, setDisableForm] = useState(EMPTY_STEP_UP);
+  const [regenerateOpen, setRegenerateOpen] = useState(false);
+  const [regenerateForm, setRegenerateForm] = useState(EMPTY_STEP_UP);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
 
@@ -63,6 +67,19 @@ export default function TwoFactorSettingsPage() {
       setLoading(false);
     }
   }, []);
+
+  /**
+   * Updates the status behind the new backup codes. The codes are shown only once, so the step must not change here
+   * (`loadStatus` would switch to «manage» and hide them). A failure is not an error of the finished action.
+   */
+  const refreshStatusBehindCodes = async (codes) => {
+    setStatus((prev) => ({ ...prev, enabled: true, backupCodesRemaining: codes.length }));
+    try {
+      setStatus(await authApi.getTotpStatus());
+    } catch {
+      // the values set above stay
+    }
+  };
 
   useEffect(() => {
     void loadStatus();
@@ -92,11 +109,12 @@ export default function TwoFactorSettingsPage() {
     try {
       setSubmitting(true);
       const data = await authApi.confirmTotpSetup(code);
-      setBackupCodes(data.backupCodes ?? []);
+      const codes = data.backupCodes ?? [];
+      setBackupCodes(codes);
       setStep('backup');
       setOtpauthUri('');
       toast.success(t('settings.security.items.twoFactor.enabledToast'));
-      await loadStatus();
+      await refreshStatusBehindCodes(codes);
     } catch (err) {
       setConfirmError(getApiErrorMessage(err) || t('settings.security.items.twoFactor.errors.confirmFailed'));
     } finally {
@@ -125,7 +143,7 @@ export default function TwoFactorSettingsPage() {
       });
       toast.success(t('settings.security.items.twoFactor.disabledToast'));
       setDisableOpen(false);
-      setDisableForm({ code: '', password: '', method: 'totp' });
+      setDisableForm(EMPTY_STEP_UP);
       await loadStatus();
       setStep('status');
     } catch (err) {
@@ -135,20 +153,37 @@ export default function TwoFactorSettingsPage() {
     }
   };
 
-  const regenerate = async () => {
+  const toggleRegenerate = (open) => {
+    setRegenerateForm(EMPTY_STEP_UP);
+    setRegenerateOpen(open);
+  };
+
+  /** Needs the same confirmation as turning 2FA off: the password (if the account has one) and a second-factor code. */
+  const regenerate = async (e) => {
+    e.preventDefault();
+    const code = regenerateForm.code.trim();
+    if (!code) {
+      toast.error(t('auth.mfa.errors.codeRequired'));
+      return;
+    }
     if (!window.confirm(t('settings.security.items.twoFactor.regenerateConfirm'))) return;
-    const code = window.prompt(t('settings.security.items.twoFactor.regeneratePrompt'));
-    if (!code?.trim()) return;
     try {
+      setSubmitting(true);
       const data = await authApi.regenerateTotpBackup({
-        code: code.trim(),
-        method: 'totp',
+        code,
+        method: regenerateForm.method,
+        password: regenerateForm.password || undefined,
       });
-      setBackupCodes(data.backupCodes ?? []);
+      const codes = data.backupCodes ?? [];
+      setBackupCodes(codes);
       setStep('backup');
+      toggleRegenerate(false);
       toast.success(t('settings.security.items.twoFactor.regeneratedToast'));
+      await refreshStatusBehindCodes(codes);
     } catch (err) {
       toast.error(getApiErrorMessage(err));
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -293,12 +328,32 @@ export default function TwoFactorSettingsPage() {
                 <button
                   type="button"
                   className="two-factor__outline-btn"
-                  onClick={regenerate}
+                  onClick={() => toggleRegenerate(!regenerateOpen)}
+                  aria-expanded={regenerateOpen}
                 >
                   <LuRefreshCw aria-hidden />
                   <span>{t(`${prefix}.regenerate`)}</span>
                 </button>
               </div>
+              {regenerateOpen ? (
+                <form className="two-factor__disable-form two-factor__regenerate-form" onSubmit={regenerate}>
+                  <StepUpFields
+                    form={regenerateForm}
+                    setForm={setRegenerateForm}
+                    t={t}
+                    prefix={prefix}
+                    disabled={submitting}
+                  />
+                  <div className="two-factor__danger-actions">
+                    <button type="button" className="two-factor__ghost-btn" onClick={() => toggleRegenerate(false)}>
+                      {t('common.cancel')}
+                    </button>
+                    <button type="submit" className="two-factor__cta" disabled={submitting}>
+                      {t(`${prefix}.regenerate`)}
+                    </button>
+                  </div>
+                </form>
+              ) : null}
             </div>
 
             <div className="two-factor__card settings-card">
@@ -344,7 +399,11 @@ export default function TwoFactorSettingsPage() {
                   </ol>
                 </div>
               ) : null}
-              <button type="button" className="two-factor__menu-row" onClick={regenerate}>
+              <button
+                type="button"
+                className="two-factor__menu-row"
+                onClick={() => toggleRegenerate(true)}
+              >
                 <span className="two-factor__icon two-factor__icon--muted" aria-hidden>
                   <LuKeyRound />
                 </span>
@@ -376,26 +435,11 @@ export default function TwoFactorSettingsPage() {
                 </button>
               ) : (
                 <form className="two-factor__disable-form" onSubmit={disable}>
-                  <MethodSelect
-                    value={disableForm.method}
-                    onChange={(method) => setDisableForm((f) => ({ ...f, method }))}
+                  <StepUpFields
+                    form={disableForm}
+                    setForm={setDisableForm}
                     t={t}
                     prefix={prefix}
-                  />
-                  <MfaCodeField
-                    label={t(`${prefix}.codePlaceholder`)}
-                    value={disableForm.code}
-                    onChange={(code) => setDisableForm((f) => ({ ...f, code }))}
-                    mode={disableForm.method === 'totp' ? 'totp' : 'backup'}
-                    variant={disableForm.method === 'totp' ? 'cells' : 'single'}
-                    disabled={submitting}
-                  />
-                  <SettingsPasswordInput
-                    className="two-factor__settings-input"
-                    value={disableForm.password}
-                    onChange={(ev) => setDisableForm((f) => ({ ...f, password: ev.target.value }))}
-                    placeholder={t(`${prefix}.passwordPlaceholder`)}
-                    aria-label={t(`${prefix}.passwordPlaceholder`)}
                     disabled={submitting}
                   />
                   <div className="two-factor__danger-actions">
@@ -464,6 +508,36 @@ function BackupList({ codes, t, prefix, onCopyAll, onDone }) {
         </div>
       </OnboardingStep>
     </div>
+  );
+}
+
+function StepUpFields({ form, setForm, t, prefix, disabled }) {
+  const isTotp = form.method === 'totp';
+  return (
+    <>
+      <MethodSelect
+        value={form.method}
+        onChange={(method) => setForm((f) => ({ ...f, method, code: '' }))}
+        t={t}
+        prefix={prefix}
+      />
+      <MfaCodeField
+        label={t(`${prefix}.codePlaceholder`)}
+        value={form.code}
+        onChange={(code) => setForm((f) => ({ ...f, code }))}
+        mode={isTotp ? 'totp' : 'backup'}
+        variant={isTotp ? 'cells' : 'single'}
+        disabled={disabled}
+      />
+      <SettingsPasswordInput
+        className="two-factor__settings-input"
+        value={form.password}
+        onChange={(ev) => setForm((f) => ({ ...f, password: ev.target.value }))}
+        placeholder={t(`${prefix}.passwordPlaceholder`)}
+        aria-label={t(`${prefix}.passwordPlaceholder`)}
+        disabled={disabled}
+      />
+    </>
   );
 }
 

@@ -1224,7 +1224,6 @@
           "backupRemaining": "Kullanılmamış yedek kodlar: {{count}}",
           "regenerate": "Yeni yedek kodlar oluştur",
           "regenerateConfirm": "Önceki tüm yedek kodlar geçersiz olacak. Devam edilsin mi?",
-          "regeneratePrompt": "Kimlik doğrulama uygulamandaki güncel 6 haneli kodu gir",
           "regeneratedToast": "Yeni yedek kodlar oluşturuldu",
           "disableTitle": "İki adımlı doğrulamayı kapat",
           "methodTotp": "Kimlik doğrulama kodu",

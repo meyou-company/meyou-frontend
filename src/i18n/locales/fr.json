@@ -1224,7 +1224,6 @@
           "backupRemaining": "Codes de secours inutilisés : {{count}}",
           "regenerate": "Générer de nouveaux codes de secours",
           "regenerateConfirm": "Tous les anciens codes de secours seront invalidés. Continuer ?",
-          "regeneratePrompt": "Saisissez le code à 6 chiffres actuel de votre application",
           "regeneratedToast": "Nouveaux codes de secours générés",
           "disableTitle": "Désactiver l’authentification à deux facteurs",
           "methodTotp": "Code de l’application",
