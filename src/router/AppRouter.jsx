@@ -218,6 +218,7 @@ function AppLayout() {
                 <Route path="/auth/forgot-password" element={<LazyPages.ForgotPassword />} />
                 <Route path="/auth/reset/verify-code" element={<LazyPages.VerifyResetCodePage />} />
                 <Route path="/auth/reset/new-password" element={<LazyPages.ResetNewPasswordPage />} />
+                <Route path="/auth/reset/link" element={<LazyPages.ResetLinkPage />} />
 
                 <Route path="/auth/callback" element={<LazyPages.AuthCallback />} />
                 <Route path="*" element={<LazyPages.NotFoundPage />} />

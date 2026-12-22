@@ -748,6 +748,16 @@
         "resendFailed": "Failed to send code"
       }
     },
+    "resetLink": {
+      "invalidTitle": "This link doesn’t work",
+      "invalidText": "The link has expired or was already used. It is valid for 15 minutes and works once. Request a new email.",
+      "requestNew": "Request a new email",
+      "checkFailed": "We couldn’t check the link. Check your connection and try again.",
+      "retry": "Try again",
+      "openInApp": "Open in the LUNMEYO app",
+      "orHere": "or enter a new password here",
+      "hint": "Instead of the code you can open the link in the email: it is valid for 15 minutes. If the email has no code, use the link."
+    },
     "verifyResetCode": {
       "title": "Reset password",
       "subtitle": "We sent a password reset code to your email. If it has not arrived, check Spam or use resend.",
@@ -2022,7 +2032,7 @@
     "NOT_FOUND": "Not found.",
     "CONFLICT": "Data conflict.",
     "RATE_LIMITED": "Too many requests. Try again later.",
-    "RATE_LIMITED_RETRY": "Upload limit reached for now. Try again in {{seconds}} seconds.",
+    "RATE_LIMITED_RETRY": "Too many attempts. Try again in {{time}}.",
     "MEDIA_UPLOAD_FAILED": "Could not upload the file. Try again.",
     "MEDIA_UPLOAD_CLOUDINARY_FAILED": "File upload failed. Try again.",
     "CHAT_IMAGE_TOO_LARGE_INPUT": "Photo must be 50 MB or less.",
@@ -2048,6 +2058,7 @@
     "INTERNAL_ERROR": "Internal server error.",
     "EMAIL_ALREADY_VERIFIED": "Email is already verified.",
     "INVALID_VERIFICATION_CODE": "Invalid verification code.",
+    "RESET_LINK_INVALID": "The link has expired or was already used. It is valid for 15 minutes and works once. Request a new email.",
     "VERIFICATION_CODE_EXPIRED": "Verification code has expired.",
     "VERIFICATION_ATTEMPTS_EXCEEDED": "Too many attempts. Request a new code.",
     "VERIFICATION_RESEND_COOLDOWN": "Wait {{seconds}} seconds before resending the code.",

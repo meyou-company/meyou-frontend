@@ -27,7 +27,7 @@ describe('getApiErrorMessage — upload / rate limit', () => {
     expect(getRetryAfterSeconds(err)).toBe(42);
     const message = getApiErrorMessage(err);
     expect(message).toMatch(/42/);
-    expect(message).toMatch(/Upload limit/i);
+    expect(message).toMatch(/Too many attempts\. Try again in 42/);
   });
 
   it('maps HTTP 429 without body code using Retry-After header', () => {

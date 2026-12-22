@@ -10,6 +10,7 @@ export const PUBLIC_PATHS = [
   '/auth/forgot-password',
   '/auth/reset/verify-code',
   '/auth/reset/new-password',
+  '/auth/reset/link',
   '/auth/verify-email',
   '/auth/mfa',
   '/auth/reactivate',

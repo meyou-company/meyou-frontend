@@ -135,6 +135,16 @@ describe('new backup codes', () => {
     });
   });
 
+  it('a wrong code is explained in the user language, not with the server text', async () => {
+    api.regenerateTotpBackup.mockRejectedValue({
+      response: { status: 401, data: { code: 'MFA_INVALID_CODE', message: 'Invalid MFA code' } },
+    });
+    const form = await openForm();
+    typeCode(form, '123456');
+    fireEvent.submit(form);
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('auth.mfa.errors.invalidCode'));
+  });
+
   it('keeps the form open after an error, and sends nothing without a code or confirmation', async () => {
     const form = await openForm();
     fireEvent.submit(form);

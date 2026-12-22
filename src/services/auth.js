@@ -1,14 +1,28 @@
+import { SIX_DIGIT_CODE_PARAMS } from "../constants/verificationCode";
 import { api, postSessionRefresh } from "./api";
 import { dedupeAsync } from "../utils/dedupeAsync";
 
 const ME_DEDUPE_KEY = "auth:me";
+
+/** A wrong password or 2FA code is no reason to refresh the session and send it again: that counts as a second attempt. */
+const STEP_UP_CONFIG = Object.freeze({
+  noRefreshOn401Codes: Object.freeze([
+    "INVALID_CREDENTIALS",
+    "REAUTH_REQUIRED",
+    "MFA_STEP_UP_REQUIRED",
+    "MFA_INVALID_CODE",
+    "MFA_TOTP_REPLAY",
+  ]),
+});
 
 const REACTIVATION_REQUEST_CONFIG = Object.freeze({ skipAuth: true, skipBearer: true });
 
 export const authApi = {
   // ===== AUTH =====
   async register(payload) {
-    const { data } = await api.post("/auth/register", payload);
+    const { data } = await api.post("/auth/register", payload, {
+      params: SIX_DIGIT_CODE_PARAMS,
+    });
     return data;
   },
 
@@ -37,17 +51,17 @@ export const authApi = {
   },
 
   async confirmTotpSetup(code) {
-    const { data } = await api.post("/auth/totp/confirm", { code });
+    const { data } = await api.post("/auth/totp/confirm", { code }, STEP_UP_CONFIG);
     return data;
   },
 
   async disableTotp(payload) {
-    const { data } = await api.post("/auth/totp/disable", payload);
+    const { data } = await api.post("/auth/totp/disable", payload, STEP_UP_CONFIG);
     return data;
   },
 
   async regenerateTotpBackup(payload) {
-    const { data } = await api.post("/auth/totp/backup/regenerate", payload);
+    const { data } = await api.post("/auth/totp/backup/regenerate", payload, STEP_UP_CONFIG);
     return data;
   },
 
@@ -151,7 +165,9 @@ export const authApi = {
   },
 
   async resendEmailCode() {
-    const { data } = await api.post("/verification/resend");
+    const { data } = await api.post("/verification/resend", undefined, {
+      params: SIX_DIGIT_CODE_PARAMS,
+    });
     return data;
   },
 

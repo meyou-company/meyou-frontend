@@ -202,6 +202,16 @@
       },
       "subtitleAfterLogin": "Votre compte n’est pas encore vérifié. Appuyez sur « Renvoyer le code » pour recevoir un code de vérification par e-mail. Vous pouvez aussi recevoir une alerte de nouvelle connexion — ce n’est pas le code de vérification."
     },
+    "resetLink": {
+      "invalidTitle": "Ce lien n’est pas valide",
+      "invalidText": "Le lien a expiré ou a déjà été utilisé. Il est valable 15 minutes et une seule fois. Demandez un nouvel e-mail.",
+      "requestNew": "Demander un nouvel e-mail",
+      "checkFailed": "Impossible de vérifier le lien. Vérifiez votre connexion et réessayez.",
+      "retry": "Réessayer",
+      "openInApp": "Ouvrir dans l’application LUNMEYO",
+      "orHere": "ou saisissez un nouveau mot de passe ici",
+      "hint": "Au lieu du code, vous pouvez ouvrir le lien de l’e-mail : il est valable 15 minutes. Si l’e-mail ne contient pas de code, utilisez le lien."
+    },
     "verifyResetCode": {
       "title": "Réinitialiser le mot de passe",
       "subtitle": "Nous avons envoyé un code de réinitialisation à votre e-mail. S’il n’arrive pas, vérifiez les indésirables ou renvoyez le code.",
@@ -1475,7 +1485,7 @@
     "NOT_FOUND": "Introuvable.",
     "CONFLICT": "Conflit de données.",
     "RATE_LIMITED": "Trop de requêtes. Réessayez plus tard.",
-    "RATE_LIMITED_RETRY": "Limite de téléversement atteinte temporairement. Réessayez dans {{seconds}} secondes.",
+    "RATE_LIMITED_RETRY": "Trop de tentatives. Réessayez dans {{time}}.",
     "MEDIA_UPLOAD_FAILED": "Impossible de téléverser le fichier. Réessayez.",
     "MEDIA_UPLOAD_CLOUDINARY_FAILED": "Échec du téléversement. Réessayez.",
     "CHAT_IMAGE_TOO_LARGE_INPUT": "La photo ne doit pas dépasser 50 Mo.",
@@ -1501,6 +1511,7 @@
     "INTERNAL_ERROR": "Erreur interne du serveur.",
     "EMAIL_ALREADY_VERIFIED": "L’e-mail est déjà vérifié.",
     "INVALID_VERIFICATION_CODE": "Code de vérification invalide.",
+    "RESET_LINK_INVALID": "Le lien a expiré ou a déjà été utilisé. Il est valable 15 minutes et une seule fois. Demandez un nouvel e-mail.",
     "VERIFICATION_CODE_EXPIRED": "Le code de vérification a expiré.",
     "VERIFICATION_ATTEMPTS_EXCEEDED": "Trop de tentatives. Demandez un nouveau code.",
     "VERIFICATION_RESEND_COOLDOWN": "Attendez {{seconds}} s avant de renvoyer le code.",

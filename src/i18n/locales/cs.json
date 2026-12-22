@@ -202,6 +202,16 @@
       },
       "subtitleAfterLogin": "Váš účet ještě není ověřen. Klepněte na „Znovu odeslat kód“ pro doručení ověřovacího kódu e-mailem. Můžete také dostat samostatné upozornění na nové přihlášení — to není ověřovací kód."
     },
+    "resetLink": {
+      "invalidTitle": "Odkaz není platný",
+      "invalidText": "Platnost odkazu vypršela, nebo už byl použit. Platí 15 minut a funguje jednou. Vyžádejte si nový e-mail.",
+      "requestNew": "Vyžádat nový e-mail",
+      "checkFailed": "Odkaz se nepodařilo ověřit. Zkontrolujte připojení a zkuste to znovu.",
+      "retry": "Zkusit znovu",
+      "openInApp": "Otevřít v aplikaci LUNMEYO",
+      "orHere": "nebo zadejte nové heslo zde",
+      "hint": "Místo kódu můžete otevřít odkaz z e-mailu: platí 15 minut. Pokud v e-mailu kód není, použijte odkaz."
+    },
     "verifyResetCode": {
       "title": "Obnovení hesla",
       "subtitle": "Na e-mail jsme odeslali kód pro změnu hesla. Pokud nedorazil, zkontrolujte Spam nebo kód odešlete znovu.",
@@ -1475,7 +1485,7 @@
     "NOT_FOUND": "Nenalezeno.",
     "CONFLICT": "Konflikt dat.",
     "RATE_LIMITED": "Příliš mnoho požadavků. Zkuste to později.",
-    "RATE_LIMITED_RETRY": "Dočasně překročen limit nahrávání. Zkuste to znovu za {{seconds}} s.",
+    "RATE_LIMITED_RETRY": "Příliš mnoho pokusů. Zkuste to znovu za {{time}}.",
     "MEDIA_UPLOAD_FAILED": "Soubor se nepodařilo nahrát. Zkuste to znovu.",
     "MEDIA_UPLOAD_CLOUDINARY_FAILED": "Nahrání souboru selhalo. Zkuste to znovu.",
     "CHAT_IMAGE_TOO_LARGE_INPUT": "Fotografie může mít nejvýše 50 MB.",
@@ -1501,6 +1511,7 @@
     "INTERNAL_ERROR": "Interní chyba serveru.",
     "EMAIL_ALREADY_VERIFIED": "E-mail je již ověřen.",
     "INVALID_VERIFICATION_CODE": "Neplatný ověřovací kód.",
+    "RESET_LINK_INVALID": "Platnost odkazu vypršela, nebo už byl použit. Platí 15 minut a funguje jednou. Vyžádejte si nový e-mail.",
     "VERIFICATION_CODE_EXPIRED": "Platnost ověřovacího kódu vypršela.",
     "VERIFICATION_ATTEMPTS_EXCEEDED": "Příliš mnoho pokusů. Požádejte o nový kód.",
     "VERIFICATION_RESEND_COOLDOWN": "Před opětovným odesláním kódu počkejte {{seconds}} s.",

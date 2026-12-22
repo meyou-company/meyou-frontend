@@ -12,7 +12,7 @@ import {
 import { QRCodeSVG } from 'qrcode.react';
 import { toast } from 'sonner';
 import { authApi } from '../../services/auth';
-import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
+import { getApiErrorCode, getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import { parseOtpauthSecret } from '../../utils/parseOtpauthSecret';
 import MfaCodeField from '../../components/Auth/MfaCodeField';
 import SettingsPasswordInput from '../../components/Settings/SettingsPasswordInput';
@@ -29,6 +29,12 @@ const AUTH_LINKS = {
   msAndroid:
     'https://play.google.com/store/apps/details?id=com.azure.authenticator',
 };
+
+function confirmationErrorMessage(err, t) {
+  const code = getApiErrorCode(err);
+  if (code === 'MFA_INVALID_CODE' || code === 'MFA_TOTP_REPLAY') return t('auth.mfa.errors.invalidCode');
+  return getApiErrorMessage(err);
+}
 
 const EMPTY_STEP_UP = { code: '', password: '', method: 'totp' };
 
@@ -116,7 +122,7 @@ export default function TwoFactorSettingsPage() {
       toast.success(t('settings.security.items.twoFactor.enabledToast'));
       await refreshStatusBehindCodes(codes);
     } catch (err) {
-      setConfirmError(getApiErrorMessage(err) || t('settings.security.items.twoFactor.errors.confirmFailed'));
+      setConfirmError(confirmationErrorMessage(err, t) || t('settings.security.items.twoFactor.errors.confirmFailed'));
     } finally {
       setSubmitting(false);
     }
@@ -147,7 +153,7 @@ export default function TwoFactorSettingsPage() {
       await loadStatus();
       setStep('status');
     } catch (err) {
-      toast.error(getApiErrorMessage(err));
+      toast.error(confirmationErrorMessage(err, t));
     } finally {
       setSubmitting(false);
     }
@@ -181,7 +187,7 @@ export default function TwoFactorSettingsPage() {
       toast.success(t('settings.security.items.twoFactor.regeneratedToast'));
       await refreshStatusBehindCodes(codes);
     } catch (err) {
-      toast.error(getApiErrorMessage(err));
+      toast.error(confirmationErrorMessage(err, t));
     } finally {
       setSubmitting(false);
     }
