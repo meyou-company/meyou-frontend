@@ -1224,7 +1224,6 @@
           "backupRemaining": "Nevyužité záložní kódy: {{count}}",
           "regenerate": "Vygenerovat nové záložní kódy",
           "regenerateConfirm": "Všechny předchozí záložní kódy přestanou platit. Pokračovat?",
-          "regeneratePrompt": "Zadejte aktuální šestimístný kód z ověřovací aplikace",
           "regeneratedToast": "Nové záložní kódy byly vygenerovány",
           "disableTitle": "Vypnout dvoufázové ověření",
           "methodTotp": "Kód z ověřovací aplikace",

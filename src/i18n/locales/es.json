@@ -1224,7 +1224,6 @@
           "backupRemaining": "Códigos de respaldo sin usar: {{count}}",
           "regenerate": "Generar nuevos códigos de respaldo",
           "regenerateConfirm": "Todos los códigos de respaldo anteriores dejarán de ser válidos. ¿Continuar?",
-          "regeneratePrompt": "Introduce el código actual de 6 dígitos de tu app de autenticación",
           "regeneratedToast": "Nuevos códigos de respaldo generados",
           "disableTitle": "Desactivar la verificación en dos pasos",
           "methodTotp": "Código de la app de autenticación",
