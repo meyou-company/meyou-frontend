@@ -2576,7 +2576,7 @@
       },
       "hold": {
         "title": "Prolongation justifiée",
-        "rule": "Jusqu’à 12 mois à partir d’aujourd’hui, jamais au-delà de 24 mois après la conservation. Le motif est journalisé.",
+        "rule": "La preuve n’est jamais conservée plus de 12 mois après son enregistrement — ni après une décision, ni avec une prolongation, même répétée. Le motif est inscrit au journal.",
         "period": "Durée",
         "days": "{{count}} jours",
         "reason": "Motif",
@@ -2584,7 +2584,7 @@
         "save": "Prolonger",
         "lift": "Annuler la prolongation",
         "saved": "Délai de conservation modifié.",
-        "capped": "Délai limité : pas plus de 24 mois après la conservation.",
+        "capped": "Durée limitée : pas plus de 12 mois après l’enregistrement de la preuve.",
         "error": "Impossible de modifier le délai.",
         "active": "Une prolongation justifiée est en cours."
       }

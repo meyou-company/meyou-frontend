@@ -2572,7 +2572,7 @@
       },
       "hold": {
         "title": "Gerekçeli uzatma",
-        "rule": "Bugünden itibaren en fazla 12 ay ve kayıttan sonra en fazla 24 ay. Gerekçe günlüğe yazılır.",
+        "rule": "Kanıt, kaydedildiği andan itibaren asla 12 aydan uzun saklanmaz — ne karardan sonra ne de uzatmayla, tekrarlansa bile. Gerekçe günlüğe yazılır.",
         "period": "Süre",
         "days": "{{count}} gün",
         "reason": "Gerekçe",
@@ -2580,7 +2580,7 @@
         "save": "Uzat",
         "lift": "Uzatmayı iptal et",
         "saved": "Saklama süresi değiştirildi.",
-        "capped": "Süre sınırlandı: kayıttan sonra en fazla 24 ay.",
+        "capped": "Süre sınırlandı: kanıtın kaydedilmesinden itibaren en fazla 12 ay.",
         "error": "Süre değiştirilemedi.",
         "active": "Gerekçeli uzatma etkin."
       }
