@@ -55,6 +55,16 @@ describe('number of cells for emailed codes', () => {
     await waitFor(() => expect(cells()).toHaveLength(6));
   });
 
+  it('a code that lands in one cell at once (autofill) is spread; a digit over a filled cell replaces it', () => {
+    render(<VerifyResetCodeForm email="ada@example.com" codeLength={6} />);
+    fireEvent.change(cells()[0], { target: { value: '048213' } });
+    expect(cells().map((c) => c.value).join('')).toBe('048213');
+    fireEvent.change(cells()[1], { target: { value: '47' } });
+    expect(cells().map((c) => c.value).join('')).toBe('078213');
+    fireEvent.change(cells()[1], { target: { value: '' } });
+    expect(cells().map((c) => c.value)).toEqual(['0', '', '8', '2', '1', '3']);
+  });
+
   it('email confirmation: the length comes from the status, digits already typed stay', async () => {
     let answer;
     verificationStatus.mockReturnValue(new Promise((resolve) => (answer = resolve)));

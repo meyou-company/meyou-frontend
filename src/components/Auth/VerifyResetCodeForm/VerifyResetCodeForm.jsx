@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { useAuthStore } from "../../../zustand/useAuthStore";
 import { useForceDarkTheme } from "../../../hooks/useForceDarkTheme";
 import { useResendCooldown } from "../../../hooks/useResendCooldown";
-import { codeCells, RESEND_COOLDOWN_SECONDS } from "../../../constants/verificationCode";
+import { codeCells, enterDigits, RESEND_COOLDOWN_SECONDS } from "../../../constants/verificationCode";
 import { getApiErrorMessage, getRetryAfterSeconds } from "../../../utils/getApiErrorMessage";
 import { isIcloudMailbox } from "../../../utils/icloudEmail";
 import BrandLogo from "../../BrandLogo/BrandLogo";
@@ -43,15 +43,9 @@ export default function VerifyResetCodeForm({ onBack, onSuccess, email, codeLeng
 
   const handleChange = (idx, e) => {
     setSubmitError("");
-    const digit = (e.target.value || "").replace(/\D/g, "").slice(0, 1);
-
-    setCode((prev) => {
-      const next = [...prev];
-      next[idx] = digit;
-      return next;
-    });
-
-    if (digit && idx < cells - 1) focusIndex(idx + 1);
+    const { next, focus } = enterDigits(code, idx, e.target.value);
+    setCode(next);
+    if (focus !== idx) focusIndex(focus);
   };
 
   const handleKeyDown = (idx, e) => {
@@ -200,7 +194,6 @@ export default function VerifyResetCodeForm({ onBack, onSuccess, email, codeLeng
               inputMode="numeric"
               autoComplete="one-time-code"
               pattern="[0-9]*"
-              maxLength={1}
               value={val}
               onChange={(e) => handleChange(idx, e)}
               onKeyDown={(e) => handleKeyDown(idx, e)}
