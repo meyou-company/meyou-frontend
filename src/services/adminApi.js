@@ -197,6 +197,32 @@ export const adminApi = {
     return data;
   },
 
+  /**
+   * Moderation evidence (STAGE-02 C, ADMIN with 2FA). Every call is audit-logged on the server; links live 5 minutes
+   * and must never be stored, shared or downloaded.
+   */
+  async getEvidence(evidenceId) {
+    const { data } = await api.get(apiPath(`/admin/evidence/${encodeURIComponent(evidenceId)}`));
+    return data;
+  },
+
+  async openEvidenceMedia(evidenceId, mediaId) {
+    const { data } = await api.post(
+      apiPath(
+        `/admin/evidence/${encodeURIComponent(evidenceId)}/media/${encodeURIComponent(mediaId)}/open`,
+      ),
+    );
+    return data;
+  },
+
+  async setEvidenceHold(evidenceId, { days, reason }) {
+    const { data } = await api.put(
+      apiPath(`/admin/evidence/${encodeURIComponent(evidenceId)}/hold`),
+      { days: days ?? null, reason },
+    );
+    return data;
+  },
+
   async unbanUser(userId, body) {
     const { data } = await api.post(
       apiPath(`/admin/users/${encodeURIComponent(userId)}/unban`),

@@ -1595,7 +1595,15 @@
     "ACCOUNT_LIFECYCLE_UNAVAILABLE": "El servicio no está disponible temporalmente. No se ha cambiado nada; inténtalo más tarde.",
     "ACCOUNT_DELETION_UNAVAILABLE": "La eliminación de la cuenta no está disponible ahora.",
     "ACCOUNT_DEACTIVATION_UNAVAILABLE": "La desactivación de la cuenta no está disponible ahora.",
-    "MODERATION_CONFLICT_OF_INTEREST": "Debe decidir otro administrador: usted es parte de este caso."
+    "MODERATION_CONFLICT_OF_INTEREST": "Debe decidir otro administrador: usted es parte de este caso.",
+    "EVIDENCE_ACCESS_DENIED": "Solo un administrador en una sesión activa puede abrir las pruebas.",
+    "EVIDENCE_MFA_REQUIRED": "Se requiere autenticación en dos pasos: actívela o vuelva a iniciar sesión con un código.",
+    "EVIDENCE_LINK_EXPIRED": "El enlace del archivo ha caducado. Ábralo de nuevo.",
+    "EVIDENCE_LINK_INVALID": "El enlace del archivo no es válido.",
+    "EVIDENCE_NOT_FOUND": "No se encontró la prueba.",
+    "EVIDENCE_MEDIA_NOT_AVAILABLE": "Este archivo no se puede abrir.",
+    "EVIDENCE_AUDIT_REQUIRED": "Las pruebas no están disponibles mientras el registro de acciones esté desactivado.",
+    "EVIDENCE_HOLD_INVALID": "El plazo de conservación no puede cambiarse así."
   },
   "gifts": {
     "loadMore": "Cargar más",
@@ -2504,6 +2512,73 @@
         "MESSAGE_REPORT": "Denuncia de mensaje",
         "MUSIC_TRACK": "Pista de música",
         "FEEDBACK": "Comentario"
+      }
+    },
+    "evidence": {
+      "title": "Prueba",
+      "none": "No se guardó ninguna prueba (la denuncia es anterior a su conservación).",
+      "open": "Ver la prueba",
+      "logged": "Cada consulta queda registrada en el registro de acciones.",
+      "capturedAt": "Guardada el",
+      "keptUntil": "Se conserva hasta",
+      "text": "Texto",
+      "files": "Archivos",
+      "show": "Mostrar",
+      "play": "Reproducir",
+      "reload": "Abrir de nuevo",
+      "linkExpired": "El enlace de 5 minutos ha caducado.",
+      "openError": "No se pudo abrir el archivo.",
+      "loadError": "No se pudo cargar la prueba.",
+      "mfaRequired": "Las pruebas solo se abren en una sesión con autenticación en dos pasos. Actívela o vuelva a iniciar sesión con un código.",
+      "mfaOpen": "Ajustes de 2FA",
+      "status": {
+        "READY": "Guardada por completo",
+        "PARTIAL": "Guardada en parte",
+        "FAILED": "No guardada",
+        "CAPTURING": "Copiándose",
+        "PURGED": "Eliminada (plazo vencido)"
+      },
+      "statusHint": {
+        "READY": "Se guardaron el texto y todos los archivos.",
+        "PARTIAL": "No se pudo guardar una parte: vea los archivos.",
+        "FAILED": "No se pudo guardar nada. Revise el original mientras exista.",
+        "CAPTURING": "Los archivos aún se copian al almacenamiento protegido. Inténtelo en unos minutos.",
+        "PURGED": "El plazo de conservación terminó; el contenido se eliminó."
+      },
+      "mediaStatus": {
+        "PENDING": "copiándose",
+        "COPIED": "guardado",
+        "UNAVAILABLE": "no disponible",
+        "FAILED": "no guardado",
+        "PURGED": "eliminado"
+      },
+      "reason": {
+        "ORIGINAL_GONE": "El original ya se había eliminado — no hay copia.",
+        "TOO_LARGE": "El archivo es demasiado grande para guardarlo.",
+        "TOO_MANY": "Demasiados archivos: se guardaron los 10 primeros.",
+        "COPY_FAILED": "La copia falló.",
+        "DOCUMENT": "Documento: solo información, sin vista.",
+        "DELETED_BY_RETENTION": "Eliminado al terminar el plazo.",
+        "PENDING": "Aún se está copiando."
+      },
+      "textState": {
+        "NONE": "Sin texto.",
+        "NOT_KEPT": "El texto no se guardó.",
+        "UNREADABLE": "El texto no se puede descifrar."
+      },
+      "hold": {
+        "title": "Prórroga justificada",
+        "rule": "Hasta 12 meses desde hoy y nunca más de 24 meses desde que se guardó. El motivo queda registrado.",
+        "period": "Plazo",
+        "days": "{{count}} días",
+        "reason": "Motivo",
+        "reasonHint": "P. ej., solicitud policial n.º … (al menos 10 caracteres)",
+        "save": "Prorrogar",
+        "lift": "Cancelar la prórroga",
+        "saved": "Plazo de conservación cambiado.",
+        "capped": "Plazo limitado: no más de 24 meses desde que se guardó.",
+        "error": "No se pudo cambiar el plazo.",
+        "active": "Hay una prórroga justificada vigente."
       }
     }
   },

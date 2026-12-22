@@ -6,6 +6,7 @@ import { adminApi } from '../../services/adminApi';
 import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import { formatDate, formatUserLabel, formatUserSubline, profilePath } from './adminUtils';
 import { ConflictBadge, ConflictNotice } from './AdminConflict';
+import AdminEvidence from './AdminEvidence';
 
 const STATUS_FILTERS = ['ALL', 'PENDING', 'REVIEWED', 'DISMISSED'];
 const LIMIT = 20;
@@ -154,6 +155,10 @@ function ContentReportModal({ kind, report, onClose, onUpdated }) {
 
         <h3>{t('admin.contentReports.content')}</h3>
         <ContentDetails kind={kind} report={report} />
+        <AdminEvidence
+          summary={report.evidence}
+          conflictOfInterest={report.conflictOfInterest}
+        />
 
         {confirmDismiss ? <p>{t('admin.contentReports.confirmDismiss')}</p> : null}
         <div className="adminModal__actions">

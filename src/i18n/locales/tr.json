@@ -1595,7 +1595,15 @@
     "ACCOUNT_LIFECYCLE_UNAVAILABLE": "Hizmet geçici olarak kullanılamıyor. Hiçbir şey değiştirilmedi — lütfen daha sonra tekrar deneyin.",
     "ACCOUNT_DELETION_UNAVAILABLE": "Hesap silme şu anda kullanılamıyor.",
     "ACCOUNT_DEACTIVATION_UNAVAILABLE": "Hesabı devre dışı bırakma şu anda kullanılamıyor.",
-    "MODERATION_CONFLICT_OF_INTEREST": "Kararı başka bir yönetici vermeli: bu davada taraf sizsiniz."
+    "MODERATION_CONFLICT_OF_INTEREST": "Kararı başka bir yönetici vermeli: bu davada taraf sizsiniz.",
+    "EVIDENCE_ACCESS_DENIED": "Kanıtları yalnızca etkin oturumdaki bir yönetici açabilir.",
+    "EVIDENCE_MFA_REQUIRED": "İki adımlı doğrulama gerekli: etkinleştirin veya kodla yeniden giriş yapın.",
+    "EVIDENCE_LINK_EXPIRED": "Dosya bağlantısının süresi doldu. Yeniden açın.",
+    "EVIDENCE_LINK_INVALID": "Dosya bağlantısı geçersiz.",
+    "EVIDENCE_NOT_FOUND": "Kanıt bulunamadı.",
+    "EVIDENCE_MEDIA_NOT_AVAILABLE": "Bu dosya açılamaz.",
+    "EVIDENCE_AUDIT_REQUIRED": "Yönetici işlem günlüğü kapalıyken kanıtlar kullanılamaz.",
+    "EVIDENCE_HOLD_INVALID": "Saklama süresi bu şekilde değiştirilemez."
   },
   "gifts": {
     "loadMore": "Daha fazla yükle",
@@ -2500,6 +2508,73 @@
         "MESSAGE_REPORT": "Mesaj şikâyeti",
         "MUSIC_TRACK": "Müzik parçası",
         "FEEDBACK": "Geri bildirim"
+      }
+    },
+    "evidence": {
+      "title": "Kanıt",
+      "none": "Kanıt saklanmadı (şikâyet, kanıt saklama başlamadan önce yapıldı).",
+      "open": "Kanıtı görüntüle",
+      "logged": "Her görüntüleme işlem günlüğüne kaydedilir.",
+      "capturedAt": "Kaydedildi",
+      "keptUntil": "Saklanma sonu",
+      "text": "Metin",
+      "files": "Dosyalar",
+      "show": "Göster",
+      "play": "Oynat",
+      "reload": "Yeniden aç",
+      "linkExpired": "5 dakikalık bağlantının süresi doldu.",
+      "openError": "Dosya açılamadı.",
+      "loadError": "Kanıt yüklenemedi.",
+      "mfaRequired": "Kanıtlar yalnızca iki adımlı doğrulamayla açılan oturumda görüntülenir. Etkinleştirin veya kodla yeniden giriş yapın.",
+      "mfaOpen": "2FA ayarları",
+      "status": {
+        "READY": "Tamamen saklandı",
+        "PARTIAL": "Kısmen saklandı",
+        "FAILED": "Saklanamadı",
+        "CAPTURING": "Kopyalanıyor",
+        "PURGED": "Süre dolduğu için silindi"
+      },
+      "statusHint": {
+        "READY": "Metin ve tüm dosyalar saklandı.",
+        "PARTIAL": "Bazı bölümler saklanamadı: dosyalara bakın.",
+        "FAILED": "Hiçbir şey saklanamadı. Orijinali hâlâ varken kontrol edin.",
+        "CAPTURING": "Dosyalar hâlâ korumalı depolamaya kopyalanıyor. Birkaç dakika sonra deneyin.",
+        "PURGED": "Saklama süresi doldu; içerik silindi."
+      },
+      "mediaStatus": {
+        "PENDING": "kopyalanıyor",
+        "COPIED": "saklandı",
+        "UNAVAILABLE": "kullanılamıyor",
+        "FAILED": "saklanamadı",
+        "PURGED": "silindi"
+      },
+      "reason": {
+        "ORIGINAL_GONE": "Orijinal zaten silinmişti — kopya yok.",
+        "TOO_LARGE": "Dosya saklamak için çok büyük.",
+        "TOO_MANY": "Çok fazla dosya: ilk 10 dosya saklandı.",
+        "COPY_FAILED": "Kopyalama başarısız oldu.",
+        "DOCUMENT": "Belge: yalnızca bilgi, görüntülenemez.",
+        "DELETED_BY_RETENTION": "Saklama süresinden sonra silindi.",
+        "PENDING": "Hâlâ kopyalanıyor."
+      },
+      "textState": {
+        "NONE": "Metin yok.",
+        "NOT_KEPT": "Metin saklanmadı.",
+        "UNREADABLE": "Metnin şifresi çözülemiyor."
+      },
+      "hold": {
+        "title": "Gerekçeli uzatma",
+        "rule": "Bugünden itibaren en fazla 12 ay ve kayıttan sonra en fazla 24 ay. Gerekçe günlüğe yazılır.",
+        "period": "Süre",
+        "days": "{{count}} gün",
+        "reason": "Gerekçe",
+        "reasonHint": "Örn. emniyet talebi no. … (en az 10 karakter)",
+        "save": "Uzat",
+        "lift": "Uzatmayı iptal et",
+        "saved": "Saklama süresi değiştirildi.",
+        "capped": "Süre sınırlandı: kayıttan sonra en fazla 24 ay.",
+        "error": "Süre değiştirilemedi.",
+        "active": "Gerekçeli uzatma etkin."
       }
     }
   },

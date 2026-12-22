@@ -2141,7 +2141,15 @@
     "ACCOUNT_LIFECYCLE_UNAVAILABLE": "The service is temporarily unavailable. Nothing was changed — please try again later.",
     "ACCOUNT_DELETION_UNAVAILABLE": "Account deletion is not available right now.",
     "ACCOUNT_DEACTIVATION_UNAVAILABLE": "Account deactivation is not available right now.",
-    "MODERATION_CONFLICT_OF_INTEREST": "Another administrator has to decide: you are a party to this case."
+    "MODERATION_CONFLICT_OF_INTEREST": "Another administrator has to decide: you are a party to this case.",
+    "EVIDENCE_ACCESS_DENIED": "Only an administrator in an active session can open evidence.",
+    "EVIDENCE_MFA_REQUIRED": "Two-factor authentication is required: turn it on or sign in again with a code.",
+    "EVIDENCE_LINK_EXPIRED": "The file link has expired. Open it again.",
+    "EVIDENCE_LINK_INVALID": "The file link is not valid.",
+    "EVIDENCE_NOT_FOUND": "Evidence not found.",
+    "EVIDENCE_MEDIA_NOT_AVAILABLE": "This file cannot be opened.",
+    "EVIDENCE_AUDIT_REQUIRED": "Evidence is unavailable while the admin action log is off.",
+    "EVIDENCE_HOLD_INVALID": "The keeping period cannot be changed this way."
   },
   "gifts": {
     "title": "Gifts",
@@ -3046,6 +3054,73 @@
         "MESSAGE_REPORT": "Message report",
         "MUSIC_TRACK": "Music track",
         "FEEDBACK": "Feedback"
+      }
+    },
+    "evidence": {
+      "title": "Evidence",
+      "none": "No evidence was kept (the report predates evidence keeping).",
+      "open": "View evidence",
+      "logged": "Every view is recorded in the action log.",
+      "capturedAt": "Captured",
+      "keptUntil": "Kept until",
+      "text": "Text",
+      "files": "Files",
+      "show": "Show",
+      "play": "Play",
+      "reload": "Open again",
+      "linkExpired": "The 5-minute link has expired.",
+      "openError": "Could not open the file.",
+      "loadError": "Could not load the evidence.",
+      "mfaRequired": "Evidence opens only in a session signed in with two-factor authentication. Turn it on or sign in again with a code.",
+      "mfaOpen": "2FA settings",
+      "status": {
+        "READY": "Fully kept",
+        "PARTIAL": "Partly kept",
+        "FAILED": "Not kept",
+        "CAPTURING": "Being copied",
+        "PURGED": "Deleted (period ended)"
+      },
+      "statusHint": {
+        "READY": "The text and all files are kept.",
+        "PARTIAL": "Some parts could not be kept: see the files.",
+        "FAILED": "Nothing could be kept. Check the original while it exists.",
+        "CAPTURING": "Files are still being copied to protected storage. Try again in a few minutes.",
+        "PURGED": "The keeping period ended; the content was deleted."
+      },
+      "mediaStatus": {
+        "PENDING": "being copied",
+        "COPIED": "kept",
+        "UNAVAILABLE": "unavailable",
+        "FAILED": "not kept",
+        "PURGED": "deleted"
+      },
+      "reason": {
+        "ORIGINAL_GONE": "The original was already deleted — no copy.",
+        "TOO_LARGE": "The file is too large to keep.",
+        "TOO_MANY": "Too many files: the first 10 were kept.",
+        "COPY_FAILED": "Copying failed.",
+        "DOCUMENT": "Document: information only, not viewable.",
+        "DELETED_BY_RETENTION": "Deleted after the keeping period.",
+        "PENDING": "Still being copied."
+      },
+      "textState": {
+        "NONE": "No text.",
+        "NOT_KEPT": "The text was not kept.",
+        "UNREADABLE": "The text cannot be decrypted."
+      },
+      "hold": {
+        "title": "Justified extension",
+        "rule": "Up to 12 months from today and never beyond 24 months after capture. The reason is logged.",
+        "period": "Period",
+        "days": "{{count}} days",
+        "reason": "Reason",
+        "reasonHint": "E.g. police request no. … (at least 10 characters)",
+        "save": "Extend",
+        "lift": "Cancel extension",
+        "saved": "Keeping period changed.",
+        "capped": "Period limited: no longer than 24 months after capture.",
+        "error": "Could not change the period.",
+        "active": "A justified extension is active."
       }
     }
   },

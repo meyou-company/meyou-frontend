@@ -1595,7 +1595,15 @@
     "ACCOUNT_LIFECYCLE_UNAVAILABLE": "Le service est temporairement indisponible. Rien n’a été modifié — réessayez plus tard.",
     "ACCOUNT_DELETION_UNAVAILABLE": "La suppression du compte n’est pas disponible pour le moment.",
     "ACCOUNT_DEACTIVATION_UNAVAILABLE": "La désactivation du compte n’est pas disponible pour le moment.",
-    "MODERATION_CONFLICT_OF_INTEREST": "Un autre administrateur doit décider : vous êtes partie prenante dans ce dossier."
+    "MODERATION_CONFLICT_OF_INTEREST": "Un autre administrateur doit décider : vous êtes partie prenante dans ce dossier.",
+    "EVIDENCE_ACCESS_DENIED": "Seul un administrateur dans une session active peut ouvrir les preuves.",
+    "EVIDENCE_MFA_REQUIRED": "Authentification à deux facteurs requise : activez-la ou reconnectez-vous avec un code.",
+    "EVIDENCE_LINK_EXPIRED": "Le lien du fichier a expiré. Rouvrez-le.",
+    "EVIDENCE_LINK_INVALID": "Le lien du fichier n’est pas valide.",
+    "EVIDENCE_NOT_FOUND": "Preuve introuvable.",
+    "EVIDENCE_MEDIA_NOT_AVAILABLE": "Ce fichier ne peut pas être ouvert.",
+    "EVIDENCE_AUDIT_REQUIRED": "Les preuves sont indisponibles tant que le journal des actions est désactivé.",
+    "EVIDENCE_HOLD_INVALID": "Le délai de conservation ne peut pas être modifié ainsi."
   },
   "gifts": {
     "loadMore": "Afficher plus",
@@ -2504,6 +2512,73 @@
         "MESSAGE_REPORT": "Signalement de message",
         "MUSIC_TRACK": "Morceau de musique",
         "FEEDBACK": "Retour"
+      }
+    },
+    "evidence": {
+      "title": "Preuve",
+      "none": "Aucune preuve conservée (signalement antérieur à la conservation).",
+      "open": "Afficher la preuve",
+      "logged": "Chaque consultation est inscrite au journal des actions.",
+      "capturedAt": "Conservée le",
+      "keptUntil": "Conservée jusqu’au",
+      "text": "Texte",
+      "files": "Fichiers",
+      "show": "Afficher",
+      "play": "Lire",
+      "reload": "Rouvrir",
+      "linkExpired": "Le lien de 5 minutes a expiré.",
+      "openError": "Impossible d’ouvrir le fichier.",
+      "loadError": "Impossible de charger la preuve.",
+      "mfaRequired": "Les preuves ne s’ouvrent que dans une session avec authentification à deux facteurs. Activez-la ou reconnectez-vous avec un code.",
+      "mfaOpen": "Réglages 2FA",
+      "status": {
+        "READY": "Conservée entièrement",
+        "PARTIAL": "Conservée en partie",
+        "FAILED": "Non conservée",
+        "CAPTURING": "Copie en cours",
+        "PURGED": "Supprimée (délai écoulé)"
+      },
+      "statusHint": {
+        "READY": "Le texte et tous les fichiers sont conservés.",
+        "PARTIAL": "Une partie n’a pas pu être conservée : voir les fichiers.",
+        "FAILED": "Rien n’a pu être conservé. Vérifiez l’original tant qu’il existe.",
+        "CAPTURING": "Les fichiers sont en cours de copie vers le stockage protégé. Réessayez dans quelques minutes.",
+        "PURGED": "Le délai de conservation est écoulé ; le contenu a été supprimé."
+      },
+      "mediaStatus": {
+        "PENDING": "copie en cours",
+        "COPIED": "conservé",
+        "UNAVAILABLE": "indisponible",
+        "FAILED": "non conservé",
+        "PURGED": "supprimé"
+      },
+      "reason": {
+        "ORIGINAL_GONE": "L’original était déjà supprimé — aucune copie.",
+        "TOO_LARGE": "Fichier trop volumineux pour être conservé.",
+        "TOO_MANY": "Trop de fichiers : les 10 premiers sont conservés.",
+        "COPY_FAILED": "La copie a échoué.",
+        "DOCUMENT": "Document : informations seulement, sans aperçu.",
+        "DELETED_BY_RETENTION": "Supprimé après le délai de conservation.",
+        "PENDING": "Copie en cours."
+      },
+      "textState": {
+        "NONE": "Sans texte.",
+        "NOT_KEPT": "Le texte n’a pas été conservé.",
+        "UNREADABLE": "Le texte ne peut pas être déchiffré."
+      },
+      "hold": {
+        "title": "Prolongation justifiée",
+        "rule": "Jusqu’à 12 mois à partir d’aujourd’hui, jamais au-delà de 24 mois après la conservation. Le motif est journalisé.",
+        "period": "Durée",
+        "days": "{{count}} jours",
+        "reason": "Motif",
+        "reasonHint": "Ex. : réquisition de police n° … (au moins 10 caractères)",
+        "save": "Prolonger",
+        "lift": "Annuler la prolongation",
+        "saved": "Délai de conservation modifié.",
+        "capped": "Délai limité : pas plus de 24 mois après la conservation.",
+        "error": "Impossible de modifier le délai.",
+        "active": "Une prolongation justifiée est en cours."
       }
     }
   },

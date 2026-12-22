@@ -1595,7 +1595,15 @@
     "ACCOUNT_LIFECYCLE_UNAVAILABLE": "Služba je dočasně nedostupná. Nic nebylo změněno — zkuste to později.",
     "ACCOUNT_DELETION_UNAVAILABLE": "Smazání účtu nyní není k dispozici.",
     "ACCOUNT_DEACTIVATION_UNAVAILABLE": "Deaktivace účtu nyní není k dispozici.",
-    "MODERATION_CONFLICT_OF_INTEREST": "Rozhodnout musí jiný administrátor: jste účastníkem tohoto případu."
+    "MODERATION_CONFLICT_OF_INTEREST": "Rozhodnout musí jiný administrátor: jste účastníkem tohoto případu.",
+    "EVIDENCE_ACCESS_DENIED": "Důkazy může otevřít jen správce v aktivní relaci.",
+    "EVIDENCE_MFA_REQUIRED": "Je nutné dvoufázové ověření: zapněte ho nebo se znovu přihlaste s kódem.",
+    "EVIDENCE_LINK_EXPIRED": "Odkaz na soubor vypršel. Otevřete ho znovu.",
+    "EVIDENCE_LINK_INVALID": "Odkaz na soubor je neplatný.",
+    "EVIDENCE_NOT_FOUND": "Důkaz nebyl nalezen.",
+    "EVIDENCE_MEDIA_NOT_AVAILABLE": "Tento soubor nelze otevřít.",
+    "EVIDENCE_AUDIT_REQUIRED": "Důkazy nejsou dostupné, dokud je vypnutý záznam akcí správců.",
+    "EVIDENCE_HOLD_INVALID": "Lhůtu uchování nelze takto změnit."
   },
   "gifts": {
     "loadMore": "Načíst další",
@@ -2508,6 +2516,73 @@
         "MESSAGE_REPORT": "Stížnost na zprávu",
         "MUSIC_TRACK": "Hudební skladba",
         "FEEDBACK": "Zpětná vazba"
+      }
+    },
+    "evidence": {
+      "title": "Důkaz",
+      "none": "Důkaz nebyl uložen (nahlášení předchází ukládání důkazů).",
+      "open": "Zobrazit důkaz",
+      "logged": "Každé zobrazení se zapisuje do záznamu akcí.",
+      "capturedAt": "Uloženo",
+      "keptUntil": "Uchováno do",
+      "text": "Text zprávy",
+      "files": "Soubory",
+      "show": "Zobrazit",
+      "play": "Přehrát",
+      "reload": "Otevřít znovu",
+      "linkExpired": "Odkaz platil 5 minut a vypršel.",
+      "openError": "Soubor se nepodařilo otevřít.",
+      "loadError": "Důkaz se nepodařilo načíst.",
+      "mfaRequired": "Důkazy se otevírají jen v relaci s dvoufázovým ověřením. Zapněte ho nebo se znovu přihlaste s kódem.",
+      "mfaOpen": "Nastavení 2FA",
+      "status": {
+        "READY": "Uloženo celé",
+        "PARTIAL": "Uloženo částečně",
+        "FAILED": "Neuloženo",
+        "CAPTURING": "Kopíruje se",
+        "PURGED": "Smazáno po lhůtě"
+      },
+      "statusHint": {
+        "READY": "Text i všechny soubory jsou uloženy.",
+        "PARTIAL": "Část nebylo možné uložit: podrobnosti u souborů.",
+        "FAILED": "Nic se nepodařilo uložit. Zkontrolujte originál, dokud existuje.",
+        "CAPTURING": "Soubory se stále kopírují do chráněného úložiště. Zkuste to za pár minut.",
+        "PURGED": "Lhůta uchování skončila, obsah byl smazán."
+      },
+      "mediaStatus": {
+        "PENDING": "kopíruje se",
+        "COPIED": "uloženo",
+        "UNAVAILABLE": "nedostupné",
+        "FAILED": "neuloženo",
+        "PURGED": "smazáno"
+      },
+      "reason": {
+        "ORIGINAL_GONE": "Originál už byl smazán — kopie není.",
+        "TOO_LARGE": "Soubor je příliš velký na uložení.",
+        "TOO_MANY": "Příliš mnoho souborů: uloženo prvních 10.",
+        "COPY_FAILED": "Kopírování selhalo.",
+        "DOCUMENT": "Dokument: jen informace, bez zobrazení.",
+        "DELETED_BY_RETENTION": "Smazáno po uplynutí lhůty.",
+        "PENDING": "Stále se kopíruje."
+      },
+      "textState": {
+        "NONE": "Bez textu.",
+        "NOT_KEPT": "Text nebyl uložen.",
+        "UNREADABLE": "Text nelze dešifrovat."
+      },
+      "hold": {
+        "title": "Odůvodněné prodloužení",
+        "rule": "Až 12 měsíců ode dneška a nejdéle 24 měsíců od uložení. Důvod se zapíše do záznamu.",
+        "period": "Doba",
+        "days": "{{count}} dní",
+        "reason": "Důvod",
+        "reasonHint": "Např. žádost policie č. … (nejméně 10 znaků)",
+        "save": "Prodloužit",
+        "lift": "Zrušit prodloužení",
+        "saved": "Lhůta uchování změněna.",
+        "capped": "Lhůta omezena: nejdéle 24 měsíců od uložení.",
+        "error": "Lhůtu se nepodařilo změnit.",
+        "active": "Platí odůvodněné prodloužení."
       }
     }
   },
