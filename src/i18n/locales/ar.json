@@ -1563,7 +1563,8 @@
     "REAUTH_RATE_LIMITED": "محاولات كثيرة جدًا. حاول لاحقًا.",
     "ACCOUNT_LIFECYCLE_UNAVAILABLE": "الخدمة غير متاحة مؤقتًا. لم يتم تغيير أي شيء — حاول لاحقًا.",
     "ACCOUNT_DELETION_UNAVAILABLE": "حذف الحساب غير متاح حاليًا.",
-    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "إلغاء تنشيط الحساب غير متاح حاليًا."
+    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "إلغاء تنشيط الحساب غير متاح حاليًا.",
+    "MODERATION_CONFLICT_OF_INTEREST": "يجب أن يتخذ القرار مشرف آخر: أنت طرف في هذه القضية."
   },
   "gifts": {
     "title": "الهدايا",
@@ -2249,6 +2250,11 @@
       "updated": "تم تحديث حالة البلاغ",
       "details": "تفاصيل البلاغ",
       "mediaLabel": "الوسائط"
+    },
+    "conflict": {
+      "label": "يلزم مشرف آخر",
+      "notice": "أنت من قدّم هذا البلاغ، أو أنه يخصّك أو يخصّ محتواك. يجب أن يتخذ القرار مشرف آخر.",
+      "musicNotice": "هذا المقطع ملكك. يجب أن يتخذ القرار مشرف أو مسؤول آخر."
     }
   },
   "lunaAssistant": {

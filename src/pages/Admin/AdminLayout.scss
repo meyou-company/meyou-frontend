@@ -221,7 +221,8 @@
 }
 
 .adminStatus--OPEN,
-.adminStatus--PENDING {
+.adminStatus--PENDING,
+.adminStatus--CONFLICT {
   background: #fef3c7;
   color: #92400e;
 }
@@ -560,4 +561,17 @@
   display: block;
   opacity: 0.75;
   margin-top: 6px;
+}
+
+/* Conflict of interest: «another administrator needed». */
+.adminStatus--CONFLICT {
+  margin-inline-start: 6px;
+}
+
+.adminConflictNotice {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fef3c7;
+  color: #92400e;
 }

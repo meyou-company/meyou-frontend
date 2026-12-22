@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { adminApi } from '../../services/adminApi';
 import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import { formatDate, formatUserLabel, formatUserSubline, profilePath } from './adminUtils';
+import { ConflictBadge, ConflictNotice } from './AdminConflict';
 
 const STATUS_FILTERS = ['ALL', 'PENDING', 'REVIEWED', 'DISMISSED'];
 const LIMIT = 20;
@@ -165,33 +166,40 @@ function ContentReportModal({ kind, report, onClose, onUpdated }) {
               {t('uiText.view_profile')}
             </button>
           ) : null}
-          {report.status !== 'PENDING' ? (
-            <button
-              type="button"
-              className="adminBtn"
-              disabled={saving}
-              onClick={() => updateStatus('PENDING')}
-            >
-              {t('admin.contentReports.reopen')}
-            </button>
-          ) : null}
-          <button
-            type="button"
-            className="adminBtn adminBtn--primary"
-            disabled={saving || report.status === 'REVIEWED'}
-            onClick={() => updateStatus('REVIEWED')}
-          >
-            {t('admin.contentReports.markReviewed')}
-          </button>
-          <button
-            type="button"
-            className="adminBtn adminBtn--danger"
-            disabled={saving || report.status === 'DISMISSED'}
-            onClick={() => (confirmDismiss ? updateStatus('DISMISSED') : setConfirmDismiss(true))}
-          >
-            {t('admin.contentReports.dismiss')}
-          </button>
+          {report.conflictOfInterest ? null : (
+            <>
+              {report.status !== 'PENDING' ? (
+                <button
+                  type="button"
+                  className="adminBtn"
+                  disabled={saving}
+                  onClick={() => updateStatus('PENDING')}
+                >
+                  {t('admin.contentReports.reopen')}
+                </button>
+              ) : null}
+              <button
+                type="button"
+                className="adminBtn adminBtn--primary"
+                disabled={saving || report.status === 'REVIEWED'}
+                onClick={() => updateStatus('REVIEWED')}
+              >
+                {t('admin.contentReports.markReviewed')}
+              </button>
+              <button
+                type="button"
+                className="adminBtn adminBtn--danger"
+                disabled={saving || report.status === 'DISMISSED'}
+                onClick={() =>
+                  confirmDismiss ? updateStatus('DISMISSED') : setConfirmDismiss(true)
+                }
+              >
+                {t('admin.contentReports.dismiss')}
+              </button>
+            </>
+          )}
         </div>
+        {report.conflictOfInterest ? <ConflictNotice t={t} /> : null}
       </div>
     </div>
   );
@@ -297,6 +305,7 @@ export default function AdminContentReports({ kind, userId }) {
                 <tr key={report.id} onClick={() => open(report)}>
                   <td>
                     <StatusBadge status={report.status} />
+                    {report.conflictOfInterest ? <ConflictBadge t={t} /> : null}
                   </td>
                   <td>{formatDate(report.createdAt)}</td>
                   <td>

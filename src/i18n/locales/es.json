@@ -1594,7 +1594,8 @@
     "REAUTH_RATE_LIMITED": "Demasiados intentos. Inténtalo más tarde.",
     "ACCOUNT_LIFECYCLE_UNAVAILABLE": "El servicio no está disponible temporalmente. No se ha cambiado nada; inténtalo más tarde.",
     "ACCOUNT_DELETION_UNAVAILABLE": "La eliminación de la cuenta no está disponible ahora.",
-    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "La desactivación de la cuenta no está disponible ahora."
+    "ACCOUNT_DEACTIVATION_UNAVAILABLE": "La desactivación de la cuenta no está disponible ahora.",
+    "MODERATION_CONFLICT_OF_INTEREST": "Debe decidir otro administrador: usted es parte de este caso."
   },
   "gifts": {
     "loadMore": "Cargar más",
@@ -2447,6 +2448,11 @@
       "updated": "Estado de la denuncia actualizado",
       "details": "Detalles de la denuncia",
       "mediaLabel": "Medios"
+    },
+    "conflict": {
+      "label": "Se necesita otro administrador",
+      "notice": "Usted presentó esta denuncia, o le concierne a usted o a su contenido. Debe decidir otro administrador.",
+      "musicNotice": "Esta pista es suya. Debe decidir otro moderador o administrador."
     }
   },
   "lunaAssistant": {
