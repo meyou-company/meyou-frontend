@@ -34,7 +34,11 @@ export default function ChangePasswordPage() {
       const data = await passwordApi.forgotPassword(email.trim());
       toast.success(t('settings.changePassword.toastSent'));
       navigate('/auth/reset/verify-code', {
-        state: { email: email.trim(), codeLength: data?.codeLength },
+        state: {
+          email: email.trim(),
+          codeLength: data?.codeLength,
+          linkIncluded: data?.linkIncluded,
+        },
       });
     } catch (err) {
       const msg =

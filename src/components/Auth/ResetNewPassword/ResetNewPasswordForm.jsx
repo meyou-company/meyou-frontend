@@ -3,13 +3,22 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { PASSWORD_REGEX } from "../../../utils/validationRegister";
 import { useForceDarkTheme } from "../../../hooks/useForceDarkTheme";
-import { getApiErrorMessage } from "../../../utils/getApiErrorMessage";
+import { getApiErrorCode, getApiErrorMessage } from "../../../utils/getApiErrorMessage";
 import { useAuthStore } from "../../../zustand/useAuthStore";
 import BrandLogo from "../../BrandLogo/BrandLogo";
 import "../Login/LoginForm.scss";
 import "./ResetNewPasswordForm.scss";
 
-export default function ResetNewPasswordForm({ onBack, onSuccess, email, code }) {
+/** With `email` + `code`, or with the `token` of the link from the letter. */
+export default function ResetNewPasswordForm({
+  onBack,
+  onSuccess,
+  onInvalidLink,
+  email,
+  code,
+  token,
+  appHref,
+}) {
   useForceDarkTheme();
   const { t } = useTranslation();
   const resetPassword = useAuthStore((s) => s.resetPassword);
@@ -63,10 +72,15 @@ export default function ResetNewPasswordForm({ onBack, onSuccess, email, code })
       const res = await resetPassword({
         email,
         code,
+        token,
         newPassword: form.password,
       });
 
       if (!res?.ok) {
+        if (token && getApiErrorCode(res?.error) === "RESET_LINK_INVALID") {
+          onInvalidLink?.();
+          return;
+        }
         const msg =
           getApiErrorMessage(res?.error) || t("auth.resetPassword.errors.saveFailed");
         toast.error(msg);
@@ -98,6 +112,14 @@ export default function ResetNewPasswordForm({ onBack, onSuccess, email, code })
       </div>
 
       <h1 className="auth__title">{t("auth.resetPassword.title")}</h1>
+      {appHref && (
+        <p className="resetNew__text">
+          <a className="resetNew__appLink" href={appHref}>
+            {t("auth.resetLink.openInApp")}
+          </a>
+          {t("auth.resetLink.orHere")}
+        </p>
+      )}
 
       <form className="auth__form" onSubmit={onSubmit} noValidate>
         <div className={`authField ${isFieldError("password") ? "is-error" : ""}`}>

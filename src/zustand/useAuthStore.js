@@ -403,10 +403,11 @@ export const useAuthStore = create((set, get) => ({
     }
   },
 
-  resetPassword: async ({ email, code, newPassword }) => {
+  resetPassword: async ({ email, code, token, newPassword }) => {
     set({ isAuthLoading: true });
     try {
-      await passwordApi.resetPassword({ email, code, newPassword });
+      if (token) await passwordApi.resetPasswordByLink({ token, newPassword });
+      else await passwordApi.resetPassword({ email, code, newPassword });
       return { ok: true };
     } catch (e) {
       return { ok: false, error: e };
@@ -419,7 +420,7 @@ export const useAuthStore = create((set, get) => ({
     set({ isAuthLoading: true });
     try {
       const data = await passwordApi.forgotPassword(email);
-      return { ok: true, codeLength: data?.codeLength };
+      return { ok: true, codeLength: data?.codeLength, linkIncluded: data?.linkIncluded };
     } catch (e) {
       return { ok: false, error: e };
     } finally {

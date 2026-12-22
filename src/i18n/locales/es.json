@@ -202,6 +202,16 @@
       },
       "subtitleAfterLogin": "Tu cuenta aún no está verificada. Pulsa «Reenviar código» para recibir un código de verificación por correo. También puedes recibir una alerta de nuevo inicio de sesión; ese correo no es el código de verificación."
     },
+    "resetLink": {
+      "invalidTitle": "Este enlace no es válido",
+      "invalidText": "El enlace ha caducado o ya se ha usado. Es válido durante 15 minutos y funciona una sola vez. Solicita un nuevo correo.",
+      "requestNew": "Solicitar un nuevo correo",
+      "checkFailed": "No se pudo comprobar el enlace. Comprueba la conexión e inténtalo de nuevo.",
+      "retry": "Intentar de nuevo",
+      "openInApp": "Abrir en la aplicación LUNMEYO",
+      "orHere": "o introduce una nueva contraseña aquí",
+      "hint": "En lugar del código puedes abrir el enlace del correo: es válido durante 15 minutos. Si el correo no contiene un código, usa el enlace."
+    },
     "verifyResetCode": {
       "title": "Restablecer contraseña",
       "subtitle": "Hemos enviado un código para cambiar la contraseña a tu correo. Si no llega, revisa Spam o vuelve a enviarlo.",
@@ -1499,6 +1509,7 @@
     "INTERNAL_ERROR": "Error interno del servidor.",
     "EMAIL_ALREADY_VERIFIED": "El correo ya está verificado.",
     "INVALID_VERIFICATION_CODE": "Código de verificación no válido.",
+    "RESET_LINK_INVALID": "El enlace ha caducado o ya se ha usado. Es válido durante 15 minutos y funciona una sola vez. Solicita un nuevo correo.",
     "VERIFICATION_CODE_EXPIRED": "El código de verificación ha caducado.",
     "VERIFICATION_ATTEMPTS_EXCEEDED": "Demasiados intentos. Solicita un código nuevo.",
     "VERIFICATION_RESEND_COOLDOWN": "Espera {{seconds}} s antes de reenviar el código.",

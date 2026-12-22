@@ -8,8 +8,8 @@ export default function ForgotPasswordPage() {
     <ForgotPasswordForm
       onBack={() => navigate(-1)}
       // після успіху
-onSuccess={(email, codeLength) =>
-  navigate("/auth/reset/verify-code", { state: { email, codeLength } })
+onSuccess={(email, codeLength, linkIncluded) =>
+  navigate("/auth/reset/verify-code", { state: { email, codeLength, linkIncluded } })
 }
     />
   );

@@ -17,6 +17,7 @@ export default function VerifyResetCodePage() {
     <VerifyResetCodeForm
       email={email}
       codeLength={state?.codeLength}
+      linkIncluded={Boolean(state?.linkIncluded)}
       onBack={() => navigate(-1)}
       onSuccess={(code) =>
         navigate("/auth/reset/new-password", {

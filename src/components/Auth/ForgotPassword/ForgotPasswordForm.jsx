@@ -61,7 +61,7 @@ export default function ForgotPasswordForm({ onBack, onSuccess }) {
       }
 
       toast.success(t("auth.forgotPassword.toastSuccess"));
-      onSuccess?.(email, res?.codeLength);
+      onSuccess?.(email, res?.codeLength, res?.linkIncluded);
     } catch (err) {
       const msg = getApiErrorMessage(err) || t("auth.forgotPassword.errors.sendFailed");
       toast.error(msg);

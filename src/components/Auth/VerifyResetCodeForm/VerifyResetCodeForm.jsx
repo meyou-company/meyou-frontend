@@ -12,7 +12,7 @@ import "../VerifyResetCodeForm/VerifyResetCodeForm.scss";
 
 const emptyCode = (cells) => Array(cells).fill("");
 
-export default function VerifyResetCodeForm({ onBack, onSuccess, email, codeLength }) {
+export default function VerifyResetCodeForm({ onBack, onSuccess, email, codeLength, linkIncluded = false }) {
   useForceDarkTheme();
   const { t } = useTranslation();
   const verifyResetCode = useAuthStore((s) => s.verifyResetCode);
@@ -24,6 +24,7 @@ export default function VerifyResetCodeForm({ onBack, onSuccess, email, codeLeng
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [hasLink, setHasLink] = useState(linkIncluded);
 
   const cells = code.length;
   /** Other number of cells (a new letter): digits already typed stay. */
@@ -147,6 +148,7 @@ export default function VerifyResetCodeForm({ onBack, onSuccess, email, codeLeng
         setSubmitError(msg);
       } else if (res?.ok) {
         setCells(codeCells(res.codeLength));
+        setHasLink(Boolean(res.linkIncluded));
         start(RESEND_COOLDOWN_SECONDS);
         toast.success(t("auth.verifyResetCode.toastResent"));
       }
@@ -175,6 +177,7 @@ export default function VerifyResetCodeForm({ onBack, onSuccess, email, codeLeng
       <h1 className="verify__title">{t("auth.verifyResetCode.title")}</h1>
       <p className="verify__subtitle">
         {t("auth.verifyResetCode.subtitle")}
+        {hasLink && ` ${t("auth.resetLink.hint")}`}
       </p>
       {showIcloudHint && (
         <p className="verify__icloudHint">{t("auth.icloudDeliveryHint")}</p>

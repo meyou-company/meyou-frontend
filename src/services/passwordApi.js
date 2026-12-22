@@ -28,4 +28,19 @@ export const passwordApi = {
     );
     return data;
   },
+
+  /** Does not use the link up. */
+  async checkResetLink(token) {
+    const { data } = await api.post("/auth/reset-link/check", { token }, { skipAuth: true });
+    return data;
+  },
+
+  async resetPasswordByLink({ token, newPassword }) {
+    const { data } = await api.post(
+      "/auth/reset-link/password",
+      { token, newPassword },
+      { skipAuth: true }
+    );
+    return data;
+  },
 };
