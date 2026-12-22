@@ -1459,6 +1459,8 @@
     "unavailable": "Toto živé vysílání není dostupné: bylo odstraněno nebo je k němu uzavřen přístup."
   },
   "errors": {
+    "PRIVILEGED_MFA_SETUP_REQUIRED": "Funkce správy jsou dostupné jen s dvoufázovým ověřením. Nastavte ho a přihlaste se znovu. Běžný účet funguje beze změny.",
+    "PRIVILEGED_MFA_SIGN_IN_REQUIRED": "Chcete-li používat funkce správy, přihlaste se znovu s kódem dvoufázového ověření.",
     "generic": "Něco se pokazilo. Zkuste to znovu.",
     "VALIDATION_ERROR": "Zkontrolujte zadané údaje.",
     "CITY_NAME_INVALID": "Zadejte platný název města",
@@ -2231,6 +2233,11 @@
     }
   },
   "admin": {
+    "mfa": {
+      "title": "Vyžaduje se dvoufázové ověření",
+      "setup": "Nastavit 2FA",
+      "signIn": "Přihlásit se znovu"
+    },
     "nav": {
       "dashboard": "Přehled",
       "feedback": "Návrhy",
