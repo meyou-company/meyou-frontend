@@ -208,8 +208,6 @@
       "requestNew": "Demander un nouvel e-mail",
       "checkFailed": "Impossible de vérifier le lien. Vérifiez votre connexion et réessayez.",
       "retry": "Réessayer",
-      "openInApp": "Ouvrir dans l’application LUNMEYO",
-      "orHere": "ou saisissez un nouveau mot de passe ici",
       "hint": "Au lieu du code, vous pouvez ouvrir le lien de l’e-mail : il est valable 15 minutes. Si l’e-mail ne contient pas de code, utilisez le lien."
     },
     "verifyResetCode": {

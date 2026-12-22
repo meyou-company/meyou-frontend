@@ -89,16 +89,11 @@ describe('link from the password-reset letter', () => {
     await screen.findByText('auth.resetPassword.submit');
   });
 
-  it('phone: offers the app and keeps the form; computer: no app link', async () => {
+  it('phone: the token is never handed to the custom scheme', async () => {
     agent('Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X)');
-    open();
-    const link = await screen.findByText('auth.resetLink.openInApp');
-    expect(link.getAttribute('href')).toBe(`lunmeyo://auth/reset/link#token=${TOKEN}`);
-    expect(screen.getByText('auth.resetPassword.submit')).toBeTruthy();
-    cleanup();
-    agent('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)');
-    open();
+    const { container } = open();
     await screen.findByText('auth.resetPassword.submit');
-    expect(screen.queryByText('auth.resetLink.openInApp')).toBeNull();
+    expect(container.innerHTML).not.toContain('lunmeyo://');
+    expect(container.innerHTML).not.toContain(TOKEN);
   });
 });

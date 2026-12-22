@@ -208,8 +208,6 @@
       "requestNew": "Solicitar un nuevo correo",
       "checkFailed": "No se pudo comprobar el enlace. Comprueba la conexión e inténtalo de nuevo.",
       "retry": "Intentar de nuevo",
-      "openInApp": "Abrir en la aplicación LUNMEYO",
-      "orHere": "o introduce una nueva contraseña aquí",
       "hint": "En lugar del código puedes abrir el enlace del correo: es válido durante 15 minutos. Si el correo no contiene un código, usa el enlace."
     },
     "verifyResetCode": {

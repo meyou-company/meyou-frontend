@@ -9,11 +9,12 @@ import { getApiErrorCode } from "../../../utils/getApiErrorMessage";
 
 const LINK_INVALID = "RESET_LINK_INVALID";
 const tokenFrom = (hash) => new URLSearchParams(hash.replace(/^#/, "")).get("token") || "";
-const isPhone = () => /android|iphone|ipad|ipod/i.test(navigator.userAgent);
 
 /**
  * Link from the password-reset letter: `/auth/reset/link#token=…`. The token leaves the address bar at once and stays
  * only in the memory of this page. Opening the page changes nothing on the server: only a saved password uses it up.
+ * It is not handed to the app through `lunmeyo://`: any installed app can register that scheme and would get the token.
+ * Once Universal Links / App Links exist, the link of the letter opens the app by itself.
  */
 export default function ResetLinkPage() {
   const { t } = useTranslation();
@@ -77,8 +78,6 @@ export default function ResetLinkPage() {
   return (
     <ResetNewPasswordForm
       token={token}
-      // Without the app the address does nothing: the form below stays and works.
-      appHref={isPhone() ? `lunmeyo://auth/reset/link#token=${encodeURIComponent(token)}` : null}
       onBack={toLogin}
       onInvalidLink={() => setStatus("invalid")}
       onSuccess={() =>
