@@ -3,7 +3,7 @@
   padding: 0;
 }
 
-/* Pre-launch pages: night sky (dark theme) or dawn (light theme). After the intro only CSS moves. */
+/* Pre-launch pages: always night, like the home, sign-in and registration pages. After the intro only CSS moves. */
 .prelaunch {
   --pl-bg: #070318;
   --pl-text: #f6f2ff;
@@ -42,19 +42,6 @@
     outline: 3px solid #7cc8ff;
     outline-offset: 3px;
   }
-}
-
-:root[data-theme='light'] .prelaunch {
-  color-scheme: light;
-  --pl-bg: #efe9ff;
-  --pl-text: #1d1140;
-  --pl-soft: #473a70;
-  --pl-card: rgba(255, 255, 255, 0.78);
-  --pl-line: rgba(110, 76, 200, 0.24);
-  --pl-field: #fff;
-  --pl-link: #5b2fc4;
-  --pl-error: #a8123f;
-  --pl-sky: linear-gradient(180deg, #e6e4ff 0%, #f3e9ff 48%, #ffe6f3 100%);
 }
 
 /* ---------- Sky ---------- */
@@ -103,11 +90,6 @@
   animation: prelaunchTwinkle 7s ease-in-out infinite alternate;
 }
 
-:root[data-theme='light'] .prelaunch__stars {
-  opacity: 0;
-  animation: none;
-}
-
 /* The edge of the Earth at the bottom of the page. */
 .prelaunch__horizon {
   position: absolute;
@@ -121,13 +103,6 @@
   box-shadow:
     0 -2px 26px rgba(146, 110, 255, 0.75),
     0 -14px 90px rgba(255, 79, 200, 0.32);
-}
-
-:root[data-theme='light'] .prelaunch__horizon {
-  background: radial-gradient(closest-side, #fff 94%, #f0e4ff 99.4%, #d9c4ff 100%);
-  box-shadow:
-    0 -2px 30px rgba(190, 150, 255, 0.55),
-    0 -14px 90px rgba(255, 170, 220, 0.5);
 }
 
 .prelaunch__canvas {
@@ -578,11 +553,6 @@
 .prelaunch:not([data-stage='ready']) {
   height: 100vh;
   height: 100dvh;
-  /* The film is always at night. */
-  --pl-text: #f6f2ff;
-  --pl-soft: rgba(236, 230, 255, 0.86);
-  --pl-card: rgba(22, 12, 54, 0.62);
-  --pl-line: rgba(186, 160, 255, 0.24);
 
   .prelaunch__sky {
     background: radial-gradient(120% 90% at 50% 45%, #110836 0%, #070318 58%, #03010c 100%);
@@ -656,7 +626,7 @@
   opacity: 1;
 }
 
-/* The film ends: the logo flies to its place, day or night comes, the page appears. */
+/* The film ends: the logo flies to its place, the page appears. */
 .prelaunch[data-stage='ready'] {
   .prelaunch__canvas {
     opacity: 0;

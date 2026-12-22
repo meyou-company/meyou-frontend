@@ -4,7 +4,7 @@ import { getLocaleDirection } from '../../i18n/config';
 import LanguageSwitcher from '../LanguageSwitcher/LanguageSwitcher';
 import './Prelaunch.scss';
 
-/** Night sky (dark theme) or dawn (light theme), language and sign-in: the frame of all pre-launch pages. */
+/** Night sky, language and sign-in: the frame of all pre-launch pages. Night in both themes, like the sign-in pages. */
 export default function PrelaunchShell({ stage = 'ready', canvasRef, onSkip, children }) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();

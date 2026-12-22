@@ -3,7 +3,7 @@ import symbolUrl from '../../assets/prelaunch/lunmeyo-symbol.webp';
 import wordmarkUrl from '../../assets/prelaunch/lunmeyo-wordmark.webp';
 import { BRAND_NAME } from '../../constants/brand';
 
-/** The official logo picture (`public/Logo/lunmeyo.jpg`) without its background, so it lies on light and dark. */
+/** The official logo picture (`public/Logo/lunmeyo.jpg`) without its background. */
 const PrelaunchLogo = forwardRef(function PrelaunchLogo({ children }, symbolRef) {
   return (
     <div className="prelaunchLogo">
