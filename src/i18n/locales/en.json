@@ -2015,6 +2015,7 @@
     "unavailable": "This live stream is unavailable: it was removed or access to it is closed."
   },
   "errors": {
+    "MFA_UNAVAILABLE": "Two-factor authentication is unavailable right now.",
     "PRIVILEGED_MFA_SETUP_REQUIRED": "Admin functions are available only with two-factor authentication. Set it up and sign in again. Your regular account works as usual.",
     "PRIVILEGED_MFA_SIGN_IN_REQUIRED": "Sign in again with a two-factor authentication code to use admin functions.",
     "generic": "Something went wrong. Please try again.",

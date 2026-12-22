@@ -12,6 +12,8 @@ const STEP_UP_CONFIG = Object.freeze({
     "MFA_STEP_UP_REQUIRED",
     "MFA_INVALID_CODE",
     "MFA_TOTP_REPLAY",
+    "INVALID_VERIFICATION_CODE",
+    "VERIFICATION_CODE_EXPIRED",
   ]),
 });
 
@@ -45,8 +47,18 @@ export const authApi = {
     return data;
   },
 
-  async startTotpSetup() {
-    const { data } = await api.post("/auth/totp/setup");
+  /**
+   * `{ password }` or `{ emailCode }` confirms the owner. An empty request answers `401 REAUTH_REQUIRED` with
+   * `details.required` and counts nothing; an API without the confirmation starts at once.
+   */
+  async startTotpSetup(identity = {}) {
+    const { data } = await api.post("/auth/totp/setup", identity, STEP_UP_CONFIG);
+    return data;
+  },
+
+  /** One-time code for accounts without a password (Google). */
+  async sendTotpSetupCode() {
+    const { data } = await api.post("/auth/totp/setup/email-code");
     return data;
   },
 
