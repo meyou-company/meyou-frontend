@@ -8,7 +8,6 @@ import { getApiErrorMessage } from "../../utils/getApiErrorMessage";
 import { formatTerm, VIP_TERMS } from "./walletTerms";
 import "./Wallet.scss";
 
-const COIN = "/gifts/icon/coin.svg";
 const RULES = ["rulesOnce", "rulesNoRefund", "rulesNoRemove", "rulesModeration"];
 
 /**
@@ -63,10 +62,7 @@ function Balance() {
   return (
     <section className="wallet__balance" aria-label={t("profile.myBalance")}>
       <div className="wallet-hero">
-        <div className="wallet-hero__main">
-          <Amount label={t("walletPage.available")} large />
-          <img className="wallet-hero__coin" src={COIN} alt="" />
-        </div>
+        <Amount label={t("walletPage.available")} large />
         <div className="wallet-hero__notice" role="note">
           <p className="wallet-hero__noticeTitle">{t("walletPage.offTitle")}</p>
           <p className="wallet-hero__noticeText">{t("walletPage.offText")}</p>

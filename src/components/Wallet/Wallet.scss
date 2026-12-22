@@ -199,23 +199,6 @@ body.dark .wallet__iconBtn img {
   }
 }
 
-.wallet-hero__main {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.wallet-hero__coin {
-  flex-shrink: 0;
-  height: 68px;
-  filter: drop-shadow(0 6px 12px rgba(20, 8, 40, 0.35));
-
-  @media (min-width: $bp-tablet) {
-    height: 88px;
-  }
-}
-
 .wallet-hero__notice {
   display: flex;
   flex-direction: column;
