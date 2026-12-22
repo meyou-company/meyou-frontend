@@ -8,6 +8,7 @@ const adminApi = vi.hoisted(() => ({
   listContentReports: vi.fn(),
   getContentReport: vi.fn(),
   updateContentReportStatus: vi.fn(),
+  actOnContentReport: vi.fn(),
   listMusicTracks: vi.fn(),
   moderateMusicTrack: vi.fn(),
   listUsers: vi.fn(),
@@ -118,6 +119,50 @@ describe('Admin reports: Stories and messages', () => {
         'r-story',
         'DISMISSED'
       )
+    );
+  });
+
+  it('STAGE-02 G API: actions with a reason replace the old dismiss; the list reloads after an action', async () => {
+    const withActions = {
+      ...storyReport,
+      content: {
+        ...storyReport.content,
+        state: 'ACTIVE',
+        moderation: { state: 'VISIBLE', hiddenUntil: null },
+      },
+      actions: ['HIDE', 'DELETE', 'DISMISS'],
+      deleteBlocked: null,
+    };
+    const hidden = {
+      ...withActions,
+      status: 'REVIEWED',
+      content: { ...withActions.content, moderation: { state: 'HIDDEN', hiddenUntil: null } },
+      actions: ['RESTORE', 'DELETE'],
+    };
+    adminApi.listContentReports.mockResolvedValue({ items: [withActions], total: 1 });
+    adminApi.getContentReport.mockResolvedValue(withActions);
+    adminApi.actOnContentReport.mockResolvedValue(hidden);
+    renderReports('/admin/reports?kind=stories');
+
+    fireEvent.click(await screen.findByText('story caption'));
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).queryByText('admin.contentReports.dismiss')).toBeNull();
+    fireEvent.click(within(dialog).getByText('admin.contentActions.action.HIDE'));
+    fireEvent.change(within(dialog).getByRole('textbox'), {
+      target: { value: 'hate speech in the caption' },
+    });
+    const loads = adminApi.listContentReports.mock.calls.length;
+    fireEvent.click(within(dialog).getByText('admin.contentActions.submit.HIDE'));
+    await waitFor(() =>
+      expect(within(dialog).getByText('admin.contentActions.action.RESTORE')).toBeTruthy()
+    );
+    expect(adminApi.actOnContentReport).toHaveBeenCalledWith('stories', 'r-story', {
+      action: 'HIDE',
+      reason: 'hate speech in the caption',
+      hideDays: null,
+    });
+    await waitFor(() =>
+      expect(adminApi.listContentReports.mock.calls.length).toBeGreaterThan(loads)
     );
   });
 

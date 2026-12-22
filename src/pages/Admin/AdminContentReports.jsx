@@ -7,6 +7,7 @@ import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import { formatDate, formatUserLabel, formatUserSubline, profilePath } from './adminUtils';
 import { ConflictBadge, ConflictNotice } from './AdminConflict';
 import AdminEvidence from './AdminEvidence';
+import AdminContentActions, { ModerationState } from './AdminContentActions';
 
 const STATUS_FILTERS = ['ALL', 'PENDING', 'REVIEWED', 'DISMISSED'];
 const LIMIT = 20;
@@ -31,6 +32,9 @@ function ContentSummary({ report }) {
     <div className="adminUserCell">
       <strong>{text ? text.slice(0, 120) : t('admin.contentReports.noText')}</strong>
       <small>{state}</small>
+      {c.moderation && c.moderation.state !== 'VISIBLE' ? (
+        <ModerationState moderation={c.moderation} />
+      ) : null}
     </div>
   );
 }
@@ -84,11 +88,13 @@ function ContentDetails({ kind, report }) {
   );
 }
 
-function ContentReportModal({ kind, report, onClose, onUpdated }) {
+function ContentReportModal({ kind, report, onClose, onUpdated, onStale }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [saving, setSaving] = useState(false);
   const [confirmDismiss, setConfirmDismiss] = useState(false);
+  // An API from before STAGE-02 G sends no `actions`: the old status buttons stay as they were.
+  const withActions = Array.isArray(report.actions);
 
   const updateStatus = async (status) => {
     if (saving) return;
@@ -159,6 +165,14 @@ function ContentReportModal({ kind, report, onClose, onUpdated }) {
           summary={report.evidence}
           conflictOfInterest={report.conflictOfInterest}
         />
+        {withActions ? (
+          <AdminContentActions
+            kind={kind}
+            report={report}
+            onUpdated={onUpdated}
+            onStale={onStale}
+          />
+        ) : null}
 
         {confirmDismiss ? <p>{t('admin.contentReports.confirmDismiss')}</p> : null}
         <div className="adminModal__actions">
@@ -191,16 +205,19 @@ function ContentReportModal({ kind, report, onClose, onUpdated }) {
               >
                 {t('admin.contentReports.markReviewed')}
               </button>
-              <button
-                type="button"
-                className="adminBtn adminBtn--danger"
-                disabled={saving || report.status === 'DISMISSED'}
-                onClick={() =>
-                  confirmDismiss ? updateStatus('DISMISSED') : setConfirmDismiss(true)
-                }
-              >
-                {t('admin.contentReports.dismiss')}
-              </button>
+              {/* With STAGE-02 G a report is dismissed with a reason in «Moderation actions». */}
+              {withActions ? null : (
+                <button
+                  type="button"
+                  className="adminBtn adminBtn--danger"
+                  disabled={saving || report.status === 'DISMISSED'}
+                  onClick={() =>
+                    confirmDismiss ? updateStatus('DISMISSED') : setConfirmDismiss(true)
+                  }
+                >
+                  {t('admin.contentReports.dismiss')}
+                </button>
+              )}
             </>
           )}
         </div>
@@ -261,6 +278,17 @@ export default function AdminContentReports({ kind, userId }) {
   const onUpdated = (updated) => {
     setSelected(updated);
     void load();
+  };
+
+  /** The action was refused because the report changed meanwhile: show it as it is now. */
+  const onStale = async () => {
+    void load();
+    if (!selected) return;
+    try {
+      setSelected(await adminApi.getContentReport(kind, selected.id));
+    } catch {
+      // Keep what is shown; the next open reloads it.
+    }
   };
 
   return (
@@ -366,6 +394,7 @@ export default function AdminContentReports({ kind, userId }) {
           report={selected}
           onClose={() => setSelected(null)}
           onUpdated={onUpdated}
+          onStale={onStale}
         />
       ) : null}
     </>

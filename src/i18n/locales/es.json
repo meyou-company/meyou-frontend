@@ -1081,7 +1081,15 @@
       "moderationSuspendUntil": "Tu cuenta está restringida hasta el {{until}}. Motivo: {{reason}}",
       "securityRefreshReuse": "Detectamos la reutilización de un token de inicio de sesión antiguo en uno de tus dispositivos y cerramos esa sesión para proteger tu cuenta. Si no fuiste tú, cambia tu contraseña y revisa tus sesiones activas.",
       "securityTitle": "Seguridad de la cuenta",
-      "moderationTitle": "Mensaje de la administración"
+      "moderationTitle": "Mensaje de la administración",
+      "moderationStoryHidden": "La administración ocultó tu historia. Motivo: {{reason}}",
+      "moderationStoryHiddenUntil": "La administración ocultó tu historia hasta el {{until}}. Motivo: {{reason}}",
+      "moderationStoryRestored": "La administración restauró tu historia. Motivo: {{reason}}",
+      "moderationStoryRemoved": "La administración eliminó tu historia por incumplir las normas. Motivo: {{reason}}",
+      "moderationMessageHidden": "La administración ocultó tu mensaje. Motivo: {{reason}}",
+      "moderationMessageHiddenUntil": "La administración ocultó tu mensaje hasta el {{until}}. Motivo: {{reason}}",
+      "moderationMessageRestored": "La administración restauró tu mensaje. Motivo: {{reason}}",
+      "moderationMessageRemoved": "La administración eliminó tu mensaje por incumplir las normas. Motivo: {{reason}}"
     },
     "items": {
       "follow": {
@@ -1615,7 +1623,12 @@
     "EVIDENCE_NOT_FOUND": "No se encontró la prueba.",
     "EVIDENCE_MEDIA_NOT_AVAILABLE": "Este archivo no se puede abrir.",
     "EVIDENCE_AUDIT_REQUIRED": "Las pruebas no están disponibles mientras el registro de acciones esté desactivado.",
-    "EVIDENCE_HOLD_INVALID": "El plazo de conservación no puede cambiarse así."
+    "EVIDENCE_HOLD_INVALID": "El plazo de conservación no puede cambiarse así.",
+    "CONTENT_ACTION_DENIED": "Solo un administrador puede hacer esto.",
+    "CONTENT_ACTION_MFA_REQUIRED": "Las acciones sobre el contenido solo están disponibles en una sesión con verificación en dos pasos. Actívala o vuelve a iniciar sesión con un código.",
+    "CONTENT_ACTION_AUDIT_REQUIRED": "Las acciones sobre el contenido no están disponibles mientras el registro de administradores esté desactivado.",
+    "CONTENT_ACTION_CONFLICT": "El contenido o la denuncia ya cambió. Los datos se actualizaron: revisa y repite si hace falta.",
+    "CONTENT_EVIDENCE_NOT_SECURED": "No se puede eliminar definitivamente hasta guardar las pruebas por completo. El contenido se puede ocultar."
   },
   "gifts": {
     "loadMore": "Cargar más",
@@ -2588,6 +2601,63 @@
         "error": "No se pudo cambiar el plazo.",
         "active": "Hay una prórroga justificada vigente."
       }
+    },
+    "contentActions": {
+      "title": "Acciones de moderación",
+      "state": {
+        "VISIBLE": "Visible para todos",
+        "REMOVED": "Eliminado por la administración",
+        "hiddenUntil": "Oculto hasta el {{date}}",
+        "hiddenIndefinitely": "Oculto hasta restaurar"
+      },
+      "deleteBlocked": {
+        "EVIDENCE_MISSING": "La eliminación definitiva no está disponible: no se guardaron pruebas. El contenido se puede ocultar.",
+        "EVIDENCE_NOT_READY": "La eliminación definitiva estará disponible cuando las pruebas se guarden por completo. El contenido se puede ocultar."
+      },
+      "none": "No hay acciones disponibles para esta denuncia.",
+      "action": {
+        "HIDE": "Ocultar",
+        "RESTORE": "Restaurar",
+        "DELETE": "Eliminar definitivamente",
+        "DISMISS": "Desestimar sin sanciones"
+      },
+      "confirm": {
+        "HIDE": "¿Ocultar el contenido?",
+        "RESTORE": "¿Restaurar el contenido?",
+        "DELETE": "¿Eliminar el contenido definitivamente?",
+        "DISMISS": "¿Desestimar la denuncia sin sanciones?"
+      },
+      "explain": {
+        "HIDE": "El contenido desaparece para todos, incluido el autor. No se elimina nada y se puede restaurar. El autor recibe un aviso con el motivo y el plazo.",
+        "RESTORE": "El contenido vuelve a ser visible. El autor recibe un aviso.",
+        "DELETE": "No se puede deshacer: el contenido se elimina para todos. Las pruebas de la denuncia están guardadas y se conservan durante el plazo previsto. El autor recibe un aviso.",
+        "DISMISS": "El contenido no cambia y el autor no recibe nada. El motivo queda en el registro."
+      },
+      "period": "Plazo",
+      "periods": {
+        "1": "1 día",
+        "3": "3 días",
+        "7": "7 días",
+        "30": "30 días"
+      },
+      "untilRestored": "Hasta restaurar",
+      "reason": "Motivo",
+      "reasonHint": "El autor verá este motivo. No indiques quién denunció.",
+      "reasonHintDismiss": "Por qué no hay infracción (solo para el registro).",
+      "reasonShort": "Al menos {{count}} caracteres",
+      "submit": {
+        "HIDE": "Sí, ocultar",
+        "RESTORE": "Sí, restaurar",
+        "DELETE": "Eliminar para siempre",
+        "DISMISS": "Sí, desestimar"
+      },
+      "done": {
+        "HIDE": "Contenido oculto",
+        "RESTORE": "Contenido restaurado",
+        "DELETE": "Contenido eliminado",
+        "DISMISS": "Denuncia desestimada"
+      },
+      "error": "No se pudo realizar la acción"
     }
   },
   "lunaAssistant": {

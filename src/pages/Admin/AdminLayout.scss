@@ -738,3 +738,73 @@
   border-radius: 8px;
   border: 1px solid rgba(127, 127, 127, 0.35);
 }
+
+/* Admin actions on reported content (STAGE-02 G) */
+.adminContentActions {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(127, 127, 127, 0.25);
+}
+
+.adminContentActions__hint {
+  margin: 4px 0 8px;
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+.adminContentActions__confirm {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(79, 107, 255, 0.06);
+}
+
+.adminContentActions__confirm.is-danger {
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+
+.adminContentActions__confirm p {
+  margin: 0;
+}
+
+.adminContentActions__confirm label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.875rem;
+}
+
+.adminContentActions__confirm select,
+.adminContentActions__confirm textarea {
+  font: inherit;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(127, 127, 127, 0.35);
+}
+
+.adminBtn--dangerSolid {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #fff;
+}
+
+.adminBtn--dangerSolid:disabled {
+  opacity: 0.5;
+}
+
+.adminModerationState--HIDDEN {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.adminModerationState--REMOVED {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.adminModerationState--VISIBLE {
+  background: #dcfce7;
+  color: #166534;
+}

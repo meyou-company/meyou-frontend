@@ -1627,7 +1627,15 @@
       "moderationSuspendUntil": "Your account is restricted until {{until}}. Reason: {{reason}}",
       "securityRefreshReuse": "We detected an old sign-in token being reused on one of your devices and ended that session to protect your account. If this wasn’t you, change your password and review your active sessions.",
       "securityTitle": "Account security",
-      "moderationTitle": "Message from the administration"
+      "moderationTitle": "Message from the administration",
+      "moderationStoryHidden": "The administration hid your story. Reason: {{reason}}",
+      "moderationStoryHiddenUntil": "The administration hid your story until {{until}}. Reason: {{reason}}",
+      "moderationStoryRestored": "The administration restored your story. Reason: {{reason}}",
+      "moderationStoryRemoved": "The administration deleted your story for breaking the rules. Reason: {{reason}}",
+      "moderationMessageHidden": "The administration hid your message. Reason: {{reason}}",
+      "moderationMessageHiddenUntil": "The administration hid your message until {{until}}. Reason: {{reason}}",
+      "moderationMessageRestored": "The administration restored your message. Reason: {{reason}}",
+      "moderationMessageRemoved": "The administration deleted your message for breaking the rules. Reason: {{reason}}"
     },
     "items": {
       "follow": {
@@ -2161,7 +2169,12 @@
     "EVIDENCE_NOT_FOUND": "Evidence not found.",
     "EVIDENCE_MEDIA_NOT_AVAILABLE": "This file cannot be opened.",
     "EVIDENCE_AUDIT_REQUIRED": "Evidence is unavailable while the admin action log is off.",
-    "EVIDENCE_HOLD_INVALID": "The keeping period cannot be changed this way."
+    "EVIDENCE_HOLD_INVALID": "The keeping period cannot be changed this way.",
+    "CONTENT_ACTION_DENIED": "Only an administrator can do this.",
+    "CONTENT_ACTION_MFA_REQUIRED": "Content actions are available only in a session signed in with two-factor authentication. Turn it on or sign in again with a code.",
+    "CONTENT_ACTION_AUDIT_REQUIRED": "Content actions are unavailable while the admin action log is off.",
+    "CONTENT_ACTION_CONFLICT": "The content or report has already changed. The data was refreshed: check it and try again if needed.",
+    "CONTENT_EVIDENCE_NOT_SECURED": "Permanent deletion is impossible until the evidence is fully saved. The content can be hidden."
   },
   "gifts": {
     "title": "Gifts",
@@ -3130,6 +3143,63 @@
         "error": "Could not change the period.",
         "active": "A justified extension is active."
       }
+    },
+    "contentActions": {
+      "title": "Moderation actions",
+      "state": {
+        "VISIBLE": "Visible",
+        "REMOVED": "Deleted by the administration",
+        "hiddenUntil": "Hidden until {{date}}",
+        "hiddenIndefinitely": "Hidden until restored"
+      },
+      "deleteBlocked": {
+        "EVIDENCE_MISSING": "Permanent deletion is unavailable: no evidence was saved. The content can be hidden.",
+        "EVIDENCE_NOT_READY": "Permanent deletion becomes available once the evidence is fully saved. The content can be hidden."
+      },
+      "none": "No actions are available for this report.",
+      "action": {
+        "HIDE": "Hide",
+        "RESTORE": "Restore",
+        "DELETE": "Delete permanently",
+        "DISMISS": "Dismiss without sanctions"
+      },
+      "confirm": {
+        "HIDE": "Hide the content?",
+        "RESTORE": "Restore the content?",
+        "DELETE": "Delete the content permanently?",
+        "DISMISS": "Dismiss the report without sanctions?"
+      },
+      "explain": {
+        "HIDE": "The content disappears for everyone, the author included. Nothing is deleted and it can be restored. The author is notified with the reason and the period.",
+        "RESTORE": "The content becomes visible again. The author is notified.",
+        "DELETE": "This cannot be undone: the content is deleted for everyone. The evidence of the report is saved and stays within the keeping period. The author is notified.",
+        "DISMISS": "The content stays as it is and the author is not notified. The reason goes into the log."
+      },
+      "period": "Period",
+      "periods": {
+        "1": "1 day",
+        "3": "3 days",
+        "7": "7 days",
+        "30": "30 days"
+      },
+      "untilRestored": "Until restored",
+      "reason": "Reason",
+      "reasonHint": "The author will see this reason. Do not say who reported it.",
+      "reasonHintDismiss": "Why no rule was broken (for the log only).",
+      "reasonShort": "At least {{count}} characters",
+      "submit": {
+        "HIDE": "Yes, hide",
+        "RESTORE": "Yes, restore",
+        "DELETE": "Delete forever",
+        "DISMISS": "Yes, dismiss"
+      },
+      "done": {
+        "HIDE": "Content hidden",
+        "RESTORE": "Content restored",
+        "DELETE": "Content deleted",
+        "DISMISS": "Report dismissed"
+      },
+      "error": "The action failed"
     }
   },
   "lunaAssistant": {

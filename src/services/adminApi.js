@@ -62,6 +62,18 @@ export const adminApi = {
     return data;
   },
 
+  /**
+   * Act on a reported story or message (STAGE-02 G): `action` HIDE | RESTORE | DELETE | DISMISS, `reason` 10–500
+   * characters, `hideDays` 1 | 3 | 7 | 30 or null (until restored) for HIDE. Returns the report as it is now.
+   */
+  async actOnContentReport(kind, reportId, { action, reason, hideDays }) {
+    const { data } = await api.post(
+      apiPath(`/admin/reports/${kind}/${encodeURIComponent(reportId)}/actions`),
+      { action, reason, ...(action === 'HIDE' ? { hideDays: hideDays ?? null } : {}) },
+    );
+    return data;
+  },
+
   async getFeedbackOverview() {
     const { data } = await api.get(apiPath('/admin/feedback/overview'));
     return data;
