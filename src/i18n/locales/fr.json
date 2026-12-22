@@ -2233,7 +2233,8 @@
       "feedback": "Suggestions",
       "reports": "Signalements",
       "users": "Utilisateurs",
-      "music": "Musique"
+      "music": "Musique",
+      "audit": "Journal des actions"
     },
     "feedback": {
       "title": "Suggestions / Retours",
@@ -2453,6 +2454,57 @@
       "label": "Un autre administrateur est requis",
       "notice": "Vous avez déposé ce signalement, ou il vous concerne, vous ou votre contenu. Un autre administrateur doit décider.",
       "musicNotice": "Ce morceau vous appartient. Un autre modérateur ou administrateur doit décider."
+    },
+    "audit": {
+      "title": "Journal des actions des administrateurs",
+      "subtitle": "Qui a fait quoi et quand. Les entrées ne peuvent être ni modifiées ni supprimées.",
+      "disabled": "Le journal n’est pas encore activé sur le serveur : les nouvelles actions ne sont pas enregistrées.",
+      "empty": "Aucune entrée",
+      "filterAction": "Type d’action",
+      "filterTarget": "Objet",
+      "allActions": "Toutes les actions",
+      "allTargets": "Tous les objets",
+      "targetIdPlaceholder": "ID de l’objet",
+      "checkIntegrity": "Vérifier l’intégrité",
+      "integrityOk": "Le journal est intact : {{count}} entrées vérifiées.",
+      "integrityBroken": "L’intégrité du journal est rompue près de l’entrée n° {{seq}}. Contactez l’équipe technique.",
+      "when": "Quand",
+      "who": "Qui",
+      "action": "Opération",
+      "object": "Objet",
+      "details": "Détails",
+      "resultDenied": "Refusé",
+      "until": "jusqu’au {{date}}",
+      "deniedReason": "conflit d’intérêts : {{reason}}",
+      "denied": {
+        "REPORTER": "l’administrateur a fait le signalement",
+        "SUBJECT": "le signalement concerne l’administrateur",
+        "OWNER": "contenu personnel"
+      },
+      "roles": {
+        "ADMIN": "Administrateur",
+        "MODERATOR": "Modérateur",
+        "USER": "Utilisateur"
+      },
+      "actions": {
+        "REPORT_STATUS_CHANGED": "Statut du signalement modifié",
+        "USER_WARNED": "Avertissement",
+        "USER_SUSPENDED": "Compte suspendu",
+        "USER_UNSUSPENDED": "Compte rétabli",
+        "MUSIC_APPROVED": "Morceau approuvé",
+        "MUSIC_REJECTED": "Morceau refusé",
+        "MUSIC_BLOCKED": "Morceau bloqué",
+        "FEEDBACK_STATUS_CHANGED": "Statut du retour modifié",
+        "ACTION_DENIED": "Tentative refusée"
+      },
+      "targets": {
+        "USER": "Utilisateur",
+        "USER_REPORT": "Signalement d’utilisateur",
+        "STORY_REPORT": "Signalement de story",
+        "MESSAGE_REPORT": "Signalement de message",
+        "MUSIC_TRACK": "Morceau de musique",
+        "FEEDBACK": "Retour"
+      }
     }
   },
   "lunaAssistant": {
