@@ -2576,7 +2576,7 @@
       },
       "hold": {
         "title": "Prolongation justifiée",
-        "rule": "Pas plus de 12 mois après l’enregistrement de la preuve, même en cas de nouvelle prolongation. Le motif est inscrit au journal.",
+        "rule": "La preuve n’est jamais conservée plus de 12 mois après son enregistrement — ni après une décision, ni avec une prolongation, même répétée. Le motif est inscrit au journal.",
         "period": "Durée",
         "days": "{{count}} jours",
         "reason": "Motif",

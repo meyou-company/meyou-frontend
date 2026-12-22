@@ -3118,7 +3118,7 @@
       },
       "hold": {
         "title": "Justified extension",
-        "rule": "No longer than 12 months after the evidence was saved, even if extended again. The reason is recorded in the log.",
+        "rule": "Evidence is never kept longer than 12 months after it was saved — not after a decision, not with an extension, even a repeated one. The reason is recorded in the log.",
         "period": "Period",
         "days": "{{count}} days",
         "reason": "Reason",

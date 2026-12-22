@@ -2572,7 +2572,7 @@
       },
       "hold": {
         "title": "Gerekçeli uzatma",
-        "rule": "Tekrar uzatılsa bile kanıtın kaydedilmesinden itibaren en fazla 12 ay. Gerekçe günlüğe yazılır.",
+        "rule": "Kanıt, kaydedildiği andan itibaren asla 12 aydan uzun saklanmaz — ne karardan sonra ne de uzatmayla, tekrarlansa bile. Gerekçe günlüğe yazılır.",
         "period": "Süre",
         "days": "{{count}} gün",
         "reason": "Gerekçe",

@@ -2576,7 +2576,7 @@
       },
       "hold": {
         "title": "Prórroga justificada",
-        "rule": "No más de 12 meses desde que se guardó la prueba, aunque se prorrogue de nuevo. El motivo se registra en el historial.",
+        "rule": "La prueba nunca se conserva más de 12 meses desde que se guardó: ni tras una decisión ni con una prórroga, aunque se repita. El motivo se registra en el historial.",
         "period": "Plazo",
         "days": "{{count}} días",
         "reason": "Motivo",

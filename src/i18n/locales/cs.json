@@ -2580,7 +2580,7 @@
       },
       "hold": {
         "title": "Odůvodněné prodloužení",
-        "rule": "Nejdéle 12 měsíců od uložení důkazu, i při opakovaném prodloužení. Důvod se zapíše do protokolu.",
+        "rule": "Důkaz se nikdy neuchovává déle než 12 měsíců od uložení — ani po rozhodnutí, ani s prodloužením, ani opakovaným. Důvod se zapíše do protokolu.",
         "period": "Doba",
         "days": "{{count}} dní",
         "reason": "Důvod",
