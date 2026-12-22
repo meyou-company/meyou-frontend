@@ -615,3 +615,126 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* Moderation evidence (STAGE-02 C): content opens on demand, photos stay blurred until shown. */
+.adminEvidence {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(127, 127, 127, 0.2);
+}
+
+.adminEvidence__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adminEvidence__head h3 {
+  margin: 0;
+}
+
+.adminEvidence__hint,
+.adminEvidence__files,
+.adminEvidence__none {
+  display: block;
+  margin: 6px 0;
+  font-size: 0.8125rem;
+  opacity: 0.75;
+}
+
+.adminEvidenceStatus--READY {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.adminEvidenceStatus--PARTIAL,
+.adminEvidenceStatus--CAPTURING {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.adminEvidenceStatus--FAILED {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.adminEvidenceStatus--PURGED {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.adminEvidenceMediaList {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.adminEvidenceMedia {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.adminEvidenceMedia small {
+  opacity: 0.75;
+}
+
+.adminEvidenceMedia--off {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(127, 127, 127, 0.08);
+}
+
+.adminEvidenceMedia__frame {
+  width: 100%;
+  max-width: 420px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(127, 127, 127, 0.12);
+}
+
+.adminEvidenceMedia__img,
+.adminEvidenceMedia__video {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.adminEvidenceMedia__img.is-blurred {
+  filter: blur(24px);
+  transform: scale(1.1);
+}
+
+.adminEvidenceMedia__placeholder {
+  display: grid;
+  place-items: center;
+  height: 120px;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.adminEvidenceHold {
+  margin-top: 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.adminEvidenceHold label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.875rem;
+}
+
+.adminEvidenceHold select,
+.adminEvidenceHold textarea {
+  font: inherit;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(127, 127, 127, 0.35);
+}
