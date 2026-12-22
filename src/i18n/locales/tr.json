@@ -2378,7 +2378,72 @@
       "approve": "Onayla",
       "reject": "Reddet",
       "block": "Engelle",
-      "reasonPrompt": "Sebep (isteğe bağlı)"
+      "reasonPrompt": "Sebep (isteğe bağlı)",
+      "confirmApprove": "\"{{title}}\" onaylansın mı? Dinlenebilir hale gelir.",
+      "confirmReject": "\"{{title}}\" reddedilsin mi?",
+      "confirmBlock": "\"{{title}}\" engellensin mi? Artık çalınamaz.",
+      "reasonRequired": "Neden (zorunlu)",
+      "reasonTooShort": "Neden en az 3 karakter olmalı"
+    },
+    "contentReports": {
+      "tabs": {
+        "users": "Kullanıcılar",
+        "stories": "Hikâyeler",
+        "messages": "Mesajlar"
+      },
+      "storiesTitle": "Hikâye şikâyetleri",
+      "storiesSubtitle": "Yalnızca şikâyet edilen hikâye gösterilir.",
+      "messagesTitle": "Mesaj şikâyetleri",
+      "messagesSubtitle": "Yalnızca şikâyet edilen mesaj gösterilir, konuşmanın geri kalanı asla gösterilmez.",
+      "status": {
+        "PENDING": "Bekliyor",
+        "REVIEWED": "İncelendi",
+        "DISMISSED": "Reddedildi"
+      },
+      "author": "Yazar",
+      "content": "Şikâyet edilen içerik",
+      "state": {
+        "ACTIVE": "Erişilebilir",
+        "EXPIRED": "Hikâyenin süresi doldu",
+        "DELETED": "Yazar tarafından silindi",
+        "DELETED_FOR_EVERYONE": "Gönderen herkes için sildi",
+        "UNAVAILABLE": "Artık erişilemiyor"
+      },
+      "mediaRemoved": "Medya dosyası depolamadan zaten kaldırıldı.",
+      "mediaNotShown": "Medya önizlemesi yönetim panelinde henüz kullanılamıyor.",
+      "noText": "Metin yok",
+      "mediaType": {
+        "IMAGE": "Fotoğraf",
+        "VIDEO": "Video kaydı",
+        "AUDIO": "Ses",
+        "DOCUMENT": "Belge",
+        "FILE": "Dosya"
+      },
+      "attachments": "Ekler",
+      "conversation": {
+        "label": "Sohbet",
+        "DIRECT": "Özel sohbet",
+        "GROUP": "Grup sohbeti"
+      },
+      "visibility": {
+        "label": "Kitle",
+        "PUBLIC": "Herkes",
+        "FOLLOWERS": "Takipçiler",
+        "FRIENDS": "Arkadaşlar",
+        "CLOSE_FRIENDS": "Yakın arkadaşlar",
+        "ONLY_ME": "Yalnızca ben"
+      },
+      "expiresAt": "Görünür olduğu tarih",
+      "markReviewed": "İncelendi olarak işaretle",
+      "dismiss": "Şikâyeti reddet",
+      "reopen": "Beklemeye geri al",
+      "confirmDismiss": "Bu şikâyet reddedilsin mi? İçerik olduğu gibi kalır.",
+      "openAuthor": "Yazar kartı",
+      "empty": "Şikâyet bulunamadı",
+      "loadError": "Şikâyetler yüklenemedi",
+      "updated": "Şikâyet durumu güncellendi",
+      "details": "Şikâyet ayrıntıları",
+      "mediaLabel": "Medya"
     }
   },
   "lunaAssistant": {

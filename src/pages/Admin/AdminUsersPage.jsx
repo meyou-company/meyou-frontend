@@ -7,7 +7,14 @@ import { useNavigate } from 'react-router-dom';
 import { formatDate, formatUserLabel, formatUserSubline } from './adminUtils';
 
 const DEFAULT_LIMIT = 25;
-const STATUS_FILTERS = ['ALL', 'ACTIVE', 'SUSPENDED', 'PENDING', 'DELETED'];
+// Server values (AccountStatus). The old 'PENDING' was rejected by the API with 400.
+const STATUS_FILTERS = ['ALL', 'ACTIVE', 'SUSPENDED', 'PENDING_VERIFICATION', 'DELETED'];
+
+/** `admin.users.accountStatus.*`: the key `PENDING` labels the server's `PENDING_VERIFICATION` (same as Mobile). */
+function accountStatusLabel(t, status) {
+  const key = status === 'PENDING_VERIFICATION' ? 'PENDING' : status;
+  return t(`admin.users.accountStatus.${key}`, status);
+}
 const ROLE_FILTERS = ['ALL', 'USER', 'MODERATOR', 'ADMIN'];
 const VIP_FILTERS = [
   { id: 'ALL', value: '' },
@@ -252,7 +259,7 @@ function UserDetailModal({ user, onClose, onUserUpdated }) {
               <span>{t('admin.users.fields.status')}</span>
               <strong>
                 <span className={`adminStatus adminStatus--${user.accountStatus}`}>
-                  {t(`admin.users.accountStatus.${user.accountStatus}`, user.accountStatus)}
+                  {accountStatusLabel(t, user.accountStatus)}
                 </span>
               </strong>
             </div>
@@ -589,7 +596,7 @@ export default function AdminUsersPage() {
         >
           {STATUS_FILTERS.map((id) => (
             <option key={id} value={id}>
-              {id === 'ALL' ? t('admin.users.filters.allStatus') : t(`admin.users.accountStatus.${id}`, id)}
+              {id === 'ALL' ? t('admin.users.filters.allStatus') : accountStatusLabel(t, id)}
             </option>
           ))}
         </select>
@@ -686,7 +693,7 @@ export default function AdminUsersPage() {
                   <td>{formatUserSubline(row) || '—'}</td>
                   <td>
                     <span className={`adminStatus adminStatus--${row.accountStatus}`}>
-                      {t(`admin.users.accountStatus.${row.accountStatus}`, row.accountStatus)}
+                      {accountStatusLabel(t, row.accountStatus)}
                     </span>
                   </td>
                   <td>{t(`admin.users.roles.${row.role}`, row.role)}</td>

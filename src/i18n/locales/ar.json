@@ -2184,7 +2184,72 @@
       "approve": "موافقة",
       "reject": "رفض",
       "block": "حظر",
-      "reasonPrompt": "السبب (اختياري)"
+      "reasonPrompt": "السبب (اختياري)",
+      "confirmApprove": "هل تريد الموافقة على «{{title}}»؟ سيصبح متاحًا للاستماع.",
+      "confirmReject": "هل تريد رفض «{{title}}»؟",
+      "confirmBlock": "هل تريد حظر «{{title}}»؟ لن يعود بالإمكان تشغيله.",
+      "reasonRequired": "السبب (إلزامي)",
+      "reasonTooShort": "يجب أن يتكون السبب من 3 أحرف على الأقل"
+    },
+    "contentReports": {
+      "tabs": {
+        "users": "المستخدمون",
+        "stories": "القصص",
+        "messages": "الرسائل"
+      },
+      "storiesTitle": "بلاغات القصص",
+      "storiesSubtitle": "تُعرض القصة المبلَّغ عنها فقط.",
+      "messagesTitle": "بلاغات الرسائل",
+      "messagesSubtitle": "تُعرض الرسالة المبلَّغ عنها فقط، ولا يُعرض باقي المحادثة أبدًا.",
+      "status": {
+        "PENDING": "قيد الانتظار",
+        "REVIEWED": "تمت المراجعة",
+        "DISMISSED": "مرفوض"
+      },
+      "author": "الكاتب",
+      "content": "المحتوى المبلَّغ عنه",
+      "state": {
+        "ACTIVE": "متاح",
+        "EXPIRED": "انتهت صلاحية القصة",
+        "DELETED": "حذفها الكاتب",
+        "DELETED_FOR_EVERYONE": "حذفها المرسل لدى الجميع",
+        "UNAVAILABLE": "لم يعد متاحًا"
+      },
+      "mediaRemoved": "أُزيل ملف الوسائط من التخزين بالفعل.",
+      "mediaNotShown": "معاينة الوسائط غير متاحة في لوحة الإدارة بعد.",
+      "noText": "بلا نص",
+      "mediaType": {
+        "IMAGE": "صورة",
+        "VIDEO": "فيديو",
+        "AUDIO": "صوت",
+        "DOCUMENT": "مستند",
+        "FILE": "ملف"
+      },
+      "attachments": "المرفقات",
+      "conversation": {
+        "label": "المحادثة",
+        "DIRECT": "محادثة خاصة",
+        "GROUP": "محادثة جماعية"
+      },
+      "visibility": {
+        "label": "الجمهور",
+        "PUBLIC": "الجميع",
+        "FOLLOWERS": "المتابعون",
+        "FRIENDS": "الأصدقاء",
+        "CLOSE_FRIENDS": "الأصدقاء المقربون",
+        "ONLY_ME": "أنا فقط"
+      },
+      "expiresAt": "مرئية حتى",
+      "markReviewed": "وضع علامة تمت المراجعة",
+      "dismiss": "رفض البلاغ",
+      "reopen": "إعادة إلى الانتظار",
+      "confirmDismiss": "هل تريد رفض هذا البلاغ؟ سيبقى المحتوى كما هو.",
+      "openAuthor": "بطاقة الكاتب",
+      "empty": "لا توجد بلاغات",
+      "loadError": "تعذّر تحميل البلاغات",
+      "updated": "تم تحديث حالة البلاغ",
+      "details": "تفاصيل البلاغ",
+      "mediaLabel": "الوسائط"
     }
   },
   "lunaAssistant": {

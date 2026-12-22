@@ -2382,7 +2382,72 @@
       "approve": "Approuver",
       "reject": "Refuser",
       "block": "Bloquer",
-      "reasonPrompt": "Motif (facultatif)"
+      "reasonPrompt": "Motif (facultatif)",
+      "confirmApprove": "Approuver « {{title}} » ? Le titre devient disponible à l’écoute.",
+      "confirmReject": "Refuser « {{title}} » ?",
+      "confirmBlock": "Bloquer « {{title}} » ? Le titre ne pourra plus être écouté.",
+      "reasonRequired": "Motif (obligatoire)",
+      "reasonTooShort": "Le motif doit contenir au moins 3 caractères"
+    },
+    "contentReports": {
+      "tabs": {
+        "users": "Utilisateurs",
+        "stories": "Histoires",
+        "messages": "Messagerie"
+      },
+      "storiesTitle": "Signalements de Stories",
+      "storiesSubtitle": "Seule la Story signalée est affichée.",
+      "messagesTitle": "Signalements de messages",
+      "messagesSubtitle": "Seul le message signalé est affiché, jamais le reste de la conversation.",
+      "status": {
+        "PENDING": "En attente",
+        "REVIEWED": "Examiné",
+        "DISMISSED": "Rejeté"
+      },
+      "author": "Auteur",
+      "content": "Contenu signalé",
+      "state": {
+        "ACTIVE": "Disponible",
+        "EXPIRED": "Story expirée",
+        "DELETED": "Supprimée par l'auteur",
+        "DELETED_FOR_EVERYONE": "Supprimé pour tous par l'expéditeur",
+        "UNAVAILABLE": "Plus disponible"
+      },
+      "mediaRemoved": "Le fichier média a déjà été supprimé du stockage.",
+      "mediaNotShown": "L'aperçu des médias n'est pas encore disponible dans l'administration.",
+      "noText": "Sans texte",
+      "mediaType": {
+        "IMAGE": "Image",
+        "VIDEO": "Vidéo",
+        "AUDIO": "Son",
+        "DOCUMENT": "Fichier texte",
+        "FILE": "Fichier"
+      },
+      "attachments": "Pièces jointes",
+      "conversation": {
+        "label": "Discussion",
+        "DIRECT": "Discussion privée",
+        "GROUP": "Discussion de groupe"
+      },
+      "visibility": {
+        "label": "Public visé",
+        "PUBLIC": "Tout le monde",
+        "FOLLOWERS": "Abonnés",
+        "FRIENDS": "Amis",
+        "CLOSE_FRIENDS": "Amis proches",
+        "ONLY_ME": "Moi uniquement"
+      },
+      "expiresAt": "Visible jusqu'au",
+      "markReviewed": "Marquer comme examiné",
+      "dismiss": "Rejeter le signalement",
+      "reopen": "Remettre en attente",
+      "confirmDismiss": "Rejeter ce signalement ? Le contenu reste inchangé.",
+      "openAuthor": "Fiche de l'auteur",
+      "empty": "Aucun signalement",
+      "loadError": "Impossible de charger les signalements",
+      "updated": "Statut du signalement mis à jour",
+      "details": "Détails du signalement",
+      "mediaLabel": "Média"
     }
   },
   "lunaAssistant": {

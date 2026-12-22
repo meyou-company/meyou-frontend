@@ -2382,7 +2382,72 @@
       "approve": "Aprobar",
       "reject": "Rechazar",
       "block": "Bloquear",
-      "reasonPrompt": "Motivo (opcional)"
+      "reasonPrompt": "Motivo (opcional)",
+      "confirmApprove": "¿Aprobar «{{title}}»? Estará disponible para escuchar.",
+      "confirmReject": "¿Rechazar «{{title}}»?",
+      "confirmBlock": "¿Bloquear «{{title}}»? Ya no se podrá reproducir.",
+      "reasonRequired": "Motivo (obligatorio)",
+      "reasonTooShort": "El motivo debe tener al menos 3 caracteres"
+    },
+    "contentReports": {
+      "tabs": {
+        "users": "Usuarios",
+        "stories": "Historias",
+        "messages": "Mensajes"
+      },
+      "storiesTitle": "Denuncias de historias",
+      "storiesSubtitle": "Solo se muestra la historia denunciada.",
+      "messagesTitle": "Denuncias de mensajes",
+      "messagesSubtitle": "Solo se muestra el mensaje denunciado, nunca el resto de la conversación.",
+      "status": {
+        "PENDING": "Pendiente",
+        "REVIEWED": "Revisado",
+        "DISMISSED": "Desestimado"
+      },
+      "author": "Autor",
+      "content": "Contenido denunciado",
+      "state": {
+        "ACTIVE": "Disponible",
+        "EXPIRED": "Historia caducada",
+        "DELETED": "Eliminada por el autor",
+        "DELETED_FOR_EVERYONE": "Eliminado para todos por el remitente",
+        "UNAVAILABLE": "Ya no está disponible"
+      },
+      "mediaRemoved": "El archivo multimedia ya se eliminó del almacenamiento.",
+      "mediaNotShown": "La vista previa de medios aún no está disponible en el panel de administración.",
+      "noText": "Sin texto",
+      "mediaType": {
+        "IMAGE": "Foto",
+        "VIDEO": "Vídeo",
+        "AUDIO": "Sonido",
+        "DOCUMENT": "Documento",
+        "FILE": "Archivo"
+      },
+      "attachments": "Adjuntos",
+      "conversation": {
+        "label": "Conversación",
+        "DIRECT": "Chat privado",
+        "GROUP": "Chat de grupo"
+      },
+      "visibility": {
+        "label": "Audiencia",
+        "PUBLIC": "Todos",
+        "FOLLOWERS": "Seguidores",
+        "FRIENDS": "Amigos",
+        "CLOSE_FRIENDS": "Amigos cercanos",
+        "ONLY_ME": "Solo yo"
+      },
+      "expiresAt": "Visible hasta",
+      "markReviewed": "Marcar como revisada",
+      "dismiss": "Desestimar denuncia",
+      "reopen": "Volver a pendiente",
+      "confirmDismiss": "¿Desestimar esta denuncia? El contenido no cambia.",
+      "openAuthor": "Ficha del autor",
+      "empty": "No hay denuncias",
+      "loadError": "No se pudieron cargar las denuncias",
+      "updated": "Estado de la denuncia actualizado",
+      "details": "Detalles de la denuncia",
+      "mediaLabel": "Medios"
     }
   },
   "lunaAssistant": {

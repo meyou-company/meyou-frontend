@@ -2784,7 +2784,12 @@
       "approve": "Approve",
       "reject": "Reject",
       "block": "Block",
-      "reasonPrompt": "Reason (optional)"
+      "reasonPrompt": "Reason (optional)",
+      "confirmApprove": "Approve \"{{title}}\"? It becomes available for listening.",
+      "confirmReject": "Reject \"{{title}}\"?",
+      "confirmBlock": "Block \"{{title}}\"? It can no longer be played.",
+      "reasonRequired": "Reason (required)",
+      "reasonTooShort": "The reason needs at least 3 characters"
     },
     "feedback": {
       "title": "Suggestions / Feedback",
@@ -2925,6 +2930,66 @@
       "openFeedback": "Open ticket",
       "viewAllReports": "All reports for this user",
       "viewAllFeedback": "All feedback for this user"
+    },
+    "contentReports": {
+      "tabs": {
+        "users": "Users",
+        "stories": "Stories",
+        "messages": "Messages"
+      },
+      "storiesTitle": "Story reports",
+      "storiesSubtitle": "Only the reported story is shown.",
+      "messagesTitle": "Message reports",
+      "messagesSubtitle": "Only the reported message is shown, never the rest of the conversation.",
+      "status": {
+        "PENDING": "Pending",
+        "REVIEWED": "Reviewed",
+        "DISMISSED": "Dismissed"
+      },
+      "author": "Author",
+      "content": "Reported content",
+      "state": {
+        "ACTIVE": "Available",
+        "EXPIRED": "Story expired",
+        "DELETED": "Deleted by the author",
+        "DELETED_FOR_EVERYONE": "Deleted for everyone by the sender",
+        "UNAVAILABLE": "No longer available"
+      },
+      "mediaRemoved": "The media file was already removed from storage.",
+      "mediaNotShown": "Media preview is not available in the admin panel yet.",
+      "noText": "No text",
+      "mediaType": {
+        "IMAGE": "Photo",
+        "VIDEO": "Video",
+        "AUDIO": "Audio",
+        "DOCUMENT": "Document",
+        "FILE": "File"
+      },
+      "attachments": "Attachments",
+      "conversation": {
+        "label": "Chat",
+        "DIRECT": "Private chat",
+        "GROUP": "Group chat"
+      },
+      "visibility": {
+        "label": "Audience",
+        "PUBLIC": "Everyone",
+        "FOLLOWERS": "Followers",
+        "FRIENDS": "Friends",
+        "CLOSE_FRIENDS": "Close friends",
+        "ONLY_ME": "Only me"
+      },
+      "expiresAt": "Visible until",
+      "markReviewed": "Mark as reviewed",
+      "dismiss": "Dismiss report",
+      "reopen": "Back to pending",
+      "confirmDismiss": "Dismiss this report? The content stays as it is.",
+      "openAuthor": "Author's card",
+      "empty": "No reports found",
+      "loadError": "Could not load reports",
+      "updated": "Report status updated",
+      "details": "Report details",
+      "mediaLabel": "Media"
     }
   },
   "lunaAssistant": {
