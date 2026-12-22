@@ -48,6 +48,14 @@ export const RegisterPage = lazyPage(
   () => import('../pages/Auth/Register/RegisterPage'),
   { moduleId: 'page-register' },
 );
+export const EarlyAccessConfirmPage = lazyPage(
+  () => import('../pages/Auth/EarlyAccess/EarlyAccessConfirmPage'),
+  { moduleId: 'page-early-access-confirm' },
+);
+export const EarlyAccessManagePage = lazyPage(
+  () => import('../pages/Auth/EarlyAccess/EarlyAccessManagePage'),
+  { moduleId: 'page-early-access-manage' },
+);
 export const VerifyEmailPage = lazyPage(
   () => import('../pages/Auth/VerifyEmail/VerifyEmailPage'),
   { moduleId: 'page-verify-email' },
@@ -95,6 +103,10 @@ export const MusicDeepLinkPage = lazyPage(
 export const AdminAuditLogPage = lazyPage(
   () => import('../pages/Admin/AdminAuditLogPage'),
   { moduleId: 'page-admin-audit' },
+);
+export const AdminEarlyAccessPage = lazyPage(
+  () => import('../pages/Admin/AdminEarlyAccessPage'),
+  { moduleId: 'page-admin-early-access' },
 );
 export const AdminMusicModerationPage = lazyPage(
   () => import('../pages/Admin/AdminMusicModerationPage'),

@@ -1615,7 +1615,13 @@
     "EVIDENCE_NOT_FOUND": "No se encontró la prueba.",
     "EVIDENCE_MEDIA_NOT_AVAILABLE": "Este archivo no se puede abrir.",
     "EVIDENCE_AUDIT_REQUIRED": "Las pruebas no están disponibles mientras el registro de acciones esté desactivado.",
-    "EVIDENCE_HOLD_INVALID": "El plazo de conservación no puede cambiarse así."
+    "EVIDENCE_HOLD_INVALID": "El plazo de conservación no puede cambiarse así.",
+    "REGISTRATION_CLOSED": "El registro está cerrado por ahora. Si ya tienes cuenta, inicia sesión.",
+    "INVITATION_REQUIRED": "Por ahora, el registro requiere una invitación personal para este correo.",
+    "INVITATION_INVALID": "La invitación no es válida o pertenece a otro correo.",
+    "EARLY_ACCESS_CLOSED": "El registro está abierto: ya no hace falta solicitar acceso anticipado.",
+    "EARLY_ACCESS_LINK_INVALID": "El enlace ya no es válido.",
+    "INVITATION_NOT_ACTIVE": "La invitación ya se ha usado o revocado."
   },
   "gifts": {
     "loadMore": "Cargar más",
@@ -2246,7 +2252,8 @@
       "reports": "Denuncias",
       "users": "Usuarios",
       "music": "Música",
-      "audit": "Registro de acciones"
+      "audit": "Registro de acciones",
+      "earlyAccess": "Acceso anticipado"
     },
     "feedback": {
       "title": "Sugerencias / Feedback",
@@ -2510,7 +2517,11 @@
         "ACTION_DENIED": "Intento rechazado",
         "EVIDENCE_VIEWED": "Prueba consultada",
         "EVIDENCE_MEDIA_OPENED": "Archivo de prueba abierto",
-        "EVIDENCE_HOLD_SET": "Plazo de conservación de la prueba modificado"
+        "EVIDENCE_HOLD_SET": "Plazo de conservación de la prueba modificado",
+        "EARLY_ACCESS_DELETED": "Solicitud de acceso anticipado eliminada",
+        "BETA_INVITATION_CREATED": "Invitación creada",
+        "BETA_INVITATION_RESENT": "Invitación reenviada",
+        "BETA_INVITATION_REVOKED": "Invitación revocada"
       },
       "targets": {
         "USER": "Usuario",
@@ -2519,7 +2530,9 @@
         "MESSAGE_REPORT": "Denuncia de mensaje",
         "MUSIC_TRACK": "Pista de música",
         "FEEDBACK": "Comentario",
-        "EVIDENCE": "Prueba"
+        "EVIDENCE": "Prueba",
+        "EARLY_ACCESS": "Solicitud de acceso anticipado",
+        "BETA_INVITATION": "Invitación"
       }
     },
     "evidence": {
@@ -2587,6 +2600,83 @@
         "capped": "Plazo limitado: no más de 12 meses desde que se guardó la prueba.",
         "error": "No se pudo cambiar el plazo.",
         "active": "Hay una prórroga justificada vigente."
+      }
+    },
+    "earlyAccess": {
+      "subtitle": "Solicitudes antes del lanzamiento e invitaciones personales a la beta cerrada.",
+      "tabs": {
+        "requests": "Solicitudes",
+        "invitations": "Invitaciones beta"
+      },
+      "stats": {
+        "total": "Solicitudes en total",
+        "confirmed": "Correo confirmado",
+        "invited": "Invitados",
+        "registered": "Registrados",
+        "news": "Aceptan novedades"
+      },
+      "mode": {
+        "CLOSED": "Registro cerrado: puedes enviar invitaciones, pero los enlaces solo funcionan en el modo por invitación.",
+        "INVITE_ONLY": "Registro solo por invitación.",
+        "PUBLIC": "Registro abierto a todos: no hacen falta invitaciones y no se aceptan nuevas solicitudes."
+      },
+      "telegramMissing": "El enlace de Telegram aún no está configurado en el servidor: el botón está oculto.",
+      "search": "Buscar por nombre o correo",
+      "allEmails": "Correo: todos",
+      "emailConfirmed": "Confirmado",
+      "emailNotConfirmed": "Sin confirmar",
+      "allInvitations": "Invitación: todas",
+      "status": {
+        "NONE": "Sin invitar",
+        "PENDING": "Pendiente",
+        "ACCEPTED": "Aceptada",
+        "EXPIRED": "Caducada",
+        "REVOKED": "Revocada"
+      },
+      "registration": {
+        "NONE": "Aún sin cuenta",
+        "EMAIL_NOT_CONFIRMED": "Correo de la cuenta sin confirmar",
+        "COMPLETED": "Completado"
+      },
+      "columns": {
+        "select": "Selección",
+        "person": "Persona",
+        "date": "Fecha de solicitud",
+        "email": "Correo",
+        "invitation": "Invitación",
+        "registration": "Registro",
+        "sent": "Enviada",
+        "until": "Válida hasta",
+        "actions": "Acciones"
+      },
+      "empty": "No hay solicitudes",
+      "emptyInvitations": "No hay invitaciones",
+      "newsYes": "Acepta novedades",
+      "selected": "Seleccionados: {{number}}",
+      "inviteSelected": "Invitar a los seleccionados",
+      "term": "Validez, en días",
+      "confirmInvite": "¿Enviar los correos de invitación personales? Número de personas: {{number}}.",
+      "delete": "Eliminar",
+      "confirmDelete": "¿Eliminar la solicitud de {{email}} y su invitación sin usar? No se puede deshacer.",
+      "deleted": "Solicitud eliminada",
+      "newInvitation": "Nueva invitación",
+      "emailField": "Correo electrónico",
+      "nameField": "Nombre (opcional)",
+      "languageField": "Idioma del correo",
+      "send": "Crear y enviar",
+      "resend": "Reenviar",
+      "confirmResend": "¿Enviar un enlace nuevo a {{email}}? El anterior dejará de funcionar. Nueva validez, en días: {{days}}.",
+      "revoke": "Revocar",
+      "confirmRevoke": "¿Revocar la invitación de {{email}}? El enlace dejará de funcionar al instante.",
+      "revoked": "Invitación revocada",
+      "notSent": "No enviada",
+      "outcome": {
+        "SENT": "Invitación enviada",
+        "NOT_DELIVERED": "La invitación se creó, pero el servicio de correo no aceptó el mensaje. Envíala de nuevo",
+        "ALREADY_INVITED": "Ya hay una invitación válida",
+        "ALREADY_REGISTERED": "Ya existe una cuenta con este correo",
+        "EMAIL_NOT_CONFIRMED": "El correo de la solicitud no está confirmado",
+        "NOT_FOUND": "La solicitud se ha eliminado"
       }
     }
   },
@@ -3874,6 +3964,71 @@
         "title": "Privacidad y seguridad",
         "body": "Ajustes de seguridad de la cuenta, bloqueo y controles de privacidad están en la app. Ningún producto garantiza seguridad absoluta: usa las herramientas y cuida tus datos personales."
       }
+    }
+  },
+  "prelaunch": {
+    "login": "Iniciar sesión",
+    "skip": "Omitir",
+    "slogan": "Un mundo. Millones de conexiones. Posibilidades infinitas.",
+    "title": "Los grandes cambios empiezan con un encuentro",
+    "text": "Estamos creando un nuevo mundo de comunicación, amistad y posibilidades. El registro aún está cerrado, pero muy pronto todo cambiará.",
+    "beFirst": "¡Sé de los primeros!",
+    "beFirstText": "Solicita acceso anticipado y ten la oportunidad de conocer LUNMEYO antes del lanzamiento oficial.",
+    "haveAccount": "¿Ya tienes una cuenta? Inicia sesión",
+    "requestAccess": "Solicitar acceso anticipado",
+    "home": "Página de inicio",
+    "form": {
+      "name": "Nombre",
+      "optional": "(opcional)",
+      "email": "Correo electrónico",
+      "emailRequired": "Escribe tu correo electrónico",
+      "emailInvalid": "Revisa la dirección de correo",
+      "news": "Quiero recibir novedades de LUNMEYO por correo. Puedo darme de baja cuando quiera.",
+      "notice": "Usaremos tu nombre y tu correo solo para tramitar la solicitud y escribirte sobre ella. Más información:",
+      "privacyLink": "Política de privacidad",
+      "noGuarantee": "La solicitud no es un registro y no garantiza el acceso.",
+      "submit": "Quiero estar entre los primeros",
+      "sending": "Enviando…",
+      "failed": "No se pudo guardar la solicitud. Revisa los datos y la conexión e inténtalo de nuevo."
+    },
+    "telegram": {
+      "title": "Acércate a nosotros hoy mismo",
+      "text": "Únete a nuestra comunidad de Telegram y entérate antes que nadie de las novedades, las posibilidades y la fecha de lanzamiento de LUNMEYO.",
+      "button": "Unirse en Telegram"
+    },
+    "success": {
+      "title": "¡Gracias!",
+      "text": "Hemos recibido tu solicitud de acceso anticipado. Ya estás un paso más cerca de LUNMEYO.",
+      "checkEmail": "Para confirmar la solicitud, abre el correo que enviamos a",
+      "telegram": "Únete a nuestra comunidad de Telegram para conocer las últimas novedades, la beta cerrada y el lanzamiento oficial."
+    },
+    "invitation": {
+      "formNote": "Tienes una invitación a la beta cerrada. Regístrate con este correo: la invitación solo vale para él y el acceso con Google debe usar la misma dirección.",
+      "closed": "El registro está cerrado temporalmente, incluso con invitación. Guarda el correo: el enlace funcionará cuando se abra el registro por invitación, si no ha caducado.",
+      "invalid": "Esta invitación ya no es válida: se usó, se revocó, se sustituyó por otra o caducó. Puedes solicitar acceso anticipado.",
+      "checkFailed": "No se pudo comprobar la invitación. Revisa la conexión e inténtalo de nuevo."
+    },
+    "confirm": {
+      "checkingTitle": "Confirmando tu correo…",
+      "checkingText": "Solo tardará unos segundos.",
+      "doneTitle": "Correo confirmado",
+      "doneText": "Tu solicitud de acceso anticipado está activa. Te escribiremos cuando haya una plaza en la beta cerrada.",
+      "invalidTitle": "El enlace ya no es válido",
+      "invalidText": "El enlace ha caducado, un correo más reciente lo ha sustituido o la solicitud se ha eliminado.",
+      "failedTitle": "No se pudo confirmar",
+      "failedText": "El servidor no está disponible ahora. Revisa la conexión e inténtalo de nuevo."
+    },
+    "manage": {
+      "title": "Tu solicitud de acceso anticipado",
+      "email": "Correo:",
+      "newsOn": "Novedades de LUNMEYO: activadas.",
+      "newsOff": "Novedades de LUNMEYO: desactivadas.",
+      "withdraw": "Darse de baja de las novedades",
+      "delete": "Eliminar la solicitud",
+      "deleteQuestion": "¿Eliminar la solicitud con tu nombre, tu correo y la invitación sin usar? No se puede deshacer.",
+      "deleteConfirm": "Sí, eliminar",
+      "deletedTitle": "Solicitud eliminada",
+      "deletedText": "Hemos eliminado los datos de esta solicitud. Si cambias de opinión, envía una nueva."
     }
   }
 }

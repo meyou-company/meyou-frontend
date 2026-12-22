@@ -191,6 +191,7 @@ function AppLayout() {
                   <Route path="users" element={<LazyPages.AdminUsersPage />} />
                   <Route path="music" element={<LazyPages.AdminMusicModerationPage />} />
                   <Route path="audit" element={<LazyPages.AdminAuditLogPage />} />
+                  <Route path="early-access" element={<LazyPages.AdminEarlyAccessPage />} />
                 </Route>
 
                 <Route path="/legal/privacy" element={<LazyPages.LegalPrivacyPage />} />
@@ -208,6 +209,8 @@ function AppLayout() {
 
                 <Route path="/auth/login" element={<LazyPages.LoginPage />} />
                 <Route path="/auth/register" element={<LazyPages.RegisterPage />} />
+                <Route path="/auth/early-access/confirm" element={<LazyPages.EarlyAccessConfirmPage />} />
+                <Route path="/auth/early-access/manage" element={<LazyPages.EarlyAccessManagePage />} />
 
                 <Route path="/auth/verify-email" element={<LazyPages.VerifyEmailPage />} />
 
