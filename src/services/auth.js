@@ -1,3 +1,4 @@
+import { SIX_DIGIT_CODE_PARAMS } from "../constants/verificationCode";
 import { api, postSessionRefresh } from "./api";
 import { dedupeAsync } from "../utils/dedupeAsync";
 
@@ -8,7 +9,9 @@ const REACTIVATION_REQUEST_CONFIG = Object.freeze({ skipAuth: true, skipBearer: 
 export const authApi = {
   // ===== AUTH =====
   async register(payload) {
-    const { data } = await api.post("/auth/register", payload);
+    const { data } = await api.post("/auth/register", payload, {
+      params: SIX_DIGIT_CODE_PARAMS,
+    });
     return data;
   },
 
@@ -151,7 +154,9 @@ export const authApi = {
   },
 
   async resendEmailCode() {
-    const { data } = await api.post("/verification/resend");
+    const { data } = await api.post("/verification/resend", undefined, {
+      params: SIX_DIGIT_CODE_PARAMS,
+    });
     return data;
   },
 

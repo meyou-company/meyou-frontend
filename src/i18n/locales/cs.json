@@ -1473,7 +1473,7 @@
     "NOT_FOUND": "Nenalezeno.",
     "CONFLICT": "Konflikt dat.",
     "RATE_LIMITED": "Příliš mnoho požadavků. Zkuste to později.",
-    "RATE_LIMITED_RETRY": "Dočasně překročen limit nahrávání. Zkuste to znovu za {{seconds}} s.",
+    "RATE_LIMITED_RETRY": "Příliš mnoho pokusů. Zkuste to znovu za {{time}}.",
     "MEDIA_UPLOAD_FAILED": "Soubor se nepodařilo nahrát. Zkuste to znovu.",
     "MEDIA_UPLOAD_CLOUDINARY_FAILED": "Nahrání souboru selhalo. Zkuste to znovu.",
     "CHAT_IMAGE_TOO_LARGE_INPUT": "Fotografie může mít nejvýše 50 MB.",

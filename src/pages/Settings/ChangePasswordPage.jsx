@@ -31,9 +31,11 @@ export default function ChangePasswordPage() {
 
     setIsSubmitting(true);
     try {
-      await passwordApi.forgotPassword(email.trim());
+      const data = await passwordApi.forgotPassword(email.trim());
       toast.success(t('settings.changePassword.toastSent'));
-      navigate('/auth/reset/verify-code', { state: { email: email.trim() } });
+      navigate('/auth/reset/verify-code', {
+        state: { email: email.trim(), codeLength: data?.codeLength },
+      });
     } catch (err) {
       const msg =
         getApiErrorMessage(err) || t('settings.changePassword.errors.sendFailed');

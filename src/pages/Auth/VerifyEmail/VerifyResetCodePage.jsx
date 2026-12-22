@@ -16,6 +16,7 @@ export default function VerifyResetCodePage() {
   return (
     <VerifyResetCodeForm
       email={email}
+      codeLength={state?.codeLength}
       onBack={() => navigate(-1)}
       onSuccess={(code) =>
         navigate("/auth/reset/new-password", {

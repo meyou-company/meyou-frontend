@@ -4,15 +4,15 @@ import { toast } from "sonner";
 import { useAuthStore } from "../../../zustand/useAuthStore";
 import { useForceDarkTheme } from "../../../hooks/useForceDarkTheme";
 import { useResendCooldown } from "../../../hooks/useResendCooldown";
-import { RESEND_COOLDOWN_SECONDS } from "../../../constants/verificationCode";
+import { codeCells, RESEND_COOLDOWN_SECONDS } from "../../../constants/verificationCode";
 import { getApiErrorMessage, getRetryAfterSeconds } from "../../../utils/getApiErrorMessage";
 import { isIcloudMailbox } from "../../../utils/icloudEmail";
 import BrandLogo from "../../BrandLogo/BrandLogo";
 import "../VerifyResetCodeForm/VerifyResetCodeForm.scss";
 
-const CODE_LEN = 4;
+const emptyCode = (cells) => Array(cells).fill("");
 
-export default function VerifyResetCodeForm({ onBack, onSuccess, email }) {
+export default function VerifyResetCodeForm({ onBack, onSuccess, email, codeLength }) {
   useForceDarkTheme();
   const { t } = useTranslation();
   const verifyResetCode = useAuthStore((s) => s.verifyResetCode);
@@ -20,10 +20,15 @@ export default function VerifyResetCodeForm({ onBack, onSuccess, email }) {
   const { secondsLeft, isCoolingDown, start, tryStartRequest, endRequest } =
     useResendCooldown();
 
-  const [code, setCode] = useState(Array(CODE_LEN).fill(""));
+  const [code, setCode] = useState(() => emptyCode(codeCells(codeLength)));
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const [submitError, setSubmitError] = useState("");
+
+  const cells = code.length;
+  /** Other number of cells (a new letter): digits already typed stay. */
+  const setCells = (next) =>
+    setCode((prev) => emptyCode(next).map((_, i) => prev[i] ?? ""));
 
   const inputsRef = useRef([]);
 
@@ -46,7 +51,7 @@ export default function VerifyResetCodeForm({ onBack, onSuccess, email }) {
       return next;
     });
 
-    if (digit && idx < CODE_LEN - 1) focusIndex(idx + 1);
+    if (digit && idx < cells - 1) focusIndex(idx + 1);
   };
 
   const handleKeyDown = (idx, e) => {
@@ -67,7 +72,7 @@ export default function VerifyResetCodeForm({ onBack, onSuccess, email }) {
       }
     }
     if (e.key === "ArrowLeft" && idx > 0) focusIndex(idx - 1);
-    if (e.key === "ArrowRight" && idx < CODE_LEN - 1) focusIndex(idx + 1);
+    if (e.key === "ArrowRight" && idx < cells - 1) focusIndex(idx + 1);
   };
 
   const handlePaste = (e) => {
@@ -76,15 +81,15 @@ export default function VerifyResetCodeForm({ onBack, onSuccess, email }) {
 
     const pasted = (e.clipboardData.getData("text") || "")
       .replace(/\D/g, "")
-      .slice(0, CODE_LEN);
+      .slice(0, cells);
 
     if (!pasted) return;
 
-    const arr = Array(CODE_LEN).fill("");
+    const arr = emptyCode(cells);
     for (let i = 0; i < pasted.length; i++) arr[i] = pasted[i];
 
     setCode(arr);
-    focusIndex(Math.min(pasted.length, CODE_LEN - 1));
+    focusIndex(Math.min(pasted.length, cells - 1));
   };
 
   const onSubmit = async (e) => {
@@ -127,7 +132,7 @@ export default function VerifyResetCodeForm({ onBack, onSuccess, email }) {
     if (!tryStartRequest()) return;
 
     setSubmitError("");
-    setCode(Array(CODE_LEN).fill(""));
+    setCode(emptyCode(cells));
     focusIndex(0);
 
     if (!email) {
@@ -142,17 +147,18 @@ export default function VerifyResetCodeForm({ onBack, onSuccess, email }) {
 
       if (res && !res?.ok) {
         const wait = getRetryAfterSeconds(res?.error);
-        if (wait) start(wait);
+        if (wait) start(Math.min(wait, RESEND_COOLDOWN_SECONDS));
         const msg = getApiErrorMessage(res?.error) || t("auth.verifyResetCode.errors.resendFailed");
         toast.error(msg);
         setSubmitError(msg);
       } else if (res?.ok) {
+        setCells(codeCells(res.codeLength));
         start(RESEND_COOLDOWN_SECONDS);
         toast.success(t("auth.verifyResetCode.toastResent"));
       }
     } catch (e) {
       const wait = getRetryAfterSeconds(e);
-      if (wait) start(wait);
+      if (wait) start(Math.min(wait, RESEND_COOLDOWN_SECONDS));
       const msg = getApiErrorMessage(e) || t("auth.verifyResetCode.errors.resendFailed");
       toast.error(msg);
       setSubmitError(msg);
@@ -181,7 +187,11 @@ export default function VerifyResetCodeForm({ onBack, onSuccess, email }) {
       )}
 
       <form className="verify__form" onSubmit={onSubmit} noValidate>
-        <div className="verifyCode" onPaste={handlePaste}>
+        <div
+          className={`verifyCode${cells === 6 ? " verifyCode--six" : ""}`}
+          dir="ltr"
+          onPaste={handlePaste}
+        >
           {code.map((val, idx) => (
             <input
               key={idx}

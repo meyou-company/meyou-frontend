@@ -1,12 +1,14 @@
+import { SIX_DIGIT_CODE_PARAMS } from "../constants/verificationCode";
 import { api } from "./api";
 
 export const passwordApi = {
   async forgotPassword(email) {
-    return api.post(
+    const { data } = await api.post(
       "/auth/forgot-password",
       { email },
-      { skipAuth: true }
+      { skipAuth: true, params: SIX_DIGIT_CODE_PARAMS }
     );
+    return data;
   },
 
   async verifyResetCode({ email, code }) {

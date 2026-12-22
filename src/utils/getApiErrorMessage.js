@@ -153,7 +153,7 @@ function translateErrorCode(code, details, error) {
   if (code === 'RATE_LIMITED' && retrySec) {
     const retryKey = 'errors.RATE_LIMITED_RETRY';
     if (i18n.exists(retryKey)) {
-      return i18n.t(retryKey, { seconds: retrySec });
+      return i18n.t(retryKey, { time: formatWaitingTime(retrySec) });
     }
   }
 

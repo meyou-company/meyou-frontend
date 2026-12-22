@@ -1442,7 +1442,7 @@
     "NOT_FOUND": "غير موجود.",
     "CONFLICT": "تعارض في البيانات.",
     "RATE_LIMITED": "طلبات كثيرة جداً. حاول لاحقاً.",
-    "RATE_LIMITED_RETRY": "تم تجاوز حد التحميل مؤقتاً. أعد المحاولة خلال {{seconds}} ثانية.",
+    "RATE_LIMITED_RETRY": "محاولات كثيرة جداً. أعد المحاولة خلال {{time}}.",
     "MEDIA_UPLOAD_FAILED": "تعذر تحميل الملف. حاول مرة أخرى.",
     "MEDIA_UPLOAD_CLOUDINARY_FAILED": "فشل رفع الملف. حاول مرة أخرى.",
     "CHAT_IMAGE_TOO_LARGE_INPUT": "يجب ألا يتجاوز حجم الصورة 50 ميغابايت.",

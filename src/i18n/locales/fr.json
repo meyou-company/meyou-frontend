@@ -1473,7 +1473,7 @@
     "NOT_FOUND": "Introuvable.",
     "CONFLICT": "Conflit de données.",
     "RATE_LIMITED": "Trop de requêtes. Réessayez plus tard.",
-    "RATE_LIMITED_RETRY": "Limite de téléversement atteinte temporairement. Réessayez dans {{seconds}} secondes.",
+    "RATE_LIMITED_RETRY": "Trop de tentatives. Réessayez dans {{time}}.",
     "MEDIA_UPLOAD_FAILED": "Impossible de téléverser le fichier. Réessayez.",
     "MEDIA_UPLOAD_CLOUDINARY_FAILED": "Échec du téléversement. Réessayez.",
     "CHAT_IMAGE_TOO_LARGE_INPUT": "La photo ne doit pas dépasser 50 Mo.",

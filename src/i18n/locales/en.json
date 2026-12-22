@@ -2020,7 +2020,7 @@
     "NOT_FOUND": "Not found.",
     "CONFLICT": "Data conflict.",
     "RATE_LIMITED": "Too many requests. Try again later.",
-    "RATE_LIMITED_RETRY": "Upload limit reached for now. Try again in {{seconds}} seconds.",
+    "RATE_LIMITED_RETRY": "Too many attempts. Try again in {{time}}.",
     "MEDIA_UPLOAD_FAILED": "Could not upload the file. Try again.",
     "MEDIA_UPLOAD_CLOUDINARY_FAILED": "File upload failed. Try again.",
     "CHAT_IMAGE_TOO_LARGE_INPUT": "Photo must be 50 MB or less.",
