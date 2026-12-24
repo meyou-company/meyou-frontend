@@ -61,6 +61,25 @@
   color: transparent;
 }
 
+/* Personal invitation: the email belongs to it */
+.auth__invitation {
+  max-width: 555px;
+  margin: -14px 0 24px;
+  padding: 12px 16px;
+  border: 1px solid rgba(176, 92, 255, 0.4);
+  border-radius: 14px;
+  background: rgba(176, 92, 255, 0.12);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.auth--register .authField__input:read-only {
+  opacity: 0.72;
+  cursor: default;
+}
+
 /* FORM LAYOUT */
 .auth__form {
   width: 100%;
@@ -169,6 +188,10 @@
   .auth__title {
     margin: 12px 0 12px;
     font-size: 26px;
+  }
+
+  .auth__invitation {
+    margin: 0 0 16px;
   }
 
   .auth__form {

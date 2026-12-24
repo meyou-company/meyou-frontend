@@ -1,0 +1,755 @@
+/* These pages fill the whole window. */
+.app-container:has(> .prelaunch) {
+  padding: 0;
+}
+
+/* Pre-launch pages: always night, like the home, sign-in and registration pages. After the intro only CSS moves. */
+.prelaunch {
+  --pl-bg: #070318;
+  --pl-text: #f6f2ff;
+  --pl-soft: rgba(236, 230, 255, 0.8);
+  --pl-card: rgba(22, 12, 54, 0.62);
+  --pl-line: rgba(186, 160, 255, 0.24);
+  --pl-field: rgba(9, 4, 30, 0.66);
+  --pl-link: #d9b8ff;
+  --pl-error: #ffb3c7;
+  --pl-sky: linear-gradient(180deg, #070318 0%, #0d0730 52%, #1b0b46 100%);
+
+  color-scheme: dark;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--pl-bg);
+  color: var(--pl-text);
+  font-family: Montserrat, sans-serif;
+
+  h1,
+  h2,
+  p {
+    margin: 0;
+  }
+
+  h1:focus,
+  h2:focus {
+    outline: none;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 3px solid #7cc8ff;
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Sky ---------- */
+.prelaunch__sky {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: var(--pl-sky);
+}
+
+.prelaunch__glow {
+  position: absolute;
+  width: 72vmax;
+  height: 72vmax;
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: prelaunchDrift 26s ease-in-out infinite alternate;
+}
+
+.prelaunch__glow--a {
+  top: -34vmax;
+  left: -22vmax;
+  background: radial-gradient(closest-side, rgba(255, 64, 190, 0.42), transparent);
+}
+
+.prelaunch__glow--b {
+  right: -26vmax;
+  bottom: -30vmax;
+  background: radial-gradient(closest-side, rgba(34, 150, 255, 0.42), transparent);
+  animation-duration: 34s;
+  animation-direction: alternate-reverse;
+}
+
+.prelaunch__stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.4px 1.4px at 22px 34px, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 128px 92px, #cdbcff, transparent),
+    radial-gradient(1.8px 1.8px at 212px 176px, #ff9be4, transparent),
+    radial-gradient(1.1px 1.1px at 74px 214px, #9fd8ff, transparent),
+    radial-gradient(1.3px 1.3px at 262px 28px, #fff, transparent);
+  background-size: 290px 250px;
+  opacity: 0.6;
+  animation: prelaunchTwinkle 7s ease-in-out infinite alternate;
+}
+
+/* The edge of the Earth at the bottom of the page. */
+.prelaunch__horizon {
+  position: absolute;
+  top: calc(100% - 13vh);
+  left: 50%;
+  width: 230vmax;
+  height: 230vmax;
+  margin-left: -115vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #0a0526 96%, #1c0f55 99.4%, #6d4dff 100%);
+  box-shadow:
+    0 -2px 26px rgba(146, 110, 255, 0.75),
+    0 -14px 90px rgba(255, 79, 200, 0.32);
+}
+
+.prelaunch__canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+
+/* ---------- Top bar ---------- */
+.prelaunch__top {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: max(14px, env(safe-area-inset-top)) 20px 0;
+}
+
+.prelaunch__login,
+.prelaunch__skip {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--pl-line);
+  border-radius: 999px;
+  background: var(--pl-card);
+  color: var(--pl-text);
+  font: 600 15px/1.2 Montserrat, sans-serif;
+  cursor: pointer;
+}
+
+.prelaunch__skip {
+  position: fixed;
+  right: 50%;
+  bottom: max(26px, env(safe-area-inset-bottom));
+  z-index: 6;
+  transform: translateX(50%);
+  animation: prelaunchIn 0.6s 0.5s both;
+}
+
+/* ---------- Page ---------- */
+.prelaunch__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 470px);
+  align-items: center;
+  gap: clamp(28px, 5vw, 84px);
+  width: min(1180px, 100%);
+  min-height: calc(100dvh - 70px);
+  margin: 0 auto;
+  padding: 16px 28px 56px;
+}
+
+.prelaunch__hero {
+  display: grid;
+  justify-items: center;
+  gap: 26px;
+  text-align: center;
+}
+
+.prelaunch__intro {
+  display: grid;
+  gap: 14px;
+  max-width: 600px;
+
+  h1 {
+    font-size: clamp(26px, 3.1vw, 42px);
+    font-weight: 700;
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    color: var(--pl-soft);
+    font-size: clamp(15px, 1.25vw, 18px);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+}
+
+.prelaunchLogo {
+  display: grid;
+  justify-items: center;
+}
+
+.prelaunchLogo__symbol {
+  display: block;
+  width: clamp(150px, min(23vw, 30vh), 270px);
+  height: auto;
+}
+
+.prelaunchLogo__name {
+  display: block;
+  width: clamp(170px, min(25vw, 33vh), 300px);
+  height: auto;
+  margin-top: 4px;
+}
+
+.prelaunchLogo__slogan {
+  margin-top: 12px !important;
+  color: var(--pl-soft);
+  font-size: clamp(13px, 1.1vw, 16px);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.prelaunch__card {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: clamp(20px, 2.4vw, 32px);
+  border: 1px solid var(--pl-line);
+  border-radius: 26px;
+  background: var(--pl-card);
+  box-shadow: 0 24px 70px rgba(12, 4, 48, 0.28);
+  backdrop-filter: blur(16px);
+}
+
+.prelaunch__cardTitle {
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.prelaunch__cardText {
+  color: var(--pl-soft);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.prelaunch__single {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 24px;
+  width: min(480px, 100%);
+  min-height: calc(100dvh - 70px);
+  margin: 0 auto;
+  padding: 16px 20px 72px;
+
+  .prelaunch__card {
+    width: 100%;
+    text-align: center;
+    line-height: 1.55;
+  }
+
+  .prelaunchLogo__symbol {
+    width: 132px;
+  }
+
+  .prelaunchLogo__name {
+    width: 170px;
+  }
+}
+
+.prelaunch__loading {
+  display: grid;
+  place-items: center;
+  min-height: 70dvh;
+  color: var(--pl-soft);
+}
+
+.prelaunch__notice {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--pl-line);
+  border-radius: 14px;
+  background: rgba(150, 100, 255, 0.16);
+  font-size: 14px;
+  line-height: 1.5;
+
+  button {
+    justify-self: start;
+    min-height: 36px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--pl-link);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
+
+.prelaunch__haveAccount {
+  justify-self: center;
+  padding: 10px 6px 0;
+  color: var(--pl-link);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prelaunch__secondary {
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1px solid var(--pl-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pl-text);
+  font: 600 15px/1.3 Montserrat, sans-serif;
+  cursor: pointer;
+
+  &.is-danger {
+    border-color: currentColor;
+    color: var(--pl-error);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.prelaunch__ask {
+  display: grid;
+  gap: 10px;
+}
+
+/* ---------- Form ---------- */
+.prelaunchForm {
+  display: grid;
+  gap: 12px;
+}
+
+.prelaunchForm__field {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+
+  small {
+    color: var(--pl-soft);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  input {
+    width: 100%;
+    height: 50px;
+    padding: 0 16px;
+    border: 1px solid var(--pl-line);
+    border-radius: 14px;
+    background: var(--pl-field);
+    color: var(--pl-text);
+    /* 16px: iPhones zoom into smaller fields. */
+    font: 500 16px/1.2 Montserrat, sans-serif;
+
+    &[aria-invalid='true'] {
+      border-color: var(--pl-error);
+    }
+  }
+}
+
+.prelaunchForm__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--pl-soft);
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+
+  input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: #8a5bff;
+  }
+}
+
+.prelaunchForm__trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.prelaunchForm__error {
+  color: var(--pl-error);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.prelaunchForm__submit.btn-gradient {
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 22px;
+  background: linear-gradient(90deg, #4459f0 0%, #8a3fe0 52%, #d0278c 100%);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: default;
+  }
+}
+
+.prelaunchForm__notice {
+  color: var(--pl-soft);
+  font-size: 12.5px;
+  line-height: 1.5;
+
+  a {
+    color: var(--pl-link);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+/* ---------- Telegram ---------- */
+.prelaunchTelegram {
+  display: grid;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--pl-line);
+
+  p {
+    color: var(--pl-soft);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+.prelaunchTelegram__title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.prelaunchTelegram__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1px solid #2aa4e8;
+  border-radius: 999px;
+  background: rgba(42, 164, 232, 0.14);
+  color: var(--pl-text);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+
+  svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: #2aa4e8;
+  }
+}
+
+/* ---------- Saved ---------- */
+.prelaunchSuccess {
+  display: grid;
+  gap: 14px;
+  text-align: center;
+  line-height: 1.55;
+
+  h2 {
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-weight: 700;
+  }
+
+  > p {
+    color: var(--pl-soft);
+  }
+
+  bdi {
+    color: var(--pl-text);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+}
+
+.prelaunchSuccess__mark {
+  position: relative;
+  justify-self: center;
+  width: 124px;
+  height: 124px;
+
+  svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0 16px rgba(160, 90, 255, 0.55));
+  }
+
+  i {
+    position: absolute;
+    top: calc(50% - 4px);
+    left: calc(50% - 4px);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff6fd8;
+    opacity: 0;
+    transform: rotate(calc(var(--spark) * 30deg)) translateY(-52px);
+    animation: prelaunchSpark 1.1s 0.7s ease-out;
+
+    &:nth-child(3n) {
+      background: #35c6ff;
+    }
+
+    &:nth-child(3n + 1) {
+      width: 5px;
+      height: 5px;
+      background: #a985ff;
+    }
+  }
+}
+
+.prelaunchSuccess__ring,
+.prelaunchSuccess__check {
+  fill: none;
+  stroke: url(#prelaunchMoon);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: prelaunchDrawLine 0.8s ease-out both;
+}
+
+.prelaunchSuccess__check {
+  stroke-width: 8;
+  animation-duration: 0.4s;
+  animation-delay: 0.65s;
+}
+
+/* ---------- Intro ---------- */
+.prelaunch:not([data-stage='ready']) {
+  height: 100vh;
+  height: 100dvh;
+
+  .prelaunch__sky {
+    background: radial-gradient(120% 90% at 50% 45%, #110836 0%, #070318 58%, #03010c 100%);
+  }
+
+  .prelaunch__glow,
+  .prelaunch__stars,
+  .prelaunch__horizon {
+    opacity: 0;
+    animation: none;
+  }
+
+  .prelaunch__intro,
+  .prelaunch__card {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .prelaunchLogo__symbol,
+  .prelaunchLogo__name,
+  .prelaunchLogo__slogan {
+    opacity: 0;
+  }
+}
+
+.prelaunch__body.is-after-intro {
+  .prelaunch__logo {
+    transform-origin: 50% 50%;
+  }
+
+  .prelaunchLogo__symbol {
+    transition: opacity 0.8s ease;
+  }
+
+  .prelaunchLogo__name,
+  .prelaunchLogo__slogan {
+    transition:
+      opacity 0.7s ease,
+      translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+.prelaunch[data-stage='logo'],
+.prelaunch[data-stage='name'],
+.prelaunch[data-stage='slogan'] {
+  .prelaunchLogo__symbol {
+    opacity: 1;
+    animation: prelaunchPulse 1.9s ease-out;
+  }
+}
+
+.prelaunch[data-stage='scene'],
+.prelaunch[data-stage='logo'] {
+  .prelaunchLogo__name {
+    translate: 0 14px;
+  }
+}
+
+.prelaunch:not([data-stage='slogan'], [data-stage='ready']) .prelaunchLogo__slogan {
+  translate: 0 10px;
+}
+
+.prelaunch[data-stage='name'],
+.prelaunch[data-stage='slogan'] {
+  .prelaunchLogo__name {
+    opacity: 1;
+  }
+}
+
+.prelaunch[data-stage='slogan'] .prelaunchLogo__slogan {
+  opacity: 1;
+}
+
+/* The film ends: the logo flies to its place, the page appears. */
+.prelaunch[data-stage='ready'] {
+  .prelaunch__canvas {
+    opacity: 0;
+  }
+
+  .is-after-intro {
+    .prelaunch__logo {
+      transition: transform 1.1s cubic-bezier(0.6, 0, 0.15, 1);
+    }
+
+    .prelaunch__intro {
+      animation: prelaunchIn 0.8s 0.55s both;
+    }
+
+    .prelaunch__card {
+      animation: prelaunchIn 0.8s 0.7s both;
+    }
+  }
+}
+
+@keyframes prelaunchIn {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+@keyframes prelaunchPulse {
+  0% {
+    filter: brightness(1.9) drop-shadow(0 0 34px rgba(210, 110, 255, 0.95));
+  }
+  45% {
+    filter: brightness(1.12) drop-shadow(0 0 26px rgba(190, 100, 255, 0.7));
+  }
+  100% {
+    filter: brightness(1) drop-shadow(0 0 0 rgba(190, 100, 255, 0));
+  }
+}
+
+@keyframes prelaunchDrift {
+  to {
+    transform: translate3d(9vmax, 6vmax, 0) scale(1.12);
+  }
+}
+
+@keyframes prelaunchTwinkle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.75;
+  }
+}
+
+@keyframes prelaunchSpark {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(calc(var(--spark) * 30deg)) translateY(-96px) scale(0.4);
+  }
+}
+
+@keyframes prelaunchDrawLine {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 960px) {
+  .prelaunch__body {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 26px;
+    max-width: 620px;
+    padding: 8px 20px 96px;
+  }
+
+  .prelaunch__hero {
+    gap: 20px;
+  }
+
+  .prelaunchLogo__symbol {
+    width: clamp(140px, 36vw, 210px);
+  }
+
+  .prelaunchLogo__name {
+    width: clamp(165px, 42vw, 240px);
+  }
+}
+
+@media (max-width: 420px) {
+  .prelaunch__top {
+    padding-inline: 14px;
+  }
+
+  .prelaunch__body {
+    padding-inline: 14px;
+  }
+
+  .prelaunch__card {
+    border-radius: 22px;
+  }
+
+  .prelaunchForm__submit.btn-gradient,
+  .prelaunchTelegram__button {
+    padding-inline: 12px;
+  }
+
+  .prelaunchForm__submit.btn-gradient {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prelaunch *,
+  .prelaunch *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

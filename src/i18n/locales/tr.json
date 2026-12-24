@@ -1624,6 +1624,12 @@
     "EVIDENCE_MEDIA_NOT_AVAILABLE": "Bu dosya açılamaz.",
     "EVIDENCE_AUDIT_REQUIRED": "Yönetici işlem günlüğü kapalıyken kanıtlar kullanılamaz.",
     "EVIDENCE_HOLD_INVALID": "Saklama süresi bu şekilde değiştirilemez.",
+    "REGISTRATION_CLOSED": "Kayıtlar şimdilik kapalı. Hesabın varsa giriş yap.",
+    "INVITATION_REQUIRED": "Şimdilik kayıt için bu e-postaya gönderilmiş kişisel davet gerekiyor.",
+    "INVITATION_INVALID": "Davet geçerli değil veya başka bir e-postaya ait.",
+    "EARLY_ACCESS_CLOSED": "Kayıtlar açık: erken erişim başvurusuna artık gerek yok.",
+    "EARLY_ACCESS_LINK_INVALID": "Bağlantı artık geçerli değil.",
+    "INVITATION_NOT_ACTIVE": "Davet zaten kullanıldı veya iptal edildi.",
     "CONTENT_ACTION_DENIED": "Bu işlemi yalnızca yönetici yapabilir.",
     "CONTENT_ACTION_MFA_REQUIRED": "İçerik işlemleri yalnızca iki adımlı doğrulamayla açılan oturumda yapılabilir. Etkinleştirin veya kodla yeniden giriş yapın.",
     "CONTENT_ACTION_AUDIT_REQUIRED": "Yönetici işlem kaydı kapalıyken içerik işlemleri kullanılamaz.",
@@ -2255,7 +2261,8 @@
       "reports": "Bildirimler",
       "users": "Kullanıcılar",
       "music": "Müzik",
-      "audit": "İşlem günlüğü"
+      "audit": "İşlem günlüğü",
+      "earlyAccess": "Erken erişim"
     },
     "feedback": {
       "title": "Öneriler / Feedback",
@@ -2519,7 +2526,11 @@
         "ACTION_DENIED": "Deneme reddedildi",
         "EVIDENCE_VIEWED": "Kanıt görüntülendi",
         "EVIDENCE_MEDIA_OPENED": "Kanıt dosyası açıldı",
-        "EVIDENCE_HOLD_SET": "Kanıt saklama süresi değiştirildi"
+        "EVIDENCE_HOLD_SET": "Kanıt saklama süresi değiştirildi",
+        "EARLY_ACCESS_DELETED": "Erken erişim başvurusu silindi",
+        "BETA_INVITATION_CREATED": "Davet oluşturuldu",
+        "BETA_INVITATION_RESENT": "Davet yeniden gönderildi",
+        "BETA_INVITATION_REVOKED": "Davet iptal edildi"
       },
       "targets": {
         "USER": "Kullanıcı",
@@ -2528,7 +2539,9 @@
         "MESSAGE_REPORT": "Mesaj şikâyeti",
         "MUSIC_TRACK": "Müzik parçası",
         "FEEDBACK": "Geri bildirim",
-        "EVIDENCE": "Kanıt"
+        "EVIDENCE": "Kanıt",
+        "EARLY_ACCESS": "Erken erişim başvurusu",
+        "BETA_INVITATION": "Davet"
       }
     },
     "evidence": {
@@ -2596,6 +2609,83 @@
         "capped": "Süre sınırlandı: kanıtın kaydedilmesinden itibaren en fazla 12 ay.",
         "error": "Süre değiştirilemedi.",
         "active": "Gerekçeli uzatma etkin."
+      }
+    },
+    "earlyAccess": {
+      "subtitle": "Açılış öncesi başvurular ve kapalı test için kişisel davetler.",
+      "tabs": {
+        "requests": "Başvurular",
+        "invitations": "Beta davetleri"
+      },
+      "stats": {
+        "total": "Toplam başvuru",
+        "confirmed": "E-postası onaylı",
+        "invited": "Davet edildi",
+        "registered": "Kaydoldu",
+        "news": "Haber onayı"
+      },
+      "mode": {
+        "CLOSED": "Kayıtlar kapalı: davet gönderebilirsin ama bağlantılar yalnızca davetli modda çalışır.",
+        "INVITE_ONLY": "Kayıt yalnızca davetle.",
+        "PUBLIC": "Kayıtlar herkese açık: davet gerekmez, yeni başvuru alınmaz."
+      },
+      "telegramMissing": "Telegram bağlantısı sunucuda henüz ayarlanmadı: düğme gizli.",
+      "search": "Ad veya e-postayla ara",
+      "allEmails": "E-posta: tümü",
+      "emailConfirmed": "Onaylandı",
+      "emailNotConfirmed": "Onaylanmadı",
+      "allInvitations": "Davet: tümü",
+      "status": {
+        "NONE": "Davet edilmedi",
+        "PENDING": "Bekliyor",
+        "ACCEPTED": "Kabul edildi",
+        "EXPIRED": "Süresi doldu",
+        "REVOKED": "İptal edildi"
+      },
+      "registration": {
+        "NONE": "Henüz hesap yok",
+        "EMAIL_NOT_CONFIRMED": "Hesap e-postası onaylanmadı",
+        "COMPLETED": "Tamamlandı"
+      },
+      "columns": {
+        "select": "Seç",
+        "person": "Kişi",
+        "date": "Başvuru tarihi",
+        "email": "E-posta",
+        "invitation": "Davet",
+        "registration": "Kayıt",
+        "sent": "Gönderildi",
+        "until": "Geçerlilik",
+        "actions": "İşlemler"
+      },
+      "empty": "Başvuru bulunamadı",
+      "emptyInvitations": "Davet bulunamadı",
+      "newsYes": "Haber onayı var",
+      "selected": "Seçilen: {{number}}",
+      "inviteSelected": "Seçilenleri davet et",
+      "term": "Geçerlilik, gün",
+      "confirmInvite": "Kişisel davet e-postaları gönderilsin mi? Kişi sayısı: {{number}}.",
+      "delete": "Sil",
+      "confirmDelete": "{{email}} başvurusu ve kullanılmamış daveti silinsin mi? Bu geri alınamaz.",
+      "deleted": "Başvuru silindi",
+      "newInvitation": "Yeni davet",
+      "emailField": "E-posta",
+      "nameField": "Ad (isteğe bağlı)",
+      "languageField": "E-posta dili",
+      "send": "Oluştur ve gönder",
+      "resend": "Yeniden gönder",
+      "confirmResend": "{{email}} adresine yeni bağlantı gönderilsin mi? Önceki çalışmaz olur. Yeni süre, gün: {{days}}.",
+      "revoke": "İptal et",
+      "confirmRevoke": "{{email}} daveti iptal edilsin mi? Bağlantı hemen çalışmaz olur.",
+      "revoked": "Davet iptal edildi",
+      "notSent": "Gönderilmedi",
+      "outcome": {
+        "SENT": "Davet gönderildi",
+        "NOT_DELIVERED": "Davet oluşturuldu ama posta hizmeti e-postayı kabul etmedi. Yeniden gönder",
+        "ALREADY_INVITED": "Geçerli bir davet zaten var",
+        "ALREADY_REGISTERED": "Bu e-postayla bir hesap zaten var",
+        "EMAIL_NOT_CONFIRMED": "Başvurudaki e-posta onaylanmadı",
+        "NOT_FOUND": "Başvuru silinmiş"
       }
     },
     "contentActions": {
@@ -3937,6 +4027,71 @@
         "title": "Gizlilik ve güvenlik",
         "body": "Hesap güvenliği, engelleme ve gizlilik ayarları uygulamada mevcuttur. Hiçbir ürün mutlak güvenlik garanti etmez — araçları kullanın ve kişisel verilerinize dikkat edin."
       }
+    }
+  },
+  "prelaunch": {
+    "login": "Giriş yap",
+    "skip": "Geç",
+    "slogan": "Tek dünya. Milyonlarca bağ. Sınırsız olanaklar.",
+    "title": "Büyük değişimler tek bir tanışmayla başlar",
+    "text": "İletişim, dostluk ve fırsatlarla dolu yeni bir dünya kuruyoruz. Kayıtlar şimdilik kapalı, ama çok yakında her şey değişecek.",
+    "beFirst": "İlklerden biri ol!",
+    "beFirstText": "Erken erişim için başvur ve LUNMEYO’yu resmî açılıştan önce tanıma fırsatı yakala.",
+    "haveAccount": "Zaten hesabın var mı? Giriş yap",
+    "requestAccess": "Erken erişim için başvur",
+    "home": "Ana sayfa",
+    "form": {
+      "name": "Ad",
+      "optional": "(isteğe bağlı)",
+      "email": "E-posta",
+      "emailRequired": "E-posta adresini yaz",
+      "emailInvalid": "E-posta adresini kontrol et",
+      "news": "LUNMEYO haberlerini e-postayla almak istiyorum. İstediğim zaman çıkabilirim.",
+      "notice": "Adını ve e-postanı yalnızca bu başvuruyu değerlendirmek ve sana bununla ilgili yazmak için kullanırız. Ayrıntılar:",
+      "privacyLink": "Gizlilik Politikası",
+      "noGuarantee": "Başvuru kayıt değildir ve erişimi garanti etmez.",
+      "submit": "İlkler arasında olmak istiyorum",
+      "sending": "Gönderiliyor…",
+      "failed": "Başvuru kaydedilemedi. Bilgileri ve bağlantını kontrol edip tekrar dene."
+    },
+    "telegram": {
+      "title": "Bugünden bize daha yakın ol",
+      "text": "Haberleri, fırsatları ve LUNMEYO’nun açılış tarihini ilk öğrenenlerden olmak için Telegram topluluğumuza katıl.",
+      "button": "Telegram’a katıl"
+    },
+    "success": {
+      "title": "Teşekkürler!",
+      "text": "Erken erişim başvurun alındı. LUNMEYO’ya bir adım daha yakınsın.",
+      "checkEmail": "Başvuruyu onaylamak için şu adrese gönderdiğimiz e-postayı aç:",
+      "telegram": "Son haberler, kapalı test ve resmî açılış için Telegram topluluğumuza katıl."
+    },
+    "invitation": {
+      "formNote": "Kapalı teste davetlisin. Bu e-postayla kaydol: davet yalnızca bu adres için geçerli, Google ile girişte de aynı adres kullanılmalı.",
+      "closed": "Kayıtlar davetlilere de geçici olarak kapalı. E-postayı sakla: davetin süresi dolmazsa davetli kayıtlar açıldığında bağlantı çalışacak.",
+      "invalid": "Bu davet artık geçerli değil: kullanıldı, iptal edildi, yenisiyle değiştirildi veya süresi doldu. Erken erişim için başvurabilirsin.",
+      "checkFailed": "Davet kontrol edilemedi. Bağlantını kontrol edip tekrar dene."
+    },
+    "confirm": {
+      "checkingTitle": "E-postan onaylanıyor…",
+      "checkingText": "Birkaç saniye sürer.",
+      "doneTitle": "E-posta onaylandı",
+      "doneText": "Erken erişim başvurun aktif. Kapalı testte yer açıldığında sana yazacağız.",
+      "invalidTitle": "Bağlantı artık geçerli değil",
+      "invalidText": "Bağlantının süresi doldu, yerine daha yeni bir e-posta geldi veya başvuru silindi.",
+      "failedTitle": "Onaylanamadı",
+      "failedText": "Sunucuya şu anda ulaşılamıyor. Bağlantını kontrol edip tekrar dene."
+    },
+    "manage": {
+      "title": "Erken erişim başvurun",
+      "email": "E-posta:",
+      "newsOn": "LUNMEYO haberleri: açık.",
+      "newsOff": "LUNMEYO haberleri: kapalı.",
+      "withdraw": "Haberlerden çık",
+      "delete": "Başvuruyu sil",
+      "deleteQuestion": "Başvuru; adın, e-postan ve kullanılmamış davetinle birlikte silinsin mi? Bu geri alınamaz.",
+      "deleteConfirm": "Evet, sil",
+      "deletedTitle": "Başvuru silindi",
+      "deletedText": "Bu başvurunun verilerini sildik. Fikrini değiştirirsen yenisini gönder."
     }
   }
 }

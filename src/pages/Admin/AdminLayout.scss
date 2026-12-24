@@ -739,6 +739,82 @@
   border: 1px solid rgba(127, 127, 127, 0.35);
 }
 
+/* Early Access and Beta Invitations */
+.adminEarly .adminConflictNotice {
+  margin: 0 0 16px;
+}
+
+.adminEarly .adminToolbar {
+  margin-top: 14px;
+}
+
+.adminEarly__check {
+  width: 20px;
+  height: 20px;
+}
+
+.adminEarly__person strong,
+.adminEarly__person bdi,
+.adminEarly__person small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.adminEarly__person small {
+  color: #6b7280;
+}
+
+.adminEarly__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.adminEarly__term {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adminEarly__term input {
+  width: 74px;
+}
+
+.adminEarly__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.adminEarly__form h2 {
+  width: 100%;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.adminEarly__form label:not(.adminEarly__term) {
+  display: grid;
+  flex: 1 1 200px;
+  gap: 4px;
+  font-size: 0.875rem;
+}
+
+.adminEarly__form input,
+.adminEarly__form select,
+.adminEarly__term input {
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+}
+
 /* Admin actions on reported content (STAGE-02 G) */
 .adminContentActions {
   margin-top: 16px;

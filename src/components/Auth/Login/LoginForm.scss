@@ -69,6 +69,16 @@
   gap: 24px;
 }
 
+/* link to the early-access request under a refused Google sign-up */
+.auth__earlyAccess {
+  display: inline-block;
+  padding: 8px 0;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* submit error box */
 .auth__error {
   padding: 10px 12px;

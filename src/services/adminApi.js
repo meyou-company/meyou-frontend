@@ -242,4 +242,54 @@ export const adminApi = {
     );
     return data;
   },
+
+  // Pre-launch: early-access requests and personal beta invitations.
+  async getEarlyAccessStats() {
+    const { data } = await api.get(apiPath('/admin/early-access/stats'));
+    return data;
+  },
+
+  async listEarlyAccess(params) {
+    const { data } = await api.get(apiPath('/admin/early-access'), { params });
+    return data;
+  },
+
+  async deleteEarlyAccess(id) {
+    const { data } = await api.delete(apiPath(`/admin/early-access/${encodeURIComponent(id)}`));
+    return data;
+  },
+
+  /** `{ results: [{ applicationId, outcome }] }` */
+  async inviteApplicants(applicationIds, expiresInDays) {
+    const { data } = await api.post(apiPath('/admin/early-access/invite'), {
+      applicationIds,
+      expiresInDays,
+    });
+    return data;
+  },
+
+  async listBetaInvitations(params) {
+    const { data } = await api.get(apiPath('/admin/beta-invitations'), { params });
+    return data;
+  },
+
+  async createBetaInvitation(body) {
+    const { data } = await api.post(apiPath('/admin/beta-invitations'), body);
+    return data;
+  },
+
+  async resendBetaInvitation(id, expiresInDays) {
+    const { data } = await api.post(
+      apiPath(`/admin/beta-invitations/${encodeURIComponent(id)}/resend`),
+      { expiresInDays },
+    );
+    return data;
+  },
+
+  async revokeBetaInvitation(id) {
+    const { data } = await api.post(
+      apiPath(`/admin/beta-invitations/${encodeURIComponent(id)}/revoke`),
+    );
+    return data;
+  },
 };

@@ -1624,6 +1624,12 @@
     "EVIDENCE_MEDIA_NOT_AVAILABLE": "Ce fichier ne peut pas être ouvert.",
     "EVIDENCE_AUDIT_REQUIRED": "Les preuves sont indisponibles tant que le journal des actions est désactivé.",
     "EVIDENCE_HOLD_INVALID": "Le délai de conservation ne peut pas être modifié ainsi.",
+    "REGISTRATION_CLOSED": "Les inscriptions sont fermées pour le moment. Si tu as déjà un compte, connecte-toi.",
+    "INVITATION_REQUIRED": "Pour l’instant, l’inscription nécessite une invitation personnelle pour cet e-mail.",
+    "INVITATION_INVALID": "L’invitation n’est pas valable ou appartient à un autre e-mail.",
+    "EARLY_ACCESS_CLOSED": "Les inscriptions sont ouvertes : une demande d’accès anticipé n’est plus nécessaire.",
+    "EARLY_ACCESS_LINK_INVALID": "Le lien n’est plus valable.",
+    "INVITATION_NOT_ACTIVE": "L’invitation a déjà été utilisée ou révoquée.",
     "CONTENT_ACTION_DENIED": "Seul un administrateur peut faire cela.",
     "CONTENT_ACTION_MFA_REQUIRED": "Les actions sur le contenu ne sont possibles que dans une session ouverte avec la double authentification. Activez-la ou reconnectez-vous avec un code.",
     "CONTENT_ACTION_AUDIT_REQUIRED": "Les actions sur le contenu sont indisponibles tant que le journal des administrateurs est désactivé.",
@@ -2259,7 +2265,8 @@
       "reports": "Signalements",
       "users": "Utilisateurs",
       "music": "Musique",
-      "audit": "Journal des actions"
+      "audit": "Journal des actions",
+      "earlyAccess": "Accès anticipé"
     },
     "feedback": {
       "title": "Suggestions / Retours",
@@ -2523,7 +2530,11 @@
         "ACTION_DENIED": "Tentative refusée",
         "EVIDENCE_VIEWED": "Preuve consultée",
         "EVIDENCE_MEDIA_OPENED": "Fichier de preuve ouvert",
-        "EVIDENCE_HOLD_SET": "Durée de conservation de la preuve modifiée"
+        "EVIDENCE_HOLD_SET": "Durée de conservation de la preuve modifiée",
+        "EARLY_ACCESS_DELETED": "Demande d’accès anticipé supprimée",
+        "BETA_INVITATION_CREATED": "Invitation créée",
+        "BETA_INVITATION_RESENT": "Invitation renvoyée",
+        "BETA_INVITATION_REVOKED": "Invitation révoquée"
       },
       "targets": {
         "USER": "Utilisateur",
@@ -2532,7 +2543,9 @@
         "MESSAGE_REPORT": "Signalement de message",
         "MUSIC_TRACK": "Morceau de musique",
         "FEEDBACK": "Retour",
-        "EVIDENCE": "Preuve"
+        "EVIDENCE": "Preuve",
+        "EARLY_ACCESS": "Demande d’accès anticipé",
+        "BETA_INVITATION": "Invitation bêta"
       }
     },
     "evidence": {
@@ -2600,6 +2613,83 @@
         "capped": "Durée limitée : pas plus de 12 mois après l’enregistrement de la preuve.",
         "error": "Impossible de modifier le délai.",
         "active": "Une prolongation justifiée est en cours."
+      }
+    },
+    "earlyAccess": {
+      "subtitle": "Demandes avant le lancement et invitations personnelles à la bêta fermée.",
+      "tabs": {
+        "requests": "Demandes",
+        "invitations": "Invitations bêta"
+      },
+      "stats": {
+        "total": "Total des demandes",
+        "confirmed": "E-mail confirmé",
+        "invited": "Invités",
+        "registered": "Inscrits",
+        "news": "Accord actualités"
+      },
+      "mode": {
+        "CLOSED": "Inscriptions fermées : tu peux envoyer des invitations, mais les liens ne fonctionnent qu’en mode sur invitation.",
+        "INVITE_ONLY": "Inscription sur invitation uniquement.",
+        "PUBLIC": "Inscriptions ouvertes à tous : les invitations sont inutiles et les nouvelles demandes ne sont plus acceptées."
+      },
+      "telegramMissing": "Le lien Telegram n’est pas encore configuré sur le serveur : le bouton est masqué.",
+      "search": "Rechercher par nom ou e-mail",
+      "allEmails": "E-mail : tous",
+      "emailConfirmed": "Confirmé",
+      "emailNotConfirmed": "Non confirmé",
+      "allInvitations": "Invitation : toutes",
+      "status": {
+        "NONE": "Non invité",
+        "PENDING": "En attente",
+        "ACCEPTED": "Acceptée",
+        "EXPIRED": "Expirée",
+        "REVOKED": "Révoquée"
+      },
+      "registration": {
+        "NONE": "Pas encore de compte",
+        "EMAIL_NOT_CONFIRMED": "E-mail du compte non confirmé",
+        "COMPLETED": "Terminée"
+      },
+      "columns": {
+        "select": "Sélection",
+        "person": "Personne",
+        "date": "Date de la demande",
+        "email": "E-mail",
+        "invitation": "État de l’invitation",
+        "registration": "Inscription",
+        "sent": "Envoyée",
+        "until": "Valable jusqu’au",
+        "actions": "Actions"
+      },
+      "empty": "Aucune demande",
+      "emptyInvitations": "Aucune invitation",
+      "newsYes": "Accord pour les actualités",
+      "selected": "Sélection : {{number}}",
+      "inviteSelected": "Inviter la sélection",
+      "term": "Validité, en jours",
+      "confirmInvite": "Envoyer les e-mails d’invitation personnels ? Nombre de personnes : {{number}}.",
+      "delete": "Supprimer",
+      "confirmDelete": "Supprimer la demande de {{email}} et son invitation non utilisée ? C’est irréversible.",
+      "deleted": "Demande supprimée",
+      "newInvitation": "Nouvelle invitation",
+      "emailField": "E-mail",
+      "nameField": "Prénom (facultatif)",
+      "languageField": "Langue de l’e-mail",
+      "send": "Créer et envoyer",
+      "resend": "Renvoyer",
+      "confirmResend": "Envoyer un nouveau lien à {{email}} ? L’ancien ne fonctionnera plus. Nouvelle validité, en jours : {{days}}.",
+      "revoke": "Révoquer",
+      "confirmRevoke": "Révoquer l’invitation de {{email}} ? Le lien cessera aussitôt de fonctionner.",
+      "revoked": "Invitation révoquée",
+      "notSent": "Non envoyée",
+      "outcome": {
+        "SENT": "Invitation envoyée",
+        "NOT_DELIVERED": "L’invitation est créée, mais le service de messagerie a refusé l’e-mail. Renvoie-la",
+        "ALREADY_INVITED": "Une invitation valable existe déjà",
+        "ALREADY_REGISTERED": "Un compte existe déjà avec cet e-mail",
+        "EMAIL_NOT_CONFIRMED": "L’e-mail de la demande n’est pas confirmé",
+        "NOT_FOUND": "La demande a été supprimée"
       }
     },
     "contentActions": {
@@ -3944,6 +4034,71 @@
         "title": "Confidentialité et sécurité",
         "body": "Les paramètres de sécurité du compte, le blocage et la confidentialité sont disponibles dans l'application. Aucun produit ne garantit une sécurité absolue — utilisez les outils fournis et restez prudent avec vos données personnelles."
       }
+    }
+  },
+  "prelaunch": {
+    "login": "Se connecter",
+    "skip": "Passer",
+    "slogan": "Un seul monde. Des millions de liens. Des possibilités infinies.",
+    "title": "Les grands changements commencent par une rencontre",
+    "text": "Nous créons un nouveau monde de communication, d’amitié et de possibilités. Les inscriptions sont encore fermées, mais tout va bientôt changer.",
+    "beFirst": "Fais partie des premiers !",
+    "beFirstText": "Demande un accès anticipé et tente de découvrir LUNMEYO avant le lancement officiel.",
+    "haveAccount": "Tu as déjà un compte ? Se connecter",
+    "requestAccess": "Demander un accès anticipé",
+    "home": "Page d’accueil",
+    "form": {
+      "name": "Prénom",
+      "optional": "(facultatif)",
+      "email": "E-mail",
+      "emailRequired": "Indique ton e-mail",
+      "emailInvalid": "Vérifie l’adresse e-mail",
+      "news": "Je veux recevoir les actualités de LUNMEYO par e-mail. Je peux me désabonner à tout moment.",
+      "notice": "Nous utilisons ton prénom et ton e-mail uniquement pour traiter cette demande et t’écrire à son sujet. En savoir plus :",
+      "privacyLink": "Politique de confidentialité",
+      "noGuarantee": "Une demande n’est pas une inscription et ne garantit pas l’accès.",
+      "submit": "Je veux être parmi les premiers",
+      "sending": "Envoi…",
+      "failed": "La demande n’a pas été enregistrée. Vérifie les données et la connexion, puis réessaie."
+    },
+    "telegram": {
+      "title": "Rapproche-toi de nous dès aujourd’hui",
+      "text": "Rejoins notre communauté Telegram pour découvrir en premier les actualités, les possibilités et la date de lancement de LUNMEYO.",
+      "button": "Rejoindre sur Telegram"
+    },
+    "success": {
+      "title": "Merci !",
+      "text": "Ta demande d’accès anticipé est bien reçue. Tu es un pas plus près de LUNMEYO.",
+      "checkEmail": "Pour confirmer la demande, ouvre l’e-mail que nous envoyons à",
+      "telegram": "Rejoins notre communauté Telegram pour suivre les actualités, la bêta fermée et le lancement officiel."
+    },
+    "invitation": {
+      "formNote": "Tu es invité à la bêta fermée. Inscris-toi avec cet e-mail : l’invitation ne vaut que pour lui, et la connexion Google doit utiliser la même adresse.",
+      "closed": "Les inscriptions sont momentanément fermées, même sur invitation. Garde l’e-mail : le lien fonctionnera à l’ouverture des inscriptions sur invitation, si elle n’a pas expiré.",
+      "invalid": "Cette invitation n’est plus valable : utilisée, révoquée, remplacée ou expirée. Tu peux demander un accès anticipé.",
+      "checkFailed": "Impossible de vérifier l’invitation. Vérifie la connexion et réessaie."
+    },
+    "confirm": {
+      "checkingTitle": "Confirmation de l’e-mail…",
+      "checkingText": "Cela prend quelques secondes.",
+      "doneTitle": "E-mail confirmé",
+      "doneText": "Ta demande d’accès anticipé est active. Nous t’écrirons dès qu’une place se libère dans la bêta fermée.",
+      "invalidTitle": "Le lien n’est plus valable",
+      "invalidText": "Le lien a expiré, un e-mail plus récent l’a remplacé ou la demande a été supprimée.",
+      "failedTitle": "Confirmation impossible",
+      "failedText": "Le serveur est indisponible pour le moment. Vérifie la connexion et réessaie."
+    },
+    "manage": {
+      "title": "Ta demande d’accès anticipé",
+      "email": "E-mail :",
+      "newsOn": "Actualités LUNMEYO : activées.",
+      "newsOff": "Actualités LUNMEYO : désactivées.",
+      "withdraw": "Se désabonner des actualités",
+      "delete": "Supprimer la demande",
+      "deleteQuestion": "Supprimer la demande avec ton prénom, ton e-mail et l’invitation non utilisée ? C’est irréversible.",
+      "deleteConfirm": "Oui, supprimer",
+      "deletedTitle": "Demande supprimée",
+      "deletedText": "Nous avons supprimé les données de cette demande. Si tu changes d’avis, envoies-en une nouvelle."
     }
   }
 }

@@ -13,6 +13,7 @@ const NAV_ITEMS = [
   { to: '/admin/feedback', labelKey: 'admin.nav.feedback' },
   { to: '/admin/reports', labelKey: 'admin.nav.reports' },
   { to: '/admin/users', labelKey: 'admin.nav.users' },
+  { to: '/admin/early-access', labelKey: 'admin.nav.earlyAccess' },
   { to: '/admin/music', labelKey: 'admin.nav.music' },
   { to: '/admin/audit', labelKey: 'admin.nav.audit' },
 ];

@@ -1624,6 +1624,12 @@
     "EVIDENCE_MEDIA_NOT_AVAILABLE": "Tento soubor nelze otevřít.",
     "EVIDENCE_AUDIT_REQUIRED": "Důkazy nejsou dostupné, dokud je vypnutý záznam akcí správců.",
     "EVIDENCE_HOLD_INVALID": "Lhůtu uchování nelze takto změnit.",
+    "REGISTRATION_CLOSED": "Registrace je zatím uzavřená. Pokud už účet máš, přihlas se.",
+    "INVITATION_REQUIRED": "Zatím se lze zaregistrovat jen s osobní pozvánkou pro tento e-mail.",
+    "INVITATION_INVALID": "Pozvánka neplatí nebo patří k jinému e-mailu.",
+    "EARLY_ACCESS_CLOSED": "Registrace je otevřená: žádost o předběžný přístup už není potřeba.",
+    "EARLY_ACCESS_LINK_INVALID": "Odkaz už neplatí.",
+    "INVITATION_NOT_ACTIVE": "Pozvánka už byla použita nebo zrušena.",
     "CONTENT_ACTION_DENIED": "Tuto akci může provést jen administrátor.",
     "CONTENT_ACTION_MFA_REQUIRED": "Akce s obsahem jsou dostupné jen v relaci s dvoufázovým ověřením. Zapněte jej nebo se znovu přihlaste s kódem.",
     "CONTENT_ACTION_AUDIT_REQUIRED": "Akce s obsahem nejsou dostupné, dokud je vypnutý záznam akcí administrátorů.",
@@ -2263,7 +2269,8 @@
       "reports": "Hlášení",
       "users": "Uživatelé",
       "music": "Hudba",
-      "audit": "Protokol akcí"
+      "audit": "Protokol akcí",
+      "earlyAccess": "Předběžný přístup"
     },
     "feedback": {
       "title": "Návrhy / Feedback",
@@ -2527,7 +2534,11 @@
         "ACTION_DENIED": "Pokus zamítnut",
         "EVIDENCE_VIEWED": "Zobrazen důkaz",
         "EVIDENCE_MEDIA_OPENED": "Otevřen soubor důkazu",
-        "EVIDENCE_HOLD_SET": "Změněna doba uchování důkazu"
+        "EVIDENCE_HOLD_SET": "Změněna doba uchování důkazu",
+        "EARLY_ACCESS_DELETED": "Žádost o předběžný přístup smazána",
+        "BETA_INVITATION_CREATED": "Pozvánka vytvořena",
+        "BETA_INVITATION_RESENT": "Pozvánka odeslána znovu",
+        "BETA_INVITATION_REVOKED": "Pozvánka zrušena"
       },
       "targets": {
         "USER": "Uživatel",
@@ -2536,7 +2547,9 @@
         "MESSAGE_REPORT": "Stížnost na zprávu",
         "MUSIC_TRACK": "Hudební skladba",
         "FEEDBACK": "Zpětná vazba",
-        "EVIDENCE": "Důkaz"
+        "EVIDENCE": "Důkaz",
+        "EARLY_ACCESS": "Žádost o předběžný přístup",
+        "BETA_INVITATION": "Pozvánka"
       }
     },
     "evidence": {
@@ -2604,6 +2617,83 @@
         "capped": "Doba omezena: nejdéle 12 měsíců od uložení důkazu.",
         "error": "Lhůtu se nepodařilo změnit.",
         "active": "Platí odůvodněné prodloužení."
+      }
+    },
+    "earlyAccess": {
+      "subtitle": "Žádosti před spuštěním a osobní pozvánky do uzavřeného testování.",
+      "tabs": {
+        "requests": "Žádosti",
+        "invitations": "Pozvánky"
+      },
+      "stats": {
+        "total": "Žádostí celkem",
+        "confirmed": "E-mail potvrzen",
+        "invited": "Pozváno",
+        "registered": "Zaregistrováno",
+        "news": "Souhlas s novinkami"
+      },
+      "mode": {
+        "CLOSED": "Registrace je uzavřená: pozvánky lze posílat, ale odkazy fungují jen v režimu na pozvánky.",
+        "INVITE_ONLY": "Registrace pouze na pozvánky.",
+        "PUBLIC": "Registrace je otevřená všem: pozvánky nejsou potřeba a nové žádosti se nepřijímají."
+      },
+      "telegramMissing": "Odkaz na Telegram zatím není na serveru nastaven: tlačítko je skryté.",
+      "search": "Hledat podle jména nebo e-mailu",
+      "allEmails": "E-mail: vše",
+      "emailConfirmed": "Potvrzeno",
+      "emailNotConfirmed": "Nepotvrzeno",
+      "allInvitations": "Pozvánka: vše",
+      "status": {
+        "NONE": "Nepozváno",
+        "PENDING": "Čeká",
+        "ACCEPTED": "Přijato",
+        "EXPIRED": "Vypršelo",
+        "REVOKED": "Zrušeno"
+      },
+      "registration": {
+        "NONE": "Zatím bez účtu",
+        "EMAIL_NOT_CONFIRMED": "E-mail účtu nepotvrzen",
+        "COMPLETED": "Dokončeno"
+      },
+      "columns": {
+        "select": "Výběr",
+        "person": "Osoba",
+        "date": "Datum žádosti",
+        "email": "E-mail",
+        "invitation": "Pozvánka",
+        "registration": "Registrace",
+        "sent": "Odesláno",
+        "until": "Platí do",
+        "actions": "Akce"
+      },
+      "empty": "Žádné žádosti",
+      "emptyInvitations": "Žádné pozvánky",
+      "newsYes": "Souhlas s novinkami",
+      "selected": "Vybráno: {{number}}",
+      "inviteSelected": "Pozvat vybrané",
+      "term": "Platnost ve dnech",
+      "confirmInvite": "Odeslat osobní pozvánky e-mailem? Počet lidí: {{number}}.",
+      "delete": "Smazat",
+      "confirmDelete": "Smazat žádost {{email}} a její nepoužitou pozvánku? Nelze to vrátit.",
+      "deleted": "Žádost smazána",
+      "newInvitation": "Nová pozvánka",
+      "emailField": "E-mail",
+      "nameField": "Jméno (nepovinné)",
+      "languageField": "Jazyk e-mailu",
+      "send": "Vytvořit a odeslat",
+      "resend": "Odeslat znovu",
+      "confirmResend": "Odeslat nový odkaz na {{email}}? Předchozí přestane platit. Nová platnost ve dnech: {{days}}.",
+      "revoke": "Zrušit",
+      "confirmRevoke": "Zrušit pozvánku {{email}}? Odkaz ihned přestane platit.",
+      "revoked": "Pozvánka zrušena",
+      "notSent": "Neodesláno",
+      "outcome": {
+        "SENT": "Pozvánka odeslána",
+        "NOT_DELIVERED": "Pozvánka vznikla, ale poštovní služba e-mail nepřijala. Pošli ji znovu",
+        "ALREADY_INVITED": "Platná pozvánka už existuje",
+        "ALREADY_REGISTERED": "Účet s tímto e-mailem už existuje",
+        "EMAIL_NOT_CONFIRMED": "E-mail v žádosti není potvrzen",
+        "NOT_FOUND": "Žádost už byla smazána"
       }
     },
     "contentActions": {
@@ -3951,6 +4041,71 @@
         "title": "Soukromí a bezpečí",
         "body": "Nastavení zabezpečení účtu, blokování a soukromí jsou v aplikaci. Žádný produkt nezaručuje absolutní bezpečí — používejte nástroje a opatrně nakládejte s osobními údaji."
       }
+    }
+  },
+  "prelaunch": {
+    "login": "Přihlásit se",
+    "skip": "Přeskočit",
+    "slogan": "Jeden svět. Miliony spojení. Neomezené možnosti.",
+    "title": "Velké změny začínají jedním seznámením",
+    "text": "Vytváříme nový svět komunikace, přátelství a příležitostí. Registrace je zatím uzavřená, ale už brzy se vše změní.",
+    "beFirst": "Buď mezi prvními!",
+    "beFirstText": "Požádej o předběžný přístup a získej možnost poznat LUNMEYO ještě před oficiálním spuštěním.",
+    "haveAccount": "Už máš účet? Přihlásit se",
+    "requestAccess": "Požádat o předběžný přístup",
+    "home": "Na úvodní stránku",
+    "form": {
+      "name": "Jméno",
+      "optional": "(nepovinné)",
+      "email": "E-mail",
+      "emailRequired": "Zadej svůj e-mail",
+      "emailInvalid": "Zkontroluj e-mailovou adresu",
+      "news": "Chci dostávat novinky LUNMEYO e-mailem. Odhlásit se mohu kdykoli.",
+      "notice": "Jméno a e-mail použijeme jen k vyřízení žádosti a zprávám o ní. Více:",
+      "privacyLink": "Zásady ochrany osobních údajů",
+      "noGuarantee": "Žádost není registrací a nezaručuje přístup.",
+      "submit": "Chci být mezi prvními",
+      "sending": "Odesíláme…",
+      "failed": "Žádost se nepodařilo uložit. Zkontroluj údaje a připojení a zkus to znovu."
+    },
+    "telegram": {
+      "title": "Buď nám blíž už dnes",
+      "text": "Připoj se k naší komunitě na Telegramu a dozvíš se jako první o novinkách, možnostech a datu spuštění LUNMEYO.",
+      "button": "Připojit se na Telegramu"
+    },
+    "success": {
+      "title": "Děkujeme!",
+      "text": "Tvou žádost o předběžný přístup jsme přijali. Jsi o krok blíž k LUNMEYO.",
+      "checkEmail": "Žádost potvrdíš v e-mailu, který posíláme na",
+      "telegram": "Připoj se k naší komunitě na Telegramu a sleduj novinky, uzavřené testování a oficiální spuštění."
+    },
+    "invitation": {
+      "formNote": "Máš pozvánku do uzavřeného testování. Zaregistruj se s tímto e-mailem: pozvánka platí jen pro něj a stejnou adresu musí mít i přihlášení přes Google.",
+      "closed": "Registrace je dočasně uzavřená i pro pozvané. E-mail si nech: odkaz začne fungovat, až se registrace na pozvánky otevře, pokud pozvánka mezitím nevyprší.",
+      "invalid": "Tato pozvánka už neplatí: byla použita, zrušena, nahrazena novější nebo vypršela. Můžeš požádat o předběžný přístup.",
+      "checkFailed": "Pozvánku se nepodařilo ověřit. Zkontroluj připojení a zkus to znovu."
+    },
+    "confirm": {
+      "checkingTitle": "Potvrzujeme e-mail…",
+      "checkingText": "Potrvá to pár sekund.",
+      "doneTitle": "E-mail potvrzen",
+      "doneText": "Tvá žádost o předběžný přístup je aktivní. Napíšeme, až se uvolní místo v uzavřeném testování.",
+      "invalidTitle": "Odkaz už neplatí",
+      "invalidText": "Odkaz vypršel, nahradil ho novější e-mail nebo byla žádost smazána.",
+      "failedTitle": "Potvrzení se nezdařilo",
+      "failedText": "Server teď není dostupný. Zkontroluj připojení a zkus to znovu."
+    },
+    "manage": {
+      "title": "Tvá žádost o předběžný přístup",
+      "email": "E-mail:",
+      "newsOn": "Novinky LUNMEYO: zapnuto.",
+      "newsOff": "Novinky LUNMEYO: vypnuto.",
+      "withdraw": "Odhlásit novinky",
+      "delete": "Smazat žádost",
+      "deleteQuestion": "Smazat žádost včetně jména, e-mailu a nepoužité pozvánky? Nelze to vrátit.",
+      "deleteConfirm": "Ano, smazat",
+      "deletedTitle": "Žádost smazána",
+      "deletedText": "Údaje z této žádosti jsme smazali. Když si to rozmyslíš, pošli novou."
     }
   }
 }
