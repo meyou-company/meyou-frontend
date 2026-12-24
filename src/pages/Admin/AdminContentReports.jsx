@@ -22,17 +22,23 @@ function StatusBadge({ status }) {
 }
 
 /** One line about the reported item: its state, then its text (never other messages of the chat). */
+/** Deleted by an admin (STAGE-02 G) is not «deleted by the author»: the API keeps `state` for older apps. */
+function stateLabel(t, c) {
+  if (c.moderation?.state === 'REMOVED') return t('admin.contentActions.state.REMOVED');
+  return t(`admin.contentReports.state.${c.state}`, { defaultValue: c.state });
+}
+
 function ContentSummary({ report }) {
   const { t } = useTranslation();
   const c = report.content ?? {};
-  const state = t(`admin.contentReports.state.${c.state}`, { defaultValue: c.state });
+  const state = stateLabel(t, c);
   if (c.state === 'UNAVAILABLE') return <em>{state}</em>;
   const text = c.text?.trim() ? c.text : null;
   return (
     <div className="adminUserCell">
       <strong>{text ? text.slice(0, 120) : t('admin.contentReports.noText')}</strong>
       <small>{state}</small>
-      {c.moderation && c.moderation.state !== 'VISIBLE' ? (
+      {c.moderation?.state === 'HIDDEN' ? (
         <ModerationState moderation={c.moderation} />
       ) : null}
     </div>
@@ -42,7 +48,7 @@ function ContentSummary({ report }) {
 function ContentDetails({ kind, report }) {
   const { t } = useTranslation();
   const c = report.content ?? {};
-  const state = t(`admin.contentReports.state.${c.state}`, { defaultValue: c.state });
+  const state = stateLabel(t, c);
   if (c.state === 'UNAVAILABLE') {
     return <div className="adminReportContent">{state}</div>;
   }

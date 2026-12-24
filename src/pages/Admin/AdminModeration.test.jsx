@@ -187,6 +187,29 @@ describe('Admin reports: Stories and messages', () => {
     );
   });
 
+  it('a message deleted by an admin is named so, not «deleted by the author»', async () => {
+    const removed = {
+      ...messageReport,
+      id: 'r-removed',
+      status: 'REVIEWED',
+      author: user('u2', 'taras'),
+      content: {
+        id: 'm1',
+        state: 'DELETED_FOR_EVERYONE',
+        text: null,
+        moderation: { state: 'REMOVED', hiddenUntil: null },
+      },
+    };
+    adminApi.listContentReports.mockResolvedValue({ items: [removed], total: 1 });
+    adminApi.getContentReport.mockResolvedValue(removed);
+    renderReports('/admin/reports?kind=messages');
+
+    fireEvent.click(await screen.findByText('admin.contentActions.state.REMOVED'));
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getAllByText('admin.contentActions.state.REMOVED').length).toBeGreaterThan(0);
+    expect(screen.queryByText('admin.contentReports.state.DELETED_FOR_EVERYONE')).toBeNull();
+  });
+
   it('a failed reload keeps the rows already shown', async () => {
     adminApi.listContentReports
       .mockResolvedValueOnce({ items: [storyReport], total: 1 })
