@@ -7,60 +7,36 @@ import {
   selectPendingGiftCount,
   useGiftInboxStore,
 } from '../../zustand/useGiftInboxStore';
+import {
+  BASE_IN,
+  BURST_HEARTS,
+  BURST_SPARKS,
+  CLOSED_OUT,
+  FLASH,
+  GIFT_RISE,
+  GLOW,
+  LID_FLY,
+  RAYS_IN,
+  RAYS_PATH,
+  SHAKE,
+} from './giftBoxMotion';
+import GiftFireworks from './GiftFireworks';
+import Moving from './Moving';
 import './GiftBoxOverlay.scss';
 
 const BOX_CLOSED = '/gifts/box/gift-box-closed.webp';
 const BOX_BASE = '/gifts/box/gift-box-base.webp';
 const BOX_LID = '/gifts/box/gift-box-lid.webp';
 
+// Phase times of the mobile app: the box trembles, then the fireworks go up.
 const ENTER_MS = 480;
-const OPENING_MS = 1080;
+const OPENING_MS = 1750;
 const DISMISS_MS = 280;
 const REDUCED_ENTER_MS = 80;
 const REDUCED_OPENING_MS = 180;
 const REDUCED_DISMISS_MS = 140;
 
-const SPARKLES = [
-  { x: -22, y: -78, d: 0.22, s: 7 },
-  { x: 28, y: -92, d: 0.28, s: 5 },
-  { x: -56, y: -44, d: 0.34, s: 6 },
-  { x: 62, y: -38, d: 0.3, s: 8 },
-  { x: -6, y: -118, d: 0.4, s: 4 },
-  { x: 16, y: -62, d: 0.24, s: 6 },
-  { x: -40, y: -96, d: 0.46, s: 5 },
-  { x: 48, y: -108, d: 0.36, s: 7 },
-  { x: 8, y: -136, d: 0.42, s: 4 },
-  { x: -72, y: -70, d: 0.5, s: 5 },
-];
-
-const HEARTS = [
-  { x: -36, y: -102, d: 0.26, s: 14 },
-  { x: 42, y: -86, d: 0.34, s: 11 },
-  { x: -8, y: -128, d: 0.4, s: 13 },
-  { x: 20, y: -70, d: 0.3, s: 10 },
-  { x: -58, y: -58, d: 0.48, s: 12 },
-  { x: 64, y: -118, d: 0.38, s: 9 },
-  { x: 6, y: -148, d: 0.44, s: 11 },
-  { x: -78, y: -88, d: 0.52, s: 8 },
-];
-
-const CONFETTI = [
-  { x: -82, y: -96, r: -48, c: '#ff4fb1', w: 8, h: 14, d: 0.2 },
-  { x: 88, y: -108, r: 32, c: '#ffd166', w: 7, h: 16, d: 0.24 },
-  { x: -48, y: -132, r: 18, c: '#7ae0ff', w: 6, h: 12, d: 0.28 },
-  { x: 54, y: -74, r: -28, c: '#ff8ad4', w: 9, h: 11, d: 0.22 },
-  { x: -14, y: -154, r: 40, c: '#fff4c2', w: 5, h: 13, d: 0.32 },
-  { x: 96, y: -58, r: -18, c: '#c084fc', w: 8, h: 15, d: 0.36 },
-  { x: -98, y: -52, r: 22, c: '#fb7185', w: 6, h: 14, d: 0.3 },
-  { x: 18, y: -122, r: -36, c: '#fbbf24', w: 7, h: 10, d: 0.26 },
-  { x: -66, y: -78, r: 8, c: '#fda4af', w: 5, h: 12, d: 0.4 },
-  { x: 72, y: -138, r: -52, c: '#a5b4fc', w: 8, h: 13, d: 0.34 },
-  { x: -28, y: -64, r: 26, c: '#f9a8d4', w: 6, h: 11, d: 0.18 },
-  { x: 38, y: -48, r: -14, c: '#fde68a', w: 9, h: 9, d: 0.38 },
-];
-
 const SMILE_ASSET = '/gifts/smile.webp';
-const SMILE_OPENING_MS = 1180;
 
 function prefersReducedMotion() {
   return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
@@ -135,10 +111,12 @@ export default function GiftBoxOverlay() {
   const markOpened = useGiftInboxStore((s) => s.markOpened);
   const [phase, setPhase] = useState('enter');
   const [busy, setBusy] = useState(false);
+  const [openedId, setOpenedId] = useState(null);
   const [previewClosed, setPreviewClosed] = useState(false);
   const [suppressed, setSuppressed] = useState(false);
   const timersRef = useRef([]);
   const thanksRef = useRef(null);
+  const sceneRef = useRef(null);
   const giftIdRef = useRef(null);
   const pendingCountRef = useRef(pendingCount);
 
@@ -159,7 +137,7 @@ export default function GiftBoxOverlay() {
 
   useEffect(() => {
     clearTimers();
-    if (!current?.id) return undefined;
+    if (!current?.id || suppressed) return undefined;
     giftIdRef.current = current.id;
     setBusy(false);
     setPhase('enter');
@@ -168,7 +146,7 @@ export default function GiftBoxOverlay() {
       prefersReducedMotion() ? REDUCED_ENTER_MS : ENTER_MS,
     );
     return clearTimers;
-  }, [current?.id]);
+  }, [current?.id, suppressed]);
 
   useEffect(() => {
     if (phase === 'revealed') {
@@ -185,8 +163,6 @@ export default function GiftBoxOverlay() {
     gift.nameKey ||
     current.nameKey ||
     getGiftDisplayById(gift.id || current.giftId)?.nameKey;
-  const sparkles = SPARKLES;
-  const hearts = HEARTS;
   const giftName = nameKey ? t(nameKey) : '';
   const sender = current.sender;
   const senderName = sender
@@ -195,7 +171,10 @@ export default function GiftBoxOverlay() {
     : '';
   const message = typeof current.message === 'string' ? current.message.trim() : '';
   const showIdleCopy = phase === 'enter' || phase === 'idle';
-  const showRevealCard = phase === 'revealed' || phase === 'dismiss';
+  const opened = openedId === current.id;
+  const showRevealCard = opened && (phase === 'revealed' || phase === 'dismiss');
+  const still = prefersReducedMotion();
+  const moving = { play: opened, still };
   const canTapBox = phase === 'idle' && !busy;
   const canDismiss = (phase === 'idle' || phase === 'revealed') && !busy;
 
@@ -203,13 +182,14 @@ export default function GiftBoxOverlay() {
     if (!canTapBox) return;
     setBusy(true);
     setPhase('opening');
-    const openedId = current.id;
-    if (openedId !== 'preview') {
+    const id = current.id;
+    setOpenedId(id);
+    if (id !== 'preview') {
       void giftsApi
-        .open(openedId)
+        .open(id)
         .then(() => {
-          if (giftIdRef.current !== openedId) return;
-          markOpened(openedId);
+          if (giftIdRef.current !== id) return;
+          markOpened(id);
           window.dispatchEvent(new CustomEvent('meyou:gift-opened'));
         })
         .catch(() => {
@@ -221,9 +201,7 @@ export default function GiftBoxOverlay() {
       setBusy(false);
     }, prefersReducedMotion()
       ? REDUCED_OPENING_MS
-      : giftKind === 'smile'
-        ? SMILE_OPENING_MS
-        : OPENING_MS);
+      : OPENING_MS);
   };
 
   const handleDismiss = () => {
@@ -242,6 +220,8 @@ export default function GiftBoxOverlay() {
         return;
       }
       setSuppressed(true);
+      // Hidden, not removed: the box comes back with the next gift and must start anew.
+      setPhase('enter');
     }, prefersReducedMotion() ? REDUCED_DISMISS_MS : DISMISS_MS);
   };
 
@@ -281,85 +261,105 @@ export default function GiftBoxOverlay() {
         aria-label={t('common.close')}
       />
 
+      {opened && !still ? <GiftFireworks key={current.id} sceneRef={sceneRef} /> : null}
+
       <div className="gift-box-overlay__stage">
-        <div className="gift-box-overlay__scene" aria-hidden={showRevealCard}>
+        <div
+          key={current.id}
+          ref={sceneRef}
+          className="gift-box-overlay__scene"
+          aria-hidden={showRevealCard}
+        >
           <div className="gift-box-overlay__aura" />
 
-          <div className="gift-box-scene">
-            <img
-              src={BOX_BASE}
-              alt=""
-              className="gift-box-overlay__base"
-              draggable={false}
-            />
-            <div className="gift-box-overlay__innerGlow" />
-            {image ? (
-              <div className={`gift-box-overlay__giftWell gift-box-overlay__giftWell--${giftKind}`}>
-                <img
+          <div className="gift-box-overlay__bob">
+            <Moving className="gift-box-overlay__box" motion={SHAKE} {...moving}>
+              {still ? null : (
+                <Moving className="gift-box-overlay__rays" motion={RAYS_IN} {...moving}>
+                  <svg viewBox="0 0 200 200">
+                    <defs>
+                      <radialGradient
+                        id="gift-box-rays"
+                        cx="100"
+                        cy="100"
+                        r="100"
+                        gradientUnits="userSpaceOnUse"
+                      >
+                        <stop offset="0.1" stopColor="#ffc857" stopOpacity="0.6" />
+                        <stop offset="1" stopColor="#ffc857" stopOpacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <path d={RAYS_PATH} fill="url(#gift-box-rays)" />
+                  </svg>
+                </Moving>
+              )}
+              <Moving
+                as="img"
+                src={BOX_BASE}
+                alt=""
+                className="gift-box-overlay__base"
+                draggable={false}
+                motion={BASE_IN}
+                {...moving}
+              />
+              <Moving className="gift-box-overlay__innerGlow" motion={GLOW} {...moving} />
+              <Moving
+                as="img"
+                src={BOX_LID}
+                alt=""
+                className="gift-box-overlay__lid"
+                draggable={false}
+                motion={LID_FLY}
+                {...moving}
+              />
+              <Moving
+                as="img"
+                src={BOX_CLOSED}
+                alt=""
+                className="gift-box-overlay__closed"
+                draggable={false}
+                motion={CLOSED_OUT}
+                {...moving}
+              />
+              {image ? (
+                <Moving
+                  as="img"
                   src={image}
                   alt={showRevealCard ? giftName : ''}
-                  className={`gift-box-overlay__gift gift-box-overlay__gift--${giftKind}`}
+                  className="gift-box-overlay__gift"
                   draggable={false}
+                  motion={GIFT_RISE[giftKind]}
+                  {...moving}
                 />
-              </div>
-            ) : null}
-            <img
-              src={BOX_LID}
-              alt=""
-              className="gift-box-overlay__lid"
-              draggable={false}
-            />
-            <img
-              src={BOX_CLOSED}
-              alt=""
-              className="gift-box-overlay__closed"
-              draggable={false}
-            />
+              ) : null}
+            </Moving>
           </div>
 
-          <div className="gift-box-overlay__burst" aria-hidden="true">
-            {CONFETTI.map((item, index) => (
-              <span
-                key={`c-${index}`}
-                className="gift-box-overlay__confetti"
-                style={{
-                  '--dx': `${item.x}px`,
-                  '--dy': `${item.y}px`,
-                  '--rot': `${item.r}deg`,
-                  '--delay': `${item.d}s`,
-                  '--w': `${item.w}px`,
-                  '--h': `${item.h}px`,
-                  '--color': item.c,
-                }}
-              />
-            ))}
-            {sparkles.map((item, index) => (
-              <span
-                key={`s-${index}`}
-                className="gift-box-overlay__spark"
-                style={{
-                  '--dx': `${item.x}px`,
-                  '--dy': `${item.y}px`,
-                  '--delay': `${item.d}s`,
-                  '--size': `${item.s}px`,
-                }}
-              />
-            ))}
-            {hearts.map((item, index) => (
-              <span
-                key={`h-${index}`}
-                className="gift-box-overlay__heart"
-                style={{
-                  '--dx': `${item.x}px`,
-                  '--dy': `${item.y}px`,
-                  '--delay': `${item.d}s`,
-                  '--size': `${item.s}px`,
-                }}
-              >
-                ❤
-              </span>
-            ))}
-          </div>
+          {opened && !still ? (
+            <div className="gift-box-overlay__burst" aria-hidden="true">
+              {BURST_SPARKS.map(({ size, motion }, index) => (
+                <Moving
+                  key={`s-${index}`}
+                  className="gift-box-overlay__spark"
+                  style={{ '--size': `${size}px` }}
+                  motion={motion}
+                  play
+                />
+              ))}
+              {BURST_HEARTS.map(({ size, motion }, index) => (
+                <Moving
+                  key={`h-${index}`}
+                  className="gift-box-overlay__heart"
+                  style={{ '--size': `${size}px` }}
+                  motion={motion}
+                  play
+                >
+                  ❤
+                </Moving>
+              ))}
+              <Moving className="gift-box-overlay__flash" motion={FLASH} play />
+            </div>
+          ) : null}
 
           {showIdleCopy ? (
             <button
@@ -372,36 +372,38 @@ export default function GiftBoxOverlay() {
           ) : null}
         </div>
 
-        {showIdleCopy ? (
-          <>
-            <p className="gift-box-overlay__kicker">{t('gifts.youHaveAGift')}</p>
-            <p className="gift-box-overlay__hint">{t('gifts.tapToOpen')}</p>
-          </>
-        ) : null}
+        <div className="gift-box-overlay__footer">
+          {showIdleCopy ? (
+            <>
+              <p className="gift-box-overlay__kicker">{t('gifts.youHaveAGift')}</p>
+              <p className="gift-box-overlay__hint">{t('gifts.tapToOpen')}</p>
+            </>
+          ) : null}
 
-        {showRevealCard ? (
-          <div className="gift-box-overlay__card">
-            {senderName ? (
-              <p className="gift-box-overlay__from">
-                {t('gifts.fromSender', { name: senderName })}
-              </p>
-            ) : null}
-            {giftName ? (
-              <p className="gift-box-overlay__name">{giftName}</p>
-            ) : null}
-            {message ? (
-              <p className="gift-box-overlay__message">{message}</p>
-            ) : null}
-            <button
-              type="button"
-              ref={thanksRef}
-              className="gift-box-overlay__thanks"
-              onClick={handleThanks}
-            >
-              {t('gifts.thankYou')}
-            </button>
-          </div>
-        ) : null}
+          {showRevealCard ? (
+            <div className="gift-box-overlay__card">
+              {senderName ? (
+                <p className="gift-box-overlay__from">
+                  {t('gifts.fromSender', { name: senderName })}
+                </p>
+              ) : null}
+              {giftName ? (
+                <p className="gift-box-overlay__name">{giftName}</p>
+              ) : null}
+              {message ? (
+                <p className="gift-box-overlay__message">{message}</p>
+              ) : null}
+              <button
+                type="button"
+                ref={thanksRef}
+                className="gift-box-overlay__thanks"
+                onClick={handleThanks}
+              >
+                {t('gifts.thankYou')}
+              </button>
+            </div>
+          ) : null}
+        </div>
       </div>
     </div>
   );
