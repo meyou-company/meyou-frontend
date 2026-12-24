@@ -137,7 +137,7 @@ export default function GiftBoxOverlay() {
 
   useEffect(() => {
     clearTimers();
-    if (!current?.id) return undefined;
+    if (!current?.id || suppressed) return undefined;
     giftIdRef.current = current.id;
     setBusy(false);
     setPhase('enter');
@@ -146,7 +146,7 @@ export default function GiftBoxOverlay() {
       prefersReducedMotion() ? REDUCED_ENTER_MS : ENTER_MS,
     );
     return clearTimers;
-  }, [current?.id]);
+  }, [current?.id, suppressed]);
 
   useEffect(() => {
     if (phase === 'revealed') {
@@ -220,6 +220,8 @@ export default function GiftBoxOverlay() {
         return;
       }
       setSuppressed(true);
+      // Hidden, not removed: the box comes back with the next gift and must start anew.
+      setPhase('enter');
     }, prefersReducedMotion() ? REDUCED_DISMISS_MS : DISMISS_MS);
   };
 

@@ -455,11 +455,28 @@
   }
 }
 
-// A wide window (desktop, a phone on its side) is lower than any the mobile app has: the box shrinks so that the gift
-// stays below the upper edge at the top of its jump (0.9 of the width over 0.4 of the height of the scene).
+// Where the window is too low for the jump of the gift (a small phone, a phone on its side, a low desktop window) the
+// box shrinks so that the gift stays below the upper edge. The top of the jump: 0.9 of the width of the scene (0.84
+// without the empty upper tenth of the pictures) over 0.4 of its height; for the smile 1.18 of its size + 40px over 0.28.
+.gift-box-overlay {
+  --window: 100vh;
+  --box-top: max(16px, calc((var(--window) - 198px - var(--box-h)) / 2));
+  --box-w: min(85vw, 340px, calc((var(--box-h) * 0.6 + var(--box-top)) / 0.84));
+}
+
+@supports (height: 100dvh) {
+  .gift-box-overlay {
+    --window: 100dvh;
+  }
+}
+
+.gift-box-overlay--gift-smile {
+  --box-w: min(85vw, 340px);
+  --gift-size: min(clamp(150px, 46vw, 210px), calc((var(--box-h) * 0.72 + var(--box-top) - 40px) / 1.18));
+}
+
 @media (orientation: landscape) {
   .gift-box-overlay {
-    --box-top: max(16px, calc((100vh - 198px - var(--box-h)) / 2));
     --box-w: min(85vw, 340px, calc((var(--box-h) * 0.6 + var(--box-top)) / 0.9));
   }
 

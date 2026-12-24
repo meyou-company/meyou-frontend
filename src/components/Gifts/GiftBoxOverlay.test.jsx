@@ -128,4 +128,27 @@ describe('GiftBoxOverlay', () => {
     expect(giftsApi.open).not.toHaveBeenCalled();
     expect(useGiftInboxStore.getState().queue).toHaveLength(1);
   });
+
+  it('a gift that arrives after a box was closed unopened brings back a working box', async () => {
+    setup([gift('g1')]);
+    await pass(480);
+    fireEvent.click(screen.getByRole('button', { name: 'common.close' }));
+    await pass(280);
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    act(() => useGiftInboxStore.getState().enqueue(gift('g2')));
+    expect(screen.getByRole('dialog').className).toContain('gift-box-overlay--enter');
+    await pass(480);
+    expect(screen.getByRole('dialog').className).toContain('gift-box-overlay--idle');
+
+    fireEvent.click(box());
+    expect(giftsApi.open).toHaveBeenCalledExactlyOnceWith('g1');
+    await pass(1750);
+    fireEvent.click(screen.getByRole('button', { name: 'common.close' }));
+    await pass(280 + 480);
+    expect(box().disabled).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: 'common.close' }));
+    await pass(280);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
 });
