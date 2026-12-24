@@ -80,6 +80,34 @@ describe.each(SUPPORTED_LOCALES)('every messageKey of the contract in %s', (loca
     );
     expect(s).not.toContain(UNTIL);
   });
+
+  it('content actions (STAGE-02 G): own text per action and content, the reason, the date of a temporary hide', () => {
+    const reason = 'Погрози';
+    const keys = [
+      'moderationStoryHidden',
+      'moderationStoryHiddenUntil',
+      'moderationStoryRestored',
+      'moderationStoryRemoved',
+      'moderationMessageHidden',
+      'moderationMessageHiddenUntil',
+      'moderationMessageRestored',
+      'moderationMessageRemoved',
+    ];
+    const seen = new Set();
+    for (const key of keys) {
+      const s = text(system(key, { reason, until: UNTIL }));
+      expect(s, key).toContain(reason);
+      expect(s, key).not.toMatch(/\{\{|notifications\.|Серверный/);
+      expect(title(system(key, { reason }))).toBeTruthy();
+      seen.add(s);
+    }
+    expect(seen.size).toBe(keys.length);
+    const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeStyle: 'short' }).format(
+      new Date(UNTIL)
+    );
+    expect(text(system('moderationMessageHiddenUntil', { reason, until: UNTIL }))).toContain(date);
+    expect(text(system('moderationStoryHiddenUntil', { reason, until: UNTIL }))).toContain(date);
+  });
 });
 
 describe('fallbacks', () => {
@@ -125,6 +153,8 @@ describe('fallbacks', () => {
 
   it('a warning without its reason or date shows `body`', () => {
     expect(text(system('moderationWarn'))).toBe('Серверный текст');
+    expect(text(system('moderationStoryRemoved'))).toBe('Серверный текст');
+    expect(text(system('moderationMessageHiddenUntil', { reason: 'x' }))).toBe('Серверный текст');
     expect(text(system('moderationSuspendUntil', { reason: 'x', until: 'soon' }))).toBe(
       'Серверный текст'
     );

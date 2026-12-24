@@ -1081,7 +1081,15 @@
       "moderationSuspendUntil": "Votre compte est restreint jusqu’au {{until}}. Motif : {{reason}}",
       "securityRefreshReuse": "Nous avons détecté la réutilisation d’un ancien jeton de connexion sur l’un de vos appareils et avons fermé cette session pour protéger votre compte. Si ce n’était pas vous, changez votre mot de passe et vérifiez vos sessions actives.",
       "securityTitle": "Sécurité du compte",
-      "moderationTitle": "Message de l’administration"
+      "moderationTitle": "Message de l’administration",
+      "moderationStoryHidden": "L’administration a masqué votre story. Motif : {{reason}}",
+      "moderationStoryHiddenUntil": "L’administration a masqué votre story jusqu’au {{until}}. Motif : {{reason}}",
+      "moderationStoryRestored": "L’administration a rétabli votre story. Motif : {{reason}}",
+      "moderationStoryRemoved": "L’administration a supprimé votre story pour non-respect des règles. Motif : {{reason}}",
+      "moderationMessageHidden": "L’administration a masqué votre message. Motif : {{reason}}",
+      "moderationMessageHiddenUntil": "L’administration a masqué votre message jusqu’au {{until}}. Motif : {{reason}}",
+      "moderationMessageRestored": "L’administration a rétabli votre message. Motif : {{reason}}",
+      "moderationMessageRemoved": "L’administration a supprimé votre message pour non-respect des règles. Motif : {{reason}}"
     },
     "items": {
       "follow": {
@@ -1621,7 +1629,12 @@
     "INVITATION_INVALID": "L’invitation n’est pas valable ou appartient à un autre e-mail.",
     "EARLY_ACCESS_CLOSED": "Les inscriptions sont ouvertes : une demande d’accès anticipé n’est plus nécessaire.",
     "EARLY_ACCESS_LINK_INVALID": "Le lien n’est plus valable.",
-    "INVITATION_NOT_ACTIVE": "L’invitation a déjà été utilisée ou révoquée."
+    "INVITATION_NOT_ACTIVE": "L’invitation a déjà été utilisée ou révoquée.",
+    "CONTENT_ACTION_DENIED": "Seul un administrateur peut faire cela.",
+    "CONTENT_ACTION_MFA_REQUIRED": "Les actions sur le contenu ne sont possibles que dans une session ouverte avec la double authentification. Activez-la ou reconnectez-vous avec un code.",
+    "CONTENT_ACTION_AUDIT_REQUIRED": "Les actions sur le contenu sont indisponibles tant que le journal des administrateurs est désactivé.",
+    "CONTENT_ACTION_CONFLICT": "Le contenu ou le signalement a déjà changé. Les données ont été actualisées : vérifiez et réessayez si besoin.",
+    "CONTENT_EVIDENCE_NOT_SECURED": "Suppression définitive impossible tant que les preuves ne sont pas entièrement enregistrées. Le contenu peut être masqué."
   },
   "gifts": {
     "loadMore": "Afficher plus",
@@ -2678,6 +2691,63 @@
         "EMAIL_NOT_CONFIRMED": "L’e-mail de la demande n’est pas confirmé",
         "NOT_FOUND": "La demande a été supprimée"
       }
+    },
+    "contentActions": {
+      "title": "Actions de modération",
+      "state": {
+        "VISIBLE": "Visible par tous",
+        "REMOVED": "Supprimé par l’administration",
+        "hiddenUntil": "Masqué jusqu’au {{date}}",
+        "hiddenIndefinitely": "Masqué jusqu’à restauration"
+      },
+      "deleteBlocked": {
+        "EVIDENCE_MISSING": "Suppression définitive indisponible : aucune preuve n’a été enregistrée. Le contenu peut être masqué.",
+        "EVIDENCE_NOT_READY": "La suppression définitive sera possible une fois les preuves entièrement enregistrées. Le contenu peut être masqué."
+      },
+      "none": "Aucune action disponible pour ce signalement.",
+      "action": {
+        "HIDE": "Masquer",
+        "RESTORE": "Restaurer",
+        "DELETE": "Supprimer définitivement",
+        "DISMISS": "Classer sans sanction"
+      },
+      "confirm": {
+        "HIDE": "Masquer le contenu ?",
+        "RESTORE": "Restaurer le contenu ?",
+        "DELETE": "Supprimer définitivement le contenu ?",
+        "DISMISS": "Classer le signalement sans sanction ?"
+      },
+      "explain": {
+        "HIDE": "Le contenu disparaît pour tous, auteur compris. Rien n’est supprimé et il peut être restauré. L’auteur est notifié du motif et de la durée.",
+        "RESTORE": "Le contenu redevient visible. L’auteur est notifié.",
+        "DELETE": "Action irréversible : le contenu est supprimé pour tous. Les preuves du signalement sont conservées pendant la durée prévue. L’auteur est notifié.",
+        "DISMISS": "Le contenu reste inchangé et l’auteur n’est pas notifié. Le motif est consigné dans le journal."
+      },
+      "period": "Durée",
+      "periods": {
+        "1": "1 jour",
+        "3": "3 jours",
+        "7": "7 jours",
+        "30": "30 jours"
+      },
+      "untilRestored": "Jusqu’à restauration",
+      "reason": "Motif",
+      "reasonHint": "L’auteur verra ce motif. N’indiquez pas qui a signalé.",
+      "reasonHintDismiss": "Pourquoi aucune règle n’a été enfreinte (journal uniquement).",
+      "reasonShort": "Au moins {{count}} caractères",
+      "submit": {
+        "HIDE": "Oui, masquer",
+        "RESTORE": "Oui, restaurer",
+        "DELETE": "Supprimer pour toujours",
+        "DISMISS": "Oui, classer"
+      },
+      "done": {
+        "HIDE": "Contenu masqué",
+        "RESTORE": "Contenu restauré",
+        "DELETE": "Contenu supprimé",
+        "DISMISS": "Signalement classé"
+      },
+      "error": "L’action a échoué"
     }
   },
   "lunaAssistant": {

@@ -20,9 +20,35 @@ const TEXT_KEYS = {
   moderationWarn: `${MESSAGES}.moderationWarn`,
   moderationSuspend: `${MESSAGES}.moderationSuspend`,
   moderationSuspendUntil: `${MESSAGES}.moderationSuspendUntil`,
+  moderationStoryHidden: `${MESSAGES}.moderationStoryHidden`,
+  moderationStoryHiddenUntil: `${MESSAGES}.moderationStoryHiddenUntil`,
+  moderationStoryRestored: `${MESSAGES}.moderationStoryRestored`,
+  moderationStoryRemoved: `${MESSAGES}.moderationStoryRemoved`,
+  moderationMessageHidden: `${MESSAGES}.moderationMessageHidden`,
+  moderationMessageHiddenUntil: `${MESSAGES}.moderationMessageHiddenUntil`,
+  moderationMessageRestored: `${MESSAGES}.moderationMessageRestored`,
+  moderationMessageRemoved: `${MESSAGES}.moderationMessageRemoved`,
   securityRefreshReuse: `${MESSAGES}.securityRefreshReuse`,
 };
-const NEEDS_REASON = new Set(['moderationWarn', 'moderationSuspend', 'moderationSuspendUntil']);
+const NEEDS_REASON = new Set([
+  'moderationWarn',
+  'moderationSuspend',
+  'moderationSuspendUntil',
+  'moderationStoryHidden',
+  'moderationStoryHiddenUntil',
+  'moderationStoryRestored',
+  'moderationStoryRemoved',
+  'moderationMessageHidden',
+  'moderationMessageHiddenUntil',
+  'moderationMessageRestored',
+  'moderationMessageRemoved',
+]);
+/** Keys whose text has a date (`until`). */
+const NEEDS_UNTIL = new Set([
+  'moderationSuspendUntil',
+  'moderationStoryHiddenUntil',
+  'moderationMessageHiddenUntil',
+]);
 
 /** `null` when no loaded language has the text: i18next returns the key itself then. */
 function translated(t, key, values) {
@@ -44,9 +70,8 @@ function formatUntil(value, language) {
 export function notificationText(item, t, language) {
   const { messageKey: key, messageParams: params = {}, body } = item;
   const textKey = Object.hasOwn(TEXT_KEYS, key ?? '') ? TEXT_KEYS[key] : null;
-  const until = key === 'moderationSuspendUntil' ? formatUntil(params.until, language) : '';
-  const incomplete =
-    (NEEDS_REASON.has(key) && !params.reason) || (key === 'moderationSuspendUntil' && !until);
+  const until = NEEDS_UNTIL.has(key) ? formatUntil(params.until, language) : '';
+  const incomplete = (NEEDS_REASON.has(key) && !params.reason) || (NEEDS_UNTIL.has(key) && !until);
 
   if (!textKey || incomplete) return body || t(`${MESSAGES}.system`);
   const values = { name: params.name || t('common.user'), reason: params.reason, until };

@@ -1081,7 +1081,15 @@
       "moderationSuspendUntil": "Váš účet je omezen do {{until}}. Důvod: {{reason}}",
       "securityRefreshReuse": "Zjistili jsme opakované použití starého přihlašovacího tokenu na jednom z vašich zařízení a tuto relaci jsme ukončili, abychom ochránili váš účet. Pokud jste to nebyli vy, změňte heslo a zkontrolujte aktivní relace.",
       "securityTitle": "Zabezpečení účtu",
-      "moderationTitle": "Zpráva od administrace"
+      "moderationTitle": "Zpráva od administrace",
+      "moderationStoryHidden": "Administrace skryla váš příběh. Důvod: {{reason}}",
+      "moderationStoryHiddenUntil": "Administrace skryla váš příběh do {{until}}. Důvod: {{reason}}",
+      "moderationStoryRestored": "Administrace obnovila váš příběh. Důvod: {{reason}}",
+      "moderationStoryRemoved": "Administrace smazala váš příběh za porušení pravidel. Důvod: {{reason}}",
+      "moderationMessageHidden": "Administrace skryla vaši zprávu. Důvod: {{reason}}",
+      "moderationMessageHiddenUntil": "Administrace skryla vaši zprávu do {{until}}. Důvod: {{reason}}",
+      "moderationMessageRestored": "Administrace obnovila vaši zprávu. Důvod: {{reason}}",
+      "moderationMessageRemoved": "Administrace smazala vaši zprávu za porušení pravidel. Důvod: {{reason}}"
     },
     "items": {
       "follow": {
@@ -1621,7 +1629,12 @@
     "INVITATION_INVALID": "Pozvánka neplatí nebo patří k jinému e-mailu.",
     "EARLY_ACCESS_CLOSED": "Registrace je otevřená: žádost o předběžný přístup už není potřeba.",
     "EARLY_ACCESS_LINK_INVALID": "Odkaz už neplatí.",
-    "INVITATION_NOT_ACTIVE": "Pozvánka už byla použita nebo zrušena."
+    "INVITATION_NOT_ACTIVE": "Pozvánka už byla použita nebo zrušena.",
+    "CONTENT_ACTION_DENIED": "Tuto akci může provést jen administrátor.",
+    "CONTENT_ACTION_MFA_REQUIRED": "Akce s obsahem jsou dostupné jen v relaci s dvoufázovým ověřením. Zapněte jej nebo se znovu přihlaste s kódem.",
+    "CONTENT_ACTION_AUDIT_REQUIRED": "Akce s obsahem nejsou dostupné, dokud je vypnutý záznam akcí administrátorů.",
+    "CONTENT_ACTION_CONFLICT": "Stav obsahu nebo nahlášení se už změnil. Data byla obnovena: zkontrolujte je a případně akci zopakujte.",
+    "CONTENT_EVIDENCE_NOT_SECURED": "Trvalé smazání není možné, dokud nejsou důkazy zcela uloženy. Obsah lze skrýt."
   },
   "gifts": {
     "loadMore": "Načíst další",
@@ -2682,6 +2695,63 @@
         "EMAIL_NOT_CONFIRMED": "E-mail v žádosti není potvrzen",
         "NOT_FOUND": "Žádost už byla smazána"
       }
+    },
+    "contentActions": {
+      "title": "Moderátorské akce",
+      "state": {
+        "VISIBLE": "Viditelný",
+        "REMOVED": "Smazáno administrací",
+        "hiddenUntil": "Skryto do {{date}}",
+        "hiddenIndefinitely": "Skryto do obnovení"
+      },
+      "deleteBlocked": {
+        "EVIDENCE_MISSING": "Trvalé smazání není dostupné: důkazy nebyly uloženy. Obsah lze skrýt.",
+        "EVIDENCE_NOT_READY": "Trvalé smazání bude dostupné, až budou důkazy zcela uloženy. Obsah lze skrýt."
+      },
+      "none": "Pro toto nahlášení nejsou k dispozici žádné akce.",
+      "action": {
+        "HIDE": "Skrýt",
+        "RESTORE": "Obnovit",
+        "DELETE": "Trvale smazat",
+        "DISMISS": "Zamítnout bez sankcí"
+      },
+      "confirm": {
+        "HIDE": "Skrýt obsah?",
+        "RESTORE": "Obnovit obsah?",
+        "DELETE": "Trvale smazat obsah?",
+        "DISMISS": "Zamítnout nahlášení bez sankcí?"
+      },
+      "explain": {
+        "HIDE": "Obsah zmizí všem včetně autora. Nic se nemaže a lze jej obnovit. Autor dostane oznámení s důvodem a dobou.",
+        "RESTORE": "Obsah bude opět viditelný. Autor dostane oznámení.",
+        "DELETE": "Tuto akci nelze vrátit: obsah bude smazán všem. Důkazy nahlášení jsou uloženy a zůstanou po dobu uchování. Autor dostane oznámení.",
+        "DISMISS": "Obsah zůstane beze změny a autor nic nedostane. Důvod se zapíše do záznamu."
+      },
+      "period": "Doba",
+      "periods": {
+        "1": "1 den",
+        "3": "3 dny",
+        "7": "7 dní",
+        "30": "30 dní"
+      },
+      "untilRestored": "Do obnovení",
+      "reason": "Důvod",
+      "reasonHint": "Autor tento důvod uvidí. Neuvádějte, kdo obsah nahlásil.",
+      "reasonHintDismiss": "Proč nedošlo k porušení (jen pro záznam).",
+      "reasonShort": "Alespoň {{count}} znaků",
+      "submit": {
+        "HIDE": "Ano, skrýt",
+        "RESTORE": "Ano, obnovit",
+        "DELETE": "Smazat navždy",
+        "DISMISS": "Ano, zamítnout"
+      },
+      "done": {
+        "HIDE": "Obsah skryt",
+        "RESTORE": "Obsah obnoven",
+        "DELETE": "Obsah smazán",
+        "DISMISS": "Nahlášení zamítnuto"
+      },
+      "error": "Akci se nepodařilo provést"
     }
   },
   "lunaAssistant": {

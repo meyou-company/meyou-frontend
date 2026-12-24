@@ -1081,7 +1081,15 @@
       "moderationSuspendUntil": "Hesabınız {{until}} tarihine kadar kısıtlandı. Neden: {{reason}}",
       "securityRefreshReuse": "Cihazlarınızdan birinde eski bir oturum açma belirtecinin yeniden kullanıldığını tespit ettik ve hesabınızı korumak için bu oturumu sonlandırdık. Bu siz değilseniz şifrenizi değiştirin ve etkin oturumlarınızı gözden geçirin.",
       "securityTitle": "Hesap güvenliği",
-      "moderationTitle": "Yönetimden mesaj"
+      "moderationTitle": "Yönetimden mesaj",
+      "moderationStoryHidden": "Yönetim hikâyenizi gizledi. Neden: {{reason}}",
+      "moderationStoryHiddenUntil": "Yönetim hikâyenizi {{until}} tarihine kadar gizledi. Neden: {{reason}}",
+      "moderationStoryRestored": "Yönetim hikâyenizi geri yükledi. Neden: {{reason}}",
+      "moderationStoryRemoved": "Yönetim kuralları ihlal ettiği için hikâyenizi sildi. Neden: {{reason}}",
+      "moderationMessageHidden": "Yönetim mesajınızı gizledi. Neden: {{reason}}",
+      "moderationMessageHiddenUntil": "Yönetim mesajınızı {{until}} tarihine kadar gizledi. Neden: {{reason}}",
+      "moderationMessageRestored": "Yönetim mesajınızı geri yükledi. Neden: {{reason}}",
+      "moderationMessageRemoved": "Yönetim kuralları ihlal ettiği için mesajınızı sildi. Neden: {{reason}}"
     },
     "items": {
       "follow": {
@@ -1621,7 +1629,12 @@
     "INVITATION_INVALID": "Davet geçerli değil veya başka bir e-postaya ait.",
     "EARLY_ACCESS_CLOSED": "Kayıtlar açık: erken erişim başvurusuna artık gerek yok.",
     "EARLY_ACCESS_LINK_INVALID": "Bağlantı artık geçerli değil.",
-    "INVITATION_NOT_ACTIVE": "Davet zaten kullanıldı veya iptal edildi."
+    "INVITATION_NOT_ACTIVE": "Davet zaten kullanıldı veya iptal edildi.",
+    "CONTENT_ACTION_DENIED": "Bu işlemi yalnızca yönetici yapabilir.",
+    "CONTENT_ACTION_MFA_REQUIRED": "İçerik işlemleri yalnızca iki adımlı doğrulamayla açılan oturumda yapılabilir. Etkinleştirin veya kodla yeniden giriş yapın.",
+    "CONTENT_ACTION_AUDIT_REQUIRED": "Yönetici işlem kaydı kapalıyken içerik işlemleri kullanılamaz.",
+    "CONTENT_ACTION_CONFLICT": "İçerik veya şikâyet zaten değişti. Veriler yenilendi: kontrol edin, gerekirse tekrar deneyin.",
+    "CONTENT_EVIDENCE_NOT_SECURED": "Kanıtlar tamamen kaydedilmeden kalıcı silme yapılamaz. İçerik gizlenebilir."
   },
   "gifts": {
     "loadMore": "Daha fazla yükle",
@@ -2674,6 +2687,63 @@
         "EMAIL_NOT_CONFIRMED": "Başvurudaki e-posta onaylanmadı",
         "NOT_FOUND": "Başvuru silinmiş"
       }
+    },
+    "contentActions": {
+      "title": "Moderasyon işlemleri",
+      "state": {
+        "VISIBLE": "Görünür",
+        "REMOVED": "Yönetim tarafından silindi",
+        "hiddenUntil": "{{date}} tarihine kadar gizli",
+        "hiddenIndefinitely": "Geri yüklenene kadar gizli"
+      },
+      "deleteBlocked": {
+        "EVIDENCE_MISSING": "Kalıcı silme kullanılamıyor: kanıt kaydedilmedi. İçerik gizlenebilir.",
+        "EVIDENCE_NOT_READY": "Kanıtlar tamamen kaydedildiğinde kalıcı silme kullanılabilir olur. İçerik gizlenebilir."
+      },
+      "none": "Bu şikâyet için işlem yok.",
+      "action": {
+        "HIDE": "Gizle",
+        "RESTORE": "Geri yükle",
+        "DELETE": "Kalıcı olarak sil",
+        "DISMISS": "Yaptırımsız reddet"
+      },
+      "confirm": {
+        "HIDE": "İçerik gizlensin mi?",
+        "RESTORE": "İçerik geri yüklensin mi?",
+        "DELETE": "İçerik kalıcı olarak silinsin mi?",
+        "DISMISS": "Şikâyet yaptırımsız reddedilsin mi?"
+      },
+      "explain": {
+        "HIDE": "İçerik yazarı dahil herkes için kaybolur. Hiçbir şey silinmez, geri yüklenebilir. Yazara neden ve süre bildirilir.",
+        "RESTORE": "İçerik yeniden görünür olur. Yazara bildirilir.",
+        "DELETE": "Bu işlem geri alınamaz: içerik herkes için silinir. Şikâyetin kanıtları kaydedildi ve saklama süresi boyunca kalır. Yazara bildirilir.",
+        "DISMISS": "İçerik olduğu gibi kalır, yazara bildirim gitmez. Neden kayda geçer."
+      },
+      "period": "Süre",
+      "periods": {
+        "1": "1 gün",
+        "3": "3 gün",
+        "7": "7 gün",
+        "30": "30 gün"
+      },
+      "untilRestored": "Geri yüklenene kadar",
+      "reason": "Neden",
+      "reasonHint": "Yazar bu nedeni görecek. Şikâyet edeni belirtmeyin.",
+      "reasonHintDismiss": "Neden ihlal olmadığı (yalnızca kayıt için).",
+      "reasonShort": "En az {{count}} karakter",
+      "submit": {
+        "HIDE": "Evet, gizle",
+        "RESTORE": "Evet, geri yükle",
+        "DELETE": "Sonsuza dek sil",
+        "DISMISS": "Evet, reddet"
+      },
+      "done": {
+        "HIDE": "İçerik gizlendi",
+        "RESTORE": "İçerik geri yüklendi",
+        "DELETE": "İçerik silindi",
+        "DISMISS": "Şikâyet reddedildi"
+      },
+      "error": "İşlem yapılamadı"
     }
   },
   "lunaAssistant": {

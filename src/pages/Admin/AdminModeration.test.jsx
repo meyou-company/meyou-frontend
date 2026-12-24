@@ -8,6 +8,7 @@ const adminApi = vi.hoisted(() => ({
   listContentReports: vi.fn(),
   getContentReport: vi.fn(),
   updateContentReportStatus: vi.fn(),
+  actOnContentReport: vi.fn(),
   listMusicTracks: vi.fn(),
   moderateMusicTrack: vi.fn(),
   listUsers: vi.fn(),
@@ -121,6 +122,50 @@ describe('Admin reports: Stories and messages', () => {
     );
   });
 
+  it('STAGE-02 G API: actions with a reason replace the old dismiss; the list reloads after an action', async () => {
+    const withActions = {
+      ...storyReport,
+      content: {
+        ...storyReport.content,
+        state: 'ACTIVE',
+        moderation: { state: 'VISIBLE', hiddenUntil: null },
+      },
+      actions: ['HIDE', 'DELETE', 'DISMISS'],
+      deleteBlocked: null,
+    };
+    const hidden = {
+      ...withActions,
+      status: 'REVIEWED',
+      content: { ...withActions.content, moderation: { state: 'HIDDEN', hiddenUntil: null } },
+      actions: ['RESTORE', 'DELETE'],
+    };
+    adminApi.listContentReports.mockResolvedValue({ items: [withActions], total: 1 });
+    adminApi.getContentReport.mockResolvedValue(withActions);
+    adminApi.actOnContentReport.mockResolvedValue(hidden);
+    renderReports('/admin/reports?kind=stories');
+
+    fireEvent.click(await screen.findByText('story caption'));
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).queryByText('admin.contentReports.dismiss')).toBeNull();
+    fireEvent.click(within(dialog).getByText('admin.contentActions.action.HIDE'));
+    fireEvent.change(within(dialog).getByRole('textbox'), {
+      target: { value: 'hate speech in the caption' },
+    });
+    const loads = adminApi.listContentReports.mock.calls.length;
+    fireEvent.click(within(dialog).getByText('admin.contentActions.submit.HIDE'));
+    await waitFor(() =>
+      expect(within(dialog).getByText('admin.contentActions.action.RESTORE')).toBeTruthy()
+    );
+    expect(adminApi.actOnContentReport).toHaveBeenCalledWith('stories', 'r-story', {
+      action: 'HIDE',
+      reason: 'hate speech in the caption',
+      hideDays: null,
+    });
+    await waitFor(() =>
+      expect(adminApi.listContentReports.mock.calls.length).toBeGreaterThan(loads)
+    );
+  });
+
   it('a message that no longer exists is shown as unavailable, without an author link', async () => {
     adminApi.listContentReports.mockResolvedValue({ items: [messageReport], total: 1 });
     adminApi.getContentReport.mockResolvedValue(messageReport);
@@ -140,6 +185,29 @@ describe('Admin reports: Stories and messages', () => {
         'REVIEWED'
       )
     );
+  });
+
+  it('a message deleted by an admin is named so, not «deleted by the author»', async () => {
+    const removed = {
+      ...messageReport,
+      id: 'r-removed',
+      status: 'REVIEWED',
+      author: user('u2', 'taras'),
+      content: {
+        id: 'm1',
+        state: 'DELETED_FOR_EVERYONE',
+        text: null,
+        moderation: { state: 'REMOVED', hiddenUntil: null },
+      },
+    };
+    adminApi.listContentReports.mockResolvedValue({ items: [removed], total: 1 });
+    adminApi.getContentReport.mockResolvedValue(removed);
+    renderReports('/admin/reports?kind=messages');
+
+    fireEvent.click(await screen.findByText('admin.contentActions.state.REMOVED'));
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getAllByText('admin.contentActions.state.REMOVED').length).toBeGreaterThan(0);
+    expect(screen.queryByText('admin.contentReports.state.DELETED_FOR_EVERYONE')).toBeNull();
   });
 
   it('a failed reload keeps the rows already shown', async () => {
