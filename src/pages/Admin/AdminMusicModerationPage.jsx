@@ -4,6 +4,7 @@ import { adminApi } from '../../services/adminApi';
 import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import { MUSIC_UPLOAD_STATUS_KEY } from '../../components/Music/musicTypes';
 import { ConflictBadge } from './AdminConflict';
+import { useEscapeClose } from '../../hooks/useEscapeClose';
 
 const STATUS_FILTERS = ['', 'PENDING_REVIEW', 'APPROVED', 'REJECTED', 'BLOCKED'];
 const LIMIT = 30;
@@ -26,6 +27,8 @@ function MusicActionModal({ pending, onClose, onConfirm }) {
     REJECT: t('admin.music.reject'),
     BLOCK: t('admin.music.block'),
   }[pending.action];
+
+  useEscapeClose(!submitting, onClose);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -165,6 +168,7 @@ export default function AdminMusicModerationPage() {
       <h1>{t('admin.music.title', { defaultValue: 'Music moderation' })}</h1>
       <div className="adminMusic__filters">
         <select
+          aria-label={t('uiText.status')}
           value={status}
           onChange={(e) => {
             setStatus(e.target.value);

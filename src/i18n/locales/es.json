@@ -517,6 +517,7 @@
         "gender": "Género",
         "birthDate": "Fecha de nacimiento",
         "birthDatePlaceholder": "Selecciona tu fecha de nacimiento",
+        "phone": "Teléfono",
         "nationality": "Nacionalidad",
         "username": "Nombre de usuario (hasta 10 caracteres)",
         "bio": "Breve descripción (opcional)",

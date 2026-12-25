@@ -915,6 +915,7 @@ export default function GroupCallOverlay({
       className={`callOverlay callOverlay--group${compact ? ' is-mini' : ' callOverlay--active'}`}
       role="dialog"
       aria-modal={!compact}
+      aria-label={title}
       onPointerDown={unlockAudio}
     >
       <GroupRemoteAudio room={isConnected ? roomRef.current : null} />

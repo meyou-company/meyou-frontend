@@ -34,6 +34,7 @@ export default function OutgoingCallScreen({
       className="callOverlay callOverlay--outgoing"
       role="dialog"
       aria-modal="true"
+      aria-label={name}
     >
       <div className="callOverlay__card">
         <div className="callOverlay__avatar" aria-hidden="true">

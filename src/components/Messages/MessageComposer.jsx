@@ -558,6 +558,7 @@ export default function MessageComposer({
         <input
           ref={cameraInputRef}
           type="file"
+          tabIndex={-1}
           className="msgComposer__fileInput"
           accept="image/*"
           capture="environment"
@@ -566,6 +567,7 @@ export default function MessageComposer({
         <input
           ref={galleryInputRef}
           type="file"
+          tabIndex={-1}
           className="msgComposer__fileInput"
           accept="image/*"
           multiple
@@ -574,6 +576,7 @@ export default function MessageComposer({
         <input
           ref={fileInputRef}
           type="file"
+          tabIndex={-1}
           className="msgComposer__fileInput"
           accept="*/*"
           multiple

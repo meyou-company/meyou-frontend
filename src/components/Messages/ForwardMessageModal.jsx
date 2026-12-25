@@ -6,6 +6,7 @@ import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import GroupAvatar from './GroupAvatar';
 import { getConversationTitle, isGroupConversation } from '../../utils/conversationPreview';
 import './ForwardMessageModal.scss';
+import { useEscapeClose } from '../../hooks/useEscapeClose';
 
 function getDisplayName(user, fallback) {
   if (!user) return fallback;
@@ -23,6 +24,8 @@ export default function ForwardMessageModal({
 }) {
   const { t } = useTranslation();
   const [submitting, setSubmitting] = useState(false);
+
+  useEscapeClose(isOpen && Boolean(message), onClose);
 
   if (!isOpen || !message) return null;
 

@@ -5,6 +5,7 @@ import { SUPPORTED_LOCALES } from '../../i18n/config';
 import { useAuthStore } from '../../zustand/useAuthStore';
 import { useLocaleStore } from '../../zustand/useLocaleStore';
 import './LanguageSettings.scss';
+import { useEscapeClose } from '../../hooks/useEscapeClose';
 
 export default function LanguageSettings({ onClose }) {
   const { t } = useTranslation();
@@ -27,6 +28,8 @@ export default function LanguageSettings({ onClose }) {
       document.body.style.overflow = prevBodyOverflow;
     };
   }, []);
+
+  useEscapeClose(true, onClose);
 
   const handleSelect = async (code) => {
     if (isSaving || pending) return;

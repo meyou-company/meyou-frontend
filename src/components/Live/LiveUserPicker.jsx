@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { subscriptionsApi } from "../../services/subscriptionsApi";
 import { usersApi } from "../../services/usersApi";
 import profileIcons from "../../constants/profileIcons";
+import { useEscapeClose } from "../../hooks/useEscapeClose";
 
 function extractUsers(payload) {
   const data = payload?.data?.data || payload?.data || payload || {};
@@ -100,6 +101,8 @@ export default function LiveUserPicker({
 
   const visibleUsers = query.trim() ? results : suggestions;
   const selectedUsers = useMemo(() => [...selected.values()], [selected]);
+
+  useEscapeClose(isOpen, onClose);
 
   if (!isOpen) return null;
 

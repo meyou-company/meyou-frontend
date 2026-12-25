@@ -15,6 +15,7 @@ import MultiSelect from '../Users/Profile/EditProfileForm/MultiSelect';
 import VisibilityToggle from '../Users/Profile/EditProfileForm/VisibilityToggle';
 
 import './SearchFilterModal.scss';
+import { useEscapeClose } from '../../hooks/useEscapeClose';
 
 const EMPTY_PARAMS = {};
 
@@ -147,6 +148,8 @@ export default function SearchFilterModal({
     onClose();
   }, [f, onApply, onClose]);
 
+  useEscapeClose(isOpen, onClose);
+
   if (!isOpen) return null;
 
   return createPortal(
@@ -196,6 +199,7 @@ export default function SearchFilterModal({
                   className="select-wrap select-wrap--compact"
                   classNamePrefix="rs"
                   placeholder={t('profile.info.country')}
+                  aria-label={t('profile.info.country')}
                   isDisabled={f.nearMe}
                   value={f.country}
                   options={countries}
@@ -212,6 +216,7 @@ export default function SearchFilterModal({
                   className="select-wrap select-wrap--compact"
                   classNamePrefix="rs"
                   placeholder={t('profile.info.city')}
+                  aria-label={t('profile.info.city')}
                   value={f.city}
                   options={cities}
                   isDisabled={f.nearMe || !f.country}
@@ -235,6 +240,7 @@ export default function SearchFilterModal({
                 className="select-wrap select-wrap--compact"
                 classNamePrefix="rs"
                 placeholder={t('profile.editForm.fields.gender')}
+                aria-label={t('profile.editForm.fields.gender')}
                 options={searchGenderOptions}
                 value={f.gender}
                 onChange={(opt) =>
@@ -254,6 +260,7 @@ export default function SearchFilterModal({
                 className="select-wrap select-wrap--compact"
                 classNamePrefix="rs"
                 placeholder={t('profile.editForm.fields.maritalStatus')}
+                aria-label={t('profile.editForm.fields.maritalStatus')}
                 options={searchMaritalOptions}
                 value={f.maritalStatus}
                 onChange={(opt) =>

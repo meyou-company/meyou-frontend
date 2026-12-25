@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { normalizeLocale } from '../../i18n/config';
 import { useLocaleStore } from '../../zustand/useLocaleStore';
+import { useEscapeClose } from '../../hooks/useEscapeClose';
 import './LanguageSwitcher.scss';
 
 const PUBLIC_LANGUAGE_OPTIONS = ['uk', 'en', 'ru', 'cs', 'fr', 'es', 'tr', 'ar'];
@@ -24,6 +25,7 @@ export default function LanguageSwitcher({ className = '' }) {
   const isSaving = useLocaleStore((s) => s.isSaving);
 
   const [open, setOpen] = useState(false);
+  useEscapeClose(open, () => setOpen(false));
   const rootRef = useRef(null);
 
   useEffect(() => {

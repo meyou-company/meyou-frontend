@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { conversationsApi } from '../../services/conversationsApi';
 import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import './ForwardMessageModal.scss';
+import { useEscapeClose } from '../../hooks/useEscapeClose';
 
 export default function EditMessageModal({ isOpen, message, onClose, onSaved }) {
   const { t } = useTranslation();
@@ -15,6 +16,8 @@ export default function EditMessageModal({ isOpen, message, onClose, onSaved }) 
       setText(message.text || '');
     }
   }, [isOpen, message]);
+
+  useEscapeClose(isOpen && Boolean(message), onClose);
 
   if (!isOpen || !message) return null;
 
@@ -54,6 +57,7 @@ export default function EditMessageModal({ isOpen, message, onClose, onSaved }) 
         </header>
         <textarea
           className="msgModal__textarea"
+          aria-labelledby="edit-modal-title"
           value={text}
           onChange={(e) => setText(e.target.value)}
           rows={4}

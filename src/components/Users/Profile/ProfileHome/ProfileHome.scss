@@ -2152,6 +2152,13 @@ html[data-theme='dark'] .profile-home .postActionCount {
     word-break: break-word;
   }
 
+  /* A long username wraps instead of widening the page and covering the buttons. */
+  .nameText {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   .profileBioWrap .bio {
     font-size: 12px;
     line-height: 1.25;
@@ -2519,7 +2526,8 @@ html[data-theme='dark'] .profile-home .postActionCount {
     -webkit-text-fill-color: transparent;
     background-clip: text;
 
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .profileBioWrap .bio {

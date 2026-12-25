@@ -26,7 +26,12 @@ export default function VisibilityToggle({
       </div>
 
       <label className="visibility-toggle__control">
-        <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+        <input
+          type="checkbox"
+          aria-label={label || t('profile.editForm.visibility.title')}
+          checked={checked}
+          onChange={(e) => onChange(e.target.checked)}
+        />
 
         <span className="visibility-toggle__switch" />
       </label>

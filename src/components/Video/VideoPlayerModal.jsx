@@ -4,6 +4,7 @@ import profileIcons from '../../constants/profileIcons';
 import { useVideoViewRegistration } from '../../hooks/useVideoViewRegistration';
 import { resolveVideoCardThumbnail } from '../../utils/videoThumbnail';
 import { useMediaSoundElement } from '../../music/useMediaSoundElement';
+import { useEscapeClose } from '../../hooks/useEscapeClose';
 import './VideoPlayerModal.scss';
 
 export default function VideoPlayerModal({
@@ -137,23 +138,18 @@ export default function VideoPlayerModal({
     const previousBodyOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    const onEscape = (e) => {
-      if (e.key === 'Escape') onClose?.();
-    };
-
-    window.addEventListener('keydown', onEscape);
-
     const playTimer = window.setTimeout(() => {
       videoRef.current?.play()?.catch(() => {});
     }, 0);
 
     return () => {
-      window.removeEventListener('keydown', onEscape);
       document.body.style.overflow = previousBodyOverflow;
       window.clearTimeout(playTimer);
       videoRef.current?.pause();
     };
-  }, [isOpen, video?.id, video?.videoUrl, onClose]);
+  }, [isOpen, video?.id, video?.videoUrl]);
+
+  useEscapeClose(Boolean(isOpen && video?.videoUrl), onClose);
 
   if (!isOpen || !video?.videoUrl) return null;
 

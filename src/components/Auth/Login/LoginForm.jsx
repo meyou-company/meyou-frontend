@@ -12,6 +12,8 @@ import {
   supportMailtoHref,
 } from "../../../constants/supportContact";
 import BrandLogo from "../../BrandLogo/BrandLogo";
+import { fieldErrorProps, useFormErrors } from "../../../hooks/useFormErrors";
+import FormErrorsAlert from "../FormErrorsAlert";
 import { EMAIL_REGEX } from "../../../utils/validationRegister";
 import { REACTIVATION_ROUTE } from "../../../utils/reactivationSession";
 import "./LoginForm.scss";
@@ -69,6 +71,7 @@ export default function LoginForm({ onBack, onForgot, onSuccess }) {
 
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { formRef, report, reportErrors } = useFormErrors();
 
   const errors = useMemo(() => {
     const e = {};
@@ -103,7 +106,10 @@ export default function LoginForm({ onBack, onForgot, onSuccess }) {
     setOfferEarlyAccess(false);
 
     setTouched({ email: true, password: true });
-    if (errors.email || errors.password) return;
+    if (errors.email || errors.password) {
+      reportErrors(errors);
+      return;
+    }
 
     try {
       setIsSubmitting(true);
@@ -151,7 +157,8 @@ export default function LoginForm({ onBack, onForgot, onSuccess }) {
 
       <h1 className="auth__title auth__title--login">{t("auth.login.title")}</h1>
 
-      <form className="auth__form" onSubmit={onSubmit} noValidate>
+      <form ref={formRef} className="auth__form" onSubmit={onSubmit} noValidate>
+        <FormErrorsAlert report={report} />
         <div className={`authField ${isFieldError("email") ? "is-error" : ""}`}>
           <div className="authField__control">
             <span className="authField__iconLeft" aria-hidden="true">
@@ -163,6 +170,8 @@ export default function LoginForm({ onBack, onForgot, onSuccess }) {
               type="email"
               name="email"
               placeholder={t("auth.login.emailPlaceholder")}
+              aria-label={t("auth.login.emailPlaceholder")}
+              {...fieldErrorProps("login-email-error", fieldError("email"))}
               value={form.email}
               onChange={onChange}
               onBlur={onBlur}
@@ -171,7 +180,7 @@ export default function LoginForm({ onBack, onForgot, onSuccess }) {
             />
           </div>
 
-          {touched.email && <p className="authField__hint">{fieldError("email")}</p>}
+          {touched.email && <p id="login-email-error" className="authField__hint">{fieldError("email")}</p>}
         </div>
 
         <div className={`authField ${isFieldError("password") ? "is-error" : ""}`}>
@@ -185,6 +194,8 @@ export default function LoginForm({ onBack, onForgot, onSuccess }) {
               type={showPassword ? "text" : "password"}
               name="password"
               placeholder={t("auth.login.passwordPlaceholder")}
+              aria-label={t("auth.login.passwordPlaceholder")}
+              {...fieldErrorProps("login-password-error", fieldError("password"))}
               value={form.password}
               onChange={onChange}
               onBlur={onBlur}
@@ -207,7 +218,7 @@ export default function LoginForm({ onBack, onForgot, onSuccess }) {
             </button>
           </div>
 
-          {touched.password && <p className="authField__hint">{fieldError("password")}</p>}
+          {touched.password && <p id="login-password-error" className="authField__hint">{fieldError("password")}</p>}
         </div>
 
         <button type="button" className="authForgot" onClick={onForgot}>
@@ -215,7 +226,7 @@ export default function LoginForm({ onBack, onForgot, onSuccess }) {
         </button>
 
         {submitError ? (
-          <div className="auth__error">
+          <div className="auth__error" role="alert">
             <p>{submitError}</p>
             {offerEarlyAccess ? (
               <p className="auth__errorLinks">

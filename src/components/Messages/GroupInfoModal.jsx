@@ -18,6 +18,7 @@ import { usersApi } from '../../services/usersApi';
 import { uploadMessageMedia } from '../../services/messageMediaUploadApi';
 import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import { getMemberDisplayName } from '../../utils/conversationPreview';
+import { useEscapeClose } from '../../hooks/useEscapeClose';
 import GroupAvatar from './GroupAvatar';
 import './ChatContextMenu.scss';
 import './GroupInfoModal.scss';
@@ -175,6 +176,8 @@ export default function GroupInfoModal({
   const [busy, setBusy] = useState(false);
   const [memberMenu, setMemberMenu] = useState(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  useEscapeClose(isOpen, onClose);
+  useEscapeClose(confirmDelete, () => !busy && setConfirmDelete(false));
 
   const members = useMemo(() => {
     const rows = Array.isArray(conversation?.members) ? conversation.members : [];

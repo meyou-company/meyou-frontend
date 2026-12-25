@@ -646,6 +646,7 @@ export default function ProfileHome({
                 <button
                   type="button"
                   className="avatarEdit"
+                  aria-label={t('profile.editForm.changePhoto')}
                   onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}
                   disabled={isSaving}
                 >

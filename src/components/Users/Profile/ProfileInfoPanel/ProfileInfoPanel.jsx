@@ -298,6 +298,7 @@ export default function ProfileInfoPanel({
             <>
               <textarea
                 className="infoField infoField--textarea"
+                aria-label={t('profile.info.title')}
                 value={draft.about || ''}
                 onChange={(e) => setDraft((d) => ({ ...d, about: e.target.value }))}
                 rows={4}

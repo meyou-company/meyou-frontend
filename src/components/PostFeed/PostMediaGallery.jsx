@@ -10,6 +10,7 @@ import {
   resolveFeedMainImageSizes,
 } from "../../utils/feedLcpImage";
 import "./PostMediaGallery.scss";
+import { useTranslation } from "react-i18next";
 
 function normalizeImages(mediaItems = []) {
   return (Array.isArray(mediaItems) ? mediaItems : [])
@@ -71,12 +72,13 @@ export default function PostMediaGallery({
   prioritizeMainImage = false,
   narrowMainTile = false,
 }) {
-
-
+  const { t } = useTranslation();
   const images = normalizeImages(mediaItems);
   if (!images.length) return null;
 
   const total = images.length;
+  const photoLabel = (index) =>
+    `${t("messenger.mediaViewer.openImage")}${total > 1 ? ` ${index + 1}/${total}` : ""}`;
   const openAt = (index) => {
     if (typeof onOpenLightbox === "function") onOpenLightbox(images, index);
   };
@@ -102,7 +104,7 @@ export default function PostMediaGallery({
   if (total === 1) {
     return (
       <div className="pmg pmg--single">
-        <button type="button" className="pmg__tile pmg__tile--single" onClick={() => openAt(0)}>
+        <button type="button" className="pmg__tile pmg__tile--single" aria-label={photoLabel(0)} onClick={() => openAt(0)}>
           {renderImg(images[0], 0, 0)}
         </button>
       </div>
@@ -113,7 +115,7 @@ export default function PostMediaGallery({
     return (
       <div className="pmg pmg--two">
         {images.slice(0, 2).map((url, idx) => (
-          <button key={`${url}-${idx}`} type="button" className="pmg__tile" onClick={() => openAt(idx)}>
+          <button key={`${url}-${idx}`} type="button" className="pmg__tile" aria-label={photoLabel(idx)} onClick={() => openAt(idx)}>
             {renderImg(url, idx, idx)}
           </button>
         ))}
@@ -124,12 +126,12 @@ export default function PostMediaGallery({
   if (total === 3) {
     return (
       <div className="pmg pmg--three">
-        <button type="button" className="pmg__tile pmg__tile--main" onClick={() => openAt(0)}>
+        <button type="button" className="pmg__tile pmg__tile--main" aria-label={photoLabel(0)} onClick={() => openAt(0)}>
           {renderImg(images[0], 0, 0)}
         </button>
         <div className="pmg__side pmg__side--two">
           {images.slice(1, 3).map((url, idx) => (
-            <button key={`${url}-${idx}`} type="button" className="pmg__tile" onClick={() => openAt(idx + 1)}>
+            <button key={`${url}-${idx}`} type="button" className="pmg__tile" aria-label={photoLabel(idx + 1)} onClick={() => openAt(idx + 1)}>
               {renderImg(url, idx, idx + 1)}
             </button>
           ))}
@@ -142,12 +144,12 @@ export default function PostMediaGallery({
     const mobileHidden = 1;
     return (
       <div className="pmg pmg--four">
-        <button type="button" className="pmg__tile pmg__tile--main" onClick={() => openAt(0)}>
+        <button type="button" className="pmg__tile pmg__tile--main" aria-label={photoLabel(0)} onClick={() => openAt(0)}>
           {renderImg(images[0], 0, 0)}
         </button>
         <div className="pmg__side pmg__side--three">
           {images.slice(1, 4).map((url, idx) => (
-            <button key={`${url}-${idx}`} type="button" className="pmg__tile" onClick={() => openAt(idx + 1)}>
+            <button key={`${url}-${idx}`} type="button" className="pmg__tile" aria-label={photoLabel(idx + 1)} onClick={() => openAt(idx + 1)}>
               {renderImg(url, idx, idx + 1)}
               {idx === 1 && mobileHidden > 0 && (
                 <span className="pmg__overlay pmg__overlay--mobile">+{mobileHidden}</span>
@@ -162,12 +164,12 @@ export default function PostMediaGallery({
   if (total === 5) {
   return (
     <div className="pmg pmg--five">
-      <button type="button" className="pmg__tile pmg__tile--main" onClick={() => openAt(0)}>
+      <button type="button" className="pmg__tile pmg__tile--main" aria-label={photoLabel(0)} onClick={() => openAt(0)}>
         {renderImg(images[0], 0, 0)}
       </button>
       <div className="pmg__side pmg__side--grid4">
         {images.slice(1, 5).map((url, idx) => (
-          <button key={`${url}-${idx}`} type="button" className="pmg__tile" onClick={() => openAt(idx + 1)}>
+          <button key={`${url}-${idx}`} type="button" className="pmg__tile" aria-label={photoLabel(idx + 1)} onClick={() => openAt(idx + 1)}>
             {renderImg(url, idx, idx + 1)}
           </button>
         ))}
@@ -183,12 +185,12 @@ export default function PostMediaGallery({
 
   return (
     <div className="pmg pmg--fivePlus">
-      <button type="button" className="pmg__tile pmg__tile--main" onClick={() => openAt(0)}>
+      <button type="button" className="pmg__tile pmg__tile--main" aria-label={photoLabel(0)} onClick={() => openAt(0)}>
         {renderImg(images[0], 0, 0)}
       </button>
       <div className="pmg__side pmg__side--grid4">
          {visible.map((url, idx) => (
-          <button key={`${url}-${idx}`} type="button" className="pmg__tile" onClick={() => openAt(idx + 1)}>
+          <button key={`${url}-${idx}`} type="button" className="pmg__tile" aria-label={photoLabel(idx + 1)} onClick={() => openAt(idx + 1)}>
             {renderImg(url, idx, idx + 1)}
             {idx === visible.length - 1 && hiddenDesktop > 0 && (
               <span className="pmg__overlay pmg__overlay--desktop">+{hiddenDesktop}</span>

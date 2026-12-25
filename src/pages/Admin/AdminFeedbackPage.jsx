@@ -15,6 +15,8 @@ import {
 } from './adminUtils';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useFeedbackScreenshotUrl } from '../../hooks/useFeedbackScreenshotUrl';
+import { clickableRow } from '../../utils/clickableRow';
+import { useEscapeClose } from '../../hooks/useEscapeClose';
 
 const STATUS_FILTERS = [{ id: 'ALL', labelKey: 'admin.feedback.filters.all' }, ...FEEDBACK_STATUSES];
 
@@ -71,6 +73,8 @@ function FeedbackDetailModal({ item, onClose, onUpdated }) {
     { admin: true },
   );
 
+  useEscapeClose(Boolean(item), onClose);
+
   if (!item) return null;
   const meta = typeMeta(item.type);
 
@@ -120,7 +124,12 @@ function FeedbackDetailModal({ item, onClose, onUpdated }) {
               {screenshotLoading ? (
                 <strong>{t('common.loading')}</strong>
               ) : screenshotUrl ? (
-                <a href={screenshotUrl} target="_blank" rel="noreferrer">
+                <a
+                  href={screenshotUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={t('admin.feedback.fields.screenshot')}
+                >
                   <img
                     src={screenshotUrl}
                     alt=""
@@ -355,7 +364,7 @@ export default function AdminFeedbackPage() {
               {items.map((row) => {
                 const meta = typeMeta(row.type);
                 return (
-                  <tr key={row.id} onClick={() => handleRowClick(row)}>
+                  <tr key={row.id} {...clickableRow(() => handleRowClick(row))}>
                     <td>
                       <span className={`adminStatus adminStatus--${row.status}`}>
                         {t(`feedback.status.${statusKey(row.status)}`)}

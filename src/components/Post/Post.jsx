@@ -184,7 +184,10 @@ function CommentCard({ comment, onToggleLike, onMissingId, likingId, onProfile }
 
   return (
     <div className="comments__item">
-      <button type="button" className="comments__avatarBtn" onClick={() => onProfile(author)}>
+      <button type="button" className="comments__avatarBtn"
+        aria-label={t('feed.openProfile', { name })}
+        onClick={() => onProfile(author)}
+      >
         <img className="comments__avatar" src={avatar} alt="" />
       </button>
 

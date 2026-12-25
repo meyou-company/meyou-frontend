@@ -541,7 +541,7 @@ export default function MyGifts({ goBack, receiverId, receiverName, thankMode = 
 
   const friendsModal = pickFriendOpen
     ? createPortal(
-        <div className="my-gifts-page__confirm" role="dialog" aria-modal="true">
+        <div className="my-gifts-page__confirm" role="dialog" aria-modal="true" aria-label={t("gifts.pickFriendTitle")}>
           <button
             type="button"
             className="my-gifts-page__confirmBackdrop"
@@ -620,7 +620,7 @@ export default function MyGifts({ goBack, receiverId, receiverName, thankMode = 
 
   const paidModal = paidNoticeOpen
     ? createPortal(
-        <div className="my-gifts-page__confirm" role="dialog" aria-modal="true">
+        <div className="my-gifts-page__confirm" role="dialog" aria-modal="true" aria-label={t("gifts.paymentUnavailableTitle")}>
           <button
             type="button"
             className="my-gifts-page__confirmBackdrop"
@@ -647,7 +647,7 @@ export default function MyGifts({ goBack, receiverId, receiverName, thankMode = 
 
   const comingSoonModal = comingSoonOpen
     ? createPortal(
-        <div className="my-gifts-page__confirm" role="dialog" aria-modal="true">
+        <div className="my-gifts-page__confirm" role="dialog" aria-modal="true" aria-label={t("gifts.comingSoonTitle")}>
           <button
             type="button"
             className="my-gifts-page__confirmBackdrop"

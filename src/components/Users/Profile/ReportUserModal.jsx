@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { usersApi } from '../../../services/usersApi';
 import { getApiErrorMessage } from '../../../utils/getApiErrorMessage';
 import '../../Messages/ForwardMessageModal.scss';
+import { useEscapeClose } from '../../../hooks/useEscapeClose';
 
 export default function ReportUserModal({ isOpen, userId, onClose }) {
   const { t } = useTranslation();
@@ -17,6 +18,8 @@ export default function ReportUserModal({ isOpen, userId, onClose }) {
       setSubmitting(false);
     }
   }, [isOpen, userId]);
+
+  useEscapeClose(isOpen && Boolean(userId), onClose);
 
   if (!isOpen || !userId) return null;
 

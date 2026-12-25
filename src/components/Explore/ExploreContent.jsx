@@ -299,9 +299,11 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
             <path d="M19 12H5M12 19l-7-7 7-7" />
           </svg>
         </button>
-        <button type="button" className="explore-content__pageTitle" onClick={handleResetSearch}>
-          {t('explore.pageTitle')}
-        </button>
+        <h1 className="contents">
+          <button type="button" className="explore-content__pageTitle" onClick={handleResetSearch}>
+            {t('explore.pageTitle')}
+          </button>
+        </h1>
         <div className="explore-content__viewToggle explore-content__viewToggleInHeader">
           <button
             type="button"

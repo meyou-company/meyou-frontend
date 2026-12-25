@@ -45,6 +45,7 @@ import "./StoryViewerModal.scss";
 import StoryUploadModal from "./StoryUploadModal";
 import { useTranslation } from "react-i18next";
 import { i18n } from "../../i18n";
+import { useEscapeClose } from "../../hooks/useEscapeClose";
 
 const DEFAULT_DURATION = 10000;
 const IMAGE_DURATION = 10000;
@@ -512,6 +513,8 @@ function StoryAnalyticsModal({
     });
   }, [activeStoryIndex, safeStories.length]);
 
+  useEscapeClose(true, onClose);
+
   const renderStoryThumb = (index) => {
     const story = safeStories[index];
     if (!story) return null;
@@ -687,6 +690,7 @@ function StoryStatsUserSheet({ user,
   onBlock,
   onUnblock,
   isBlocked, }) {
+  useEscapeClose(Boolean(user), onClose);
   if (!user) return null;
 
   const name = getUserDisplayName(user);
@@ -802,6 +806,8 @@ function StoryShareModal({ isOpen, story, onClose }) {
     };
   }, [isOpen, query]);
 
+  useEscapeClose(isOpen && Boolean(storyId), onClose);
+
   if (!isOpen || !storyId) return null;
 
   const visibleUsers = query.trim() ? results : suggestions;
@@ -897,7 +903,7 @@ function StoryShareModal({ isOpen, story, onClose }) {
 
   return (
     <div className="storyShareModal" role="presentation" onClick={onClose}>
-      <div className="storyShareModal__dialog" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+      <div className="storyShareModal__dialog" role="dialog" aria-modal="true" aria-label={i18n.t("stories.share")} onClick={(e) => e.stopPropagation()}>
         <input
           type="search"
           className="storyShareModal__search"
@@ -1662,6 +1668,19 @@ export default function StoryViewerModal({
     audioNodes.forEach((node) => node.play?.().catch(() => {}));
   }, [isStoryPaused, mediaType, storyId]);
 
+  // The keyboard counterpart of a tap on the left or right half of the story.
+  useEffect(() => {
+    if (!isOpen || !hasStories || isStoryPaused) return undefined;
+    const onKeyDown = (event) => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.target.closest?.('input, textarea, select, video, [contenteditable="true"]')) return;
+      if (event.key === "ArrowRight") goNext();
+      if (event.key === "ArrowLeft") goPrev();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, hasStories, isStoryPaused, goNext, goPrev]);
+
   useEffect(() => {
     if (!isOpen || !hasStories || progress < 100) return undefined;
     if (!progressStartedRef.current) return undefined;
@@ -2093,6 +2112,11 @@ export default function StoryViewerModal({
     Number(storyViewsCount ?? 0),
     Number(analytics?.viewsCount ?? 0),
   );
+  useEscapeClose(isOpen && hasStories, closeStoryOverlays);
+  useEscapeClose(isOpen && isMenuOpen, () => setIsMenuOpen(false));
+  useEscapeClose(isOpen && isDeleteConfirmOpen, () => setIsDeleteConfirmOpen(false));
+  useEscapeClose(isOpen && Boolean(blockConfirmUser), () => setBlockConfirmUser(null));
+
   if (!isOpen || !hasStories) return null;
 
   return (
@@ -2119,7 +2143,7 @@ export default function StoryViewerModal({
           </div>
 
           <div className="storyViewer__header">
-          <button className="storyViewer__author" onClick={handleOpenAuthorProfile}>
+          <button type="button" className="storyViewer__author" onClick={handleOpenAuthorProfile}>
             <img src={authorAvatar} alt="" />
             <div className="storyViewer__authorText">
               <div>
@@ -2507,7 +2531,7 @@ export default function StoryViewerModal({
       )}
 
       {!readOnly && blockConfirmUser && (
-        <div className="storyBlockConfirm" role="dialog" aria-modal="true">
+        <div className="storyBlockConfirm" role="dialog" aria-modal="true" aria-label={i18n.t("live.block")}>
           <div
             className="storyBlockConfirm__backdrop"
             onClick={() => setBlockConfirmUser(null)}

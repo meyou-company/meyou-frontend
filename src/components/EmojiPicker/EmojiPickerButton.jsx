@@ -193,7 +193,9 @@ export default function EmojiPickerButton({
   useEffect(() => {
     if (!open) return;
     const onEscape = (e) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      e.preventDefault(); // only the picker closes, not the dialog under it
+      setOpen(false);
     };
     const onOutsideClick = (e) => {
       if (wrapRef.current?.contains(e.target)) return;

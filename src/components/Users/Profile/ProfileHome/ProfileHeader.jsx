@@ -88,14 +88,12 @@ export default function ProfileHeader({
             alt=""
             aria-hidden="true"
             className="searchIcon"
-            onClick={handleSearchOpen}
           />
           <input
             type="text"
             className="searchInput"
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
-            onFocus={handleSearchOpen}
             placeholder={t('explore.searchPlaceholder')}
             aria-label={t('explore.searchAria')}
           />
