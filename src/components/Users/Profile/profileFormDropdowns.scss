@@ -9,7 +9,7 @@
   --profile-dropdown-text: #ffffff;
   --profile-dropdown-muted: rgba(255, 255, 255, 0.72);
   --profile-dropdown-hover: rgba(255, 255, 255, 0.08);
-  --profile-dropdown-selected: linear-gradient(90deg, #4f6bff 0%, #b05cff 55%, #ff4fb1 100%);
+  --profile-dropdown-selected: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-purple) 55%, var(--brand-pink) 100%);
 
   position: relative;
   z-index: 5;
@@ -82,7 +82,7 @@
 .profile-dropdown-option--selected,
 .profile-dropdown-menu .rs__option--is-selected,
 .profile-form-dropdown .rs__option--is-selected {
-  background: linear-gradient(90deg, #4f6bff 0%, #b05cff 55%, #ff4fb1 100%) !important;
+  background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-purple) 55%, var(--brand-pink) 100%) !important;
   color: #ffffff !important;
   font-weight: 600 !important;
 }
@@ -133,7 +133,7 @@
 .profile-dropdown-menu .field__genderDropdownItemActive,
 .profile-dropdown-option--selected.field__genderDropdownItem,
 .profile-form-dropdown .field__genderDropdownItemActive {
-  background: linear-gradient(90deg, #4f6bff 0%, #b05cff 55%, #ff4fb1 100%) !important;
+  background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-purple) 55%, var(--brand-pink) 100%) !important;
   color: #ffffff !important;
   font-weight: 600 !important;
 }

@@ -3,7 +3,7 @@
    ========================= */
 
 .friends-content {
-  --fr-gradient: linear-gradient(100deg, #ff4fb1 0%, #b05cff 50%, #4f6bff 100%);
+  --fr-gradient: linear-gradient(100deg, var(--brand-pink) 0%, var(--brand-purple) 50%, var(--brand-blue) 100%);
   --fr-gold: linear-gradient(135deg, #ffe9a8 0%, #f4c84a 45%, #c78a00 100%);
   --fr-accent: #8a3ffc;
   --fr-surface: rgba(255, 255, 255, 0.72);
@@ -702,7 +702,7 @@ html.locale-ar .friends-content__footer {
   .friends-content__spinner {
     width: 26px;
     height: 26px;
-    color: #b05cff;
+    color: var(--brand-text-purple);
   }
 }
 

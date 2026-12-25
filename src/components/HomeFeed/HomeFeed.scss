@@ -132,13 +132,13 @@
   }
 
   .feature:hover .feature__icon {
-    background: linear-gradient(90deg, #ff4fb1 0%, #4f6bff 100%);
+    background: linear-gradient(90deg, var(--brand-pink) 0%, var(--brand-blue) 100%);
     filter: drop-shadow(0 6px 14px rgba(176, 92, 255, 0.25));
     transform: translateY(-2px) scale(1.06);
   }
 
   .feature:hover .feature__text {
-    background: linear-gradient(90deg, #ff4fb1 0%, #4f6bff 100%);
+    background: linear-gradient(90deg, var(--brand-text-pink) 0%, var(--brand-text-blue) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

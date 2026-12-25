@@ -3,7 +3,7 @@
 .settings-page {
   --settings-max-width: 720px;
   --settings-accent: #6b5ce0;
-  --settings-accent-gradient: linear-gradient(90deg, #ff4fb1, #4f6bff);
+  --settings-accent-gradient: linear-gradient(90deg, var(--brand-pink), var(--brand-blue));
   --settings-radius-card: 16px;
   --settings-radius-control: 12px;
   --settings-success: #1bbf62;

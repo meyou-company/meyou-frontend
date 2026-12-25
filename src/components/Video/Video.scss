@@ -38,16 +38,16 @@
   color: #fff;
   font-size: 18px;
   border: none;
-  background: linear-gradient(90deg, #4f6bff, #ff4fb1);
+  background: linear-gradient(90deg, var(--brand-blue), var(--brand-pink));
   border-radius: 50px;
   box-shadow: 0 12px 30px rgba(138, 98, 229, 1);
 
   &:hover {
-    background: linear-gradient(73.45deg, #ff4fb1 22.94%, #4f6bff 77.06%);
+    background: linear-gradient(73.45deg, var(--brand-pink) 22.94%, var(--brand-blue) 77.06%);
   }
 
   &:focus {
-    background: linear-gradient(236.31deg, #ff4fb1 30.77%, #4f6bff 54.07%);
+    background: linear-gradient(236.31deg, var(--brand-pink) 30.77%, var(--brand-blue) 54.07%);
   }
 
   &:focus-visible {
@@ -89,7 +89,7 @@
 }
 
 .video__tab.active {
-  background: #ff4fb1;
+  background: var(--brand-pink);
   color: #fff;
 }
 
@@ -158,7 +158,7 @@
   gap: 4px;
   padding: 0;
 
-  color: #ff4fb1;
+  color: var(--brand-text-pink);
   font-size: clamp(12px, 1.2vw, 15px);
   background: none;
   border: none;
@@ -405,7 +405,7 @@
   cursor: pointer;
 
   &.active {
-    color: #ff4fb1;
+    color: var(--brand-text-pink);
 
     .video-card__likeIcon {
       filter: brightness(0) saturate(100%) invert(52%) sepia(86%) saturate(2878%) hue-rotate(298deg)
@@ -734,7 +734,7 @@ html[data-theme='dark'] {
   }
 
   .video__tab.active {
-    background: linear-gradient(90deg, #4f6bff, #ff4fb1);
+    background: linear-gradient(90deg, var(--brand-blue), var(--brand-pink));
     color: #fff;
   }
 
@@ -783,7 +783,7 @@ html[data-theme='dark'] {
   }
 
   .video__showAll {
-    color: #ff4fb1;
+    color: var(--brand-text-pink);
   }
 
   .video-card__overlay {

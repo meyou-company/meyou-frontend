@@ -103,7 +103,7 @@
 
   &:hover {
     text-decoration: underline;
-    color: #b05cff;
+    color: var(--brand-text-purple);
   }
 }
 
@@ -158,7 +158,7 @@
 }
 
 .comments__likeBtn--active .comments__likeCount {
-  color: #ff4fb1;
+  color: var(--brand-text-pink);
 }
 
 .comments__openBtn {

@@ -223,7 +223,7 @@
   place-items: center;
   color: #fff;
   font-size: 42px;
-  background: linear-gradient(135deg, #4f6bff, #ff4fb1);
+  background: linear-gradient(135deg, var(--brand-blue), var(--brand-pink));
 }
 
 .savedCard__media::after {

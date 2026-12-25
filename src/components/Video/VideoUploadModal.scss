@@ -88,7 +88,7 @@
   border-radius: 50px;
   padding: 8px 16px;
   color: #fff;
-  background: linear-gradient(90deg, #4f6bff, #ff4fb1);
+  background: linear-gradient(90deg, var(--brand-blue), var(--brand-pink));
   cursor: pointer;
   font: inherit;
   font-size: 14px;
@@ -134,7 +134,7 @@
 .videoUploadModal__progressBar {
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #4f6bff, #ff4fb1);
+  background: linear-gradient(90deg, var(--brand-blue), var(--brand-pink));
   transition: width 0.2s ease;
 }
 
@@ -150,7 +150,7 @@
   border-radius: 50px;
   padding: 12px 20px;
   color: #fff;
-  background: linear-gradient(90deg, #4f6bff, #ff4fb1);
+  background: linear-gradient(90deg, var(--brand-blue), var(--brand-pink));
   cursor: pointer;
   font: inherit;
   font-size: 16px;
@@ -173,7 +173,7 @@
 .videoUploadModal__switchInput {
   width: 16px;
   height: 16px;
-  accent-color: #ff4fb1;
+  accent-color: var(--brand-pink);
   cursor: pointer;
 }
 
@@ -289,7 +289,7 @@ html[data-theme="dark"] .videoUploadModal__backdrop {
 
 body.dark .videoUploadModal__switchInput,
 html[data-theme="dark"] .videoUploadModal__switchInput {
-  accent-color: #ff4fb1;
+  accent-color: var(--brand-pink);
 }
 
 .videoUploadModal__visibility {

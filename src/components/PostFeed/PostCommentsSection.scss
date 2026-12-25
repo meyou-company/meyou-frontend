@@ -1,7 +1,7 @@
 /* Facebook-like: thread + bubble + composer docked at bottom */
 
-$pcs-brand-grad: linear-gradient(90deg, #4f6bff 0%, #b05cff 52%, #ff4fb1 100%);
-$pcs-brand-grad-hover: linear-gradient(90deg, #ff4fb1 0%, #b05cff 48%, #4f6bff 100%);
+$pcs-brand-grad: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-purple) 52%, var(--brand-pink) 100%);
+$pcs-brand-grad-hover: linear-gradient(90deg, var(--brand-pink) 0%, var(--brand-purple) 48%, var(--brand-blue) 100%);
 $pcs-input-bg: #f0f2f5;
 
 .postCommentsSection {
@@ -211,7 +211,7 @@ $pcs-input-bg: #f0f2f5;
 
   &:hover {
     text-decoration: underline;
-    color: #b05cff;
+    color: var(--brand-text-purple);
   }
 }
 
@@ -264,7 +264,7 @@ $pcs-input-bg: #f0f2f5;
 
   &:hover {
     text-decoration: underline;
-    color: #b05cff;
+    color: var(--brand-text-purple);
   }
 }
 
@@ -321,7 +321,7 @@ $pcs-input-bg: #f0f2f5;
   background: transparent;
   font-size: 12px;
   font-weight: 600;
-  color: #b05cff;
+  color: var(--brand-text-purple);
   cursor: pointer;
   text-align: left;
 

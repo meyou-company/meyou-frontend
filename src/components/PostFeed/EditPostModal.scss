@@ -213,7 +213,7 @@
   font-weight: 700;
   color: #fff;
   cursor: pointer;
-  background: linear-gradient(90deg, #4f6bff 0%, #b05cff 52%, #ff4fb1 100%);
+  background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-purple) 52%, var(--brand-pink) 100%);
 }
 
 .editPostModal__saveBtn:disabled {

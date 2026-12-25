@@ -105,7 +105,7 @@ html[data-theme='dark'] {
     }
 
     &__control input:checked + .visibility-toggle__switch {
-      background: linear-gradient(135deg, #7c3aed 0%, #b05cff 100%);
+      background: linear-gradient(135deg, #7c3aed 0%, var(--brand-purple) 100%);
     }
   }
 }

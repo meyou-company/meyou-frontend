@@ -17,7 +17,7 @@
 
 
   /* базовий колір — як кнопка */
-  color: #ff4fb1;
+  color: var(--brand-text-pink);
 
   -webkit-tap-highlight-color: transparent;
   transition:
@@ -39,7 +39,7 @@
 @media (hover: hover) and (pointer: fine) {
   .back-arrow:hover,
   .back-arrow:focus-visible {
-    color: #4f6bff;
+    color: var(--brand-text-blue);
     filter:
       drop-shadow(0 0 10px rgba(255, 79, 177, 0.45))
       drop-shadow(0 0 22px rgba(176, 92, 255, 0.35));
@@ -49,7 +49,7 @@
 
 .back-arrow:active {
   transform: scale(0.9);
-  color: #b05cff;
+  color: var(--brand-text-purple);
 }
 
 /* =========================

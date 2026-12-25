@@ -183,7 +183,7 @@
 .field__genderBtnActive .field__genderToggle {
   border-color: transparent;
 
-  background: linear-gradient(135deg, #ff4fb1, #4f6bff);
+  background: linear-gradient(135deg, var(--brand-pink), var(--brand-blue));
 }
 
 .field__genderToggle::after {

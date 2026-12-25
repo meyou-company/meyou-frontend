@@ -21,12 +21,12 @@
 }
 
 .voiceMsgPlayer--mine {
-  --voice-player-bg: rgba(255, 255, 255, 0.2);
+  --voice-player-bg: rgba(36, 16, 63, 0.18);
   --voice-play-bg: rgba(255, 255, 255, 0.92);
   --voice-play-fg: #6b4fc4;
   --voice-bar-bg: rgba(255, 255, 255, 0.35);
   --voice-bar-played: rgba(255, 255, 255, 0.95);
-  --voice-time-fg: rgba(255, 255, 255, 0.92);
+  --voice-time-fg: #fff;
 }
 
 html[data-theme='dark'] {

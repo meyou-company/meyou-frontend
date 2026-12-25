@@ -2,13 +2,14 @@
    ProfileVisitorPublic
    ========================= */
 
-$gradient: linear-gradient(90deg, #4f6bff 0%, #b05cff 52%, #ff4fb1 100%);
+$gradient: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-purple) 52%, var(--brand-pink) 100%);
+$gradientText: linear-gradient(90deg, var(--brand-text-blue) 0%, var(--brand-text-purple) 52%, var(--brand-text-pink) 100%);
 
-$gradientHover: linear-gradient(90deg, #ff4fb1 0%, #b05cff 48%, #4f6bff 100%);
+$gradientHover: linear-gradient(90deg, var(--brand-pink) 0%, var(--brand-purple) 48%, var(--brand-blue) 100%);
 
 $goldGrad: linear-gradient(90deg, #e7c577 0%, #ffe9b1 38%, #f4d695 70%, #d8b66d 100%);
 
-$bluePurple: linear-gradient(135deg, #4f6bff, #b05cff);
+$bluePurple: linear-gradient(135deg, var(--brand-blue), var(--brand-purple));
 
 $pvsText: rgba(0, 0, 0, 0.6);
 $pvsTextStrong: rgba(0, 0, 0, 0.7);
@@ -205,7 +206,7 @@ $tabBg: #fce9e9;
   .profile-container__onlineLabel.is-online .onlineStatus__label {
     color: transparent;
 
-    background: $gradient;
+    background: $gradientText;
     background-clip: text;
     -webkit-background-clip: text;
 
@@ -262,7 +263,7 @@ $tabBg: #fce9e9;
 
     color: transparent;
 
-    background: $gradient;
+    background: $gradientText;
     background-clip: text;
     -webkit-background-clip: text;
 
@@ -421,7 +422,7 @@ $tabBg: #fce9e9;
 
   .ph-visitor-action__subscribe:hover:not(:disabled),
   .ph-visitor-action__block:hover {
-    background: linear-gradient(90deg, #ff4fb1 0%, #b05cff 48%, #4f6bff 100%);
+    background: linear-gradient(90deg, var(--brand-pink) 0%, var(--brand-purple) 48%, var(--brand-blue) 100%);
   }
 
   .ph-visitor-action__addToVip:hover {

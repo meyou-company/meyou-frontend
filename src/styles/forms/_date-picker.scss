@@ -318,7 +318,7 @@
   border: 0 !important;
   border-radius: 12px;
 
-  background: linear-gradient(90deg, #4f6bff 0%, #b05cff 55%, #ff4fb1 100%) !important;
+  background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-purple) 55%, var(--brand-pink) 100%) !important;
 
   color: #fff !important;
 }
@@ -338,7 +338,7 @@
   border: 0 !important;
   border-radius: 12px;
 
-  background: linear-gradient(90deg, #4f6bff 0%, #b05cff 55%, #ff4fb1 100%) !important;
+  background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-purple) 55%, var(--brand-pink) 100%) !important;
 
   color: #fff !important;
 }
@@ -612,7 +612,7 @@ body.night,
   .birthDate-picker .react-datepicker__day--keyboard-selected,
   .birthDate-picker .react-datepicker__day--selected:hover,
   .birthDate-picker .react-datepicker__day--keyboard-selected:hover {
-    background: linear-gradient(90deg, #4f6bff 0%, #b05cff 55%, #ff4fb1 100%) !important;
+    background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-purple) 55%, var(--brand-pink) 100%) !important;
 
     color: #fff !important;
   }

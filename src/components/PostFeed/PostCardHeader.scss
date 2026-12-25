@@ -117,7 +117,7 @@
 .postCardHeader__locationText {
   font-size: 11px;
   font-weight: 500;
-  color: #ff4fb1;
+  color: var(--brand-text-pink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -218,7 +218,7 @@
 
   .postCardHeader--firstPage .postCardHeader__name {
     font-size: 14px;
-    background: linear-gradient(90deg, #ff4fb1 0%, #4f6bff 100%);
+    background: linear-gradient(90deg, var(--brand-text-pink) 0%, var(--brand-text-blue) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

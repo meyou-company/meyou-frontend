@@ -23,7 +23,7 @@
 
   color: #fff;
 
-  background: linear-gradient(90deg, #4f6bff, #b05cff, #ff4fb1);
+  background: linear-gradient(90deg, var(--brand-blue), var(--brand-purple), var(--brand-pink));
 
   transition: opacity 0.2s;
 }

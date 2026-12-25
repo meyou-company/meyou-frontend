@@ -1,7 +1,7 @@
 .messagesPage {
   --msg-bg: #f3eafb;
   --msg-card: #e1cbff;
-  --msg-purple: #b78cff;
+  --msg-purple: var(--brand-bubble);
   --msg-pink: #ff4db8;
   --msg-text: #000000;
   --msg-text-muted: rgba(0, 0, 0, 0.55);

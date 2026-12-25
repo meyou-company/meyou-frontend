@@ -48,7 +48,7 @@
 }
 
 .commentLikeBtn--active .commentLikeBtn__count {
-  color: #ff4fb1;
+  color: var(--brand-text-pink);
 }
 
 body.dark .commentLikeBtn__count,
