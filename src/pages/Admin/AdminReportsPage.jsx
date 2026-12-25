@@ -12,6 +12,8 @@ import {
 } from './adminUtils';
 import AdminContentReports from './AdminContentReports';
 import { ConflictBadge, ConflictNotice } from './AdminConflict';
+import { clickableRow } from '../../utils/clickableRow';
+import { useEscapeClose } from '../../hooks/useEscapeClose';
 
 const KINDS = ['users', 'stories', 'messages'];
 
@@ -41,6 +43,8 @@ function ReportDetailModal({ report, onClose, onUpdated }) {
       setSaving(false);
     }
   };
+
+  useEscapeClose(Boolean(report), onClose);
 
   if (!report) return null;
 
@@ -291,7 +295,7 @@ export default function AdminReportsPage() {
                 </thead>
                 <tbody>
                   {items.map((report) => (
-                    <tr key={report.id} onClick={() => handleRowClick(report)}>
+                    <tr key={report.id} {...clickableRow(() => handleRowClick(report))}>
                       <td>
                         <span className={`adminStatus adminStatus--${report.status}`}>
                           {t(`uiText.${report.status.toLowerCase()}`, { defaultValue: report.status })}

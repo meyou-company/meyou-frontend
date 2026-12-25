@@ -103,6 +103,18 @@ describe('the page', () => {
     expect(screen.queryByText(/issued you a warning/)).toBeNull();
   });
 
+  it('is opened from the keyboard: a link with the text, unread is said', async () => {
+    api.list.mockResolvedValue(page([follow, warning]));
+    open();
+    const link = await screen.findByRole('link', { name: /unread.*Ana/i });
+    link.focus();
+    expect(document.activeElement).toBe(link);
+    fireEvent.click(link); // the browser turns Enter on a link into a click
+    await waitFor(() => expect(api.markAsRead).toHaveBeenCalledWith('f'));
+    // Nothing to open: a button, not a link.
+    expect(screen.getByRole('button', { name: /Spam/ })).toBeTruthy();
+  });
+
   it('a warning: heading and reason, no author, opens nothing but is read', async () => {
     api.list.mockResolvedValue(page([warning]));
     open();

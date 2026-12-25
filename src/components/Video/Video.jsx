@@ -434,6 +434,7 @@ const Video = () => {
           )}
           <button
             type="button"
+            aria-label={t("common.search")}
             className={`video__searchBtn ${(isSearchOpen ?? !isDesktop) ? 'hidden' : ''}`}
             onClick={() => {
               if (!isDesktop) {
@@ -466,6 +467,7 @@ const Video = () => {
             <button
               type="button"
               className="video__searchClose"
+              aria-label={t("common.close")}
               onClick={() => setIsSearchOpen(false)}
             >
               <img className="video__searchCloseIcon" src={profileIcons.close} alt="" />

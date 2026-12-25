@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { formatTrackDuration } from './musicUtils';
 import MusicTrackCover from './MusicTrackCover';
 import { MusicIconCollapse, MusicIconHeart } from './MusicIcons';
+import { useEscapeClose } from '../../hooks/useEscapeClose';
 
 export default function MusicFullscreenPlayer({
   track,
@@ -22,6 +23,8 @@ export default function MusicFullscreenPlayer({
   onCollapse,
 }) {
   const { t } = useTranslation();
+
+  useEscapeClose(Boolean(track), onCollapse);
 
   if (!track) return null;
 

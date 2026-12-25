@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Select, { components } from 'react-select';
+import { useTranslation } from 'react-i18next';
 import VisibilityToggle from './VisibilityToggle';
 import './MultiSelect.scss';
 
@@ -45,6 +46,7 @@ export default function MultiSelect({
   onVisibilityChange,
   visibilityLabel = 'Показувати в профілі',
 }) {
+  const { t } = useTranslation();
   const visibleCount = useVisibleCount();
 
   const [open, setOpen] = useState(false);
@@ -116,6 +118,8 @@ export default function MultiSelect({
               e.stopPropagation();
               togglePopover();
             }}
+            onClick={(e) => e.detail === 0 && togglePopover()}
+            aria-expanded={open}
           >
             +{hidden.length}
           </button>
@@ -149,6 +153,9 @@ export default function MultiSelect({
                         e.stopPropagation();
                         handleRemove(item);
                       }}
+                      // detail 0: Enter or Space; the mouse is handled above
+                      onClick={(e) => e.detail === 0 && handleRemove(item)}
+                      aria-label={`${t('common.delete')}: ${item.label}`}
                     >
                       ✕
                     </button>
@@ -173,6 +180,7 @@ export default function MultiSelect({
           isMulti
           isDisabled={disabled}
           placeholder={placeholder}
+          aria-label={placeholder}
           value={value}
           options={options}
           components={{ MultiValue }}

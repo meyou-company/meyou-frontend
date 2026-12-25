@@ -5,6 +5,7 @@ import { adminApi } from '../../services/adminApi';
 import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import { useNavigate } from 'react-router-dom';
 import { formatDate, formatUserLabel, formatUserSubline } from './adminUtils';
+import { useEscapeClose } from '../../hooks/useEscapeClose';
 
 const DEFAULT_LIMIT = 25;
 // Server values (AccountStatus). The old 'PENDING' was rejected by the API with 400.
@@ -47,6 +48,8 @@ function ReasonModal({ title, confirmKey, onClose, onConfirm, minReason = 3 }) {
   const [customUntil, setCustomUntil] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const showSuspendOptions = confirmKey === 'suspend';
+
+  useEscapeClose(!submitting, onClose);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -135,6 +138,7 @@ function ReasonModal({ title, confirmKey, onClose, onConfirm, minReason = 3 }) {
             {preset === 'custom' ? (
               <input
                 type="datetime-local"
+                aria-label={t('admin.users.presets.custom')}
                 value={customUntil}
                 onChange={(e) => setCustomUntil(e.target.value)}
               />
@@ -202,6 +206,8 @@ function UserDetailModal({ user, onClose, onUserUpdated }) {
     loadActions();
     loadRelated();
   }, [loadActions, loadRelated]);
+
+  useEscapeClose(Boolean(user), onClose);
 
   const refreshUser = async () => {
     const fresh = await adminApi.getUser(user.id);

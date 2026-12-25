@@ -346,7 +346,20 @@ body.dark {
     display: flex;
     flex-direction: column;
 
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
     cursor: pointer;
+  }
+
+  &__title,
+  &__text,
+  &__comment {
+    display: block;
   }
 
   &__texts {

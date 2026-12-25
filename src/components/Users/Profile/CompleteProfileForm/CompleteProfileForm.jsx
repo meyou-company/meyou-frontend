@@ -45,6 +45,7 @@ import BirthDateField from '../BirthDateField/BirthDateField';
 import MultiSelect from '../EditProfileForm/MultiSelect';
 
 import './CompleteProfileForm.scss';
+import { fieldErrorProps } from '../../../../hooks/useFormErrors';
 
 const EMPTY = {
   firstName: '',
@@ -559,6 +560,8 @@ export default function CompleteProfileForm({ onBack, onSave }) {
             {showStar('lastName') && <span className="field__star">*</span>}
             <input
               className={`text-input ${showError('lastName') ? 'is-error' : ''}`}
+              aria-label={t('profile.editForm.fields.lastName')}
+              {...fieldErrorProps('complete-lastName-error', showError('lastName'))}
               placeholder={t('profile.editForm.fields.lastName')}
               value={values.lastName}
               onChange={(e) => setField('lastName', e.target.value)}
@@ -566,7 +569,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
               required
             />
           </div>
-          {showError('lastName') && <div className="field__hint">{errors.lastName}</div>}
+          {showError('lastName') && <div id="complete-lastName-error" className="field__hint">{errors.lastName}</div>}
         </div>
         {/* NAME */}
         <div className="field field--firstName">
@@ -574,6 +577,8 @@ export default function CompleteProfileForm({ onBack, onSave }) {
             {showStar('firstName') && <span className="field__star">*</span>}
             <input
               className={`text-input ${showError('firstName') ? 'is-error' : ''}`}
+              aria-label={t('profile.editForm.fields.firstName')}
+              {...fieldErrorProps('complete-firstName-error', showError('firstName'))}
               placeholder={t('profile.editForm.fields.firstName')}
               value={values.firstName}
               onChange={(e) => setField('firstName', e.target.value)}
@@ -581,7 +586,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
               required
             />
           </div>
-          {showError('firstName') && <div className="field__hint">{errors.firstName}</div>}
+          {showError('firstName') && <div id="complete-firstName-error" className="field__hint">{errors.firstName}</div>}
         </div>
         {/* NICKNAME */}
         <div className="field field--username">
@@ -589,6 +594,8 @@ export default function CompleteProfileForm({ onBack, onSave }) {
             {showStar('username') && <span className="field__star">*</span>}
             <input
               className={`text-input ${showError('username') || showUsernameTaken ? 'is-error' : ''}`}
+              aria-label={t('profile.editForm.fields.username')}
+              {...fieldErrorProps('complete-username-error', showError('username'))}
               placeholder={t('profile.editForm.fields.username')}
               value={values.username}
               onChange={(e) => setField('username', e.target.value)}
@@ -597,7 +604,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
               aria-required="true"
             />
           </div>
-          {showError('username') && <div className="field__hint">{errors.username}</div>}
+          {showError('username') && <div id="complete-username-error" className="field__hint">{errors.username}</div>}
           {!showError('username') && usernameCheck.loading ? (
             <div className="field__hint">{t('common.loading')}</div>
           ) : null}
@@ -688,7 +695,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
                 </div>
               )}
             </div>
-            {showError('gender') && <div className="field__hint">{errors.gender}</div>}
+            {showError('gender') && <div id="complete-gender-error" className="field__hint">{errors.gender}</div>}
           </div>
 
           <div className="field field--birthDate">
@@ -702,7 +709,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
               ariaLabel={t('profile.editForm.fields.birthDate')}
               required
             />
-            {showError('birthDate') && <div className="field__hint">{errors.birthDate}</div>}
+            {showError('birthDate') && <div id="complete-birthDate-error" className="field__hint">{errors.birthDate}</div>}
           </div>
         </div>
         {/* PHONE */}
@@ -715,10 +722,14 @@ export default function CompleteProfileForm({ onBack, onSave }) {
               onChange={(val) => setField('phone', val)}
               onBlur={() => onBlur('phone')}
               required
+              inputProps={{
+                'aria-label': t('profile.editForm.fields.phone'),
+                ...fieldErrorProps('complete-phone-error', showError('phone')),
+              }}
               inputClassName={`phone-input ${showError('phone') ? 'is-error' : ''}`}
             />
           </div>
-          {showError('phone') && <div className="field__hint">{errors.phone}</div>}
+          {showError('phone') && <div id="complete-phone-error" className="field__hint">{errors.phone}</div>}
         </div>
         {/* NATIONALITY */}
         <div className="field field--nationality">
@@ -726,6 +737,8 @@ export default function CompleteProfileForm({ onBack, onSave }) {
             {showStar('nationality') && <span className="field__star">*</span>}
             <input
               className={`text-input ${showError('nationality') ? 'is-error' : ''}`}
+              aria-label={t('profile.editForm.fields.nationality')}
+              {...fieldErrorProps('complete-nationality-error', showError('nationality'))}
               placeholder={t('profile.editForm.fields.nationality')}
               value={values.nationality}
               onChange={(e) => setField('nationality', e.target.value)}
@@ -733,7 +746,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
               required
             />
           </div>
-          {showError('nationality') && <div className="field__hint">{errors.nationality}</div>}
+          {showError('nationality') && <div id="complete-nationality-error" className="field__hint">{errors.nationality}</div>}
         </div>
         {/* MARITAL */}
         <div className="field">
@@ -741,6 +754,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
             <Select
               classNamePrefix="rs"
               placeholder={t('profile.editForm.fields.maritalStatus')}
+              aria-label={t('profile.editForm.fields.maritalStatus')}
               value={values.maritalStatus}
               options={maritalStatusOptions}
               onChange={(opt) => setField('maritalStatus', opt)}
@@ -748,13 +762,15 @@ export default function CompleteProfileForm({ onBack, onSave }) {
               {...selectCommonProps}
             />
           </div>
-          {showError('maritalStatus') && <div className="field__hint">{errors.maritalStatus}</div>}
+          {showError('maritalStatus') && <div id="complete-maritalStatus-error" className="field__hint">{errors.maritalStatus}</div>}
         </div>
         {/* BIO */}
         <div className="field field--bio">
           <div className="field__wrap">
             <textarea
               className={`text-area ${showError('bio') ? 'is-error' : ''}`}
+              aria-label={t('profile.editForm.fields.bio')}
+              {...fieldErrorProps('complete-bio-error', showError('bio'))}
               placeholder={t('profile.editForm.fields.bio')}
               value={values.bio}
               onChange={(e) => setField('bio', e.target.value)}
@@ -768,7 +784,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
             <span className="field__note">{t('profile.editForm.maxCharsNote')} </span>
             <span className="field__counter">{(values.bio || '').length}/500</span>
           </div>
-          {showError('bio') && <div className="field__hint">{errors.bio}</div>}
+          {showError('bio') && <div id="complete-bio-error" className="field__hint">{errors.bio}</div>}
         </div>
         {/* INTERESTS */}
         <MultiSelect
@@ -804,6 +820,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
               <Select
                 classNamePrefix="rs"
                 placeholder={t('profile.editForm.fields.country')}
+                aria-label={t('profile.editForm.fields.country')}
                 value={values.country}
                 options={countries}
                 onChange={(opt) => {
@@ -817,7 +834,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
                 {...selectCommonProps}
               />
             </div>
-            {showError('country') && <div className="field__hint">{errors.country}</div>}
+            {showError('country') && <div id="complete-country-error" className="field__hint">{errors.country}</div>}
           </div>
 
           <div className="field field--city">
@@ -826,6 +843,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
               <Select
                 classNamePrefix="rs"
                 placeholder={t('profile.editForm.fields.city')}
+                aria-label={t('profile.editForm.fields.city')}
                 value={values.city}
                 options={cities}
                 isDisabled={!values.country}
@@ -835,7 +853,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
                 {...selectCommonProps}
               />
             </div>
-            {showError('city') && <div className="field__hint">{errors.city}</div>}
+            {showError('city') && <div id="complete-city-error" className="field__hint">{errors.city}</div>}
           </div>
         </div>
 

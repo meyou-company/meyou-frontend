@@ -8,6 +8,8 @@ import { formatDate, formatUserLabel, formatUserSubline, profilePath } from './a
 import { ConflictBadge, ConflictNotice } from './AdminConflict';
 import AdminEvidence from './AdminEvidence';
 import AdminContentActions, { ModerationState } from './AdminContentActions';
+import { clickableRow } from '../../utils/clickableRow';
+import { useEscapeClose } from '../../hooks/useEscapeClose';
 
 const STATUS_FILTERS = ['ALL', 'PENDING', 'REVIEWED', 'DISMISSED'];
 const LIMIT = 20;
@@ -101,6 +103,8 @@ function ContentReportModal({ kind, report, onClose, onUpdated, onStale }) {
   const [confirmDismiss, setConfirmDismiss] = useState(false);
   // An API from before STAGE-02 G sends no `actions`: the old status buttons stay as they were.
   const withActions = Array.isArray(report.actions);
+
+  useEscapeClose(!saving, onClose);
 
   const updateStatus = async (status) => {
     if (saving) return;
@@ -341,7 +345,7 @@ export default function AdminContentReports({ kind, userId }) {
             </thead>
             <tbody>
               {items.map((report) => (
-                <tr key={report.id} onClick={() => open(report)}>
+                <tr key={report.id} {...clickableRow(() => open(report))}>
                   <td>
                     <StatusBadge status={report.status} />
                     {report.conflictOfInterest ? <ConflictBadge t={t} /> : null}

@@ -6,6 +6,8 @@ import { useForceDarkTheme } from "../../../hooks/useForceDarkTheme";
 import { getApiErrorCode, getApiErrorMessage } from "../../../utils/getApiErrorMessage";
 import { useAuthStore } from "../../../zustand/useAuthStore";
 import BrandLogo from "../../BrandLogo/BrandLogo";
+import { fieldErrorProps, useFormErrors } from "../../../hooks/useFormErrors";
+import FormErrorsAlert from "../FormErrorsAlert";
 import "../Login/LoginForm.scss";
 import "./ResetNewPasswordForm.scss";
 
@@ -27,6 +29,7 @@ export default function ResetNewPasswordForm({
 
   const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { formRef, report, reportErrors } = useFormErrors();
 
   const errors = useMemo(() => {
     const e = {};
@@ -64,7 +67,10 @@ export default function ResetNewPasswordForm({
     setSubmitError("");
     setTouched({ password: true, confirmPassword: true });
 
-    if (!isValid) return;
+    if (!isValid) {
+      reportErrors(errors);
+      return;
+    }
 
     try {
       setIsSubmitting(true);
@@ -112,7 +118,8 @@ export default function ResetNewPasswordForm({
 
       <h1 className="auth__title">{t("auth.resetPassword.title")}</h1>
 
-      <form className="auth__form" onSubmit={onSubmit} noValidate>
+      <form ref={formRef} className="auth__form" onSubmit={onSubmit} noValidate>
+        <FormErrorsAlert report={report} />
         <div className={`authField ${isFieldError("password") ? "is-error" : ""}`}>
           <div className="authField__control">
             <span className="authField__iconLeft" aria-hidden="true">
@@ -124,6 +131,9 @@ export default function ResetNewPasswordForm({
               type={show.password ? "text" : "password"}
               name="password"
               placeholder={t("auth.resetPassword.passwordPlaceholder")}
+              aria-label={t("auth.resetPassword.passwordPlaceholder")}
+              aria-invalid={isFieldError("password") || undefined}
+              aria-describedby="reset-password-hint"
               value={form.password}
               onChange={onChange}
               onBlur={onBlur}
@@ -147,9 +157,9 @@ export default function ResetNewPasswordForm({
           </div>
 
           {touched.password && fieldError("password") ? (
-            <p className="authField__hint">{fieldError("password")}</p>
+            <p id="reset-password-hint" className="authField__hint">{fieldError("password")}</p>
           ) : (
-            <p className="authField__hint">{passwordHint}</p>
+            <p id="reset-password-hint" className="authField__hint">{passwordHint}</p>
           )}
         </div>
 
@@ -164,6 +174,8 @@ export default function ResetNewPasswordForm({
               type={show.confirmPassword ? "text" : "password"}
               name="confirmPassword"
               placeholder={t("auth.resetPassword.confirmPasswordPlaceholder")}
+              aria-label={t("auth.resetPassword.confirmPasswordPlaceholder")}
+              {...fieldErrorProps("reset-confirm-error", fieldError("confirmPassword"))}
               value={form.confirmPassword}
               onChange={onChange}
               onBlur={onBlur}
@@ -189,11 +201,11 @@ export default function ResetNewPasswordForm({
           </div>
 
           {touched.confirmPassword && (
-            <p className="authField__hint">{fieldError("confirmPassword")}</p>
+            <p id="reset-confirm-error" className="authField__hint">{fieldError("confirmPassword")}</p>
           )}
         </div>
 
-        {submitError && <div className="auth__error">{submitError}</div>}
+        {submitError && <div className="auth__error" role="alert">{submitError}</div>}
 
         <button type="submit" className="btn-gradient btn-gradient--auth-single" disabled={isSubmitting}>
           {isSubmitting ? t("auth.resetPassword.submitting") : t("auth.resetPassword.submit")}

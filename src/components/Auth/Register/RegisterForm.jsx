@@ -15,6 +15,8 @@ import { getApiErrorCode, getApiErrorMessage } from '../../../utils/getApiErrorM
 import { normalizePersonName } from '../../../utils/personName';
 import LanguageSwitcher from '../../LanguageSwitcher/LanguageSwitcher';
 import BrandLogo from '../../BrandLogo/BrandLogo';
+import { fieldErrorProps, useFormErrors } from '../../../hooks/useFormErrors';
+import FormErrorsAlert from '../FormErrorsAlert';
 import './RegisterForm.scss';
 
 /** The server no longer lets this visitor register: the page shows the pre-launch screen instead of the form. */
@@ -59,6 +61,7 @@ export default function RegisterForm({
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { formRef, report, reportErrors } = useFormErrors();
 
   const errorCodes = useMemo(() => validateRegister(form), [form]);
   const errors = useMemo(() => translateRegisterValidation(errorCodes, t), [errorCodes, t]);
@@ -105,6 +108,7 @@ export default function RegisterForm({
     if (!form.acceptPolicy) {
       setTouched((prev) => ({ ...prev, acceptPolicy: true }));
       setSubmitError(t('auth.validation.acceptPolicy'));
+      formRef.current?.elements.acceptPolicy.focus();
       return;
     }
     window.location.href = `${resolvedApiBaseUrl}/auth/google`;
@@ -132,6 +136,8 @@ export default function RegisterForm({
   const shouldShowHint = (key) =>
     Boolean(focused[key]) || Boolean(touched[key]) || String(form[key] ?? '').length > 0;
 
+  const showRequirements = shouldShowHint('password') && passwordStatus !== 'is-valid';
+
   const onSubmit = async (e) => {
     e.preventDefault();
     setSubmitError('');
@@ -147,6 +153,8 @@ export default function RegisterForm({
     const currentErrors = translateRegisterValidation(validateRegister(form), t);
     if (!isEmptyErrors(validateRegister(form))) {
       setSubmitError(currentErrors.acceptPolicy || t('auth.register.errors.checkForm'));
+      // The message above already says the policy error.
+      reportErrors({ ...currentErrors, acceptPolicy: '' });
       return;
     }
 
@@ -206,7 +214,8 @@ export default function RegisterForm({
 
       {invitation ? <p className="auth__invitation">{t('prelaunch.invitation.formNote')}</p> : null}
 
-      <form className="auth__form" onSubmit={onSubmit} noValidate>
+      <form ref={formRef} className="auth__form" onSubmit={onSubmit} noValidate>
+        <FormErrorsAlert report={report} />
         <div className={`authField ${isFieldError('firstName') ? 'is-error' : ''}`}>
           <div className="authField__control">
             <span className="authField__iconLeft" aria-hidden="true">
@@ -218,6 +227,9 @@ export default function RegisterForm({
               type="text"
               name="firstName"
               placeholder={t('auth.register.firstNamePlaceholder')}
+              aria-label={t('auth.register.firstNamePlaceholder')}
+              aria-invalid={isFieldError('firstName') || undefined}
+              aria-describedby={shouldShowHint('firstName') ? 'register-name-hint' : undefined}
               value={form.firstName}
               onChange={onChange}
               onFocus={onFocus}
@@ -228,7 +240,7 @@ export default function RegisterForm({
           </div>
 
           {shouldShowHint('firstName') && (
-            <p className="authField__hint">
+            <p id="register-name-hint" className="authField__hint">
               {fieldError('firstName') || t('auth.register.firstNameHint')}
             </p>
           )}
@@ -250,6 +262,9 @@ export default function RegisterForm({
               type="email"
               name="email"
               placeholder={t('auth.register.emailPlaceholder')}
+              aria-label={t('auth.register.emailPlaceholder')}
+              aria-invalid={isFieldError('email') || undefined}
+              aria-describedby={shouldShowHint('email') ? 'register-email-hint' : undefined}
               value={form.email}
               onChange={onChange}
               onFocus={onFocus}
@@ -261,12 +276,14 @@ export default function RegisterForm({
           </div>
 
           {shouldShowHint('email') && (
-            <p className="authField__hint">{fieldError('email') || t('auth.register.emailHint')}</p>
+            <p id="register-email-hint" className="authField__hint">
+              {fieldError('email') || t('auth.register.emailHint')}
+            </p>
           )}
         </div>
 
         <div
-          className={`authField ${passwordStatus ? `authField--password-${passwordStatus}` : ''}`}
+          className={`authField ${passwordStatus ? `authField--password-${passwordStatus}` : isFieldError('password') ? 'is-error' : ''}`}
         >
           {passwordStatus && (
             <p className={`authField__status ${passwordStatus}`}>
@@ -294,6 +311,9 @@ export default function RegisterForm({
               type={showPassword ? 'text' : 'password'}
               name="password"
               placeholder={t('auth.register.passwordPlaceholder')}
+              aria-label={t('auth.register.passwordPlaceholder')}
+              aria-invalid={isFieldError('password') || undefined}
+              aria-describedby={showRequirements ? 'register-password-rules' : undefined}
               value={form.password}
               onChange={onChange}
               onFocus={onFocus}
@@ -319,8 +339,8 @@ export default function RegisterForm({
             </button>
           </div>
 
-          {shouldShowHint('password') && passwordStatus !== 'is-valid' && (
-            <ul className="passwordRequirements">
+          {showRequirements && (
+            <ul id="register-password-rules" className="passwordRequirements">
               {passwordRequirements.map(({ key, valid }) => (
                 <li
                   key={key}
@@ -335,11 +355,15 @@ export default function RegisterForm({
 
         <div
           className={`authField ${
-            confirmPasswordStatus ? `authField--confirm-${confirmPasswordStatus}` : ''
+            confirmPasswordStatus
+              ? `authField--confirm-${confirmPasswordStatus}`
+              : isFieldError('confirmPassword')
+                ? 'is-error'
+                : ''
           }`}
         >
           {confirmPasswordStatus && (
-            <p className={`authField__status ${confirmPasswordStatus}`}>
+            <p id="register-confirm-error" className={`authField__status ${confirmPasswordStatus}`}>
               {confirmPasswordStatus === 'is-valid' && (
                 <span className="authField__statusIcon">✓</span>
               )}
@@ -366,6 +390,8 @@ export default function RegisterForm({
               type={showConfirmPassword ? 'text' : 'password'}
               name="confirmPassword"
               placeholder={t('auth.register.confirmPasswordPlaceholder')}
+              aria-label={t('auth.register.confirmPasswordPlaceholder')}
+              {...fieldErrorProps('register-confirm-error', fieldError('confirmPassword'))}
               value={form.confirmPassword}
               onChange={onChange}
               onFocus={onFocus}
@@ -390,6 +416,12 @@ export default function RegisterForm({
               />
             </button>
           </div>
+          {/* A wrong repeat has its message above the field; an empty one had none. */}
+          {!confirmPassword && isFieldError('confirmPassword') && (
+            <p id="register-confirm-error" className="authField__hint">
+              {fieldError('confirmPassword')}
+            </p>
+          )}
           {/* {confirmPasswordStatus === 'is-valid' && (
             <p className="authField__status is-valid">
               <span className="authField__statusIcon">✓</span>
@@ -411,10 +443,13 @@ export default function RegisterForm({
             type="checkbox"
             name="acceptPolicy"
             checked={form.acceptPolicy}
+            aria-labelledby="register-policy"
+            aria-invalid={isFieldError('acceptPolicy') || undefined}
+            aria-describedby={submitError ? 'register-submit-error' : undefined}
             onChange={onChange}
             onBlur={onBlur}
           />
-          <p className="authPolicy__text">
+          <p id="register-policy" className="authPolicy__text">
             {t('auth.register.policyPrefix')}{' '}
             <Link className="authPolicy__link" to="/legal/privacy">
               {t('auth.register.policyPrivacyLink')}
@@ -427,7 +462,11 @@ export default function RegisterForm({
           </p>
         </div>
 
-        {submitError && <div className="auth__error">{submitError}</div>}
+        {submitError && (
+          <div id="register-submit-error" className="auth__error" role="alert">
+            {submitError}
+          </div>
+        )}
 
         <div className="authActions">
           <button

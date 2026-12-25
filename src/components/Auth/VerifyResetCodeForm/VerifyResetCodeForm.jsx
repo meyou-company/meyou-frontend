@@ -187,6 +187,8 @@ export default function VerifyResetCodeForm({ onBack, onSuccess, email, codeLeng
         <div
           className={`verifyCode${cells === 6 ? " verifyCode--six" : ""}`}
           dir="ltr"
+          role="group"
+          aria-describedby={submitError ? "verify-code-error" : undefined}
           onPaste={handlePaste}
         >
           {code.map((val, idx) => (
@@ -201,11 +203,16 @@ export default function VerifyResetCodeForm({ onBack, onSuccess, email, codeLeng
               onChange={(e) => handleChange(idx, e)}
               onKeyDown={(e) => handleKeyDown(idx, e)}
               aria-label={t("auth.verify.digitAria", { n: idx + 1 })}
+              aria-invalid={submitError ? true : undefined}
             />
           ))}
         </div>
 
-        {submitError && <div className="verify__error">{submitError}</div>}
+        {submitError && (
+          <div id="verify-code-error" className="verify__error" role="alert">
+            {submitError}
+          </div>
+        )}
 
         <button
           className="btn-gradient verify__btnMain"

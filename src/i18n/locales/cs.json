@@ -517,6 +517,7 @@
         "gender": "Pohlaví",
         "birthDate": "Datum narození",
         "birthDatePlaceholder": "Vyberte datum narození",
+        "phone": "Telefon",
         "nationality": "Národnost",
         "username": "Uživatelské jméno (max. 10 znaků)",
         "bio": "Krátce o vás (nepovinné)",

@@ -4,11 +4,14 @@ import { toast } from 'sonner';
 import { conversationsApi } from '../../services/conversationsApi';
 import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import './ForwardMessageModal.scss';
+import { useEscapeClose } from '../../hooks/useEscapeClose';
 
 export default function ReportMessageModal({ isOpen, message, onClose }) {
   const { t } = useTranslation();
   const [reason, setReason] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  useEscapeClose(isOpen && Boolean(message), onClose);
 
   if (!isOpen || !message) return null;
 

@@ -11,6 +11,7 @@ import {
 } from '../../hooks/useMenuItems';
 import { useLocaleStore } from '../../zustand/useLocaleStore';
 import { useFeedbackStore } from '../../zustand/useFeedbackStore';
+import { useEscapeClose } from '../../hooks/useEscapeClose';
 import './BurgerMenu.scss';
 import { useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -39,6 +40,7 @@ export default function BurgerMenu({
   const navigate = useNavigate();
   const location = useLocation();
   const toggleRef = useRef(null);
+  useEscapeClose(isOpen, onClose);
   const resetNotifications = useNotificationsStore.getState().reset;
   const { t } = useTranslation();
   const menuItems = useMenuItems();
@@ -215,7 +217,6 @@ export default function BurgerMenu({
       <div
         className="profile-menu__backdrop"
         onClick={onClose}
-        onKeyDown={(e) => e.key === 'Escape' && onClose()}
         role="button"
         tabIndex={0}
         aria-label={t('menu.closeMenu')}

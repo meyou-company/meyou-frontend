@@ -508,6 +508,7 @@ export default function FirstPageView({
 
   return (
     <div className="first-page-view relative -mx-4 flex min-h-screen w-[calc(100%+2rem)] max-w-[100vw] flex-col overflow-x-hidden pb-10 md:pb-0">
+      <h1 className="sr-only">{t('navigation.home')}</h1>
       {/* background */}
       <div
         className="backgroundDark fixed inset-0 z-0 "
@@ -1001,6 +1002,7 @@ function ActionIcon({ icon, label, active, liked, onClick }) {
 
 const TabletNav = ({ onGoNotifications, onAddStory }) => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   return (
     <nav className="w-full min-w-0">
@@ -1030,6 +1032,9 @@ const TabletNav = ({ onGoNotifications, onAddStory }) => {
             className="app-header-tablet-nav__icon hidden xl:block"
             aria-hidden="true"
           />
+          {/* Below 1280px the button opens the profile, above it adds a story. */}
+          <span className="sr-only xl:hidden">{t('navigation.myProfile')}</span>
+          <span className="sr-only hidden xl:block">{t('profile.actions.addStory')}</span>
         </button>
 
         {/* Остальные без изменений */}
@@ -1037,6 +1042,7 @@ const TabletNav = ({ onGoNotifications, onAddStory }) => {
         <button
           type="button"
           onClick={() => navigate('/video')}
+          aria-label={t('navigation.reels')}
           className="flex flex-col items-center gap-2 group"
         >
           <img
@@ -1050,6 +1056,7 @@ const TabletNav = ({ onGoNotifications, onAddStory }) => {
         <button
           type="button"
           onClick={() => navigate('/friends')}
+          aria-label={t('navigation.friends')}
           className="flex flex-col items-center gap-2 group"
         >
           <img

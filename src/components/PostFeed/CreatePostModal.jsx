@@ -16,6 +16,7 @@ import {
   POST_FULL_TEXT_MAX,
 } from "../../utils/postText";
 import "./CreatePostModal.scss";
+import { useEscapeClose } from "../../hooks/useEscapeClose";
 
 const TEXTAREA_MIN_PX = 72;
 const TEXTAREA_MAX_VH = 0.28;
@@ -99,6 +100,8 @@ export default function CreatePostModal({
 }) {
   const { t } = useTranslation();
   const resolvedPlaceholder = placeholder ?? t('posts.placeholder');
+
+  useEscapeClose(!isPublishing, onClose);
 
   const hasPhoto = postMediaFiles.some((m) => m.type === "image");
   const hasVideo = postMediaFiles.some((m) => m.type === "video");

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import { BRAND_LOGO_SRC } from '../../constants/brand';
@@ -81,6 +81,18 @@ export default function NotificationItem({ item, onRead }) {
 
   const action = renderAction(item, actor, isSubscribed, handleFollow, loadingFollow, t);
   const title = notificationTitle(item, t);
+  // The keyboard and screen readers use this one element; the picture and the preview repeat it for the mouse.
+  const Main = link ? Link : 'button';
+  const mainProps = link
+    ? {
+        to: link,
+        onClick: (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          handleClick();
+        },
+      }
+    : { type: 'button', onClick: handleClick };
   const message = notificationText(item, t, i18n.language);
   return (
     <div
@@ -96,24 +108,27 @@ export default function NotificationItem({ item, onRead }) {
       </div>
 
       <div className="notification__content">
-        <div className="notification__main" onClick={handleClick}>
-          <div className="notification__texts">
-            {title && <p className="notification__title">{title}</p>}
-            <p className="notification__text" dir="auto">
+        <Main className="notification__main" {...mainProps}>
+          {!item.readAt && <span className="sr-only">{t('notifications.unread')}. </span>}
+          <span className="notification__texts">
+            {title && <span className="notification__title">{title}</span>}
+            <span className="notification__text" dir="auto">
               {message}
-            </p>
-          </div>
+            </span>
+          </span>
 
           {item.type === 'feedbackReply' ? (
-            <p className="notification__comment">{t('notifications.messages.feedbackReplyBody')}</p>
+            <span className="notification__comment">
+              {t('notifications.messages.feedbackReplyBody')}
+            </span>
           ) : previewText ? (
-            <p className="notification__comment" dir="auto">
+            <span className="notification__comment" dir="auto">
               “{replaceLunmeyoTokensForPreview(previewText, t('lunmeyo.sticker')) || previewText}”
-            </p>
+            </span>
           ) : null}
 
           <span className="notification__time">{formatTime(getNotificationDate(item), t)}</span>
-        </div>
+        </Main>
 
         <div className="notification__right">
           {action && <div className="notification__actions">{action}</div>}

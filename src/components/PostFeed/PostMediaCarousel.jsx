@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useCloudinaryImageSrc } from "../../hooks/useCloudinaryImageSrc";
 import { CLOUDINARY_DISPLAY_PROFILE } from "../../utils/cloudinaryDisplayProfiles";
 import {
@@ -59,6 +60,7 @@ export default function PostMediaCarousel({
   prioritizeMainImage = false,
   narrowMainTile = false,
 }) {
+  const { t } = useTranslation();
   const trackRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -119,6 +121,7 @@ export default function PostMediaCarousel({
               type="button"
               className="postMediaCarousel__slide postMediaCarousel__slide--image"
               onClick={() => openImageAt(item.url)}
+              aria-label={`${t("messenger.mediaViewer.openImage")} ${index + 1}/${total}`}
             >
               <CarouselImage
                 url={item.url}
@@ -130,7 +133,7 @@ export default function PostMediaCarousel({
           );
         })}
       </div>
-      <div className="postMediaCarousel__dots" role="tablist" aria-label="">
+      <div className="postMediaCarousel__dots" aria-hidden="true">
         {items.map((_, index) => (
           <span
             key={`dot-${index}`}

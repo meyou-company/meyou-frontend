@@ -8,6 +8,8 @@ import { getApiErrorMessage } from "../../../utils/getApiErrorMessage";
 import { isIcloudMailbox } from "../../../utils/icloudEmail";
 import { EMAIL_REGEX } from "../../../utils/validationRegister";
 import BrandLogo from "../../BrandLogo/BrandLogo";
+import { fieldErrorProps, useFormErrors } from "../../../hooks/useFormErrors";
+import FormErrorsAlert from "../FormErrorsAlert";
 
 export default function ForgotPasswordForm({ onBack, onSuccess }) {
   useForceDarkTheme();
@@ -18,6 +20,7 @@ export default function ForgotPasswordForm({ onBack, onSuccess }) {
   const [touched, setTouched] = useState({ email: false });
   const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { formRef, report, reportErrors } = useFormErrors();
 
   const errors = useMemo(() => {
     const e = {};
@@ -45,7 +48,10 @@ export default function ForgotPasswordForm({ onBack, onSuccess }) {
     setSubmitError("");
 
     setTouched({ email: true });
-    if (errors.email) return;
+    if (errors.email) {
+      reportErrors(errors);
+      return;
+    }
 
     const email = form.email.trim();
 
@@ -83,7 +89,8 @@ export default function ForgotPasswordForm({ onBack, onSuccess }) {
 
       <h1 className="forgot__title">{t("auth.forgotPassword.title")}</h1>
 
-      <form className="forgot__form" onSubmit={onSubmit} noValidate>
+      <form ref={formRef} className="forgot__form" onSubmit={onSubmit} noValidate>
+        <FormErrorsAlert report={report} />
         <div className={`authField ${isFieldError("email") ? "is-error" : ""}`}>
           <div className="authField__control">
             <span className="authField__iconLeft" aria-hidden="true">
@@ -95,6 +102,8 @@ export default function ForgotPasswordForm({ onBack, onSuccess }) {
               type="email"
               name="email"
               placeholder={t("auth.forgotPassword.emailPlaceholder")}
+              aria-label={t("auth.forgotPassword.emailPlaceholder")}
+              {...fieldErrorProps("forgot-email-error", fieldError("email"))}
               value={form.email}
               onChange={onChange}
               onBlur={onBlur}
@@ -103,14 +112,14 @@ export default function ForgotPasswordForm({ onBack, onSuccess }) {
             />
           </div>
 
-          {touched.email && <p className="authField__hint">{fieldError("email")}</p>}
+          {touched.email && <p id="forgot-email-error" className="authField__hint">{fieldError("email")}</p>}
         </div>
 
         {isIcloudMailbox(form.email) && (
           <p className="forgot__icloudHint">{t("auth.icloudDeliveryHint")}</p>
         )}
 
-        {submitError && <div className="forgot__error">{submitError}</div>}
+        {submitError && <div className="forgot__error" role="alert">{submitError}</div>}
 
         <button type="submit" className="btn-gradient btn-gradient--forgot" disabled={isSubmitting}>
           {isSubmitting ? t("auth.forgotPassword.submitting") : t("auth.forgotPassword.submit")}

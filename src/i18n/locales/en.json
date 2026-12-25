@@ -1117,6 +1117,7 @@
         "gender": "Gender",
         "birthDate": "Date of birth",
         "birthDatePlaceholder": "Select date of birth",
+        "phone": "Phone",
         "nationality": "Nationality",
         "username": "Username (up to 10 characters)",
         "bio": "Briefly about you (optional)",

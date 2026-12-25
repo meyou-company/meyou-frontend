@@ -517,6 +517,7 @@
         "gender": "Cinsiyet",
         "birthDate": "Doğum tarihi",
         "birthDatePlaceholder": "Doğum tarihini seç",
+        "phone": "Telefon",
         "nationality": "Uyruk",
         "username": "Kullanıcı adı (en fazla 10 karakter)",
         "bio": "Kısaca kendinden bahset (isteğe bağlı)",

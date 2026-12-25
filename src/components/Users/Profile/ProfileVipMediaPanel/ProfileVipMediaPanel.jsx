@@ -10,6 +10,7 @@ import {
   getViewerIsVipMember,
 } from '../../../../utils/profileVipUi';
 import './ProfileVipMediaPanel.scss';
+import { useEscapeClose } from '../../../../hooks/useEscapeClose';
 
 /**
  * Visitor profile photo / video grid with VIP locked tiles (no real URLs).
@@ -24,6 +25,8 @@ export default function ProfileVipMediaPanel({
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(false);
   const [viewer, setViewer] = useState(null);
+
+  useEscapeClose(isOpen && Boolean(viewer), () => setViewer(null));
 
   const authorId = user?.id || user?._id;
   const vipEnabled = getOwnerVipEnabled(user);
@@ -155,6 +158,7 @@ export default function ProfileVipMediaPanel({
           className="profileVipMedia__lightbox"
           role="dialog"
           aria-modal="true"
+          aria-label={t('messenger.mediaViewer.title')}
           onClick={() => setViewer(null)}
         >
           <button

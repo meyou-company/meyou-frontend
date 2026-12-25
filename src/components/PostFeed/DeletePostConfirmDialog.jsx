@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import './DeletePostConfirmDialog.scss';
+import { useEscapeClose } from '../../hooks/useEscapeClose';
 
 export default function DeletePostConfirmDialog({
   isOpen,
@@ -13,6 +14,8 @@ export default function DeletePostConfirmDialog({
   cancelLabel: cancelLabelProp,
 }) {
   const { t } = useTranslation();
+
+  useEscapeClose(isOpen && !confirming, onCancel);
 
   if (!isOpen) return null;
 

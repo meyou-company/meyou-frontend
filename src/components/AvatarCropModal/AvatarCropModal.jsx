@@ -9,6 +9,7 @@ import {
   normalizeAvatarCropMode,
 } from "../../utils/avatarCrop";
 import "./AvatarCropModal.scss";
+import { useEscapeClose } from "../../hooks/useEscapeClose";
 
 export default function AvatarCropModal({
   src,
@@ -119,6 +120,8 @@ export default function AvatarCropModal({
     },
     [redrawPreview],
   );
+
+  useEscapeClose(true, onClose);
 
   const handleConfirm = () => {
     if (!croppedPixels) return;

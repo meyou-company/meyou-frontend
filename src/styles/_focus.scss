@@ -1,0 +1,28 @@
+/* Fields that hide their own outline: the frame around them shows the keyboard focus (WCAG 2.4.7). */
+.explore-content__inputWrap,
+.messagesPage__searchWrap,
+.msgComposer__inputWrap,
+.profile-header .searchForm,
+.not-found_searchWrapper,
+.field__wrap,
+.select-wrap {
+  &:has(input:focus-visible, textarea:focus-visible) {
+    outline: 2px solid #7b61ff;
+    outline-offset: 2px;
+  }
+}
+
+/* A dialog gets focus itself when it opens; the frame would be drawn around the whole window. */
+[aria-modal='true']:focus {
+  outline: none;
+}
+
+/* A low window (200% zoom, a small phone): the bottom bar and the Luna button would cover the buttons of a dialog. */
+@media (max-height: 600px) {
+  body:has([aria-modal='true']) {
+    .app-bottom-nav,
+    .lunaFab {
+      visibility: hidden;
+    }
+  }
+}

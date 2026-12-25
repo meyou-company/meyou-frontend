@@ -42,6 +42,7 @@ import MultiSelect from './MultiSelect';
 import VisibilityToggle from './VisibilityToggle';
 
 import './EditProfileForm.scss';
+import { fieldErrorProps } from '../../../../hooks/useFormErrors';
 
 const INITIAL_VALUES = {
   firstName: '',
@@ -373,7 +374,7 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
         <div className="ep-divider" />
         {/* HEADER */}
         <div className="ep-head">
-          <div className="ep-head__title">{t('profile.editForm.title')}</div>
+          <h1 className="ep-head__title">{t('profile.editForm.title')}</h1>
 
           <div>
             <div className="ep-avatar__ring" onClick={pickAvatar} role="button" tabIndex={0}>
@@ -430,32 +431,38 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
           <div className="field__wrap">
             <input
               className={`text-input ${showError('lastName') ? 'is-error' : ''}`}
+              aria-label={t('profile.editForm.fields.lastName')}
+              {...fieldErrorProps('edit-lastName-error', showError('lastName'))}
               placeholder={t('profile.editForm.fields.lastName')}
               value={values.lastName}
               onChange={(e) => setField('lastName', e.target.value)}
               onBlur={() => onBlur('lastName')}
             />
           </div>
-          {showError('lastName') && <div className="field__hint">{errors.lastName}</div>}
+          {showError('lastName') && <div id="edit-lastName-error" className="field__hint">{errors.lastName}</div>}
         </div>
         {/* NAME */}
         <div className="field">
           <div className="field__wrap">
             <input
               className={`text-input ${showError('firstName') ? 'is-error' : ''}`}
+              aria-label={t('profile.editForm.fields.firstName')}
+              {...fieldErrorProps('edit-firstName-error', showError('firstName'))}
               placeholder={t('profile.editForm.fields.firstName')}
               value={values.firstName}
               onChange={(e) => setField('firstName', e.target.value)}
               onBlur={() => onBlur('firstName')}
             />
           </div>
-          {showError('firstName') && <div className="field__hint">{errors.firstName}</div>}
+          {showError('firstName') && <div id="edit-firstName-error" className="field__hint">{errors.firstName}</div>}
         </div>
         {/* NICKNAME */}
         <div className="field">
           <div className="field__wrap">
             <input
               className={`text-input ${showError('username') ? 'is-error' : ''}`}
+              aria-label={t('profile.editForm.fields.username')}
+              {...fieldErrorProps('edit-username-error', showError('username'))}
               placeholder={t('profile.editForm.fields.username')}
               value={values.username}
               onChange={(e) => setField('username', e.target.value)}
@@ -464,7 +471,7 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
               aria-required="true"
             />
           </div>
-          {showError('username') && <div className="field__hint">{errors.username}</div>}
+          {showError('username') && <div id="edit-username-error" className="field__hint">{errors.username}</div>}
         </div>
         {/* СТАТЬ + ВІК: десктоп/планшет — 2 поля в одному рядку; мобілка — кожне поле - свій рядок */}
         <div className="grid-2">
@@ -542,7 +549,7 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
                 </div>
               )}
             </div>
-            {showError('gender') && <div className="field__hint">{errors.gender}</div>}
+            {showError('gender') && <div id="edit-gender-error" className="field__hint">{errors.gender}</div>}
           </div>
 
           <div className="field">
@@ -555,7 +562,7 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
               ariaLabel={t('profile.editForm.fields.birthDate')}
               required
             />
-            {showError('birthDate') && <div className="field__hint">{errors.birthDate}</div>}
+            {showError('birthDate') && <div id="edit-birthDate-error" className="field__hint">{errors.birthDate}</div>}
           </div>
         </div>
         {/* PHONE */}
@@ -566,23 +573,29 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
               value={values.phone}
               onChange={(val) => setField('phone', val)}
               onBlur={() => onBlur('phone')}
+              inputProps={{
+                'aria-label': t('profile.editForm.fields.phone'),
+                ...fieldErrorProps('edit-phone-error', showError('phone')),
+              }}
               inputClassName={`phone-input ${showError('phone') ? 'is-error' : ''}`}
             />
           </div>
-          {showError('phone') && <div className="field__hint">{errors.phone}</div>}
+          {showError('phone') && <div id="edit-phone-error" className="field__hint">{errors.phone}</div>}
         </div>
         {/* NATIONALITY */}
         <div className="field">
           <div className="field__wrap">
             <input
               className={`text-input ${showError('nationality') ? 'is-error' : ''}`}
+              aria-label={t('profile.editForm.fields.nationality')}
+              {...fieldErrorProps('edit-nationality-error', showError('nationality'))}
               placeholder={t('profile.editForm.fields.nationality')}
               value={values.nationality}
               onChange={(e) => setField('nationality', e.target.value)}
               onBlur={() => onBlur('nationality')}
             />
           </div>
-          {showError('nationality') && <div className="field__hint">{errors.nationality}</div>}
+          {showError('nationality') && <div id="edit-nationality-error" className="field__hint">{errors.nationality}</div>}
           <VisibilityToggle
             checked={values.profileVisibility.nationality}
             onChange={(checked) =>
@@ -602,6 +615,7 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
             <Select
               classNamePrefix="rs"
               placeholder={t('profile.editForm.fields.maritalStatus')}
+              aria-label={t('profile.editForm.fields.maritalStatus')}
               value={values.maritalStatus}
               options={maritalStatusOptions}
               onChange={(opt) => setField('maritalStatus', opt)}
@@ -612,7 +626,7 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
             />
           </div>
 
-          {showError('maritalStatus') && <div className="field__hint">{errors.maritalStatus}</div>}
+          {showError('maritalStatus') && <div id="edit-maritalStatus-error" className="field__hint">{errors.maritalStatus}</div>}
           <VisibilityToggle
             checked={values.profileVisibility.maritalStatus}
             onChange={(checked) =>
@@ -632,6 +646,8 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
           <div className="field__wrap">
             <textarea
               className={`text-area ${showError('bio') ? 'is-error' : ''}`}
+              aria-label={t('profile.editForm.fields.bio')}
+              {...fieldErrorProps('edit-bio-error', showError('bio'))}
               placeholder={t('profile.editForm.fields.bio')}
               value={values.bio}
               onChange={(e) => setField('bio', e.target.value)}
@@ -645,13 +661,15 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
             <span className="field__note">{t('profile.editForm.maxCharsNote')} </span>
             <span className="field__counter">{(values.bio || '').length}/500</span>
           </div>
-          {showError('bio') && <div className="field__hint">{errors.bio}</div>}
+          {showError('bio') && <div id="edit-bio-error" className="field__hint">{errors.bio}</div>}
         </div>
         {/* ABOUT */}
         <div className="field field--about">
           <div className="field__wrap">
             <textarea
               className={`text-area ${showError('about') ? 'is-error' : ''}`}
+              aria-label={t('profile.editForm.fields.about')}
+              {...fieldErrorProps('edit-about-error', showError('about'))}
               placeholder={t('profile.editForm.fields.about')}
               value={values.about}
               onChange={(e) => setField('about', e.target.value)}
@@ -666,7 +684,7 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
             <span className="field__counter">{(values.about || '').length}/2000</span>
           </div>
 
-          {showError('about') && <div className="field__hint">{errors.about}</div>}
+          {showError('about') && <div id="edit-about-error" className="field__hint">{errors.about}</div>}
           <VisibilityToggle
             checked={values.profileVisibility.about}
             onChange={(checked) =>
@@ -736,13 +754,15 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
             <div className="field__wrap">
               <input
                 className={`text-input ${showError('profession') ? 'is-error' : ''}`}
+                aria-label={t('profile.editForm.fields.profession')}
+                {...fieldErrorProps('edit-profession-error', showError('profession'))}
                 placeholder={t('profile.editForm.fields.profession')}
                 value={values.profession}
                 onChange={(e) => setField('profession', e.target.value)}
                 onBlur={() => onBlur('profession')}
               />
             </div>
-            {showError('profession') && <div className="field__hint">{errors.profession}</div>}
+            {showError('profession') && <div id="edit-profession-error" className="field__hint">{errors.profession}</div>}
             <VisibilityToggle
               checked={values.profileVisibility.profession}
               onChange={(checked) =>
@@ -761,13 +781,15 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
             <div className="field__wrap">
               <input
                 className={`text-input ${showError('languages') ? 'is-error' : ''}`}
+                aria-label={t('profile.editForm.fields.languages')}
+                {...fieldErrorProps('edit-languages-error', showError('languages'))}
                 placeholder={t('profile.editForm.fields.languages')}
                 value={values.languagesInput}
                 onChange={(e) => setField('languagesInput', e.target.value)}
                 onBlur={() => onBlur('languages')}
               />
             </div>
-            {showError('languages') && <div className="field__hint">{errors.languages}</div>}
+            {showError('languages') && <div id="edit-languages-error" className="field__hint">{errors.languages}</div>}
             <VisibilityToggle
               checked={values.profileVisibility.languages}
               onChange={(checked) =>
@@ -789,6 +811,7 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
               <Select
                 classNamePrefix="rs"
                 placeholder={t('profile.editForm.fields.country')}
+                aria-label={t('profile.editForm.fields.country')}
                 value={values.country}
                 options={countries}
                 onChange={(opt) => {
@@ -802,7 +825,7 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
                 {...selectCommonProps}
               />
             </div>
-            {showError('country') && <div className="field__hint">{errors.country}</div>}
+            {showError('country') && <div id="edit-country-error" className="field__hint">{errors.country}</div>}
           </div>
 
           <div className="field">
@@ -810,6 +833,7 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
               <Select
                 classNamePrefix="rs"
                 placeholder={t('profile.editForm.fields.city')}
+                aria-label={t('profile.editForm.fields.city')}
                 value={values.city}
                 options={cities}
                 isDisabled={!values.country}
@@ -819,7 +843,7 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
                 {...selectCommonProps}
               />
             </div>
-            {showError('city') && <div className="field__hint">{errors.city}</div>}
+            {showError('city') && <div id="edit-city-error" className="field__hint">{errors.city}</div>}
           </div>
           <VisibilityToggle
             checked={values.profileVisibility.location}
@@ -841,6 +865,8 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
             <div className="field__wrap">
               <input
                 className={`text-input ${showError('telegram') ? 'is-error' : ''}`}
+                aria-label="Telegram"
+                {...fieldErrorProps('edit-telegram-error', showError('telegram'))}
                 placeholder="Telegram"
                 value={values.telegram}
                 onChange={(e) => setField('telegram', e.target.value)}
@@ -862,12 +888,14 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
               }
             />
 
-            {showError('telegram') && <div className="field__hint">{errors.telegram}</div>}
+            {showError('telegram') && <div id="edit-telegram-error" className="field__hint">{errors.telegram}</div>}
           </div>
           <div className="field">
             <div className="field__wrap">
               <input
                 className={`text-input ${showError('instagram') ? 'is-error' : ''}`}
+                aria-label="Instagram"
+                {...fieldErrorProps('edit-instagram-error', showError('instagram'))}
                 placeholder="Instagram"
                 value={values.instagram}
                 onChange={(e) => setField('instagram', e.target.value)}
@@ -889,13 +917,15 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
               }
             />
 
-            {showError('instagram') && <div className="field__hint">{errors.instagram}</div>}
+            {showError('instagram') && <div id="edit-instagram-error" className="field__hint">{errors.instagram}</div>}
           </div>
 
           <div className="field">
             <div className="field__wrap">
               <input
                 className={`text-input ${showError('tiktok') ? 'is-error' : ''}`}
+                aria-label="TikTok"
+                {...fieldErrorProps('edit-tiktok-error', showError('tiktok'))}
                 placeholder="TikTok"
                 value={values.tiktok}
                 onChange={(e) => setField('tiktok', e.target.value)}
@@ -916,10 +946,10 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
               }
             />
 
-            {showError('tiktok') && <div className="field__hint">{errors.tiktok}</div>}
+            {showError('tiktok') && <div id="edit-tiktok-error" className="field__hint">{errors.tiktok}</div>}
           </div>
         </div>
-        {submitError && <div className="field__hint">{submitError}</div>}
+        {submitError && <div className="field__hint" role="alert">{submitError}</div>}
         <button className="btn-gradient btn-gradient--lg" disabled={isSubmitting}>
           {isSubmitting ? t('profile.editForm.saving') : t('profile.editForm.saveChanges')}
         </button>

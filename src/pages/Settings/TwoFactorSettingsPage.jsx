@@ -727,6 +727,7 @@ function MethodSelect({ value, onChange, t, prefix }) {
   return (
     <select
       className="two-factor__settings-input"
+      aria-label={t('auth.mfa.methodLabel')}
       value={value}
       onChange={(ev) => onChange(ev.target.value)}
     >

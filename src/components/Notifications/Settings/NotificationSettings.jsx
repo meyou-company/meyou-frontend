@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { notificationsApi } from '../../../services/notificationsApi';
 
 import './NotificationSettings.scss';
+import { useEscapeClose } from '../../../hooks/useEscapeClose';
 
 /**
  * Only the switches the server really applies to the notification list (meyou-api `notification-settings.rules.ts`),
@@ -27,6 +28,8 @@ export default function NotificationSettings({ onClose }) {
   const [settings, setSettings] = useState(null);
   const [failed, setFailed] = useState(false);
   const [saving, setSaving] = useState({});
+
+  useEscapeClose(true, onClose);
 
   const load = useCallback(async () => {
     try {
@@ -65,10 +68,16 @@ export default function NotificationSettings({ onClose }) {
   };
 
   return (
-    <div className="ns-overlay" onClick={onClose}>
-      <div className="ns-modal" onClick={(e) => e.stopPropagation()}>
+    <div className="ns-overlay" role="presentation" onClick={onClose}>
+      <div
+        className="ns-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ns-heading"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="ns-header">
-          <h2>{t('notifications.settingsTitle')}</h2>
+          <h2 id="ns-heading">{t('notifications.settingsTitle')}</h2>
           <button className="ns-close" onClick={onClose} aria-label={t('common.close')}>
             ✕
           </button>

@@ -922,7 +922,7 @@ export default function ActiveCallOverlay({
   };
 
   return createPortal(
-    <div className="callOverlay callOverlay--active" role="dialog" aria-modal="true">
+    <div className="callOverlay callOverlay--active" role="dialog" aria-modal="true" aria-label={name}>
       <div className={`callActive${activeShare ? ' callActive--has-share' : ''}${showScreen ? ' callActive--sharing' : ''}`}>
         <div className="callActive__stage" ref={stageRef}>
           {activeShare && <div className={`callActive__screen${showScreen ? '' : ' is-view-hidden'}`} aria-hidden={!showScreen}><CallScreenSharePane share={activeShare} /></div>}

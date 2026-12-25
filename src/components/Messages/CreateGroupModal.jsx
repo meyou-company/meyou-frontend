@@ -9,6 +9,7 @@ import { getApiErrorMessage, getMediaUploadErrorMessage } from '../../utils/getA
 import { getMemberDisplayName } from '../../utils/conversationPreview';
 import GroupAvatar from './GroupAvatar';
 import './CreateGroupModal.scss';
+import { useEscapeClose } from '../../hooks/useEscapeClose';
 
 function extractUsers(payload) {
   const data = payload?.data?.data || payload?.data || payload || {};
@@ -170,6 +171,8 @@ export default function CreateGroupModal({ isOpen, currentUserId, onClose, onCre
       setSubmitting(false);
     }
   };
+
+  useEscapeClose(isOpen, onClose);
 
   if (!isOpen) return null;
 

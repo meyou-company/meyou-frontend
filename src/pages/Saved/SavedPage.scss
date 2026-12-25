@@ -1313,3 +1313,9 @@ body.dark .savedPage__sort option {
     border-color: #14141e;
   }
 }
+
+@media (max-width: 360px) {
+  .savedPage__titleRow h1 {
+    font-size: 23px;
+  }
+}

@@ -288,7 +288,7 @@ export default function ProfileVisitorVip({
         {/* ===== VIP FRIENDS ===== */}
            <h2 className="profile-visitor-vip__friendsTitle">
             <p className="profile-visitor-vip__friendsSubtitle">{t('profile.vip.vipFriends')}</p>
-           <img src={profileIcons.vip} className="profile-visitor-vip__vipIcon"/>
+           <img src={profileIcons.vip} alt="" className="profile-visitor-vip__vipIcon"/>
           <p className="profile-visitor-vip__friendsSubtitle">{friends.length}</p>
         </h2>
         <div className="profile-visitor-vip__friendsGrid">
@@ -361,11 +361,15 @@ export default function ProfileVisitorVip({
       {viewImageUrl && !mobileVipPhotoViewer && (
   <div
     className="profile-visitor-vip__imageViewer"
+    role="dialog"
+    aria-modal="true"
+    aria-label={t('messenger.mediaViewer.openImage')}
     onClick={() => setViewImageUrl(null)}
   >
     <button
       type="button"
       className="profile-visitor-vip__imageViewerClose"
+      aria-label={t('common.close')}
       onClick={() => setViewImageUrl(null)}
     >
       ×
