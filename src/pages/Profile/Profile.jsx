@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useCallback, useState, useRef } from "react";
+import { useEffect, useMemo, useCallback, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -18,7 +18,7 @@ import { usersApi } from "../../services/usersApi";
 import { subscriptionsApi } from "../../services/subscriptionsApi";
 import { conversationsApi } from "../../services/conversationsApi";
 import { getApiErrorMessage } from "../../utils/getApiErrorMessage";
-import { getFriendsFromUser, getFriendsCountNumber, normalizeFriendsApiResponse } from "../../utils/profileFriends";
+import { getFriendsFromUser, getFriendsCountNumber } from "../../utils/profileFriends";
 import { normalizeConnectionCounts } from "../../utils/connectionTabs";
 import { getViewerIsVipMember, getMessengerWriteDenial } from "../../utils/profileVipUi";
 import { usePresenceStore } from "../../zustand/usePresenceStore";
@@ -95,7 +95,7 @@ const normalizeProfile = (u) => {
     interests: Array.isArray(u.interests) ? u.interests : [],
     hobbies: Array.isArray(u.hobbies) ? u.hobbies : [],
     friends: friendsArray,
-    /** Кількість друзів з API (`friendsCount.total` / following) */
+    /** Кількість друзів з API (`friendsCount.total`) */
     friendsCount,
     postsCount: u.postsCount ?? u.stats?.postsCount,
     giftsCount: u.giftsCount ?? u.stats?.giftsCount,
@@ -166,7 +166,8 @@ export default function Profile() {
   const [reportModalOpen, setReportModalOpen] = useState(false);
   const [blockSubmitting, setBlockSubmitting] = useState(false);
   const [blockTargetId, setBlockTargetId] = useState(null);
-  const friendsFetchKeyRef = useRef(null);
+  /** Bumped after a follow / unfollow: friends and counters are read from the server again. */
+  const [profileReload, setProfileReload] = useState(0);
 
   const urlUsernameNorm = urlUsername?.trim().replace(/^@/, "") || "";
   const profileRouteKey = getProfileCacheKey(urlUsernameNorm);
@@ -290,44 +291,7 @@ export default function Profile() {
     });
 
     return () => { cancelled = true; };
-  }, [urlUsernameNorm, urlUsername, profileRouteKey]);
-
-  /** Підтягуємо friends/following один раз, якщо в профілі лише лічильник без списку */
-  useEffect(() => {
-    if (!urlUsernameNorm || !fetchedUser?.id) return;
-
-    const friendsFromProfile = getFriendsFromUser(fetchedUser);
-    const count = getFriendsCountNumber(
-      fetchedUser?.friendsCount ?? fetchedUser?.friends_count,
-    );
-    if (friendsFromProfile.length > 0 || !(typeof count === "number" && count > 0)) {
-      return;
-    }
-
-    const fetchKey = `${urlUsernameNorm}:${fetchedUser.id}`;
-    if (friendsFetchKeyRef.current === fetchKey) return;
-    friendsFetchKeyRef.current = fetchKey;
-
-    let cancelled = false;
-    const mergeFriendsList = (items) => {
-      if (cancelled || !Array.isArray(items) || items.length === 0) return;
-      updateFetchedUser((prev) => (prev ? { ...prev, following: items } : null));
-    };
-
-    usersApi
-      .getUserFollowing(urlUsernameNorm)
-      .then((res) => mergeFriendsList(normalizeFriendsApiResponse(res)))
-      .catch(() =>
-        usersApi
-          .getUserFriends(urlUsernameNorm)
-          .then((res) => mergeFriendsList(normalizeFriendsApiResponse(res)))
-          .catch(() => { }),
-      );
-
-    return () => {
-      cancelled = true;
-    };
-  }, [urlUsernameNorm, fetchedUser?.id, fetchedUser?.friendsCount, fetchedUser?.friends_count, updateFetchedUser]);
+  }, [urlUsernameNorm, urlUsername, profileRouteKey, profileReload]);
 
   // Редирект делает ProfileGuard в AppRouter, здесь не нужен
   // useEffect(() => {
@@ -383,6 +347,7 @@ export default function Profile() {
         await subscriptionsApi.subscribe(profileUser.id);
         updateFetchedUser((prev) => prev ? { ...prev, subscriptionStatus: { ...prev.subscriptionStatus, isSubscribed: true } } : null);
       }
+      setProfileReload((n) => n + 1);
       if (!urlUsername && user) {
         refreshMe?.();
         subscriptionsApi.getConnections({ tab: "friends", take: 50 }).then((res) => {
@@ -535,7 +500,7 @@ export default function Profile() {
     return applyPublicAudienceFields({
       ...profileUser,
       friends:
-        isOwnProfile && friendsFromFollowing.length > 0
+        isOwnProfile && profileUser.friends.length === 0
           ? friendsFromFollowing
           : profileUser.friends,
     });

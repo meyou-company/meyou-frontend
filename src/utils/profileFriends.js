@@ -14,7 +14,8 @@ export function getOwnProfileFriendsCount(classifiedFriendsCount, previewLength 
 
 /**
  * Повертає кількість друзів з friendsCount API.
- * Бекенд: { followers, following, total } або число.
+ * Бекенд: { followers, following, total } або число. Друзі — лише `total` (взаємні підписки);
+ * підписники й підписки ніколи не підставляються замість нього.
  * Для власного профілю / сторінки «Друзі» не використовувати — там classified friends.
  * @param {number|{ followers?: number, following?: number, total?: number }|undefined} raw
  * @returns {number|undefined}
@@ -26,17 +27,6 @@ export function getFriendsCountNumber(raw) {
     if (typeof raw.total === "number" && Number.isFinite(raw.total) && raw.total >= 0) {
       return raw.total;
     }
-    if (
-      typeof raw.following === "number" &&
-      Number.isFinite(raw.following) &&
-      raw.following >= 0
-    ) {
-      return raw.following;
-    }
-    const followers = raw.followers ?? raw.followers_count ?? 0;
-    const following = raw.following ?? raw.following_count ?? 0;
-    const sum = Number(followers) + Number(following);
-    return Number.isFinite(sum) && sum >= 0 ? sum : undefined;
   }
   return undefined;
 }
@@ -82,30 +72,34 @@ export function normalizeFriendsApiResponse(response) {
   }).filter(Boolean);
 }
 
+const listOf = (value) => (Array.isArray(value) ? value : value?.items);
+
+const connectionId = (item) => {
+  const raw = item?.user ?? item?.followedUser ?? item?.follower ?? item;
+  return raw?.id ?? raw?._id ?? raw?.userId ?? raw?.username;
+};
+
 /**
- * Повертає нормалізований список друзів з об'єкта користувача (відповідь GET /users/:username).
- * Перевіряє: friends, following, followers, subscriptions, followList, userFollowing (якщо бекенд віддає під іншими ключами).
+ * Чи є у відповіді GET /users/:username дані, щоб визначити друзів. Без одного зі списків друзі невідомі
+ * (це не «немає друзів»).
+ */
+export function hasFriendsData(u) {
+  return Array.isArray(listOf(u?.friends))
+    || (Array.isArray(listOf(u?.followers)) && Array.isArray(listOf(u?.following)));
+}
+
+/**
+ * Друзі власника профілю (відповідь GET /users/:username): ті, хто є і в `followers`, і в `following`, без дублікатів.
+ * Бекенд віддає обидва списки повністю (без пагінації), уже без заблокованих і неактивних акаунтів.
+ * `isFriend` елемента не підходить: це зв'язок із глядачем, а не з власником профілю.
  */
 export function getFriendsFromUser(u) {
-  if (!u) return [];
-  let list = Array.isArray(u.friends) ? u.friends : (u.friends?.items ?? []);
+  if (!hasFriendsData(u)) return [];
+  let list = listOf(u.friends) ?? [];
   if (list.length === 0) {
-    const following = Array.isArray(u.following) ? u.following : (u.following?.items ?? []);
-    const followers = Array.isArray(u.followers) ? u.followers : (u.followers?.items ?? []);
-    const subscriptions = Array.isArray(u.subscriptions) ? u.subscriptions : (u.subscriptions?.items ?? []);
-    const followList = Array.isArray(u.followList) ? u.followList : (u.followList?.items ?? []);
-    const userFollowing = Array.isArray(u.userFollowing) ? u.userFollowing : (u.userFollowing?.items ?? []);
-    const combined = [...following, ...followers, ...subscriptions, ...followList, ...userFollowing];
-    if (combined.length > 0) {
-      const seen = new Set();
-      list = combined.filter((f) => {
-        const raw = f?.user ?? f?.followedUser ?? f?.follower ?? f;
-        const id = raw?.id ?? raw?._id ?? raw?.userId ?? raw?.username;
-        if (id == null || seen.has(id)) return false;
-        seen.add(id);
-        return true;
-      });
-    }
+    const waiting = new Set((listOf(u.followers) ?? []).map(connectionId).filter((id) => id != null));
+    // `delete` is true only once per id, so a repeated row is not listed twice.
+    list = (listOf(u.following) ?? []).filter((item) => waiting.delete(connectionId(item)));
   }
   return list.map((item) => {
     const f = item?.user ?? item?.followedUser ?? item?.follower ?? item;

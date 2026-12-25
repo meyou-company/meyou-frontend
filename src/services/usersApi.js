@@ -26,25 +26,6 @@ export const usersApi = {
   },
 
   /**
-   * Список підписок/друзів іншого користувача (GET /users/:username/following або /users/:username/friends).
-   * Якщо бекенд не має такого ендпоінту — запит поверне 404, тоді список залишиться порожнім.
-   */
-  getUserFollowing(username) {
-    const raw = String(username ?? '').trim();
-    const value = raw.startsWith('@') ? raw.slice(1) : raw;
-    if (!value) return Promise.reject(new Error('username required'));
-    return api.get(`/users/${encodeURIComponent(value)}/following`);
-  },
-
-  /** Альтернатива: GET /users/:username/friends (якщо бекенд віддає список саме так) */
-  getUserFriends(username) {
-    const raw = String(username ?? '').trim();
-    const value = raw.startsWith('@') ? raw.slice(1) : raw;
-    if (!value) return Promise.reject(new Error('username required'));
-    return api.get(`/users/${encodeURIComponent(value)}/friends`);
-  },
-
-  /**
    * Список підписників (followers) з полями isFollowingMe, amIFollowing, isFriend, isVip.
    * Відповідь: { followers: [{ _id, firstName, lastName, avatar, isFollowingMe, amIFollowing, isFriend, isVip }, ...] }.
    */

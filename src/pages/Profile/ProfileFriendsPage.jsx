@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { usersApi } from "../../services/usersApi";
-import { getFriendsFromUser } from "../../utils/profileFriends";
+import { getFriendsFromUser, hasFriendsData } from "../../utils/profileFriends";
 import { getProfileRouteHandle } from "../../utils/profileFriendNav";
 import { LuCloudOff, LuSearchX, LuUsers } from "react-icons/lu";
 import FriendsListRows from "../../components/Friends/FriendsListRows";
@@ -57,6 +57,7 @@ export default function ProfileFriendsPage() {
         const data = res?.data ?? res;
         setProfileUser(data);
         setFriends(getFriendsFromUser(data));
+        if (!hasFriendsData(data)) setError("load_error");
       })
       .catch((e) => {
         setError(e?.response?.status === 404 ? "not_found" : "load_error");
