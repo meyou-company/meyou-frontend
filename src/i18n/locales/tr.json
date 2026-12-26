@@ -2455,7 +2455,39 @@
       "confirmReject": "\"{{title}}\" reddedilsin mi?",
       "confirmBlock": "\"{{title}}\" engellensin mi? Artık çalınamaz.",
       "reasonRequired": "Neden (zorunlu)",
-      "reasonTooShort": "Neden en az 3 karakter olmalı"
+      "reasonTooShort": "Neden en az 3 karakter olmalı",
+      "listen": "Dinle",
+      "stopListening": "Durdur",
+      "listenError": "Parça çalınamadı. Tekrar deneyin.",
+      "changed": "Siz incelerken parça değişti. Veriler güncellendi, lütfen yeniden kontrol edin.",
+      "tabs": {
+        "tracks": "Parçalar",
+        "reports": "Şikâyetler"
+      },
+      "reports": {
+        "contact": "İletişim",
+        "guest": "Ziyaretçi",
+        "track": "Parça",
+        "note": "Dahili not (isteğe bağlı)",
+        "take": "İncelemeye al",
+        "resolve": "Çöz",
+        "dismiss": "Şikâyeti reddet",
+        "reopen": "Yeniden aç",
+        "hint": "Şikâyet parçayı otomatik olarak engellemez. Parça hakkında kararı moderatör verir.",
+        "status": {
+          "OPEN": "Yeni",
+          "REVIEWING": "İnceleniyor",
+          "RESOLVED": "Çözüldü",
+          "DISMISSED": "Reddedildi"
+        },
+        "reasons": {
+          "COPYRIGHT": "Telif hakkı ihlali",
+          "UNAUTHORIZED_USE": "İzinsiz kullanım",
+          "FALSE_ARTIST": "Yanlış sanatçı",
+          "INAPPROPRIATE": "Uygunsuz içerik",
+          "OTHER": "Diğer"
+        }
+      }
     },
     "contentReports": {
       "tabs": {
@@ -3809,7 +3841,7 @@
       "audioFormats": "MP3, WAV, M4A · en fazla 50 MB",
       "chooseCover": "Kapak görseli",
       "replaceCover": "Kapağı değiştir",
-      "coverFormats": "JPG, PNG · en fazla 10 MB",
+      "coverFormats": "JPG, PNG · en fazla 5 MB",
       "songTitle": "Şarkı adı *",
       "artistName": "Sanatçı *",
       "album": "Albüm (isteğe bağlı)",
@@ -3850,8 +3882,22 @@
         "audioRequired": "Bir ses dosyası seçin",
         "titleRequired": "Şarkı adını girin",
         "artistRequired": "Sanatçı adını girin",
-        "rightsRequired": "Telif beyanını onaylayın"
-      }
+        "rightsRequired": "Telif beyanını onaylayın",
+        "audioFormat": "Yalnızca MP3, WAV ve M4A dosyaları desteklenir",
+        "audioTooLarge": "Ses dosyası çok büyük. En fazla 50 MB",
+        "coverTooLarge": "Kapak görseli çok büyük. En fazla 5 MB",
+        "coverFormat": "Kapak görseli JPG, PNG veya WebP biçiminde olmalı"
+      },
+      "editReviewHint": "Onaylanmış bir parçanın adını, sanatçısını, albümünü veya kapağını değiştirirseniz parça yeniden incelemeye gider ve onaylanana kadar katalogdan çıkar.",
+      "editTitle": "Parçayı düzenle",
+      "saved": "Değişiklikler kaydedildi",
+      "problem": {
+        "tooLarge": "Dosya izin verilen boyutu aşıyor.",
+        "tooLong": "Parça 20 dakikadan uzun.",
+        "other": "Dosya işlenemedi. Parçayı silip yeniden yükleyin."
+      },
+      "successNoCover": "Parça işlenmek üzere gönderildi ancak kapak eklenemedi",
+      "coverFailed": "Kapak eklenemedi"
     },
     "player": {
       "aria": "Müzik çalar",

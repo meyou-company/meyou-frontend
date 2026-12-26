@@ -2463,7 +2463,39 @@
       "confirmReject": "Zamítnout „{{title}}“?",
       "confirmBlock": "Zablokovat „{{title}}“? Skladbu už nebude možné přehrát.",
       "reasonRequired": "Důvod (povinné)",
-      "reasonTooShort": "Důvod musí mít alespoň 3 znaky"
+      "reasonTooShort": "Důvod musí mít alespoň 3 znaky",
+      "listen": "Přehrát",
+      "stopListening": "Zastavit",
+      "listenError": "Skladbu se nepodařilo přehrát. Zkuste to znovu.",
+      "changed": "Skladba se během kontroly změnila. Údaje jsou aktualizované, zkontrolujte ji znovu.",
+      "tabs": {
+        "tracks": "Skladby",
+        "reports": "Nahlášení"
+      },
+      "reports": {
+        "contact": "Kontakt",
+        "guest": "Host",
+        "track": "Skladba",
+        "note": "Interní poznámka (nepovinné)",
+        "take": "Začít řešit",
+        "resolve": "Vyřešit",
+        "dismiss": "Zamítnout nahlášení",
+        "reopen": "Znovu otevřít",
+        "hint": "Nahlášení skladbu automaticky neblokuje. O skladbě rozhoduje moderátor.",
+        "status": {
+          "OPEN": "Nové",
+          "REVIEWING": "V řešení",
+          "RESOLVED": "Vyřešeno",
+          "DISMISSED": "Zamítnuto"
+        },
+        "reasons": {
+          "COPYRIGHT": "Porušení autorských práv",
+          "UNAUTHORIZED_USE": "Neoprávněné použití",
+          "FALSE_ARTIST": "Nepravdivý interpret",
+          "INAPPROPRIATE": "Nevhodný obsah",
+          "OTHER": "Jiné"
+        }
+      }
     },
     "contentReports": {
       "tabs": {
@@ -3821,7 +3853,7 @@
       "audioFormats": "MP3, WAV, M4A · do 50 MB",
       "chooseCover": "Obal skladby",
       "replaceCover": "Vyměnit obal",
-      "coverFormats": "JPG, PNG · do 10 MB",
+      "coverFormats": "JPG, PNG · do 5 MB",
       "songTitle": "Název skladby *",
       "artistName": "Interpret *",
       "album": "Album (volitelné)",
@@ -3862,8 +3894,22 @@
         "audioRequired": "Vyberte audio soubor",
         "titleRequired": "Zadejte název skladby",
         "artistRequired": "Zadejte jméno interpreta",
-        "rightsRequired": "Potvrďte prohlášení o autorských právech"
-      }
+        "rightsRequired": "Potvrďte prohlášení o autorských právech",
+        "audioFormat": "Podporovány jsou pouze soubory MP3, WAV a M4A",
+        "audioTooLarge": "Zvukový soubor je příliš velký. Maximum je 50 MB",
+        "coverTooLarge": "Obal je příliš velký. Maximum je 5 MB",
+        "coverFormat": "Obal musí být ve formátu JPG, PNG nebo WebP"
+      },
+      "editReviewHint": "Když u schválené skladby změníte název, interpreta, album nebo obal, půjde znovu ke kontrole a do schválení zmizí z katalogu.",
+      "editTitle": "Upravit skladbu",
+      "saved": "Změny uloženy",
+      "problem": {
+        "tooLarge": "Soubor překračuje povolenou velikost.",
+        "tooLong": "Skladba je delší než 20 minut.",
+        "other": "Soubor se nepodařilo zpracovat. Smažte skladbu a nahrajte ji znovu."
+      },
+      "successNoCover": "Skladba byla odeslána ke zpracování, ale obal se nepodařilo přidat",
+      "coverFailed": "Obal se nepodařilo přidat"
     },
     "player": {
       "aria": "Hudební přehrávač",

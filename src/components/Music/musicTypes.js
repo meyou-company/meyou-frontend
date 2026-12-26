@@ -53,3 +53,12 @@ export const MUSIC_UPLOAD_STATUS_KEY = {
   REMOVED: 'removed',
   FAILED: 'failed',
 };
+
+/** The server refuses to change these (a blocked track) or there is no finished file to describe. */
+export const MUSIC_UPLOAD_NOT_EDITABLE = new Set(['BLOCKED', 'REMOVED', 'UPLOADING', 'FAILED']);
+
+/** Processing problem (English text of the server) → `musicUi.upload.problem.*`. */
+export function musicUploadProblemKey(processingError) {
+  if (/size/i.test(processingError)) return 'tooLarge';
+  return /duration/i.test(processingError) ? 'tooLong' : 'other';
+}

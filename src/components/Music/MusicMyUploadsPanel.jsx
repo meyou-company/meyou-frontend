@@ -1,6 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { MusicIconUpload } from './MusicIcons';
-import { MUSIC_UPLOAD_STATUS_KEY } from './musicTypes';
+import {
+  MUSIC_UPLOAD_NOT_EDITABLE,
+  MUSIC_UPLOAD_STATUS_KEY,
+  musicUploadProblemKey,
+} from './musicTypes';
 import './MusicMyUploadsPanel.scss';
 
 export default function MusicMyUploadsPanel({
@@ -53,16 +57,20 @@ export default function MusicMyUploadsPanel({
                   <div className="musicMyUploads__reason">{row.rejectionReason}</div>
                 ) : null}
                 {row.processingError ? (
-                  <div className="musicMyUploads__reason">{row.processingError}</div>
+                  <div className="musicMyUploads__reason">
+                    {t(`musicUi.upload.problem.${musicUploadProblemKey(row.processingError)}`)}
+                  </div>
                 ) : null}
               </div>
               <div className="musicMyUploads__actions">
                 <button type="button" onClick={() => onRefresh?.(row)}>
                   {t('musicUi.upload.actions.refresh')}
                 </button>
-                <button type="button" onClick={() => onEdit?.(row)}>
-                  {t('musicUi.upload.actions.edit')}
-                </button>
+                {MUSIC_UPLOAD_NOT_EDITABLE.has(row.moderationStatus) ? null : (
+                  <button type="button" onClick={() => onEdit?.(row)}>
+                    {t('musicUi.upload.actions.edit')}
+                  </button>
+                )}
                 {row.moderationStatus === 'REJECTED' ? (
                   <button type="button" onClick={() => onResubmit?.(row)}>
                     {t('musicUi.upload.actions.resubmit')}

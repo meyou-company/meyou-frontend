@@ -227,7 +227,8 @@
   color: #92400e;
 }
 
-.adminStatus--REVIEWED {
+.adminStatus--REVIEWED,
+.adminStatus--REVIEWING {
   background: #dbeafe;
   color: #1d4ed8;
 }
@@ -240,6 +241,11 @@
 .adminStatus--IN_PROGRESS {
   background: #dbeafe;
   color: #1d4ed8;
+}
+
+.adminStatus--RESOLVED {
+  background: #dcfce7;
+  color: #166534;
 }
 
 .adminStatus--ANSWERED {
@@ -922,4 +928,87 @@
   margin: 8px 0 0;
   padding-inline-start: 18px;
   font-size: 0.875rem;
+}
+
+/* Music moderation: tracks and reports. */
+.adminMusic h1 {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.adminMusic__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.adminMusic__filters select,
+.adminMusic__filters input {
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+}
+
+.adminMusic__filters input {
+  flex: 1 1 200px;
+}
+
+.adminMusic__list {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adminMusic__row {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.adminMusic__cover {
+  float: inline-end;
+  width: 72px;
+  height: 72px;
+  margin-inline-start: 12px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.adminMusic__listen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.adminMusic__audio {
+  flex: 1 1 220px;
+  max-width: 420px;
+}
+
+.adminMusic__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.adminMusic__actions .adminField {
+  flex: 1 1 100%;
+}
+
+.adminMusic__error {
+  color: #dc2626;
 }

@@ -2459,7 +2459,39 @@
       "confirmReject": "Refuser « {{title}} » ?",
       "confirmBlock": "Bloquer « {{title}} » ? Le titre ne pourra plus être écouté.",
       "reasonRequired": "Motif (obligatoire)",
-      "reasonTooShort": "Le motif doit contenir au moins 3 caractères"
+      "reasonTooShort": "Le motif doit contenir au moins 3 caractères",
+      "listen": "Écouter",
+      "stopListening": "Arrêter",
+      "listenError": "Impossible de lire le morceau. Réessayez.",
+      "changed": "Le morceau a changé pendant votre examen. Les données sont à jour, vérifiez à nouveau.",
+      "tabs": {
+        "tracks": "Morceaux",
+        "reports": "Signalements"
+      },
+      "reports": {
+        "contact": "Coordonnées",
+        "guest": "Visiteur",
+        "track": "Morceau",
+        "note": "Note interne (facultatif)",
+        "take": "Prendre en charge",
+        "resolve": "Résoudre",
+        "dismiss": "Rejeter le signalement",
+        "reopen": "Rouvrir",
+        "hint": "Un signalement ne bloque pas automatiquement le morceau. La décision revient à un modérateur.",
+        "status": {
+          "OPEN": "Nouveau",
+          "REVIEWING": "En cours",
+          "RESOLVED": "Résolu",
+          "DISMISSED": "Rejeté"
+        },
+        "reasons": {
+          "COPYRIGHT": "Atteinte au droit d’auteur",
+          "UNAUTHORIZED_USE": "Utilisation non autorisée",
+          "FALSE_ARTIST": "Faux artiste",
+          "INAPPROPRIATE": "Contenu inapproprié",
+          "OTHER": "Autre"
+        }
+      }
     },
     "contentReports": {
       "tabs": {
@@ -3815,7 +3847,7 @@
       "audioFormats": "MP3, WAV, M4A · jusqu’à 50 Mo",
       "chooseCover": "Pochette",
       "replaceCover": "Remplacer la pochette",
-      "coverFormats": "JPG, PNG · jusqu’à 10 Mo",
+      "coverFormats": "JPG, PNG · jusqu’à 5 Mo",
       "songTitle": "Titre du morceau *",
       "artistName": "Artiste *",
       "album": "Album (facultatif)",
@@ -3856,8 +3888,22 @@
         "audioRequired": "Sélectionnez un fichier audio",
         "titleRequired": "Saisissez le titre",
         "artistRequired": "Saisissez le nom de l’artiste",
-        "rightsRequired": "Confirmez la déclaration sur les droits d’auteur"
-      }
+        "rightsRequired": "Confirmez la déclaration sur les droits d’auteur",
+        "audioFormat": "Seuls les fichiers MP3, WAV et M4A sont pris en charge",
+        "audioTooLarge": "Le fichier audio est trop volumineux. Maximum : 50 Mo",
+        "coverTooLarge": "La pochette est trop volumineuse. Maximum : 5 Mo",
+        "coverFormat": "La pochette doit être une image JPG, PNG ou WebP"
+      },
+      "editReviewHint": "Si vous modifiez le titre, l’artiste, l’album ou la pochette d’un morceau approuvé, il repasse en modération et quitte le catalogue jusqu’à son approbation.",
+      "editTitle": "Modifier le morceau",
+      "saved": "Modifications enregistrées",
+      "problem": {
+        "tooLarge": "Le fichier dépasse la taille autorisée.",
+        "tooLong": "Le morceau dure plus de 20 minutes.",
+        "other": "Le fichier n’a pas pu être traité. Supprimez le morceau et importez-le à nouveau."
+      },
+      "successNoCover": "Le morceau a été envoyé pour traitement, mais la pochette n’a pas pu être ajoutée",
+      "coverFailed": "Impossible d’ajouter la pochette"
     },
     "player": {
       "aria": "Lecteur de musique",

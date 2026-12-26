@@ -52,11 +52,36 @@ export function useMusicUploads({ enabled = true } = {}) {
     setItems((prev) => prev.filter((x) => x.id !== trackId));
   }, []);
 
+  const deleteUpload = useCallback(
+    async (trackId) => {
+      try {
+        await musicUploadApi.deleteUpload(trackId);
+        removeLocal(trackId);
+      } catch (err) {
+        toastErr(err, t);
+      }
+    },
+    [removeLocal, t],
+  );
+
+  const resubmit = useCallback(
+    async (trackId) => {
+      try {
+        await musicUploadApi.resubmit(trackId);
+        await refreshOne(trackId);
+      } catch (err) {
+        toastErr(err, t);
+      }
+    },
+    [refreshOne, t],
+  );
+
   return {
     items,
     loading,
     loadUploads,
     refreshOne,
-    removeLocal,
+    deleteUpload,
+    resubmit,
   };
 }

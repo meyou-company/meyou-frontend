@@ -2459,7 +2459,39 @@
       "confirmReject": "¿Rechazar «{{title}}»?",
       "confirmBlock": "¿Bloquear «{{title}}»? Ya no se podrá reproducir.",
       "reasonRequired": "Motivo (obligatorio)",
-      "reasonTooShort": "El motivo debe tener al menos 3 caracteres"
+      "reasonTooShort": "El motivo debe tener al menos 3 caracteres",
+      "listen": "Escuchar",
+      "stopListening": "Detener",
+      "listenError": "No se pudo reproducir la canción. Inténtalo de nuevo.",
+      "changed": "La canción cambió mientras la revisabas. Los datos están actualizados, compruébala de nuevo.",
+      "tabs": {
+        "tracks": "Canciones",
+        "reports": "Denuncias"
+      },
+      "reports": {
+        "contact": "Contacto",
+        "guest": "Invitado",
+        "track": "Canción",
+        "note": "Nota interna (opcional)",
+        "take": "Empezar revisión",
+        "resolve": "Resolver",
+        "dismiss": "Desestimar denuncia",
+        "reopen": "Reabrir",
+        "hint": "Una denuncia no bloquea la canción automáticamente. Un moderador decide sobre la canción.",
+        "status": {
+          "OPEN": "Nueva",
+          "REVIEWING": "En revisión",
+          "RESOLVED": "Resuelta",
+          "DISMISSED": "Desestimada"
+        },
+        "reasons": {
+          "COPYRIGHT": "Infracción de derechos de autor",
+          "UNAUTHORIZED_USE": "Uso no autorizado",
+          "FALSE_ARTIST": "Artista falso",
+          "INAPPROPRIATE": "Contenido inapropiado",
+          "OTHER": "Otro"
+        }
+      }
     },
     "contentReports": {
       "tabs": {
@@ -3815,7 +3847,7 @@
       "audioFormats": "MP3, WAV, M4A · hasta 50 MB",
       "chooseCover": "Portada",
       "replaceCover": "Reemplazar portada",
-      "coverFormats": "JPG, PNG · hasta 10 MB",
+      "coverFormats": "JPG, PNG · hasta 5 MB",
       "songTitle": "Título de la canción *",
       "artistName": "Artista *",
       "album": "Álbum (opcional)",
@@ -3856,8 +3888,22 @@
         "audioRequired": "Selecciona un archivo de audio",
         "titleRequired": "Introduce el título",
         "artistRequired": "Introduce el nombre del artista",
-        "rightsRequired": "Confirma la declaración de derechos de autor"
-      }
+        "rightsRequired": "Confirma la declaración de derechos de autor",
+        "audioFormat": "Solo se admiten archivos MP3, WAV y M4A",
+        "audioTooLarge": "El archivo de audio es demasiado grande. El máximo es 50 MB",
+        "coverTooLarge": "La portada es demasiado grande. El máximo es 5 MB",
+        "coverFormat": "La portada debe ser una imagen JPG, PNG o WebP"
+      },
+      "editReviewHint": "Si cambias el título, el artista, el álbum o la portada de una canción aprobada, volverá a revisión y saldrá del catálogo hasta que se apruebe de nuevo.",
+      "editTitle": "Editar canción",
+      "saved": "Cambios guardados",
+      "problem": {
+        "tooLarge": "El archivo supera el tamaño permitido.",
+        "tooLong": "La canción dura más de 20 minutos.",
+        "other": "No se pudo procesar el archivo. Elimina la canción y vuelve a subirla."
+      },
+      "successNoCover": "La canción se envió para su procesamiento, pero no se pudo añadir la portada",
+      "coverFailed": "No se pudo añadir la portada"
     },
     "player": {
       "aria": "Reproductor de música",

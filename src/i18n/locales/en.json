@@ -372,7 +372,7 @@
       "audioFormats": "MP3, WAV, M4A · up to 50 MB",
       "chooseCover": "Song cover",
       "replaceCover": "Replace cover",
-      "coverFormats": "JPG, PNG · up to 10 MB",
+      "coverFormats": "JPG, PNG · up to 5 MB",
       "songTitle": "Song title *",
       "artistName": "Artist *",
       "album": "Album (optional)",
@@ -413,8 +413,22 @@
         "audioRequired": "Select an audio file",
         "titleRequired": "Enter the song title",
         "artistRequired": "Enter the artist name",
-        "rightsRequired": "Confirm your copyright declaration"
-      }
+        "rightsRequired": "Confirm your copyright declaration",
+        "audioFormat": "Only MP3, WAV and M4A files are supported",
+        "audioTooLarge": "The audio file is too large. The maximum is 50 MB",
+        "coverTooLarge": "The cover is too large. The maximum is 5 MB",
+        "coverFormat": "The cover must be a JPG, PNG or WebP image"
+      },
+      "editReviewHint": "If you change the title, artist, album or cover of an approved track, it goes back to review and leaves the catalog until it is approved again.",
+      "editTitle": "Edit track",
+      "saved": "Changes saved",
+      "problem": {
+        "tooLarge": "The file exceeds the allowed size.",
+        "tooLong": "The track is longer than 20 minutes.",
+        "other": "The file could not be processed. Delete the track and upload it again."
+      },
+      "successNoCover": "The track was sent for processing, but the cover could not be added",
+      "coverFailed": "Could not add the cover"
     },
     "player": {
       "aria": "Music player",
@@ -2864,7 +2878,39 @@
       "confirmReject": "Reject \"{{title}}\"?",
       "confirmBlock": "Block \"{{title}}\"? It can no longer be played.",
       "reasonRequired": "Reason (required)",
-      "reasonTooShort": "The reason needs at least 3 characters"
+      "reasonTooShort": "The reason needs at least 3 characters",
+      "listen": "Listen",
+      "stopListening": "Stop",
+      "listenError": "Could not play the track. Try again.",
+      "changed": "The track changed while you were reviewing it. The data is updated, please check again.",
+      "tabs": {
+        "tracks": "Tracks",
+        "reports": "Reports"
+      },
+      "reports": {
+        "contact": "Contact",
+        "guest": "Guest",
+        "track": "Track",
+        "note": "Internal note (optional)",
+        "take": "Start review",
+        "resolve": "Resolve",
+        "dismiss": "Dismiss report",
+        "reopen": "Reopen",
+        "hint": "A report does not block the track automatically. A moderator decides about the track.",
+        "status": {
+          "OPEN": "New",
+          "REVIEWING": "In review",
+          "RESOLVED": "Resolved",
+          "DISMISSED": "Dismissed"
+        },
+        "reasons": {
+          "COPYRIGHT": "Copyright infringement",
+          "UNAUTHORIZED_USE": "Unauthorized use",
+          "FALSE_ARTIST": "False artist",
+          "INAPPROPRIATE": "Inappropriate content",
+          "OTHER": "Other"
+        }
+      }
     },
     "feedback": {
       "title": "Suggestions / Feedback",

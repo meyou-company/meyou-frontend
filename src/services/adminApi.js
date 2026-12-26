@@ -190,11 +190,32 @@ export const adminApi = {
     return data;
   },
 
-  async moderateMusicTrack(trackId, action, reason) {
+  /** `expectedUpdatedAt`: the version the moderator looked at; the server answers 409 when the track changed since. */
+  async moderateMusicTrack(trackId, action, reason, expectedUpdatedAt) {
     const { data } = await api.post(apiPath(`/admin/music/tracks/${encodeURIComponent(trackId)}/moderate`), {
       action,
       reason,
+      expectedUpdatedAt,
     });
+    return data;
+  },
+
+  /** A short-lived link to the file of a track in any status (moderators only). */
+  async getMusicTrackAudio(trackId) {
+    const { data } = await api.get(apiPath(`/admin/music/tracks/${encodeURIComponent(trackId)}/audio`));
+    return data;
+  },
+
+  async listMusicReports({ status, page = 1, limit = 20 } = {}) {
+    const { data } = await api.get(apiPath('/admin/music/reports'), { params: { status, page, limit } });
+    return data;
+  },
+
+  async updateMusicReportStatus(reportId, status, note) {
+    const { data } = await api.patch(
+      apiPath(`/admin/music/reports/${encodeURIComponent(reportId)}/status`),
+      { status, note: note || undefined },
+    );
     return data;
   },
 
