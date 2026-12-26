@@ -1,0 +1,130 @@
+/* Consent of the Luna chat. Colours come from the place it is shown in: the Luna panel or the settings page. */
+.lunaConsent__text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-wrap: anywhere;
+
+  h3 {
+    margin: 0;
+    font-size: 1em;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* `section`: stronger than the reset of `.lunaAs ul`. */
+  section ul {
+    margin: 0;
+    padding: 0;
+    padding-inline-start: 20px;
+    list-style: disc;
+  }
+
+  li + li {
+    margin-top: 4px;
+  }
+}
+
+.lunaConsent__policy {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lunaConsent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  > button {
+    flex: 1 1 140px;
+  }
+}
+
+.lunaConsent__error {
+  margin: 0 0 8px;
+}
+
+/* In the panel */
+.lunaAs .lunaConsent {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 0;
+
+  > * {
+    flex-shrink: 0;
+  }
+
+  h2 {
+    text-align: center;
+  }
+
+  .lunaConsent__foot {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin: 0 -14px;
+    padding: 10px 14px max(12px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--luna-line);
+    background: var(--luna-bg);
+  }
+
+  .lunaConsent__error {
+    color: var(--luna-danger);
+  }
+}
+
+.lunaConsent__avatar {
+  align-self: center;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.lunaConsentBar {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 12px 14px max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--luna-line);
+  background: var(--luna-bar);
+  color: var(--luna-text);
+  font-size: 14px;
+  line-height: 1.4;
+
+  p {
+    flex: 1 1 200px;
+    margin: 0;
+  }
+
+  button {
+    flex: 1 0 auto;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 12px;
+    background: #6d28d9;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+}

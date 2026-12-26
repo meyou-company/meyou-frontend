@@ -1635,7 +1635,9 @@
     "CONTENT_ACTION_MFA_REQUIRED": "Las acciones sobre el contenido solo están disponibles en una sesión con verificación en dos pasos. Actívala o vuelve a iniciar sesión con un código.",
     "CONTENT_ACTION_AUDIT_REQUIRED": "Las acciones sobre el contenido no están disponibles mientras el registro de administradores esté desactivado.",
     "CONTENT_ACTION_CONFLICT": "El contenido o la denuncia ya cambió. Los datos se actualizaron: revisa y repite si hace falta.",
-    "CONTENT_EVIDENCE_NOT_SECURED": "No se puede eliminar definitivamente hasta guardar las pruebas por completo. El contenido se puede ocultar."
+    "CONTENT_EVIDENCE_NOT_SECURED": "No se puede eliminar definitivamente hasta guardar las pruebas por completo. El contenido se puede ocultar.",
+    "LUNA_AI_CONSENT_REQUIRED": "Para escribir a Lun, acepta primero que tus datos se envíen a OpenAI",
+    "LUNA_AI_CONSENT_OUTDATED": "Las condiciones del envío de datos a OpenAI han cambiado. Léelas y vuelve a decidir"
   },
   "gifts": {
     "loadMore": "Cargar más",
@@ -3465,7 +3467,41 @@
       "content": "Planifica y crea contenido contigo",
       "privacy": "El chat funciona sin acceso a tu perfil. Puedes cambiar de personaje cuando quieras: tus chats y ajustes se conservan."
     },
-    "textLimit": "Máximo {{max}} caracteres"
+    "textLimit": "Máximo {{max}} caracteres",
+    "aiConsent": {
+      "title": "El chat con Lun y tus datos",
+      "lead": "Las respuestas de Lun las crea OpenAI, un proveedor externo de IA. Para escribir a Lun, debes aceptar que los datos descritos a continuación se envíen a OpenAI.",
+      "sentTitle": "Qué se envía a OpenAI",
+      "sentMessages": "Tu mensaje y varios mensajes recientes de este chat, incluidos los escritos antes.",
+      "sentPhotos": "Las fotos que añades al chat, incluidas algunas recientes.",
+      "sentVoice": "Tu grabación de voz, para convertirla en texto.",
+      "sentLanguage": "El idioma de la aplicación.",
+      "whyTitle": "Para qué",
+      "why": "Para que Lun pueda responderte, entender tus fotos y convertir la voz en texto. Los datos solo se envían cuando envías un mensaje o una grabación de voz.",
+      "notAdded": "LUNMEYO no añade a la solicitud tu nombre, tu correo ni el identificador de tu cuenta. Pero OpenAI recibe todo lo que tú escribas, muestres o digas. No envíes contraseñas, datos de tarjetas ni otra información sensible.",
+      "keepsTitle": "Qué ocurre con los datos enviados",
+      "keeps": "OpenAI puede conservar los datos recibidos durante un tiempo según sus propias condiciones. Los datos ya enviados a OpenAI no se pueden eliminar desde aquí.",
+      "withdrawTitle": "Puedes cambiar de opinión",
+      "withdraw": "Puedes retirar tu consentimiento en cualquier momento: Ajustes → {{place}}.",
+      "stays": "Sin tu consentimiento, Lun no responderá en el chat, pero el historial del chat y los créditos de IA se conservan, y el resto de LUNMEYO funciona como siempre.",
+      "record": "Se conserva un registro de cuándo diste o retiraste tu consentimiento hasta que se elimine tu cuenta.",
+      "separate": "El asistente personal de Lun tiene sus propios permisos.",
+      "policy": "Política de privacidad",
+      "accept": "Acepto",
+      "decline": "Ahora no",
+      "outdated": "Las condiciones del envío de datos han cambiado. Léelas de nuevo y vuelve a decidir. Hasta entonces no se envían mensajes nuevos.",
+      "bar": "Para escribir a Lun, debes aceptar que tus datos se envíen a OpenAI.",
+      "barAction": "Leer y decidir",
+      "settingsTitle": "El chat con Lun y OpenAI",
+      "on": "Aceptaste que los mensajes, fotos y grabaciones de voz del chat con Lun se envíen a OpenAI.",
+      "off": "Sin consentimiento: los datos del chat con Lun no se envían a OpenAI y Lun no responde allí.",
+      "read": "Ver las condiciones",
+      "revoke": "Retirar el consentimiento",
+      "revokeTitle": "¿Retirar el consentimiento para el chat con Lun?",
+      "revokeStops": "Los nuevos mensajes, fotos y grabaciones de voz no se enviarán a OpenAI y Lun no responderá en el chat. La respuesta que ya esté escribiendo se terminará.",
+      "revokeStays": "El historial del chat y los créditos de IA se conservan.",
+      "revoked": "Consentimiento retirado."
+    }
   },
   "lunmeyo": {
     "tabs": {

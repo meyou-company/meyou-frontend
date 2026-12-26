@@ -2183,7 +2183,9 @@
     "CONTENT_ACTION_MFA_REQUIRED": "Content actions are available only in a session signed in with two-factor authentication. Turn it on or sign in again with a code.",
     "CONTENT_ACTION_AUDIT_REQUIRED": "Content actions are unavailable while the admin action log is off.",
     "CONTENT_ACTION_CONFLICT": "The content or report has already changed. The data was refreshed: check it and try again if needed.",
-    "CONTENT_EVIDENCE_NOT_SECURED": "Permanent deletion is impossible until the evidence is fully saved. The content can be hidden."
+    "CONTENT_EVIDENCE_NOT_SECURED": "Permanent deletion is impossible until the evidence is fully saved. The content can be hidden.",
+    "LUNA_AI_CONSENT_REQUIRED": "To write to Lun, first agree to your data being sent to OpenAI",
+    "LUNA_AI_CONSENT_OUTDATED": "The terms of sending data to OpenAI have changed. Please read them and decide again"
   },
   "gifts": {
     "title": "Gifts",
@@ -4009,7 +4011,41 @@
       "content": "Plans and creates content with you",
       "privacy": "The chat works without access to your profile. You can change the character at any time: your chats and settings stay."
     },
-    "textLimit": "Up to {{max}} characters"
+    "textLimit": "Up to {{max}} characters",
+    "aiConsent": {
+      "title": "Chat with Lun and your data",
+      "lead": "Lun’s answers are created by OpenAI, an external AI provider. To write to Lun, you need to agree that the data described below is sent to OpenAI.",
+      "sentTitle": "What is sent to OpenAI",
+      "sentMessages": "Your message and several recent messages of this chat, including ones written earlier.",
+      "sentPhotos": "Photos you add to the chat, including a few recent ones.",
+      "sentVoice": "Your voice recording, to turn it into text.",
+      "sentLanguage": "The language of the app.",
+      "whyTitle": "Why",
+      "why": "So that Lun can answer you, understand your photos and turn voice into text. Data is sent only when you send a message or a voice recording.",
+      "notAdded": "LUNMEYO does not add your name, email or account ID to the request. But OpenAI receives everything you write, show or say yourself. Do not send passwords, card details or other sensitive information.",
+      "keepsTitle": "What happens to the data sent",
+      "keeps": "OpenAI may keep received data for a time under its own terms. Data already sent to OpenAI cannot be deleted from here.",
+      "withdrawTitle": "You can change your mind",
+      "withdraw": "You can withdraw your consent at any time: Settings → {{place}}.",
+      "stays": "Without your consent Lun will not answer in the chat, but your chat history and AI credits stay, and the rest of LUNMEYO works as usual.",
+      "record": "A record of when you gave or withdrew your consent is kept until your account is deleted.",
+      "separate": "Lun’s personal assistant has its own permissions.",
+      "policy": "Privacy policy",
+      "accept": "I agree",
+      "decline": "Not now",
+      "outdated": "The terms of the data transfer have changed. Please read them again and decide once more. Until then no new messages are sent.",
+      "bar": "To write to Lun, you need to agree to your data being sent to OpenAI.",
+      "barAction": "Read and decide",
+      "settingsTitle": "Chat with Lun and OpenAI",
+      "on": "You agreed that messages, photos and voice recordings from the chat with Lun are sent to OpenAI.",
+      "off": "No consent: data from the chat with Lun is not sent to OpenAI, and Lun does not answer there.",
+      "read": "View the terms",
+      "revoke": "Withdraw consent",
+      "revokeTitle": "Withdraw consent for the chat with Lun?",
+      "revokeStops": "New messages, photos and voice recordings will not be sent to OpenAI, and Lun will not answer in the chat. An answer it is already writing will be finished.",
+      "revokeStays": "Your chat history and AI credits stay.",
+      "revoked": "Consent withdrawn."
+    }
   },
   "lunmeyo": {
     "tabs": {

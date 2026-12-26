@@ -1635,7 +1635,9 @@
     "CONTENT_ACTION_MFA_REQUIRED": "İçerik işlemleri yalnızca iki adımlı doğrulamayla açılan oturumda yapılabilir. Etkinleştirin veya kodla yeniden giriş yapın.",
     "CONTENT_ACTION_AUDIT_REQUIRED": "Yönetici işlem kaydı kapalıyken içerik işlemleri kullanılamaz.",
     "CONTENT_ACTION_CONFLICT": "İçerik veya şikâyet zaten değişti. Veriler yenilendi: kontrol edin, gerekirse tekrar deneyin.",
-    "CONTENT_EVIDENCE_NOT_SECURED": "Kanıtlar tamamen kaydedilmeden kalıcı silme yapılamaz. İçerik gizlenebilir."
+    "CONTENT_EVIDENCE_NOT_SECURED": "Kanıtlar tamamen kaydedilmeden kalıcı silme yapılamaz. İçerik gizlenebilir.",
+    "LUNA_AI_CONSENT_REQUIRED": "Lun’a yazmak için önce verilerinizin OpenAI’a gönderilmesini kabul edin",
+    "LUNA_AI_CONSENT_OUTDATED": "OpenAI’a veri gönderme koşulları değişti. Lütfen okuyup yeniden karar verin"
   },
   "gifts": {
     "loadMore": "Daha fazla yükle",
@@ -3461,7 +3463,41 @@
       "content": "İçeriği sizinle birlikte planlar ve oluşturur",
       "privacy": "Sohbet, profilinize erişmeden çalışır. Karakteri istediğiniz zaman değiştirebilirsiniz: sohbetleriniz ve ayarlarınız kalır."
     },
-    "textLimit": "En fazla {{max}} karakter"
+    "textLimit": "En fazla {{max}} karakter",
+    "aiConsent": {
+      "title": "Lun ile sohbet ve verileriniz",
+      "lead": "Lun’un yanıtlarını harici bir yapay zekâ sağlayıcısı olan OpenAI oluşturur. Lun’a yazmak için aşağıda açıklanan verilerin OpenAI’a gönderilmesini kabul etmeniz gerekir.",
+      "sentTitle": "OpenAI’a neler gönderilir",
+      "sentMessages": "Mesajınız ve daha önce yazılanlar dahil bu sohbetin son birkaç mesajı.",
+      "sentPhotos": "Birkaç yeni tarihli fotoğraf dahil, sohbete eklediğiniz fotoğraflar.",
+      "sentVoice": "Metne dönüştürülmesi için ses kaydınız.",
+      "sentLanguage": "Uygulamanın dili.",
+      "whyTitle": "Neden",
+      "why": "Lun’un size yanıt verebilmesi, fotoğraflarınızı anlayabilmesi ve sesi metne dönüştürebilmesi için. Veriler yalnızca bir mesaj veya ses kaydı gönderdiğinizde iletilir.",
+      "notAdded": "LUNMEYO isteğe adınızı, e-postanızı veya hesap kimliğinizi eklemez. Ancak OpenAI sizin yazdığınız, gösterdiğiniz veya söylediğiniz her şeyi alır. Şifre, kart bilgisi veya başka hassas bilgiler göndermeyin.",
+      "keepsTitle": "Gönderilen verilere ne olur",
+      "keeps": "OpenAI aldığı verileri kendi koşullarına göre bir süre saklayabilir. OpenAI’a gönderilmiş veriler buradan silinemez.",
+      "withdrawTitle": "Fikrinizi değiştirebilirsiniz",
+      "withdraw": "Onayınızı istediğiniz zaman geri alabilirsiniz: Ayarlar → {{place}}.",
+      "stays": "Onayınız olmadan Lun sohbette yanıt vermez; ancak sohbet geçmişiniz ve yapay zekâ kredileriniz kalır, LUNMEYO’nun geri kalanı her zamanki gibi çalışır.",
+      "record": "Onayı ne zaman verdiğinizin veya geri aldığınızın kaydı, hesabınız silinene kadar saklanır.",
+      "separate": "Lun’un kişisel asistanının ayrı izinleri vardır.",
+      "policy": "Gizlilik politikası",
+      "accept": "Kabul ediyorum",
+      "decline": "Şimdi değil",
+      "outdated": "Veri aktarımı koşulları değişti. Lütfen yeniden okuyup tekrar karar verin. O zamana kadar yeni mesaj gönderilmez.",
+      "bar": "Lun’a yazmak için verilerinizin OpenAI’a gönderilmesini kabul etmeniz gerekir.",
+      "barAction": "Oku ve karar ver",
+      "settingsTitle": "Lun ile sohbet ve OpenAI",
+      "on": "Lun ile sohbetteki mesajların, fotoğrafların ve ses kayıtlarının OpenAI’a gönderilmesini kabul ettiniz.",
+      "off": "Onay yok: Lun ile sohbetteki veriler OpenAI’a gönderilmez ve Lun orada yanıt vermez.",
+      "read": "Koşulları görüntüle",
+      "revoke": "Onayı geri al",
+      "revokeTitle": "Lun ile sohbet için onay geri alınsın mı?",
+      "revokeStops": "Yeni mesajlar, fotoğraflar ve ses kayıtları OpenAI’a gönderilmez ve Lun sohbette yanıt vermez. Yazmakta olduğu yanıt tamamlanır.",
+      "revokeStays": "Sohbet geçmişiniz ve yapay zekâ kredileriniz kalır.",
+      "revoked": "Onay geri alındı."
+    }
   },
   "lunmeyo": {
     "tabs": {
