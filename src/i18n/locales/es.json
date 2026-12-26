@@ -1637,7 +1637,8 @@
     "CONTENT_ACTION_CONFLICT": "El contenido o la denuncia ya cambió. Los datos se actualizaron: revisa y repite si hace falta.",
     "CONTENT_EVIDENCE_NOT_SECURED": "No se puede eliminar definitivamente hasta guardar las pruebas por completo. El contenido se puede ocultar.",
     "LUNA_AI_CONSENT_REQUIRED": "Para escribir a Lun, acepta primero que tus datos se envíen a OpenAI",
-    "LUNA_AI_CONSENT_OUTDATED": "Las condiciones del envío de datos a OpenAI han cambiado. Léelas y vuelve a decidir"
+    "LUNA_AI_CONSENT_OUTDATED": "Las condiciones del envío de datos a OpenAI han cambiado. Léelas y vuelve a decidir",
+    "LUNA_CHAT_DISABLED": "El chat con Lun está desactivado temporalmente. Tu historial y tus créditos de IA se conservan."
   },
   "gifts": {
     "loadMore": "Cargar más",
@@ -2046,7 +2047,9 @@
         "notFound": "Este contenido ya no está disponible.",
         "self": "No puedes denunciar tu propio contenido.",
         "generic": "No se pudo enviar la denuncia. Revisa tu conexión e inténtalo de nuevo."
-      }
+      },
+      "titleLuna": "Denunciar una respuesta de Lun",
+      "privacyLuna": "Los moderadores de LUNMEYO reciben solo esta respuesta, el motivo, tu descripción y tu nombre en LUNMEYO. No añadimos tus preguntas, fotos ni el resto de la conversación. Se puede guardar una copia de la respuesta para revisar la denuncia, aunque elimines la conversación."
     }
   },
   "comments": {
@@ -2496,7 +2499,8 @@
         "stories": "Historias",
         "messages": "Mensajes",
         "posts": "Publicaciones",
-        "comments": "Comentarios"
+        "comments": "Comentarios",
+        "luna-messages": "Respuestas de Lun"
       },
       "storiesTitle": "Denuncias de historias",
       "storiesSubtitle": "Solo se muestra la historia denunciada.",
@@ -2568,7 +2572,11 @@
         "title": "Historial de revisión",
         "empty": "Aún no hay acciones",
         "loadError": "No se pudo cargar el historial"
-      }
+      },
+      "lunaSubtitle": "Solo se muestra la respuesta de la IA denunciada, sin la pregunta, las fotos ni el resto de la conversación.",
+      "lunaAnswer": "Respuesta de la IA",
+      "lunaAuthor": "Lun (IA)",
+      "lunaGone": "Eliminado junto con la conversación"
     },
     "conflict": {
       "label": "Se necesita otro administrador",
@@ -2640,7 +2648,8 @@
         "POST_REPORT": "Denuncia de publicación",
         "COMMENT_REPORT": "Denuncia de comentario",
         "POST": "Publicación",
-        "COMMENT": "Comentario"
+        "COMMENT": "Comentario",
+        "LUNA_MESSAGE_REPORT": "Denuncia de una respuesta de Lun"
       }
     },
     "evidence": {
@@ -3533,7 +3542,11 @@
       "revokeStops": "Los nuevos mensajes, fotos y grabaciones de voz no se enviarán a OpenAI y Lun no responderá en el chat. La respuesta que ya esté escribiendo se terminará.",
       "revokeStays": "El historial del chat y los créditos de IA se conservan.",
       "revoked": "Consentimiento retirado."
-    }
+    },
+    "mistakesNote": "Lun es una IA y puede equivocarse. Comprueba la información importante.",
+    "chatOff": "El chat con Lun está desactivado temporalmente. Tu historial y tus créditos de IA se conservan.",
+    "report": "Denunciar",
+    "reportAria": "Denunciar esta respuesta de Lun"
   },
   "lunmeyo": {
     "tabs": {
@@ -4124,7 +4137,8 @@
     "no_archived_stories_yet": "Aún no hay historias archivadas",
     "vip": "VIP",
     "post_reports_pending": "Denuncias de publicaciones pendientes",
-    "comment_reports_pending": "Denuncias de comentarios pendientes"
+    "comment_reports_pending": "Denuncias de comentarios pendientes",
+    "luna_reports_pending": "Denuncias de respuestas de Lun pendientes"
   },
   "music": {
     "title": "Música",

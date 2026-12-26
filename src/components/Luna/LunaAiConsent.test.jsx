@@ -177,6 +177,40 @@ describe('Consent before the first message to Luna', () => {
   });
 });
 
+describe('The chat is switched off on the server', () => {
+  const off = (messages) => ({ ...session(consent('ACTIVE'), messages), chatEnabled: false });
+
+  it('the history stays, writing is closed, nothing is asked', async () => {
+    await openPanel(off(OLD));
+    expect(screen.getByText('old message')).toBeTruthy();
+    expect(screen.getByText('luna.chatOff')).toBeTruthy();
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'luna.recordVoice' })).toBeNull();
+    nothingSent();
+  });
+
+  it('comes before the consent and hides the prompts', async () => {
+    await openPanel({ ...session(consent('OFF')), chatEnabled: false });
+    expect(screen.getByText('luna.chatOff')).toBeTruthy();
+    expect(screen.queryByText('luna.prompts.site')).toBeNull();
+    noButton('accept');
+    noButton('barAction');
+  });
+
+  it('switched off while writing: the message is kept and there again when the chat is back', async () => {
+    await openPanel(session(consent('ACTIVE'), OLD));
+    lunaApi.sendMessage.mockRejectedValueOnce(refusal('LUNA_CHAT_DISABLED', 503));
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'new question' } });
+    fireEvent.keyDown(screen.getByRole('textbox'), { key: 'Enter' });
+    expect(await screen.findByText('luna.chatOff')).toBeTruthy();
+    expect(screen.queryByText('new question')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'luna.retry' })).toBeNull();
+    await act(() => useLunaStore.getState().load());
+    expect((await screen.findByRole('textbox')).value).toBe('new question');
+    expect(lunaApi.sendMessage).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe('Consent of the chat in the privacy settings', () => {
   it('shows, withdraws after a question, and gives again only with the full text', async () => {
     lunaApi.getAiConsent.mockResolvedValue(consent('ACTIVE'));

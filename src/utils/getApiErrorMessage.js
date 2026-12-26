@@ -40,6 +40,7 @@ const MESSAGE_CODE_HINTS = [
   { pattern: /^LUNA_DAILY_LIMIT$/i, code: 'LUNA_DAILY_LIMIT' },
   { pattern: /^LUNA_MONTHLY_LIMIT$/i, code: 'LUNA_MONTHLY_LIMIT' },
   { pattern: /^LUNA_BUDGET_EXCEEDED$/i, code: 'LUNA_BUDGET_EXCEEDED' },
+  { pattern: /^LUNA_CHAT_DISABLED$/i, code: 'LUNA_CHAT_DISABLED' },
   { pattern: /^LUNA_BUSY$/i, code: 'LUNA_BUSY' },
   { pattern: /^LUNA_MEDIA_UNAVAILABLE$/i, code: 'LUNA_MEDIA_UNAVAILABLE' },
   { pattern: /^LUNA_IMAGE_INVALID$/i, code: 'LUNA_IMAGE_INVALID' },

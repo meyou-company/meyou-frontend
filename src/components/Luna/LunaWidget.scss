@@ -1062,6 +1062,29 @@ body.dark .lunaMenu__item--danger:focus-visible {
   background: var(--luna-hover);
 }
 
+.lunaActions {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.lunaMistakes {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 4px 14px;
+  background: var(--luna-bar);
+  color: var(--luna-muted);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* Hardly any height is left (a landscape phone with the keyboard): it belongs to the chat and the field. */
+@container luna (max-height: 260px) {
+  .lunaMistakes {
+    display: none;
+  }
+}
+
 .lunaCopy {
   display: inline-flex;
   align-items: center;

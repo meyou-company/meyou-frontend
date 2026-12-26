@@ -59,6 +59,7 @@ export function applyLunaSession(session, extra = {}) {
     demo: Boolean(session?.demo),
     quota: session?.quota ?? null,
     aiConsent: session?.aiConsent ?? null,
+    chatEnabled: session?.chatEnabled !== false,
     messages: session?.messages ?? [],
     conversations: supports ? session.conversations : [],
     conversationId: conversation?.id ?? null,
@@ -68,6 +69,7 @@ export function applyLunaSession(session, extra = {}) {
     canSearchAll: supports && session.features?.globalSearch === true,
     canStream: supports && session.features?.streaming === true && canReadStreams(),
     canStop: supports && session.features?.stopGeneration === true,
+    canReport: supports && session.features?.reportAnswer === true,
     ...extra,
   };
 }

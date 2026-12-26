@@ -1,6 +1,6 @@
 import { memo, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LuCopy, LuImageOff } from "react-icons/lu";
+import { LuCopy, LuFlag, LuImageOff } from "react-icons/lu";
 import { useLunaStore } from "../../zustand/useLunaStore";
 import { lunaMarkdownToHtml, normalizeLunaText } from "../../utils/lunaMarkdown";
 
@@ -48,8 +48,8 @@ function LunaPhoto({ messageId, url }) {
 /** Why an answer ends early. Known only until the chat is loaded again; its text ends with "…" in any case. */
 const CUT_NOTES = { stopped: "luna.stoppedNote", interrupted: "luna.interruptedNote" };
 
-/** Memoized: typing in the composer must not re-parse every message. */
-const LunaMessage = memo(function LunaMessage({ msg, onCopy }) {
+/** Memoized: typing in the composer must not re-parse every message. `onReport`: only for answers the server has saved. */
+const LunaMessage = memo(function LunaMessage({ msg, onCopy, onReport }) {
   const { t } = useTranslation();
   const bodyRef = useRef(null);
   const isAnswer = msg.role === "assistant";
@@ -84,15 +84,29 @@ const LunaMessage = memo(function LunaMessage({ msg, onCopy }) {
       </div>
       {CUT_NOTES[msg.outcome] ? <p className="lunaLive__status">{t(CUT_NOTES[msg.outcome])}</p> : null}
       {isAnswer && html ? (
-        <button
-          type="button"
-          className="lunaCopy"
-          aria-label={t("luna.copy")}
-          onClick={() => onCopy(normalizeLunaText(msg.text))}
-        >
-          <LuCopy size={15} aria-hidden="true" />
-          <span aria-hidden="true">{t("luna.copyShort")}</span>
-        </button>
+        <div className="lunaActions">
+          <button
+            type="button"
+            className="lunaCopy"
+            aria-label={t("luna.copy")}
+            onClick={() => onCopy(normalizeLunaText(msg.text))}
+          >
+            <LuCopy size={15} aria-hidden="true" />
+            <span aria-hidden="true">{t("luna.copyShort")}</span>
+          </button>
+          {onReport && !String(msg.id).startsWith("tmp-") ? (
+            <button
+              type="button"
+              className="lunaCopy"
+              data-luna-report={msg.id}
+              aria-label={t("luna.reportAria")}
+              onClick={() => onReport(msg.id)}
+            >
+              <LuFlag size={15} aria-hidden="true" />
+              <span aria-hidden="true">{t("luna.report")}</span>
+            </button>
+          ) : null}
+        </div>
       ) : null}
     </>
   );

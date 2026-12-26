@@ -126,6 +126,10 @@ export const useLunaStore = create((set, get) => ({
   aiConsent: null,
   consentBusy: false,
   consentError: null,
+  /** False while the chat is switched off on the server; an older server does not say it. */
+  chatEnabled: true,
+  /** The answer that is being reported. */
+  reportMessageId: null,
   messages: [],
   conversations: [],
   conversationId: null,
@@ -134,6 +138,7 @@ export const useLunaStore = create((set, get) => ({
   canSearchAll: false,
   canStream: false,
   canStop: false,
+  canReport: false,
   /** The answer that is being written: `clientNonce`, `text`, `stopping`, `recovering`, `note` (a text key). */
   live: null,
   searchAll: NO_SEARCH_ALL,
@@ -183,6 +188,8 @@ export const useLunaStore = create((set, get) => ({
       aiConsent: null,
       consentBusy: false,
       consentError: null,
+      chatEnabled: true,
+      reportMessageId: null,
       messages: [],
       conversations: [],
       conversationId: null,
@@ -191,6 +198,7 @@ export const useLunaStore = create((set, get) => ({
       canSearchAll: false,
       canStream: false,
       canStop: false,
+      canReport: false,
       live: null,
       searchAll: NO_SEARCH_ALL,
       found: null,
@@ -384,13 +392,23 @@ export const useLunaStore = create((set, get) => ({
       return false;
     }
   },
-  /** Withdrawn on another device, or the text has changed. True when `error` was about the consent. */
+  /**
+   * The consent was withdrawn on another device, its text has changed, or the chat was switched off on the server: nothing
+   * was sent or charged. True when `error` was one of these.
+   */
   noteConsentRefusal(error) {
+    if (error?.response?.data?.code === "LUNA_CHAT_DISABLED") {
+      set({ chatEnabled: false });
+      return true;
+    }
     const aiConsent = refusedConsent(error, get().aiConsent);
     if (!aiConsent) return false;
     consentCount += 1;
     set({ aiConsent });
     return true;
+  },
+  reportAnswer(messageId) {
+    set({ reportMessageId: messageId });
   },
   async chooseAppearance(appearance) {
     const epoch = lunaSessionEpoch;
@@ -738,6 +756,7 @@ export const useLunaStore = create((set, get) => ({
       if (epoch !== lunaSessionEpoch || !session) return;
       set((state) => ({
         quota: session.quota ?? null,
+        chatEnabled: session.chatEnabled !== false,
         ...(consentAt === consentCount ? { aiConsent: session.aiConsent ?? null } : {}),
         // Renamed, deleted or loaded again meanwhile: this list is the older one.
         ...(state.conversations === conversations && !state.mutating && Array.isArray(session.conversations)
