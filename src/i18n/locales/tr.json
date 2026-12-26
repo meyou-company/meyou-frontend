@@ -1637,7 +1637,8 @@
     "CONTENT_ACTION_CONFLICT": "İçerik veya şikâyet zaten değişti. Veriler yenilendi: kontrol edin, gerekirse tekrar deneyin.",
     "CONTENT_EVIDENCE_NOT_SECURED": "Kanıtlar tamamen kaydedilmeden kalıcı silme yapılamaz. İçerik gizlenebilir.",
     "LUNA_AI_CONSENT_REQUIRED": "Lun’a yazmak için önce verilerinizin OpenAI’a gönderilmesini kabul edin",
-    "LUNA_AI_CONSENT_OUTDATED": "OpenAI’a veri gönderme koşulları değişti. Lütfen okuyup yeniden karar verin"
+    "LUNA_AI_CONSENT_OUTDATED": "OpenAI’a veri gönderme koşulları değişti. Lütfen okuyup yeniden karar verin",
+    "LUNA_CHAT_DISABLED": "Lun ile sohbet geçici olarak kapalı. Geçmişiniz ve YZ kredileriniz korunuyor."
   },
   "gifts": {
     "loadMore": "Daha fazla yükle",
@@ -2044,7 +2045,9 @@
         "notFound": "Bu içerik artık mevcut değil.",
         "self": "Kendi içeriğinizi şikâyet edemezsiniz.",
         "generic": "Şikâyet gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin."
-      }
+      },
+      "titleLuna": "Lun’un yanıtını şikâyet et",
+      "privacyLuna": "LUNMEYO moderatörleri yalnızca bu yanıtı, nedeni, açıklamanızı ve LUNMEYO adınızı görür. Sorularınızı, fotoğraflarınızı ve konuşmanın geri kalanını eklemeyiz. Konuşmayı silseniz bile yanıtın bir kopyası şikâyetin incelenmesi için saklanabilir."
     }
   },
   "comments": {
@@ -2460,7 +2463,8 @@
         "stories": "Hikâyeler",
         "messages": "Mesajlar",
         "posts": "Gönderiler",
-        "comments": "Yorumlar"
+        "comments": "Yorumlar",
+        "luna-messages": "Lun’un yanıtları"
       },
       "storiesTitle": "Hikâye şikâyetleri",
       "storiesSubtitle": "Yalnızca şikâyet edilen hikâye gösterilir.",
@@ -2532,7 +2536,11 @@
         "title": "İnceleme geçmişi",
         "empty": "Henüz işlem yok",
         "loadError": "Geçmiş yüklenemedi"
-      }
+      },
+      "lunaSubtitle": "Yalnızca şikâyet edilen yapay zekâ yanıtı gösterilir; soru, fotoğraflar ve konuşmanın geri kalanı gösterilmez.",
+      "lunaAnswer": "Yapay zekâ yanıtı",
+      "lunaAuthor": "Lun (YZ)",
+      "lunaGone": "Konuşmayla birlikte silindi"
     },
     "conflict": {
       "label": "Başka bir yönetici gerekli",
@@ -2604,7 +2612,8 @@
         "POST_REPORT": "Gönderi şikâyeti",
         "COMMENT_REPORT": "Yorum şikâyeti",
         "POST": "Gönderi",
-        "COMMENT": "Yorum"
+        "COMMENT": "Yorum",
+        "LUNA_MESSAGE_REPORT": "Lun yanıtı şikâyeti"
       }
     },
     "evidence": {
@@ -3497,7 +3506,11 @@
       "revokeStops": "Yeni mesajlar, fotoğraflar ve ses kayıtları OpenAI’a gönderilmez ve Lun sohbette yanıt vermez. Yazmakta olduğu yanıt tamamlanır.",
       "revokeStays": "Sohbet geçmişiniz ve yapay zekâ kredileriniz kalır.",
       "revoked": "Onay geri alındı."
-    }
+    },
+    "mistakesNote": "Lun bir yapay zekâdır ve hata yapabilir. Önemli bilgileri kontrol edin.",
+    "chatOff": "Lun ile sohbet geçici olarak kapalı. Geçmişiniz ve YZ kredileriniz korunuyor.",
+    "report": "Şikâyet et",
+    "reportAria": "Lun’un bu yanıtını şikâyet et"
   },
   "lunmeyo": {
     "tabs": {
@@ -4071,7 +4084,8 @@
     "no_archived_stories_yet": "Henüz arşivlenmiş hikaye yok",
     "vip": "VIP",
     "post_reports_pending": "Bekleyen gönderi şikâyetleri",
-    "comment_reports_pending": "Bekleyen yorum şikâyetleri"
+    "comment_reports_pending": "Bekleyen yorum şikâyetleri",
+    "luna_reports_pending": "Bekleyen Lun yanıtı şikâyetleri"
   },
   "music": {
     "title": "Müzik",

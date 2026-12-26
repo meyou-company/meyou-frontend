@@ -1,7 +1,8 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
+import { lunaApi } from '../../services/lunaApi';
 import { postsApi } from '../../services/postsApi';
 import { getApiErrorCode } from '../../utils/getApiErrorMessage';
 import { useEscapeClose } from '../../hooks/useEscapeClose';
@@ -11,6 +12,11 @@ import './ReportContentModal.scss';
 
 const DETAILS_MIN = 3;
 const DETAILS_MAX = 1000;
+const TITLES = {
+  post: 'posts.report.titlePost',
+  comment: 'posts.report.titleComment',
+  luna: 'posts.report.titleLuna',
+};
 
 /** API error code → text key; anything else (network, 5xx, validation) is the generic text. */
 function errorKey(error) {
@@ -24,7 +30,7 @@ function errorKey(error) {
 }
 
 /**
- * Report a post, or a comment / reply (FINAL-RELEASE-BLOCKERS-01B). `kind`: 'post' | 'comment'.
+ * Report a post, a comment / reply (FINAL-RELEASE-BLOCKERS-01B) or an answer of Luna. `kind`: 'post' | 'comment' | 'luna'.
  * The author is never told who reported; the reporter gets only «sent».
  */
 export default function ReportContentModal({ isOpen, kind = 'post', targetId, onClose }) {
@@ -34,6 +40,7 @@ export default function ReportContentModal({ isOpen, kind = 'post', targetId, on
   const [details, setDetails] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorText, setErrorText] = useState('');
+  const formRef = useRef(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -46,6 +53,9 @@ export default function ReportContentModal({ isOpen, kind = 'post', targetId, on
 
   const open = Boolean(isOpen && targetId);
   useEscapeClose(open, onClose);
+  useEffect(() => {
+    if (open) formRef.current?.focus({ preventScroll: true });
+  }, [open]);
 
   if (!open) return null;
 
@@ -67,7 +77,8 @@ export default function ReportContentModal({ isOpen, kind = 'post', targetId, on
       setSubmitting(true);
       setErrorText('');
       const payload = { reason, details: trimmed };
-      if (kind === 'comment') await postsApi.reportComment(targetId, payload);
+      if (kind === 'luna') await lunaApi.reportAnswer(targetId, payload);
+      else if (kind === 'comment') await postsApi.reportComment(targetId, payload);
       else await postsApi.reportPost(targetId, payload);
       toast.success(t('posts.report.success'));
       onClose?.();
@@ -83,7 +94,7 @@ export default function ReportContentModal({ isOpen, kind = 'post', targetId, on
   return createPortal(
     // React events bubble out of a portal to the card that rendered it: stop them here.
     <div
-      className="msgModalOverlay"
+      className={`msgModalOverlay${kind === 'luna' ? ' reportContentOverlay--luna' : ''}`}
       role="presentation"
       onClick={(e) => {
         e.stopPropagation();
@@ -91,6 +102,8 @@ export default function ReportContentModal({ isOpen, kind = 'post', targetId, on
       }}
     >
       <form
+        ref={formRef}
+        tabIndex={-1}
         className="msgModal msgModal--report reportContentModal"
         role="dialog"
         aria-modal="true"
@@ -101,7 +114,7 @@ export default function ReportContentModal({ isOpen, kind = 'post', targetId, on
       >
         <header className="msgModal__head">
           <h2 id={titleId}>
-            {kind === 'comment' ? t('posts.report.titleComment') : t('posts.report.titlePost')}
+            {t(TITLES[kind] ?? TITLES.post)}
           </h2>
           <button
             type="button"
@@ -157,7 +170,7 @@ export default function ReportContentModal({ isOpen, kind = 'post', targetId, on
           </span>
         </div>
 
-        <p className="msgModal__hint reportContentModal__privacy">{t('posts.report.privacy')}</p>
+        <p className="msgModal__hint reportContentModal__privacy">{t(kind === 'luna' ? 'posts.report.privacyLuna' : 'posts.report.privacy')}</p>
 
         {errorText ? (
           <p className="reportContentModal__error" role="alert">

@@ -193,6 +193,47 @@ describe('Admin reports: posts and comments', () => {
     await waitFor(() => expect(adminApi.listAuditLog).toHaveBeenCalledTimes(4));
   });
 
+  it('answer of Luna: the AI is the author, only the answer is shown, the status is the only decision', async () => {
+    const report = {
+      id: 'r-luna',
+      kind: 'LUNA_MESSAGE',
+      reason: 'SELF_HARM',
+      details: null,
+      status: 'PENDING',
+      createdAt: '2026-12-26T10:00:00Z',
+      reporter: user('u1', 'olena'),
+      author: null,
+      conflictOfInterest: false,
+      evidence: null,
+      content: { id: 'm-1', state: 'ACTIVE', text: 'the reported answer', createdAt: '2026-12-26T09:00:00Z' },
+    };
+    const gone = { ...report, content: { id: 'm-1', state: 'DELETED' } };
+    adminApi.listContentReports.mockResolvedValue({ items: [report], total: 1 });
+    adminApi.getContentReport.mockResolvedValue(report);
+    adminApi.updateContentReportStatus.mockResolvedValue({ ...gone, status: 'REVIEWED' });
+    renderReports('/admin/reports?kind=luna-messages');
+
+    fireEvent.click(await screen.findByText('the reported answer'));
+    const dialog = await screen.findByRole('dialog');
+    expect(adminApi.getContentReport).toHaveBeenCalledWith('luna-messages', 'r-luna');
+    expect(within(dialog).getByText('admin.contentReports.lunaAuthor')).toBeTruthy();
+    expect(within(dialog).getByText('posts.report.reasons.SELF_HARM')).toBeTruthy();
+    expect(within(dialog).queryByText('uiText.view_profile')).toBeNull();
+    expect(within(dialog).queryByText('admin.contentActions.action.HIDE')).toBeNull();
+    await waitFor(() => expect(adminApi.listAuditLog).toHaveBeenCalledTimes(1));
+    expect(adminApi.listAuditLog).toHaveBeenCalledWith({
+      targetType: 'LUNA_MESSAGE_REPORT',
+      targetId: 'r-luna',
+      page: 1,
+      limit: 50,
+    });
+    fireEvent.click(within(dialog).getByText('admin.contentReports.markReviewed'));
+    await waitFor(() =>
+      expect(adminApi.updateContentReportStatus).toHaveBeenCalledWith('luna-messages', 'r-luna', 'REVIEWED'),
+    );
+    expect(await within(dialog).findByText('admin.contentReports.lunaGone')).toBeTruthy();
+  });
+
   it('comment removed by an admin: only its state, no actions, history; status buttons hit the comments queue', async () => {
     adminApi.listContentReports.mockResolvedValue({ items: [commentReport], total: 1 });
     adminApi.getContentReport.mockResolvedValue(commentReport);
@@ -304,6 +345,7 @@ describe('Admin dashboard', () => {
       messageReports: { pending: 3 },
       postReports: { total: 9, pending: 4, reviewed: 5, dismissed: 0 },
       commentReports: { total: 6, pending: 6, reviewed: 0, dismissed: 0 },
+      lunaMessageReports: { total: 7, pending: 7, reviewed: 0, dismissed: 0 },
     });
     adminApi.getFeedbackOverview.mockResolvedValue({ new: 0 });
     render(
@@ -314,5 +356,6 @@ describe('Admin dashboard', () => {
     const post = await screen.findByText('uiText.post_reports_pending');
     expect(post.previousSibling.textContent).toBe('4');
     expect(screen.getByText('uiText.comment_reports_pending').previousSibling.textContent).toBe('6');
+    expect(screen.getByText('uiText.luna_reports_pending').previousSibling.textContent).toBe('7');
   });
 });

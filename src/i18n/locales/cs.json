@@ -1637,7 +1637,8 @@
     "CONTENT_ACTION_CONFLICT": "Stav obsahu nebo nahlášení se už změnil. Data byla obnovena: zkontrolujte je a případně akci zopakujte.",
     "CONTENT_EVIDENCE_NOT_SECURED": "Trvalé smazání není možné, dokud nejsou důkazy zcela uloženy. Obsah lze skrýt.",
     "LUNA_AI_CONSENT_REQUIRED": "Než Lunovi napíšete, udělte souhlas s předáním údajů společnosti OpenAI",
-    "LUNA_AI_CONSENT_OUTDATED": "Podmínky předávání údajů společnosti OpenAI se změnily. Přečtěte si je a rozhodněte se znovu"
+    "LUNA_AI_CONSENT_OUTDATED": "Podmínky předávání údajů společnosti OpenAI se změnily. Přečtěte si je a rozhodněte se znovu",
+    "LUNA_CHAT_DISABLED": "Chat s Lunem je dočasně vypnutý. Vaše historie a AI kredity zůstávají zachovány."
   },
   "gifts": {
     "loadMore": "Načíst další",
@@ -2048,7 +2049,9 @@
         "notFound": "Tento obsah už není dostupný.",
         "self": "Vlastní obsah nelze nahlásit.",
         "generic": "Nahlášení se nepodařilo odeslat. Zkontrolujte připojení a zkuste to znovu."
-      }
+      },
+      "titleLuna": "Nahlásit Lunovu odpověď",
+      "privacyLuna": "Moderátoři LUNMEYO dostanou jen tuto odpověď, důvod, váš popis a vaše jméno v LUNMEYO. Vaše otázky, fotky ani zbytek konverzace nepřidáváme. Kopie odpovědi může být uchována kvůli posouzení nahlášení, i když konverzaci smažete."
     }
   },
   "comments": {
@@ -2468,7 +2471,8 @@
         "stories": "Příběhy",
         "messages": "Zprávy",
         "posts": "Příspěvky",
-        "comments": "Komentáře"
+        "comments": "Komentáře",
+        "luna-messages": "Lunovy odpovědi"
       },
       "storiesTitle": "Nahlášené příběhy",
       "storiesSubtitle": "Zobrazuje se jen nahlášený příběh.",
@@ -2540,7 +2544,11 @@
         "title": "Historie posouzení",
         "empty": "Zatím žádné akce",
         "loadError": "Historii se nepodařilo načíst"
-      }
+      },
+      "lunaSubtitle": "Zobrazuje se jen nahlášená odpověď AI, bez otázky, fotek a zbytku konverzace.",
+      "lunaAnswer": "Odpověď AI",
+      "lunaAuthor": "Lun (umělá inteligence)",
+      "lunaGone": "Smazáno spolu s konverzací"
     },
     "conflict": {
       "label": "Je potřeba jiný administrátor",
@@ -2612,7 +2620,8 @@
         "POST_REPORT": "Nahlášení příspěvku",
         "COMMENT_REPORT": "Nahlášení komentáře",
         "POST": "Příspěvek",
-        "COMMENT": "Komentář"
+        "COMMENT": "Komentář",
+        "LUNA_MESSAGE_REPORT": "Nahlášení Lunovy odpovědi"
       }
     },
     "evidence": {
@@ -3505,7 +3514,11 @@
       "revokeStops": "Nové zprávy, fotky a hlasové nahrávky se do OpenAI nebudou odesílat a Lun v chatu nebude odpovídat. Odpověď, kterou už píše, se dokončí.",
       "revokeStays": "Historie chatu a AI kredity zůstanou.",
       "revoked": "Souhlas byl odvolán."
-    }
+    },
+    "mistakesNote": "Lun je AI a může se mýlit. Důležité informace si ověřte.",
+    "chatOff": "Chat s Lunem je dočasně vypnutý. Vaše historie a AI kredity zůstávají zachovány.",
+    "report": "Nahlásit",
+    "reportAria": "Nahlásit tuto Lunovu odpověď"
   },
   "lunmeyo": {
     "tabs": {
@@ -4085,7 +4098,8 @@
     "no_archived_stories_yet": "Zatím žádné archivované příběhy",
     "vip": "VIP",
     "post_reports_pending": "Čekající nahlášení příspěvků",
-    "comment_reports_pending": "Čekající nahlášení komentářů"
+    "comment_reports_pending": "Čekající nahlášení komentářů",
+    "luna_reports_pending": "Čekající nahlášení Lunových odpovědí"
   },
   "music": {
     "title": "Hudba",
