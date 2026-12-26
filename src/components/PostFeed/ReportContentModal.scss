@@ -1,5 +1,14 @@
 /* Report a post / comment: the `msgModal` window of the other report dialogs plus a list of reasons. */
 
+/* Above the panel of Luna (`.lunaOverlay`, 10040). */
+.reportContentOverlay--luna {
+  z-index: 10050;
+}
+
+.reportContentModal:focus {
+  outline: none;
+}
+
 .reportContentModal__reasons {
   display: flex;
   flex-direction: column;

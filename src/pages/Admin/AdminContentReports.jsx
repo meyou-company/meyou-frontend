@@ -38,6 +38,14 @@ const KINDS = {
     reasonCode: true,
     audit: { report: 'COMMENT_REPORT', content: 'COMMENT' },
   },
+  /** Answers of Luna: the author is the AI, nobody else sees them, so there is no action besides the status. */
+  'luna-messages': {
+    subtitle: 'admin.contentReports.lunaSubtitle',
+    reasonCode: true,
+    audit: { report: 'LUNA_MESSAGE_REPORT' },
+    author: 'admin.contentReports.lunaAuthor',
+    gone: 'admin.contentReports.lunaGone',
+  },
 };
 const HISTORY_LIMIT = 50;
 
@@ -51,6 +59,11 @@ function reasonText(t, kind, reason) {
   return kindConfig(kind).reasonCode
     ? t(`posts.report.reasons.${reason}`, { defaultValue: reason })
     : reason;
+}
+
+function authorLabel(t, kind, report) {
+  const { author } = kindConfig(kind);
+  return author ? t(author) : formatUserLabel(report.author);
 }
 
 /** A post / comment that is gone answers only `{ id, state }`: nothing else to show. */
@@ -70,7 +83,8 @@ function StatusBadge({ status }) {
 
 /** One line about the reported item: its state, then its text (never other messages of the chat). */
 /** Deleted by an admin (STAGE-02 G) is not «deleted by the author»: the API keeps `state` for older apps. */
-function stateLabel(t, c) {
+function stateLabel(t, kind, c) {
+  if (c.state === 'DELETED' && kindConfig(kind).gone) return t(kindConfig(kind).gone);
   if (c.moderation?.state === 'REMOVED' || c.state === 'REMOVED') {
     return t('admin.contentActions.state.REMOVED');
   }
@@ -80,7 +94,7 @@ function stateLabel(t, c) {
 function ContentSummary({ kind, report }) {
   const { t } = useTranslation();
   const c = report.content ?? {};
-  const state = stateLabel(t, c);
+  const state = stateLabel(t, kind, c);
   if (isGone(kind, c)) return <em>{state}</em>;
   const text = c.text?.trim() ? c.text : null;
   return (
@@ -127,15 +141,16 @@ function PostDetails({ c, state }) {
   );
 }
 
-/** A comment or a reply: its text only, never the rest of the thread. */
-function CommentDetails({ c, state }) {
+/** A comment, a reply or an answer of Luna (`label`): its text only, never the rest of the thread. */
+function CommentDetails({ c, state, label }) {
   const { t } = useTranslation();
   return (
     <div className="adminReportContent" data-testid="report-content-comment">
       <strong>{state}</strong>
       <p>{c.text?.trim() ? c.text : t('admin.contentReports.noText')}</p>
       <small>
-        {c.isReply ? t('admin.contentReports.flags.reply') : t('admin.contentReports.flags.comment')}
+        {label ??
+          t(c.isReply ? 'admin.contentReports.flags.reply' : 'admin.contentReports.flags.comment')}
       </small>
       <small>
         {t('uiText.date')}: {formatDate(c.createdAt)}
@@ -147,12 +162,15 @@ function CommentDetails({ c, state }) {
 function ContentDetails({ kind, report }) {
   const { t } = useTranslation();
   const c = report.content ?? {};
-  const state = stateLabel(t, c);
+  const state = stateLabel(t, kind, c);
   if (isGone(kind, c)) {
     return <div className="adminReportContent">{state}</div>;
   }
   if (kind === 'posts') return <PostDetails c={c} state={state} />;
   if (kind === 'comments') return <CommentDetails c={c} state={state} />;
+  if (kind === 'luna-messages') {
+    return <CommentDetails c={c} state={state} label={t('admin.contentReports.lunaAnswer')} />;
+  }
   const media =
     kind === 'stories'
       ? [t(`admin.contentReports.mediaType.${c.mediaType}`, { defaultValue: c.mediaType })]
@@ -210,7 +228,7 @@ function ReportHistory({ audit, report }) {
     let cancelled = false;
     const targets = [
       { targetType: audit.report, targetId: report.id },
-      ...(contentId ? [{ targetType: audit.content, targetId: contentId }] : []),
+      ...(contentId && audit.content ? [{ targetType: audit.content, targetId: contentId }] : []),
     ];
     (async () => {
       try {
@@ -336,7 +354,7 @@ function ContentReportModal({ kind, report, onClose, onUpdated, onStale }) {
           </div>
           <div className="adminDetailRow">
             <span>{t('admin.contentReports.author')}</span>
-            <strong>{formatUserLabel(report.author)}</strong>
+            <strong>{authorLabel(t, kind, report)}</strong>
             <small>{formatUserSubline(report.author)}</small>
           </div>
           <div className="adminDetailRow">
@@ -422,7 +440,7 @@ function ContentReportModal({ kind, report, onClose, onUpdated, onStale }) {
   );
 }
 
-/** Queue of story, message, post or comment reports. `userId` keeps the filter of the user card (reporter or author). */
+/** Queue of story, message, post, comment or Luna answer reports. `userId` keeps the filter of the user card (reporter or author). */
 export default function AdminContentReports({ kind, userId }) {
   const { t } = useTranslation();
   const [status, setStatus] = useState('PENDING');
@@ -540,7 +558,7 @@ export default function AdminContentReports({ kind, userId }) {
                   </td>
                   <td>
                     <div className="adminUserCell">
-                      <strong>{formatUserLabel(report.author)}</strong>
+                      <strong>{authorLabel(t, kind, report)}</strong>
                       <small>{formatUserSubline(report.author)}</small>
                     </div>
                   </td>

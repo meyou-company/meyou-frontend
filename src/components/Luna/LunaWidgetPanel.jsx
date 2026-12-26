@@ -24,6 +24,7 @@ import LunaFigure from "./LunaFigure";
 import LunaRunner from "./LunaRunner";
 import LunaPicker from "./LunaPicker";
 import LunaRename from "./LunaRename";
+import ReportContentModal from "../PostFeed/ReportContentModal";
 import LunaSpaceMenu from "./LunaSpaceMenu";
 import LunaAssistant, { LunaModeSwitch } from "./assistant/LunaAssistant";
 import { LunaHistorySheet, LunaSearchAllSheet, LunaSearchSheet } from "./LunaSheets";
@@ -115,8 +116,8 @@ function LunaNotice({ notice, onDone }) {
   );
 }
 
-/** `onReadConsent`: there is no consent to the AI provider, so the chat can only be read. */
-function LunaThread({ paused, dir, onReadConsent }) {
+/** `onReadConsent`: there is no consent to the AI provider; `off`: the chat is switched off. Then it can only be read. */
+function LunaThread({ paused, dir, onReadConsent, off }) {
   const { t } = useTranslation();
   const appearance = useChosenAppearance();
   const inFound = useLunaStore((s) => Boolean(s.found) && s.found.conversationId === s.conversationId);
@@ -140,6 +141,9 @@ function LunaThread({ paused, dir, onReadConsent }) {
   const canStop = useLunaStore((s) => s.sending && s.canStop && Boolean(s.live));
   const stopping = useLunaStore((s) => Boolean(s.live?.stopping));
   const stopGeneration = useLunaStore((s) => s.stopGeneration);
+  const canReport = useLunaStore((s) => s.canReport);
+  const reportAnswer = useLunaStore((s) => s.reportAnswer);
+  const readOnly = off || Boolean(onReadConsent);
   const setDraft = useLunaStore((s) => s.setDraft);
   const readDraft = useLunaStore((s) => s.readDraft);
   const draftEpoch = useLunaStore((s) => s.draftEpoch);
@@ -505,7 +509,7 @@ function LunaThread({ paused, dir, onReadConsent }) {
   };
 
   const canRetry =
-    loadFailed || (!onReadConsent && messages.some((msg) => msg.failed) && isLunaRetryAllowed(error));
+    loadFailed || (!readOnly && messages.some((msg) => msg.failed) && isLunaRetryAllowed(error));
 
   const toolsBusy = sending || recording || transcribing;
   const attachButton = (
@@ -722,7 +726,7 @@ function LunaThread({ paused, dir, onReadConsent }) {
               />
             )}
             <p>{t("luna.emptyHello")}</p>
-            {onReadConsent ? null : (
+            {readOnly ? null : (
               <div className="lunaPrompts">
                 {prompts.map(([id, message]) => (
                   <button key={id} type="button" onClick={() => void send(message)}>
@@ -748,7 +752,7 @@ function LunaThread({ paused, dir, onReadConsent }) {
                   className="lunaSticker"
                 />
               ) : null}
-              <LunaMessage msg={msg} onCopy={onCopy} />
+              <LunaMessage msg={msg} onCopy={onCopy} onReport={canReport ? reportAnswer : undefined} />
             </div>
           ))
         )}
@@ -812,7 +816,16 @@ function LunaThread({ paused, dir, onReadConsent }) {
       <LunaNotice notice={notice} onDone={clearNotice} />
       {/* The direction decides on which side the character lives. */}
       <LunaRunner key={`${dir}-${appearance}`} appearance={appearance} paused={paused} />
-      {onReadConsent ? <LunaAiConsentBar onRead={onReadConsent} /> : composer}
+      <p className="lunaMistakes">{t("luna.mistakesNote")}</p>
+      {off ? (
+        <div className="lunaConsentBar" role="status">
+          <p>{t("luna.chatOff")}</p>
+        </div>
+      ) : onReadConsent ? (
+        <LunaAiConsentBar onRead={onReadConsent} />
+      ) : (
+        composer
+      )}
     </>
   );
 }
@@ -869,6 +882,24 @@ function LunaConfirm({ confirm, busy, onCancel, onConfirm }) {
         </div>
       </div>
     </div>
+  );
+}
+
+/** The form of the post reports; only the answer goes to the moderators, and the form says so before it is sent. */
+function LunaReport({ panelRef }) {
+  const messageId = useLunaStore((s) => s.reportMessageId);
+  const reportAnswer = useLunaStore((s) => s.reportAnswer);
+  return (
+    <ReportContentModal
+      isOpen={Boolean(messageId)}
+      kind="luna"
+      targetId={messageId}
+      onClose={() => {
+        reportAnswer(null);
+        const panel = panelRef.current;
+        (panel?.querySelector(`[data-luna-report="${messageId}"]`) ?? panel)?.focus({ preventScroll: true });
+      }}
+    />
   );
 }
 
@@ -934,6 +965,7 @@ function LunaPanel({ onClose }) {
   const deleteConversation = useLunaStore((s) => s.deleteConversation);
   const [changing, setChanging] = useState(false);
   const consentMissing = useLunaStore((s) => needsLunaAiConsent(s.aiConsent));
+  const chatOff = useLunaStore((s) => !s.chatEnabled);
   const noHistory = useLunaStore((s) => !s.messages.length);
   /** null: not decided here yet. A new user reads the text at once, others see their history first. */
   const [readingConsent, setReadingConsent] = useState(null);
@@ -1037,7 +1069,7 @@ function LunaPanel({ onClose }) {
           />
         ) : assistantMode ? (
           <LunaAssistant appearance={appearance} />
-        ) : consentMissing && (readingConsent ?? noHistory) ? (
+        ) : consentMissing && !chatOff && (readingConsent ?? noHistory) ? (
           <LunaAiConsent
             appearance={appearance}
             onDecline={() => closeConsent(false)}
@@ -1046,7 +1078,8 @@ function LunaPanel({ onClose }) {
         ) : (
           // Another key: without a consent the microphone is released, the draft stays in the store.
           <LunaThread
-            key={consentMissing ? "read" : "write"}
+            key={consentMissing || chatOff ? "read" : "write"}
+            off={chatOff}
             paused={paused}
             dir={dir}
             onReadConsent={consentMissing ? () => setReadingConsent(true) : undefined}
@@ -1066,6 +1099,7 @@ function LunaPanel({ onClose }) {
         />
       </aside>
     </div>
+    <LunaReport panelRef={panelRef} />
     </>
   );
 }

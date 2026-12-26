@@ -67,7 +67,8 @@
     "loading": "Loading...",
     "no_archived_stories_yet": "No archived stories yet",
     "post_reports_pending": "Post reports pending",
-    "comment_reports_pending": "Comment reports pending"
+    "comment_reports_pending": "Comment reports pending",
+    "luna_reports_pending": "Pending reports on answers of Lun"
   },
   "adminAudit": {
     "usersPlaceholder": "Search, review, and moderate registered accounts.",
@@ -2185,7 +2186,8 @@
     "CONTENT_ACTION_CONFLICT": "The content or report has already changed. The data was refreshed: check it and try again if needed.",
     "CONTENT_EVIDENCE_NOT_SECURED": "Permanent deletion is impossible until the evidence is fully saved. The content can be hidden.",
     "LUNA_AI_CONSENT_REQUIRED": "To write to Lun, first agree to your data being sent to OpenAI",
-    "LUNA_AI_CONSENT_OUTDATED": "The terms of sending data to OpenAI have changed. Please read them and decide again"
+    "LUNA_AI_CONSENT_OUTDATED": "The terms of sending data to OpenAI have changed. Please read them and decide again",
+    "LUNA_CHAT_DISABLED": "The chat with Lun is switched off for now. Your history and AI credits are safe."
   },
   "gifts": {
     "title": "Gifts",
@@ -2592,7 +2594,9 @@
         "notFound": "This content is no longer available.",
         "self": "You cannot report your own content.",
         "generic": "Could not send the report. Check your connection and try again."
-      }
+      },
+      "titleLuna": "Report an answer of Lun",
+      "privacyLuna": "LUNMEYO moderators get only this answer, the reason, your description and your LUNMEYO name. We do not add your questions, photos or the rest of the conversation. A copy of the answer may be kept to review the report, even if you delete the conversation."
     }
   },
   "comments": {
@@ -3008,7 +3012,8 @@
         "stories": "Stories",
         "messages": "Messages",
         "posts": "Posts",
-        "comments": "Comments"
+        "comments": "Comments",
+        "luna-messages": "Lun’s answers"
       },
       "storiesTitle": "Story reports",
       "storiesSubtitle": "Only the reported story is shown.",
@@ -3080,7 +3085,11 @@
         "title": "Review history",
         "empty": "No actions yet",
         "loadError": "Could not load the history"
-      }
+      },
+      "lunaSubtitle": "Only the reported AI answer is shown, without the question, photos or the rest of the conversation.",
+      "lunaAnswer": "AI answer",
+      "lunaAuthor": "Lun (AI)",
+      "lunaGone": "Deleted with the conversation"
     },
     "conflict": {
       "label": "Another administrator needed",
@@ -3152,7 +3161,8 @@
         "POST_REPORT": "Post report",
         "COMMENT_REPORT": "Comment report",
         "POST": "Post",
-        "COMMENT": "Comment"
+        "COMMENT": "Comment",
+        "LUNA_MESSAGE_REPORT": "Report on an answer of Lun"
       }
     },
     "evidence": {
@@ -4045,7 +4055,11 @@
       "revokeStops": "New messages, photos and voice recordings will not be sent to OpenAI, and Lun will not answer in the chat. An answer it is already writing will be finished.",
       "revokeStays": "Your chat history and AI credits stay.",
       "revoked": "Consent withdrawn."
-    }
+    },
+    "mistakesNote": "Lun is an AI and can make mistakes. Check important information.",
+    "chatOff": "The chat with Lun is switched off for now. Your history and AI credits are safe.",
+    "report": "Report",
+    "reportAria": "Report this answer of Lun"
   },
   "lunmeyo": {
     "tabs": {

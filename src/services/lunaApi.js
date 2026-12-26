@@ -183,6 +183,15 @@ export const lunaApi = {
     return data;
   },
 
+  /** POST /luna/messages/:id/report: moderators get this answer only, never the rest of the conversation. */
+  async reportAnswer(messageId, { reason, details }) {
+    const { data } = await api.post(apiPath(`/luna/messages/${encodeURIComponent(messageId)}/report`), {
+      reason,
+      ...(details ? { details } : {}),
+    });
+    return data;
+  },
+
   async transcribe({ audioFile, durationSeconds }) {
     const body = new FormData();
     body.append("audio", audioFile);

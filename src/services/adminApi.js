@@ -35,7 +35,7 @@ export const adminApi = {
   },
 
   /**
-   * Content report queues (`kind`: 'stories' | 'messages' | 'posts' | 'comments'). Only the reported item comes back.
+   * Content report queues (`kind`: 'stories' | 'messages' | 'posts' | 'comments' | 'luna-messages'). Only the reported item comes back.
    */
   async listContentReports(kind, { status, userId, page = 1, limit = 20 } = {}) {
     const { data } = await api.get(apiPath(`/admin/reports/${kind}`), {
