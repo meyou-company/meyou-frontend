@@ -26,6 +26,19 @@ function isAllowedLunmeyoCdnHost(hostname) {
 }
 
 /**
+ * LUNMEYO tracks play from a Cloudinary download link that expires (`expires_at`). Its `api_key` is the public id of
+ * the account that every signed Cloudinary request carries, not a secret; no other address may have one.
+ * @param {URL} url
+ */
+function isExpiringLunmeyoLink(url) {
+  return (
+    url.hostname.toLowerCase() === 'api.cloudinary.com' &&
+    /^\/v1_1\/[^/]+\/video\/download$/.test(url.pathname) &&
+    Number(url.searchParams.get('expires_at')) > 0
+  );
+}
+
+/**
  * @param {string} rawUrl
  * @param {{ provider?: string }} [opts]
  * @returns {string}
@@ -44,12 +57,14 @@ export function assertSafeMusicStreamUrl(rawUrl, opts = {}) {
   if (parsed.protocol !== 'https:') throw new Error('MUSIC_STREAM_REDIRECT_INVALID');
   if (parsed.username || parsed.password) throw new Error('MUSIC_STREAM_REDIRECT_INVALID');
 
+  const provider = String(opts.provider ?? 'audius').toLowerCase();
+  if (provider === 'lunmeyo' && isExpiringLunmeyoLink(parsed)) return parsed.href;
+
   const lower = parsed.href.toLowerCase();
   if (lower.includes('x-api-key') || lower.includes('api_key')) {
     throw new Error('MUSIC_STREAM_REDIRECT_INVALID');
   }
 
-  const provider = String(opts.provider ?? 'audius').toLowerCase();
   const hostOk =
     provider === 'lunmeyo'
       ? isAllowedLunmeyoCdnHost(parsed.hostname)
