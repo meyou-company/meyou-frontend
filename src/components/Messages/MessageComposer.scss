@@ -118,7 +118,7 @@
   height: clamp(36px, 9vw, 40px);
   border: none;
   border-radius: 50%;
-  background: #b78cff;
+  background: var(--brand-bubble);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -333,7 +333,7 @@
 }
 
 .msgComposer__voiceDone {
-  background: linear-gradient(90deg, #a78bfa, #ff4fb1);
+  background: linear-gradient(90deg, #a78bfa, var(--brand-pink));
   color: #fff;
 }
 

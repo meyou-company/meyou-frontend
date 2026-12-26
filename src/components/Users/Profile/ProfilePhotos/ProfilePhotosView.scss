@@ -4,7 +4,7 @@
 .photoMenu,
 .photoViewer,
 .photoCrop {
-  --ph-gradient: linear-gradient(120deg, #4f6bff 0%, #b05cff 52%, #ff4fb1 100%);
+  --ph-gradient: linear-gradient(120deg, var(--brand-blue) 0%, var(--brand-purple) 52%, var(--brand-pink) 100%);
   --ph-glow: 0 8px 22px rgba(176, 92, 255, 0.38);
   --ph-text: #121017;
   --ph-muted: rgba(18, 16, 23, 0.66);
@@ -879,7 +879,7 @@ html[data-theme="dark"] .photoCard {
 
 .photoCrop__zoom {
   width: min(100%, 320px);
-  accent-color: #b05cff;
+  accent-color: var(--brand-purple);
 }
 
 /* The hint is about fingers; a mouse has the wheel and the slider. */

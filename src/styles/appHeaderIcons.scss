@@ -59,7 +59,7 @@ button.theme-toggle.app-header-theme-toggle {
   background: transparent !important;
   backdrop-filter: none !important;
   font-size: 30px !important;
-  color: #ff4fb1 !important;
+  color: var(--brand-text-pink) !important;
 }
 
 body.dark button.theme-toggle.app-header-theme-toggle,

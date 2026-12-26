@@ -127,7 +127,7 @@
   height: 40px;
   border-radius: 50%;
   border: 3px solid #fff;
-  background: linear-gradient(135deg, #b05cff, #ff4fb1);
+  background: linear-gradient(135deg, var(--brand-purple), var(--brand-pink));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -154,7 +154,7 @@
   padding: 0 18px;
   border-radius: 14px;
   border: 1px solid rgba(0, 0, 0, 0.1);
-  background: linear-gradient(236.31deg, #ff4fb1 11.54%, #4f6bff 88.46%);
+  background: linear-gradient(236.31deg, var(--brand-pink) 11.54%, var(--brand-blue) 88.46%);
   color: #fff;
   font-family: Montserrat, sans-serif;
   font-size: 18px;
@@ -285,7 +285,7 @@
   line-height: 1.05;
 
   /* градієнт на текст */
-  background: linear-gradient(236.31deg, #ff4fb1 11.54%, #4f6bff 88.46%);
+  background: linear-gradient(236.31deg, var(--brand-text-pink) 11.54%, var(--brand-text-blue) 88.46%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -425,7 +425,7 @@
     inset: 0;
     border-radius: 20px;
     padding: 2px;
-    background: linear-gradient(135deg, #4f6bff, #b05cff, #ff4fb1);
+    background: linear-gradient(135deg, var(--brand-blue), var(--brand-purple), var(--brand-pink));
     -webkit-mask:
       linear-gradient(#fff 0 0) content-box,
       linear-gradient(#fff 0 0);
@@ -511,7 +511,7 @@
   flex: 0 0 126px;
   border-radius: 50%;
   padding: 2px;
-  background: linear-gradient(135deg, #b05cff, #ff4fb1, #4f6bff);
+  background: linear-gradient(135deg, var(--brand-purple), var(--brand-pink), var(--brand-blue));
 
   &--clickable {
     border: none;
@@ -707,7 +707,7 @@
 
 .showMoreBtn {
   border: 0;
-  background: linear-gradient(90deg, #4f6bff 0%, #b05cff 50%, #ff4fb1 100%);
+  background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-purple) 50%, var(--brand-pink) 100%);
   color: #fff;
 }
 
@@ -894,7 +894,7 @@
   height: 52px;
   border-radius: 50%;
   padding: 2px;
-  background: linear-gradient(135deg, #b05cff, #ff4fb1, #4f6bff);
+  background: linear-gradient(135deg, var(--brand-purple), var(--brand-pink), var(--brand-blue));
 }
 
 .composerAvatarImg {
@@ -1093,7 +1093,7 @@
   padding: 12px 28px;
   border-radius: 999px;
   border: 0;
-  background: linear-gradient(90deg, #6d5cff 0%, #a855f7 48%, #ff4fb1 100%);
+  background: linear-gradient(90deg, #6d5cff 0%, #a855f7 48%, var(--brand-pink) 100%);
   color: #fff;
   font-family: 'Montserrat', sans-serif;
   font-size: 16px;
@@ -1288,7 +1288,7 @@
 .postLocationText {
   font-size: 11px;
   font-weight: 600;
-  color: #ff4fb1;
+  color: var(--brand-text-pink);
   display: block;
   white-space: nowrap;
   overflow: hidden;
@@ -1980,7 +1980,7 @@ html[data-theme='dark'] .profile-home .postActionCount {
       inset: 0;
       border-radius: 18px;
       padding: 2px;
-      background: linear-gradient(135deg, #4f6bff, #b05cff, #ff4fb1);
+      background: linear-gradient(135deg, var(--brand-blue), var(--brand-purple), var(--brand-pink));
       -webkit-mask:
         linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
@@ -2521,7 +2521,7 @@ html[data-theme='dark'] .profile-home .postActionCount {
   .nameText {
     font-size: 20px;
 
-    background: linear-gradient(236.31deg, #ff4fb1 11.54%, #4f6bff 88.46%);
+    background: linear-gradient(236.31deg, var(--brand-text-pink) 11.54%, var(--brand-text-blue) 88.46%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

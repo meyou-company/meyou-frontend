@@ -226,7 +226,7 @@
 
 .share-post-modal__userRow--selected .share-post-modal__check {
   border-color: #b05cff;
-  background: #b05cff;
+  background: var(--brand-purple);
 }
 
 .share-post-modal__message {
@@ -252,7 +252,7 @@
   font-family: inherit;
   color: #fff;
   cursor: pointer;
-  background: linear-gradient(90deg, #4f6bff 0%, #b05cff 52%, #ff4fb1 100%);
+  background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-purple) 52%, var(--brand-pink) 100%);
 }
 
 .share-post-modal__sendBtn:disabled {
@@ -371,7 +371,7 @@
 }
 
 .shareExternalIcon--system {
-  background: linear-gradient(135deg, #4f6bff, #b05cff);
+  background: linear-gradient(135deg, var(--brand-blue), var(--brand-purple));
   color: #fff;
 }
 

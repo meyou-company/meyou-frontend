@@ -124,7 +124,7 @@ html[data-theme='dark'] {
 }
 
 .msgBubble--mine {
-  background: #b78cff;
+  background: var(--brand-bubble);
   box-shadow: none;
   color: #fff;
 }
@@ -151,7 +151,7 @@ html[data-theme='dark'] {
   margin-bottom: 8px;
   padding: 8px 10px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(36, 16, 63, 0.18);
   border-left: 3px solid rgba(255, 255, 255, 0.55);
 }
 
@@ -220,7 +220,7 @@ html[data-theme='dark'] {
 }
 
 .msgBubble--mine .msgBubble__time {
-  color: rgba(255, 255, 255, 0.88);
+  color: #fff;
 }
 
 .msgBubble__checks {
@@ -232,6 +232,30 @@ html[data-theme='dark'] {
 
 .msgBubble__checks.is-read {
   color: #fff;
+}
+
+/* White on the brand bubble has no spare contrast, so secondary texts are not faded there. */
+.msgBubble--mine:not(.msgBubble--sticker) {
+  .msgBubble__replyLabel,
+  .msgBubble__replyQuote,
+  .msgBubble__storyLabel,
+  .msgBubble__storyAuthor,
+  .msgBubble__storyText,
+  .msgBubble__storyUnavailable,
+  .msgBubble__checks,
+  .msgBubble__sendFailed {
+    color: #fff;
+  }
+
+  .msgBubble__text--deleted,
+  .msgBubble__forwarded,
+  .msgBubble__edited,
+  .msgBubble__postShareLabel,
+  .msgBubble__postSharePath,
+  .msgBubble__storyPreview--unavailable {
+    color: #fff;
+    opacity: 1;
+  }
 }
 
 .msgBubble.is-pending {
@@ -300,7 +324,7 @@ html[data-theme='dark'] {
   padding: 8px 10px 8px 8px;
   border: 1px solid rgba(255, 255, 255, 0.26);
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.12));
+  background: rgba(36, 16, 63, 0.18);
   color: inherit;
   font: inherit;
   text-align: left;
@@ -486,7 +510,7 @@ html[data-theme='dark'] {
   line-height: 1;
   padding: 2px 6px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(36, 16, 63, 0.18);
 }
 
 .msgBubble--theirs .msgBubble__reactionChip {

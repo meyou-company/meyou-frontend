@@ -23,7 +23,7 @@ body:has([aria-modal="true"]:not([hidden]):not([aria-hidden="true"]), dialog[ope
   letter-spacing: 0.01em;
   display: inline-block;
   white-space: nowrap;
-  background: linear-gradient(90deg, #4f6bff 0%, #b05cff 52%, #ff4fb1 100%);
+  background: linear-gradient(90deg, var(--brand-text-blue) 0%, var(--brand-text-purple) 52%, var(--brand-text-pink) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -91,6 +91,17 @@ body:has([aria-modal="true"]:not([hidden]):not([aria-hidden="true"]), dialog[ope
     --app-bg: 23 10 40;
     --app-text: 255 255 255;
 
+    /* Brand colours that carry white text (buttons, chips, own messages): white is at least 4.5:1 on each. */
+    --brand-blue: #4764ff;
+    --brand-purple: #a03bff;
+    --brand-pink: #e2007e;
+    --brand-bubble: #8d4aff;
+    /* Brand colours used as text or icons: bright on dark backgrounds, darker in the light theme. */
+    --brand-text-blue: #4f6bff;
+    --brand-text-purple: #b05cff;
+    --brand-text-pink: #ff4fb1;
+    --brand-text-gradient: linear-gradient(90deg, var(--brand-text-blue) 0%, var(--brand-text-purple) 55%, var(--brand-text-pink) 100%);
+
     /* DARK background — PNG default; WebP when supported (see @supports below) */
     --app-bg-image: url("/foon.png");
     --app-bg-image-opacity: 0.9;
@@ -115,9 +126,9 @@ body:has([aria-modal="true"]:not([hidden]):not([aria-hidden="true"]), dialog[ope
 
     --select-option-selected-bg: linear-gradient(
       90deg,
-      #4f6bff 0%,
-      #b05cff 55%,
-      #ff4fb1 100%
+      var(--brand-blue) 0%,
+      var(--brand-purple) 55%,
+      var(--brand-pink) 100%
     );
   }
 
@@ -154,6 +165,10 @@ body:has([aria-modal="true"]:not([hidden]):not([aria-hidden="true"]), dialog[ope
     --app-bg: 241 231 255;
     --app-text: 23 10 40;
 
+    --brand-text-blue: #3a55f0;
+    --brand-text-purple: #9321ff;
+    --brand-text-pink: #ce0073;
+
     --app-bg-image: url("/foonDen.png");
     --app-bg-image-opacity: 0.95;
 
@@ -177,9 +192,9 @@ body:has([aria-modal="true"]:not([hidden]):not([aria-hidden="true"]), dialog[ope
 
     --select-option-selected-bg: linear-gradient(
       90deg,
-      #4f6bff 0%,
-      #b05cff 55%,
-      #ff4fb1 100%
+      var(--brand-blue) 0%,
+      var(--brand-purple) 55%,
+      var(--brand-pink) 100%
     );
   }
 

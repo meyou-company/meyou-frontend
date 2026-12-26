@@ -211,7 +211,7 @@ $bp-desktop: 1440px;
     padding: 10px 20px;
     border: none;
     border-radius: 20px;
-    background: linear-gradient(90deg, #7b61ff, #ff4fb1);
+    background: linear-gradient(90deg, #7b61ff, var(--brand-pink));
     color: white;
     cursor: pointer;
   }
@@ -470,7 +470,7 @@ body.dark {
   border: none;
   border-radius: 20px;
 
-  background: linear-gradient(90deg, #7b61ff, #ff4fb1);
+  background: linear-gradient(90deg, #7b61ff, var(--brand-pink));
 
   color: white;
   font-size: 12px;

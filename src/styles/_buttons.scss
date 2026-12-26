@@ -46,7 +46,7 @@ input[type='button'],
   line-height: 1;
   font-family: Montserrat, sans-serif;
 
-  background: linear-gradient(90deg, #4f6bff 0%, #b05cff 52%, #ff4fb1 100%);
+  background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-purple) 52%, var(--brand-pink) 100%);
 
   /* базовий радіус — нейтральний */
   border-radius: 40px;
@@ -60,7 +60,7 @@ input[type='button'],
 
 @media (hover: hover) and (pointer: fine) {
   .btn-gradient:hover {
-    background: linear-gradient(90deg, #ff4fb1 0%, #b05cff 48%, #4f6bff 100%);
+    background: linear-gradient(90deg, var(--brand-pink) 0%, var(--brand-purple) 48%, var(--brand-blue) 100%);
     box-shadow:
       0 0 20px rgba(255, 79, 177, 0.55),
       0 0 40px rgba(176, 92, 255, 0.45),

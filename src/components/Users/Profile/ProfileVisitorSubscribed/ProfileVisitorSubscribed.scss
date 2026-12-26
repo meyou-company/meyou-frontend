@@ -2,8 +2,9 @@
    ProfileVisitorSubscribed
    ========================= */
 
-$gradient: linear-gradient(90deg, #4f6bff 0%, #b05cff 52%, #ff4fb1 100%);
-$gradientHover: linear-gradient(90deg, #ff4fb1 0%, #b05cff 48%, #4f6bff 100%);
+$gradient: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-purple) 52%, var(--brand-pink) 100%);
+$gradientText: linear-gradient(90deg, var(--brand-text-blue) 0%, var(--brand-text-purple) 52%, var(--brand-text-pink) 100%);
+$gradientHover: linear-gradient(90deg, var(--brand-pink) 0%, var(--brand-purple) 48%, var(--brand-blue) 100%);
 $purple: #6b66ff;
 $goldGrad: linear-gradient(90deg, #e7c577 0%, #ffe9b1 38%, #f4d695 70%, #d8b66d 100%);
 $pvsText: rgba(0, 0, 0, 0.6);
@@ -171,7 +172,7 @@ $pvsTextStrong: rgba(0, 0, 0, 0.7);
   &__nickname {
     white-space: nowrap;
     color: transparent;
-    background: $gradient;
+    background: $gradientText;
     -webkit-background-clip: text;
     background-clip: text;
 

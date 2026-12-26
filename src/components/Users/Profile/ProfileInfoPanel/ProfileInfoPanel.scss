@@ -79,7 +79,7 @@
 
 .infoSection__save {
   border: 0;
-  background: linear-gradient(236.31deg, #ff4fb1 11.54%, #4f6bff 88.46%);
+  background: linear-gradient(236.31deg, var(--brand-pink) 11.54%, var(--brand-blue) 88.46%);
   color: #fff;
 }
 
@@ -141,7 +141,7 @@
   cursor: pointer;
 
   &.is-active {
-    background: linear-gradient(236.31deg, #ff4fb1 11.54%, #4f6bff 88.46%);
+    background: linear-gradient(236.31deg, var(--brand-pink) 11.54%, var(--brand-blue) 88.46%);
     color: #fff;
     border-color: transparent;
   }

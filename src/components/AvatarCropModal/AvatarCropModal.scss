@@ -58,7 +58,7 @@
 
 .cropm__mode.is-active {
   border-color: transparent;
-  background: var(--field-grad, linear-gradient(90deg, #4f6bff, #b05cff 55%, #ff4fb1));
+  background: linear-gradient(90deg, var(--brand-blue), var(--brand-purple) 55%, var(--brand-pink));
   color: #fff;
 }
 
@@ -133,7 +133,7 @@
 
 .cropm__range {
   width: 100%;
-  accent-color: #b05cff;
+  accent-color: var(--brand-purple);
 }
 
 .cropm__preview {
@@ -172,7 +172,7 @@
 }
 
 .cropm__btn.primary {
-  background: var(--field-grad, linear-gradient(90deg, #4f6bff, #b05cff 55%, #ff4fb1));
+  background: linear-gradient(90deg, var(--brand-blue), var(--brand-purple) 55%, var(--brand-pink));
   color: white;
 }
 

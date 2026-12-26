@@ -33,6 +33,6 @@ body.dark {
   --burger-logout: #ff8a96;
   --burger-toggle-track: #49315f;
   --burger-toggle-track-on: #6b5ce0;
-  --burger-badge-bg: #ff4fb1;
+  --burger-badge-bg: var(--brand-pink);
   --burger-accent: #8b7cff;
 }

@@ -932,7 +932,7 @@ export const FeedCard = ({ name, time, location, status, text }) => {
             <span className="text-[8px] md:text-xs xl:text-xl text-black font-[Montserrat] underline">
               {time}
             </span>
-            <span className="text-xs md:text-sm xl:text-xl font-[Montserrat] underline bg-gradient-to-r from-[#FF4FB1] to-[#4F6BFF] bg-clip-text text-transparent">
+            <span className="text-xs md:text-sm xl:text-xl font-[Montserrat] underline bg-gradient-to-r from-[var(--brand-text-pink)] to-[var(--brand-text-blue)] bg-clip-text text-transparent">
               {name}
             </span>
           </div>

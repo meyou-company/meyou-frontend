@@ -320,5 +320,5 @@ body.dark .musicUploadModal__dropIcon {
 .musicUploadModal__submit {
   border: none;
   color: #fff;
-  background: linear-gradient(90deg, #4f6bff, #ff4fb1);
+  background: linear-gradient(90deg, var(--brand-blue), var(--brand-pink));
 }

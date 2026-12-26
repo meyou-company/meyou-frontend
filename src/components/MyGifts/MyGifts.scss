@@ -153,7 +153,7 @@
     border: 2px solid #9B7AE6;
     background: linear-gradient(181deg, #FCFAFF 0%, #F1E7FF 46%, #E1CBFF 100%);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    color: #FF4FB1;
+    color: var(--brand-text-pink);
     border-radius: 14px;
     padding: 10px 14px;
     font-size: 14px;
@@ -225,7 +225,7 @@
 
   .my-gifts-page__filterTab.is-active,
   .my-gifts-page__filterChip.is-selected {
-    background: linear-gradient(90deg, #9B7AE6 0%, #FF4FB1 100%);
+    background: linear-gradient(90deg, #9B7AE6 0%, var(--brand-pink) 100%);
     color: #fff;
     border-color: transparent;
   }
@@ -363,7 +363,7 @@
   }
 
   .action--thank {
-    background: linear-gradient(90deg, #7b5cff 0%, #ff4fb1 100%);
+    background: linear-gradient(90deg, #7b5cff 0%, var(--brand-pink) 100%);
     color: #fff;
     box-shadow: 0 10px 22px rgba(255, 79, 177, 0.28);
   }
@@ -407,7 +407,7 @@
   }
 
   .my-gifts-page__pageTab.is-active {
-    background: linear-gradient(90deg, #9B7AE6 0%, #FF4FB1 100%);
+    background: linear-gradient(90deg, #9B7AE6 0%, var(--brand-pink) 100%);
     color: #fff;
     border-color: transparent;
     box-shadow: 0 10px 22px rgba(255, 79, 177, 0.28);
@@ -615,7 +615,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: linear-gradient(90deg, #9B7AE6 0%, #FF4FB1 100%);
+    background: linear-gradient(90deg, #9B7AE6 0%, var(--brand-pink) 100%);
     color: #fff;
     font-size: 12px;
     font-weight: 800;
@@ -693,7 +693,7 @@
   }
 
   .my-gifts-page__chooseBtn.is-selected {
-    background: linear-gradient(80deg, #9B7AE6 0%, #FF4FB1 100%);
+    background: linear-gradient(80deg, #9B7AE6 0%, var(--brand-pink) 100%);
     color: #fff;
     border-color: transparent;
   }
@@ -1222,7 +1222,7 @@
 
   html[data-theme="dark"] .my-gifts-page__filterTab.is-active,
   html[data-theme="dark"] .my-gifts-page__filterChip.is-selected {
-    background: linear-gradient(90deg, #9B7AE6 0%, #FF4FB1 100%);
+    background: linear-gradient(90deg, #9B7AE6 0%, var(--brand-pink) 100%);
     color: #fff;
   }
   
@@ -1246,7 +1246,7 @@
   }
 
   html[data-theme="dark"] .action--thank {
-    background: linear-gradient(90deg, #7b5cff 0%, #ff4fb1 100%);
+    background: linear-gradient(90deg, #7b5cff 0%, var(--brand-pink) 100%);
     color: #fff;
   }
   
@@ -1578,7 +1578,7 @@
   }
 
   html[data-theme="dark"] .my-gifts-page__pageTab.is-active {
-    background: linear-gradient(90deg, #9B7AE6 0%, #FF4FB1 100%);
+    background: linear-gradient(90deg, #9B7AE6 0%, var(--brand-pink) 100%);
     color: #fff;
   }
 

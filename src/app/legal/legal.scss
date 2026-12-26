@@ -55,7 +55,7 @@ body.dark .legalLayout {
   margin: 0;
   font-size: clamp(22px, 4vw, 30px);
   font-weight: 700;
-  background: linear-gradient(135deg, #ff4fb1, #6b66ff);
+  background: linear-gradient(135deg, var(--brand-text-pink), #6b66ff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -102,7 +102,7 @@ body.dark .legalLayout {
 
 .legalLayout__navLink--active {
   color: #fff;
-  background: linear-gradient(135deg, #ff4fb1, #6b66ff);
+  background: linear-gradient(135deg, var(--brand-pink), #6b66ff);
   border-color: transparent;
 }
 
@@ -215,7 +215,7 @@ body.dark .legalLayout {
   font-weight: 700;
   color: #fff;
   cursor: pointer;
-  background: linear-gradient(135deg, #ff4fb1, #6b66ff);
+  background: linear-gradient(135deg, var(--brand-pink), #6b66ff);
 }
 
 .legalAccept__btn:disabled {
