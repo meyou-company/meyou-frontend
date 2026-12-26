@@ -392,11 +392,19 @@ body.dark .post-page {
 }
 
 .post__header {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
   margin-bottom: 8px;
+}
+
+/* ⋯ with «Report» on someone else's post. */
+.post__menu {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
 }
 .p_1 {
   display: flex;

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { adminApi } from '../../services/adminApi';
 import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
+import { auditActorName as actorName, auditChangesText } from './adminUtils';
 
 /** Values of the Backend enums `AdminAuditAction` / `AdminAuditTarget` (labels: `admin.audit.actions.*`, `.targets.*`). */
 const AUDIT_ACTIONS = [
@@ -20,6 +21,9 @@ const AUDIT_ACTIONS = [
   'BETA_INVITATION_CREATED',
   'BETA_INVITATION_RESENT',
   'BETA_INVITATION_REVOKED',
+  'CONTENT_HIDDEN',
+  'CONTENT_RESTORED',
+  'CONTENT_DELETED',
   'ACTION_DENIED',
 ];
 const AUDIT_TARGETS = [
@@ -27,6 +31,10 @@ const AUDIT_TARGETS = [
   'USER_REPORT',
   'STORY_REPORT',
   'MESSAGE_REPORT',
+  'POST_REPORT',
+  'COMMENT_REPORT',
+  'POST',
+  'COMMENT',
   'MUSIC_TRACK',
   'FEEDBACK',
   'EVIDENCE',
@@ -34,31 +42,6 @@ const AUDIT_TARGETS = [
   'BETA_INVITATION',
 ];
 const LIMIT = 30;
-
-function actorName(row) {
-  if (!row.actor) return '—';
-  const full = [row.actor.firstName, row.actor.lastName].filter(Boolean).join(' ');
-  return row.actor.username ? `@${row.actor.username}` : full || '—';
-}
-
-/** Short readable summary of `changes`: `from → to`, the suspension end, the refused attempt. */
-function auditChangesText(t, row) {
-  const c = row.changes || {};
-  const parts = [];
-  if (c.from || c.to) parts.push(`${c.from ?? '—'} → ${c.to ?? '—'}`);
-  if (c.until) parts.push(t('admin.audit.until', { date: new Date(c.until).toLocaleString() }));
-  if (c.denied) {
-    parts.push(
-      t('admin.audit.deniedReason', {
-        reason: t(`admin.audit.denied.${c.denied}`, { defaultValue: c.denied }),
-      }),
-    );
-  }
-  if (c.attempted) {
-    parts.push(t(`admin.audit.actions.${c.attempted}`, { defaultValue: c.attempted }));
-  }
-  return parts.join(' · ');
-}
 
 /** Admin audit log: read-only, newest first, filters and pages. Rows cannot be edited or deleted anywhere. */
 export default function AdminAuditLogPage() {

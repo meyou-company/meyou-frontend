@@ -160,6 +160,7 @@ export default function ProfilePostsFeed({
                 canEdit: false,
                 canDelete: false,
                 canRemoveFromFeed: false,
+                canReport: false,
               }
             : resolvePostMenuPermissions(post, currentUserId);
 
@@ -186,6 +187,7 @@ export default function ProfilePostsFeed({
               onEdit={() => feedActions.openEditPost(post)}
               onDeleteRequest={() => feedActions.requestDeletePost(post)}
               onRemoveFromFeedRequest={() => feedActions.requestDeletePost(post)}
+              reportPostId={menuPerms.canReport ? post.id : null}
               variant="profile"
             />
 

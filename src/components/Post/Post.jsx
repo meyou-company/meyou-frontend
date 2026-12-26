@@ -21,6 +21,11 @@ import {
 import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import { formatRelativeTime } from '../../utils/formatPostTime';
 import { resolveProfileUsername } from '../../utils/profileUsername';
+import { useAuthStore } from '../../zustand/useAuthStore';
+import { canReportComment, canReportPost } from '../../utils/postMenuPermissions';
+import { PostFeedActionMenu } from '../PostFeed/PostCardHeader';
+import CommentActionMenu from '../PostFeed/CommentActionMenu';
+import ReportContentModal from '../PostFeed/ReportContentModal';
 import '../PostFeed/CommentLikeButton.scss';
 
 import '../PostFeed/PostFeedBody.scss';
@@ -119,9 +124,17 @@ function Header({ onBack, onProfile, post }) {
 
 function PostCard({ post, onProfile }) {
   const [viewer, setViewer] = useState(null);
+  const [reportOpen, setReportOpen] = useState(false);
+  const currentUserId = useAuthStore((s) => s.user?.id);
+  const canReport = canReportPost(post, currentUserId);
   return (
     <div className="post">
       <div className="post__header">
+        {canReport ? (
+          <div className="post__menu">
+            <PostFeedActionMenu canReport onReport={() => setReportOpen(true)} />
+          </div>
+        ) : null}
         <button type="button" className="p_1" onClick={() => onProfile(post.author)}>
           <img className="post__avatar" src={post.author.avatarUrl} alt="" />
           <span className="post__name">
@@ -152,6 +165,14 @@ function PostCard({ post, onProfile }) {
         ❤️ {post.counts?.likes ?? post.likesCount ?? 0} · 💬{' '}
         {post.counts?.comments ?? post.commentsCount ?? 0}
       </div>
+      {canReport ? (
+        <ReportContentModal
+          isOpen={reportOpen}
+          kind="post"
+          targetId={post.id}
+          onClose={() => setReportOpen(false)}
+        />
+      ) : null}
     </div>
   );
 }
@@ -173,6 +194,9 @@ function Comments({ postId, autoOpen, onProfile }) {
 
 function CommentCard({ comment, onToggleLike, onMissingId, likingId, onProfile }) {
   const { t } = useTranslation();
+  const [reportOpen, setReportOpen] = useState(false);
+  const currentUserId = useAuthStore((s) => s.user?.id);
+  const canReport = canReportComment(comment, currentUserId);
   const author = comment.author;
   const name = author
     ? [author.firstName, author.lastName].filter(Boolean).join(' ').trim() ||
@@ -211,6 +235,7 @@ function CommentCard({ comment, onToggleLike, onMissingId, likingId, onProfile }
               </time>
             ) : null}
           </div>
+          {canReport ? <CommentActionMenu onReport={() => setReportOpen(true)} /> : null}
         </div>
 
         <p className="comments__text">
@@ -229,6 +254,14 @@ function CommentCard({ comment, onToggleLike, onMissingId, likingId, onProfile }
           />
         </div>
       </div>
+      {canReport ? (
+        <ReportContentModal
+          isOpen={reportOpen}
+          kind="comment"
+          targetId={getCommentBackendId(comment)}
+          onClose={() => setReportOpen(false)}
+        />
+      ) : null}
     </div>
   );
 }

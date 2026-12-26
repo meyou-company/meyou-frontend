@@ -1913,7 +1913,8 @@
       "actionsAria": "Akce příspěvku",
       "edit": "Upravit příspěvek",
       "removeFromFeed": "Odebrat z kanálu",
-      "delete": "Smazat příspěvek"
+      "delete": "Smazat příspěvek",
+      "report": "Nahlásit"
     },
     "share": {
       "title": "Sdílet",
@@ -2015,6 +2016,37 @@
       "POST_IMAGE_GIF_TOO_LARGE": "Animovaný GIF může mít nejvýše 5 MB.",
       "POST_IMAGE_TOO_LARGE_OUTPUT": "Fotku se nepodařilo zmenšit na 5 MB. Vyberte jinou fotku.",
       "POST_IMAGE_OPTIMIZE_FAILED": "Fotku se nepodařilo připravit. Zkuste to znovu nebo vyberte jinou."
+    },
+    "report": {
+      "titlePost": "Nahlásit příspěvek",
+      "titleComment": "Nahlásit komentář",
+      "reasonLabel": "Proč to nahlašujete?",
+      "detailsOptional": "Podrobnosti (nepovinné)",
+      "detailsRequired": "Popište problém",
+      "detailsPlaceholder": "Napište nám, co je špatně…",
+      "detailsShort": "Alespoň {{min}} znaky",
+      "privacy": "Autor se nedozví, kdo nahlášení odeslal.",
+      "submit": "Odeslat nahlášení",
+      "sending": "Odesílání…",
+      "success": "Děkujeme. Nahlášení bylo odesláno moderátorům.",
+      "reasons": {
+        "SPAM": "Spam nebo nevyžádaný obsah",
+        "HARASSMENT": "Obtěžování nebo šikana",
+        "HATE_SPEECH": "Nenávistné projevy",
+        "VIOLENCE": "Násilí nebo výhrůžky",
+        "SEXUAL_CONTENT": "Sexuální obsah",
+        "SELF_HARM": "Sebepoškozování nebo sebevražda",
+        "MISINFORMATION": "Nepravdivé informace",
+        "INTELLECTUAL_PROPERTY": "Autorská práva nebo duševní vlastnictví",
+        "OTHER": "Něco jiného"
+      },
+      "errors": {
+        "duplicate": "Tento obsah jste už nahlásili. Nahlášení se posuzuje.",
+        "rateLimited": "Dosáhli jste denního limitu nahlášení. Zkuste to později.",
+        "notFound": "Tento obsah už není dostupný.",
+        "self": "Vlastní obsah nelze nahlásit.",
+        "generic": "Nahlášení se nepodařilo odeslat. Zkontrolujte připojení a zkuste to znovu."
+      }
     }
   },
   "comments": {
@@ -2048,7 +2080,8 @@
     "menu": {
       "actionsAria": "Akce komentáře",
       "edit": "Upravit",
-      "delete": "Smazat"
+      "delete": "Smazat",
+      "report": "Nahlásit"
     }
   },
   "search": {
@@ -2431,7 +2464,9 @@
       "tabs": {
         "users": "Uživatelé",
         "stories": "Příběhy",
-        "messages": "Zprávy"
+        "messages": "Zprávy",
+        "posts": "Příspěvky",
+        "comments": "Komentáře"
       },
       "storiesTitle": "Nahlášené příběhy",
       "storiesSubtitle": "Zobrazuje se jen nahlášený příběh.",
@@ -2473,7 +2508,9 @@
         "FOLLOWERS": "Sledující",
         "FRIENDS": "Přátelé",
         "CLOSE_FRIENDS": "Blízcí přátelé",
-        "ONLY_ME": "Jen já"
+        "ONLY_ME": "Jen já",
+        "VIP": "VIP odběratelé",
+        "PRIVATE": "Jen autor"
       },
       "expiresAt": "Viditelná do",
       "markReviewed": "Označit jako posouzené",
@@ -2485,7 +2522,23 @@
       "loadError": "Nahlášení se nepodařilo načíst",
       "updated": "Stav nahlášení aktualizován",
       "details": "Podrobnosti nahlášení",
-      "mediaLabel": "Média"
+      "mediaLabel": "Média",
+      "postsSubtitle": "Zobrazuje se jen nahlášený příspěvek: jeho text, publikum a typy médií. Média se otevírají přes důkazy.",
+      "commentsSubtitle": "Zobrazuje se jen nahlášený komentář nebo odpověď, nikdy zbytek diskuse.",
+      "reporterDetails": "Popis od oznamovatele",
+      "mediaInEvidence": "média se otevírají přes důkazy",
+      "flags": {
+        "repost": "Sdílený příspěvek",
+        "edited": "Upraveno",
+        "music": "S hudbou",
+        "reply": "Odpověď na komentář",
+        "comment": "Komentář"
+      },
+      "history": {
+        "title": "Historie posouzení",
+        "empty": "Zatím žádné akce",
+        "loadError": "Historii se nepodařilo načíst"
+      }
     },
     "conflict": {
       "label": "Je potřeba jiný administrátor",
@@ -2539,7 +2592,10 @@
         "EARLY_ACCESS_DELETED": "Žádost o předběžný přístup smazána",
         "BETA_INVITATION_CREATED": "Pozvánka vytvořena",
         "BETA_INVITATION_RESENT": "Pozvánka odeslána znovu",
-        "BETA_INVITATION_REVOKED": "Pozvánka zrušena"
+        "BETA_INVITATION_REVOKED": "Pozvánka zrušena",
+        "CONTENT_HIDDEN": "Obsah skryt",
+        "CONTENT_RESTORED": "Obsah obnoven",
+        "CONTENT_DELETED": "Obsah smazán"
       },
       "targets": {
         "USER": "Uživatel",
@@ -2550,7 +2606,11 @@
         "FEEDBACK": "Zpětná vazba",
         "EVIDENCE": "Důkaz",
         "EARLY_ACCESS": "Žádost o předběžný přístup",
-        "BETA_INVITATION": "Pozvánka"
+        "BETA_INVITATION": "Pozvánka",
+        "POST_REPORT": "Nahlášení příspěvku",
+        "COMMENT_REPORT": "Nahlášení komentáře",
+        "POST": "Příspěvek",
+        "COMMENT": "Komentář"
       }
     },
     "evidence": {
@@ -2618,6 +2678,13 @@
         "capped": "Doba omezena: nejdéle 12 měsíců od uložení důkazu.",
         "error": "Lhůtu se nepodařilo změnit.",
         "active": "Platí odůvodněné prodloužení."
+      },
+      "facts": {
+        "title": "Fakta v době nahlášení",
+        "yes": "ano",
+        "no": "ne",
+        "media": "Mediální soubory",
+        "location": "Připojena poloha"
       }
     },
     "earlyAccess": {
@@ -3980,7 +4047,9 @@
     "active_and_expired_stories_from_your_profile": "Aktivní a vypršelé příběhy z vašeho profilu",
     "loading": "Načítání...",
     "no_archived_stories_yet": "Zatím žádné archivované příběhy",
-    "vip": "VIP"
+    "vip": "VIP",
+    "post_reports_pending": "Čekající nahlášení příspěvků",
+    "comment_reports_pending": "Čekající nahlášení komentářů"
   },
   "music": {
     "title": "Hudba",

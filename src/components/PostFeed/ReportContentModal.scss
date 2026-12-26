@@ -1,0 +1,100 @@
+/* Report a post / comment: the `msgModal` window of the other report dialogs plus a list of reasons. */
+
+.reportContentModal__reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+
+  legend {
+    padding: 0;
+    margin-bottom: 8px;
+  }
+}
+
+.reportContentModal__reason {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.65);
+  font-size: 14px;
+  cursor: pointer;
+
+  input {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--brand-bubble);
+  }
+
+  &:hover {
+    background: #fff;
+  }
+
+  &.is-selected {
+    border-color: var(--brand-bubble);
+    background: #fff;
+  }
+
+  &:focus-within {
+    outline: 2px solid var(--brand-bubble);
+    outline-offset: 1px;
+  }
+}
+
+.reportContentModal__details {
+  margin-bottom: 8px;
+}
+
+.reportContentModal__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.reportContentModal__privacy {
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.reportContentModal__error {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(209, 42, 79, 0.08);
+  color: #b0203f;
+  font-size: 13px;
+}
+
+body.dark,
+html[data-theme='dark'] {
+  .reportContentModal__reason {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+
+    &:hover,
+    &.is-selected {
+      background: rgba(255, 255, 255, 0.14);
+    }
+  }
+
+  .reportContentModal__meta {
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  .reportContentModal__error {
+    background: rgba(255, 143, 171, 0.12);
+    color: #ff8fab;
+  }
+}

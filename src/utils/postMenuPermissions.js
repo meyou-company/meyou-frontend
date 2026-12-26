@@ -1,3 +1,5 @@
+import { getCommentBackendId } from "./mapApiPostToFeedItem";
+
 /** ID автора допису з різних форматів API. */
 export function getPostAuthorId(post) {
   if (!post) return "";
@@ -35,9 +37,29 @@ export function getOriginalPostIdFromRepost(post) {
 }
 
 /**
+ * «Поскаржитися»: лише на чужу картку з відомим автором (репост — сам репост, id картки).
+ * Свій пост чи репост — ніколи.
+ */
+export function canReportPost(post, currentUserId) {
+  const uid =
+    currentUserId != null && currentUserId !== "" ? String(currentUserId) : "";
+  const authorId = getPostAuthorId(post);
+  return Boolean(uid && post?.id && authorId && authorId !== uid);
+}
+
+/** «Поскаржитися» на чужий збережений коментар чи відповідь з відомим автором; на свій — ніколи. */
+export function canReportComment(comment, currentUserId) {
+  const uid =
+    currentUserId != null && currentUserId !== "" ? String(currentUserId) : "";
+  const authorId = comment?.author?.id != null ? String(comment.author.id) : "";
+  return Boolean(uid && authorId && authorId !== uid && getCommentBackendId(comment));
+}
+
+/**
  * Права меню ⋯.
  * Звичайний свій пост: редагування + видалення.
  * Свій репост: лише «Прибрати зі стрічки» (DELETE id репосту).
+ * Чужий пост: «Поскаржитися» (`canReport`).
  */
 export function resolvePostMenuPermissions(post, currentUserId) {
   const owner = isPostOwner(post, currentUserId);
@@ -56,5 +78,6 @@ export function resolvePostMenuPermissions(post, currentUserId) {
     canEdit: !myRepost && (owner || apiCanEdit),
     canDelete: !myRepost && (owner || apiCanDelete),
     canRemoveFromFeed: myRepost,
+    canReport: !owner && canReportPost(post, currentUserId),
   };
 }

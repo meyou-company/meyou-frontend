@@ -1911,7 +1911,8 @@
       "actionsAria": "Actions sur la publication",
       "edit": "Modifier la publication",
       "removeFromFeed": "Retirer du fil",
-      "delete": "Supprimer la publication"
+      "delete": "Supprimer la publication",
+      "report": "Signaler"
     },
     "share": {
       "title": "Partager",
@@ -2013,6 +2014,37 @@
       "POST_IMAGE_GIF_TOO_LARGE": "Le GIF animé ne doit pas dépasser 5 Mo.",
       "POST_IMAGE_TOO_LARGE_OUTPUT": "Impossible de réduire la photo à 5 Mo. Choisissez une autre photo.",
       "POST_IMAGE_OPTIMIZE_FAILED": "Impossible de préparer la photo. Réessayez ou choisissez-en une autre."
+    },
+    "report": {
+      "titlePost": "Signaler la publication",
+      "titleComment": "Signaler le commentaire",
+      "reasonLabel": "Pourquoi signalez-vous ce contenu ?",
+      "detailsOptional": "Détails (facultatif)",
+      "detailsRequired": "Décrivez le problème",
+      "detailsPlaceholder": "Dites-nous ce qui ne va pas…",
+      "detailsShort": "Au moins {{min}} caractères",
+      "privacy": "L’auteur ne saura pas qui a fait le signalement.",
+      "submit": "Envoyer le signalement",
+      "sending": "Envoi…",
+      "success": "Merci. Votre signalement a été envoyé aux modérateurs.",
+      "reasons": {
+        "SPAM": "Spam ou contenu indésirable",
+        "HARASSMENT": "Harcèlement ou intimidation",
+        "HATE_SPEECH": "Discours haineux",
+        "VIOLENCE": "Violence ou menaces",
+        "SEXUAL_CONTENT": "Contenu sexuel",
+        "SELF_HARM": "Automutilation ou suicide",
+        "MISINFORMATION": "Fausses informations",
+        "INTELLECTUAL_PROPERTY": "Droits d’auteur ou propriété intellectuelle",
+        "OTHER": "Autre chose"
+      },
+      "errors": {
+        "duplicate": "Vous avez déjà signalé ce contenu. Il est en cours d’examen.",
+        "rateLimited": "Vous avez atteint la limite quotidienne de signalements. Réessayez plus tard.",
+        "notFound": "Ce contenu n’est plus disponible.",
+        "self": "Vous ne pouvez pas signaler votre propre contenu.",
+        "generic": "Impossible d’envoyer le signalement. Vérifiez votre connexion et réessayez."
+      }
     }
   },
   "comments": {
@@ -2045,7 +2077,8 @@
     "menu": {
       "actionsAria": "Actions sur le commentaire",
       "edit": "Modifier",
-      "delete": "Supprimer"
+      "delete": "Supprimer",
+      "report": "Signaler"
     }
   },
   "search": {
@@ -2427,7 +2460,9 @@
       "tabs": {
         "users": "Utilisateurs",
         "stories": "Histoires",
-        "messages": "Messagerie"
+        "messages": "Messagerie",
+        "posts": "Publications",
+        "comments": "Commentaires"
       },
       "storiesTitle": "Signalements de Stories",
       "storiesSubtitle": "Seule la Story signalée est affichée.",
@@ -2469,7 +2504,9 @@
         "FOLLOWERS": "Abonnés",
         "FRIENDS": "Amis",
         "CLOSE_FRIENDS": "Amis proches",
-        "ONLY_ME": "Moi uniquement"
+        "ONLY_ME": "Moi uniquement",
+        "VIP": "Abonnés VIP",
+        "PRIVATE": "L’auteur uniquement"
       },
       "expiresAt": "Visible jusqu'au",
       "markReviewed": "Marquer comme examiné",
@@ -2481,7 +2518,23 @@
       "loadError": "Impossible de charger les signalements",
       "updated": "Statut du signalement mis à jour",
       "details": "Détails du signalement",
-      "mediaLabel": "Média"
+      "mediaLabel": "Média",
+      "postsSubtitle": "Seule la publication signalée est affichée : son texte, son audience et les types de médias. Les médias s’ouvrent via les preuves.",
+      "commentsSubtitle": "Seul le commentaire ou la réponse signalé(e) est affiché(e), jamais le reste de la discussion.",
+      "reporterDetails": "Description de l’auteur du signalement",
+      "mediaInEvidence": "les médias s’ouvrent via les preuves",
+      "flags": {
+        "repost": "Repartage",
+        "edited": "Modifié",
+        "music": "Avec musique",
+        "reply": "Réponse à un commentaire",
+        "comment": "Commentaire"
+      },
+      "history": {
+        "title": "Historique de l’examen",
+        "empty": "Aucune action pour l’instant",
+        "loadError": "Impossible de charger l’historique"
+      }
     },
     "conflict": {
       "label": "Un autre administrateur est requis",
@@ -2535,7 +2588,10 @@
         "EARLY_ACCESS_DELETED": "Demande d’accès anticipé supprimée",
         "BETA_INVITATION_CREATED": "Invitation créée",
         "BETA_INVITATION_RESENT": "Invitation renvoyée",
-        "BETA_INVITATION_REVOKED": "Invitation révoquée"
+        "BETA_INVITATION_REVOKED": "Invitation révoquée",
+        "CONTENT_HIDDEN": "Contenu masqué",
+        "CONTENT_RESTORED": "Contenu rétabli",
+        "CONTENT_DELETED": "Contenu supprimé"
       },
       "targets": {
         "USER": "Utilisateur",
@@ -2546,7 +2602,11 @@
         "FEEDBACK": "Retour",
         "EVIDENCE": "Preuve",
         "EARLY_ACCESS": "Demande d’accès anticipé",
-        "BETA_INVITATION": "Invitation bêta"
+        "BETA_INVITATION": "Invitation bêta",
+        "POST_REPORT": "Signalement de publication",
+        "COMMENT_REPORT": "Signalement de commentaire",
+        "POST": "Publication",
+        "COMMENT": "Commentaire"
       }
     },
     "evidence": {
@@ -2614,6 +2674,13 @@
         "capped": "Durée limitée : pas plus de 12 mois après l’enregistrement de la preuve.",
         "error": "Impossible de modifier le délai.",
         "active": "Une prolongation justifiée est en cours."
+      },
+      "facts": {
+        "title": "Faits au moment du signalement",
+        "yes": "oui",
+        "no": "non",
+        "media": "Fichiers média",
+        "location": "Lieu ajouté"
       }
     },
     "earlyAccess": {
@@ -3973,7 +4040,9 @@
     "active_and_expired_stories_from_your_profile": "Histoires actives et expirées de votre profil",
     "loading": "Chargement...",
     "no_archived_stories_yet": "Aucune histoire archivée pour l'instant",
-    "vip": "VIP"
+    "vip": "VIP",
+    "post_reports_pending": "Signalements de publications en attente",
+    "comment_reports_pending": "Signalements de commentaires en attente"
   },
   "music": {
     "title": "Musique",

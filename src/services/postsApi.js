@@ -401,4 +401,28 @@ export const postsApi = {
     const { data } = await api.delete(`/posts/${encodeURIComponent(postId)}/save`);
     return data;
   },
+
+  /** POST /posts/:postId/report — { reason, details? }; the receipt never names the author or the decision. */
+  async reportPost(postId, { reason, details } = {}) {
+    const { data } = await api.post(
+      `/posts/${encodeURIComponent(postId)}/report`,
+      contentReportBody(reason, details),
+    );
+    return data;
+  },
+
+  /** POST /posts/comments/:commentId/report — comments and replies alike. */
+  async reportComment(commentId, { reason, details } = {}) {
+    const { data } = await api.post(
+      `/posts/comments/${encodeURIComponent(commentId)}/report`,
+      contentReportBody(reason, details),
+    );
+    return data;
+  },
 };
+
+/** `details` only when the person wrote something: the API rejects an empty description. */
+function contentReportBody(reason, details) {
+  const text = typeof details === 'string' ? details.trim() : '';
+  return text ? { reason, details: text } : { reason };
+}
