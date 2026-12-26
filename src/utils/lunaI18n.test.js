@@ -91,6 +91,8 @@ const lunaKeys = [
   "interruptedNote",
 ];
 const errorKeys = [
+  "LUNA_AI_CONSENT_REQUIRED",
+  "LUNA_AI_CONSENT_OUTDATED",
   "LUNA_STOPPED",
   "LUNA_WITHDRAWN",
   "LUNA_MESSAGE_EMPTY",
@@ -123,6 +125,20 @@ describe("luna i18n", () => {
       for (const key of errorKeys) {
         assert.ok(json.errors[key], `${name}.errors.${key}`);
       }
+    }
+  });
+
+  it("has the whole consent text in every language, with the same provider and link to the settings", () => {
+    const texts = files.map((name) => [
+      name,
+      JSON.parse(readFileSync(join(localesDir, `${name}.json`), "utf8")).luna.aiConsent,
+    ]);
+    const keys = Object.keys(texts[0][1]).sort();
+    for (const [name, text] of texts) {
+      assert.deepEqual(Object.keys(text).sort(), keys, name);
+      assert.ok(Object.values(text).every((value) => value.trim()), name);
+      for (const key of ["lead", "sentTitle", "keeps", "bar"]) assert.match(text[key], /OpenAI/, `${name}.${key}`);
+      assert.match(text.withdraw, /\{\{place\}\}/, name);
     }
   });
 });

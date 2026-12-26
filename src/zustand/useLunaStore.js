@@ -8,6 +8,7 @@ import {
   readStoredConversationId,
   writeStoredConversationId,
 } from "../utils/lunaConversations";
+import { LUNA_AI_CONSENT_TEXT_VERSION, refusedConsent } from "../utils/lunaAiConsent";
 import { normalizeLunaAppearance } from "../utils/lunaAssets";
 import { getLunaErrorMeta } from "../utils/getApiErrorMessage";
 import { AUTH_SESSION_CLEARED_EVENT } from "../services/api";
@@ -51,6 +52,8 @@ export const SEARCH_ALL_MIN = 2;
 let foundGeneration = 0;
 /** Part of the key of a session request: an answer from before a rename must not bring the old title back. */
 let renameCount = 0;
+/** The same for the consent: an answer from before a decision must not bring the old state back. */
+let consentCount = 0;
 /** Latest search wins; bumped on every keystroke and when the sheet closes. */
 let searchGeneration = 0;
 
@@ -99,7 +102,7 @@ function revokeBlobUrl(url) {
 }
 
 async function fetchLunaSession(requested, ownerUserId) {
-  const key = `luna:session:${ownerUserId ?? "guest"}:${requested || "default"}:${renameCount}`;
+  const key = `luna:session:${ownerUserId ?? "guest"}:${requested || "default"}:${renameCount}:${consentCount}`;
   return dedupeAsync(key, async () => {
     try {
       return await lunaApi.getSession(requested || undefined);
@@ -119,6 +122,10 @@ export const useLunaStore = create((set, get) => ({
   demo: false,
   /** Message limits of the chat as the server says them. They have nothing to do with Luna Credits. */
   quota: null,
+  /** Consent to send the chat to the AI provider, as the server says it; null when the server does not ask for one. */
+  aiConsent: null,
+  consentBusy: false,
+  consentError: null,
   messages: [],
   conversations: [],
   conversationId: null,
@@ -173,6 +180,9 @@ export const useLunaStore = create((set, get) => ({
       appearance: null,
       demo: false,
       quota: null,
+      aiConsent: null,
+      consentBusy: false,
+      consentError: null,
       messages: [],
       conversations: [],
       conversationId: null,
@@ -268,7 +278,7 @@ export const useLunaStore = create((set, get) => ({
   },
 
   open() {
-    set({ isOpen: true });
+    set({ isOpen: true, consentError: null });
     void get().load();
   },
   close() {
@@ -296,6 +306,7 @@ export const useLunaStore = create((set, get) => ({
     const requested =
       get().openingId || conversationId || get().conversationId || readStoredConversationId();
     const generation = ++lunaLoadGeneration;
+    const consentAt = consentCount;
     const keepTurns = () => requested === get().conversationId && hasRetryableTurn(get());
     set(keepTurns() ? { loading: true } : { loading: true, loadFailed: false, error: null, errorMeta: null });
     try {
@@ -318,6 +329,7 @@ export const useLunaStore = create((set, get) => ({
         sameThread && keepTurns() ? { messages: get().messages } : { error: null, errorMeta: null };
       set({
         ...applyLunaSession(session),
+        ...(consentAt === consentCount ? {} : { aiConsent: get().aiConsent }),
         ...kept,
         ...(orphan ? { drafts: withDraft(withDraft(get().drafts, requested), openedId, orphan) } : {}),
         loading: false,
@@ -333,6 +345,52 @@ export const useLunaStore = create((set, get) => ({
         ...(still ? {} : { loadFailed: true, error, errorMeta: null }),
       });
     }
+  },
+  /** For the privacy settings, where the chat itself is not loaded. */
+  async loadAiConsent() {
+    const epoch = lunaSessionEpoch;
+    const consentAt = consentCount;
+    const isCurrent = () => epoch === lunaSessionEpoch && consentAt === consentCount;
+    set({ consentError: null });
+    try {
+      const aiConsent = await lunaApi.getAiConsent();
+      if (isCurrent()) set({ aiConsent });
+    } catch (error) {
+      if (isCurrent()) set(isUnknownRoute(error) ? { aiConsent: null } : { consentError: error });
+    }
+  },
+  grantAiConsent() {
+    return get().decideAiConsent(() => lunaApi.grantAiConsent(LUNA_AI_CONSENT_TEXT_VERSION));
+  },
+  revokeAiConsent() {
+    return get().decideAiConsent(() => lunaApi.revokeAiConsent());
+  },
+  /** Resolves with true only when the server has saved the decision. */
+  async decideAiConsent(request) {
+    if (get().consentBusy) return false;
+    const epoch = lunaSessionEpoch;
+    set({ consentBusy: true, consentError: null });
+    try {
+      const aiConsent = await request();
+      if (epoch !== lunaSessionEpoch) return false;
+      consentCount += 1;
+      set({ aiConsent, consentBusy: false });
+      broadcastLunaSync({ type: "list" });
+      return true;
+    } catch (error) {
+      if (epoch !== lunaSessionEpoch) return false;
+      get().noteConsentRefusal(error);
+      set({ consentBusy: false, consentError: error });
+      return false;
+    }
+  },
+  /** Withdrawn on another device, or the text has changed. True when `error` was about the consent. */
+  noteConsentRefusal(error) {
+    const aiConsent = refusedConsent(error, get().aiConsent);
+    if (!aiConsent) return false;
+    consentCount += 1;
+    set({ aiConsent });
+    return true;
   },
   async chooseAppearance(appearance) {
     const epoch = lunaSessionEpoch;
@@ -673,12 +731,14 @@ export const useLunaStore = create((set, get) => ({
   async refreshList() {
     const epoch = lunaSessionEpoch;
     const { conversationId, conversations } = get();
+    const consentAt = consentCount;
     if (!conversationId) return;
     try {
       const session = await lunaApi.getSession(conversationId);
       if (epoch !== lunaSessionEpoch || !session) return;
       set((state) => ({
         quota: session.quota ?? null,
+        ...(consentAt === consentCount ? { aiConsent: session.aiConsent ?? null } : {}),
         // Renamed, deleted or loaded again meanwhile: this list is the older one.
         ...(state.conversations === conversations && !state.mutating && Array.isArray(session.conversations)
           ? { conversations: session.conversations }
@@ -758,6 +818,21 @@ export const useLunaStore = create((set, get) => ({
     } catch (error) {
       if (epoch !== lunaSessionEpoch) return;
       showText.flush();
+      if (get().noteConsentRefusal(error)) {
+        // Nothing was sent or saved: the message goes back into the field and waits for the decision.
+        set((state) => ({
+          sending: false,
+          live: null,
+          messages: state.messages.filter((m) => m.id !== turnId),
+          drafts: withDraft(state.drafts, state.conversationId, {
+            text: [lastText, state.draftText].filter(Boolean).join("\n"),
+            photo: lastImage || state.readDraft().photo,
+          }),
+          draftEpoch: state.draftEpoch + 1,
+        }));
+        revokeBlobUrl(photoUrl);
+        return;
+      }
       set((state) => ({
         sending: false,
         // Text the server did not save must not stay; only when its fate is unknown it does, next to "try again".

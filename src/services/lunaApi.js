@@ -42,6 +42,22 @@ export const lunaApi = {
     return data;
   },
 
+  async getAiConsent() {
+    const { data } = await api.get(apiPath("/luna/ai-consent"));
+    return data;
+  },
+
+  /** `textVersion`: the text the user has really read. */
+  async grantAiConsent(textVersion) {
+    const { data } = await api.put(apiPath("/luna/ai-consent"), { accepted: true, textVersion });
+    return data;
+  },
+
+  async revokeAiConsent() {
+    const { data } = await api.delete(apiPath("/luna/ai-consent"));
+    return data;
+  },
+
   async setAppearance(appearance, conversationId) {
     const { data } = await api.patch(apiPath("/luna/appearance"), {
       appearance,

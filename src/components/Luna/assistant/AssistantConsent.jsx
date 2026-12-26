@@ -7,6 +7,7 @@ import {
   formatCount, known,
 } from "../../../utils/lunaAssistant";
 import { lunaAvatarSrc } from "../../../utils/lunaAssets";
+import { PrivacyPolicyLink } from "../LunaAiConsent";
 import { Dialog, ErrorNote, Note, ScopeIcon, Switch } from "./AssistantUi";
 
 /** What Luna can never read. A list without switches: the limit is in the server, nobody can open it. */
@@ -37,6 +38,7 @@ export function AiProcessing() {
       <p>{t("lunaAssistant.consent.aiBody")}</p>
       <p>{t("lunaAssistant.consent.aiNotAnonymous")}</p>
       <p>{t("lunaAssistant.consent.aiMedia")}</p>
+      <PrivacyPolicyLink />
     </section>
   );
 }

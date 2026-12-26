@@ -14,8 +14,10 @@ import {
 } from "../../utils/lunaAssets";
 import { getApiErrorMessage, isLunaRetryAllowed } from "../../utils/getApiErrorMessage";
 import { lunaApi } from "../../services/lunaApi";
+import { needsLunaAiConsent } from "../../utils/lunaAiConsent";
 import { copyText } from "../../utils/copyText";
 import { getLocaleDirection } from "../../i18n/config";
+import LunaAiConsent, { LunaAiConsentBar } from "./LunaAiConsent";
 import LunaLiveReply from "./LunaLiveReply";
 import LunaMessage from "./LunaMessage";
 import LunaFigure from "./LunaFigure";
@@ -113,7 +115,8 @@ function LunaNotice({ notice, onDone }) {
   );
 }
 
-function LunaThread({ paused, dir }) {
+/** `onReadConsent`: there is no consent to the AI provider, so the chat can only be read. */
+function LunaThread({ paused, dir, onReadConsent }) {
   const { t } = useTranslation();
   const appearance = useChosenAppearance();
   const inFound = useLunaStore((s) => Boolean(s.found) && s.found.conversationId === s.conversationId);
@@ -472,7 +475,9 @@ function LunaThread({ paused, dir }) {
           }
         } catch (error) {
           // The panel is gone after sign-out: the next account must not see this error.
-          if (mountedRef.current) useLunaStore.setState({ error, errorMeta: null });
+          if (mountedRef.current && !useLunaStore.getState().noteConsentRefusal(error)) {
+            useLunaStore.setState({ error, errorMeta: null });
+          }
         } finally {
           setTranscribing(false);
           setRecordMs(0);
@@ -500,7 +505,7 @@ function LunaThread({ paused, dir }) {
   };
 
   const canRetry =
-    loadFailed || (messages.some((msg) => msg.failed) && isLunaRetryAllowed(error));
+    loadFailed || (!onReadConsent && messages.some((msg) => msg.failed) && isLunaRetryAllowed(error));
 
   const toolsBusy = sending || recording || transcribing;
   const attachButton = (
@@ -546,136 +551,8 @@ function LunaThread({ paused, dir }) {
     />
   );
 
-  return (
+  const composer = (
     <>
-      <div
-        className="lunaMessages"
-        ref={scrollerRef}
-        role="log"
-        aria-live="polite"
-        aria-label={t("luna.name")}
-        aria-busy={opening}
-        onLoadCapture={(event) => {
-          // A photo that arrives late must not push the last message out of sight.
-          const el = event.currentTarget;
-          if (showHighlighted()) return;
-          if (stickToBottomRef.current) el.scrollTop = el.scrollHeight;
-        }}
-        onScroll={(event) => {
-          const el = event.currentTarget;
-          if (liveTopRef.current != null) {
-            liveTopRef.current =
-              el.querySelector("[data-luna-live] .lunaBubble__md")?.getBoundingClientRect().top ?? null;
-          }
-          const nearEnd = el.scrollHeight - el.scrollTop - el.clientHeight < LUNA_STICK_THRESHOLD_PX;
-          stickToBottomRef.current = nearEnd;
-          setAwayIn(nearEnd ? null : (conversationId ?? ""));
-        }}
-      >
-        {opening || (showIntro && historyPending) ? (
-          <p className="lunaEmpty">{t("common.loading")}</p>
-        ) : showIntro ? (
-          <div className="lunaEmpty">
-            {greetingSrc ? (
-              <img className="lunaGreet" src={greetingSrc} alt="" />
-            ) : (
-              <LunaFigure
-                appearance={appearance}
-                className={greetOnce && !reduce ? "lunaGreet" : "lunaEmpty__figure"}
-                src={lunaFabAvatarSrc(appearance)}
-                width="72"
-                height="72"
-              />
-            )}
-            <p>{t("luna.emptyHello")}</p>
-            <div className="lunaPrompts">
-              {prompts.map(([id, message]) => (
-                <button key={id} type="button" onClick={() => void send(message)}>
-                  {t(`luna.prompts.${id}`)}
-                </button>
-              ))}
-            </div>
-          </div>
-        ) : (
-          messages.map((msg) => (
-            <div
-              key={msg.id}
-              data-luna-msg={msg.id}
-              className={`lunaTurn lunaTurn--${msg.role}${msg.failed ? " is-failed" : ""}${
-                highlightMessageId === msg.id ? " is-highlight" : ""
-              }`}
-            >
-              {msg.role === "assistant" ? (
-                <LunaSticker
-                  appearance={msg.appearance || appearance}
-                  stickerId={msg.stickerId}
-                  className="lunaSticker"
-                />
-              ) : null}
-              <LunaMessage msg={msg} onCopy={onCopy} />
-            </div>
-          ))
-        )}
-        <LunaLiveReply thinkSrc={thinkSrc} onGrow={onLiveGrow} />
-        {error && !opening ? (
-          <div className="lunaSystemError" role="alert" aria-live="polite">
-            <p className="lunaBubble lunaBubble--system">
-              {getApiErrorMessage(error, "luna.error")}
-              {errorMeta?.quotaRestored ? (
-                <span className="lunaSystemError__note">{t("luna.quotaRestored")}</span>
-              ) : null}
-            </p>
-            {canRetry ? (
-              <button
-                type="button"
-                className="lunaRetry"
-                disabled={sending}
-                onClick={() => void retry()}
-              >
-                {t("luna.retry")}
-              </button>
-            ) : null}
-          </div>
-        ) : null}
-      </div>
-      {awayIn === (conversationId ?? "") && !inFound && !opening && !showIntro ? (
-        <div className="lunaToEnd">
-          <button
-            type="button"
-            aria-label={t("luna.toLatest")}
-            title={t("luna.toLatest")}
-            onClick={() => {
-              const el = scrollerRef.current;
-              stickToBottomRef.current = true;
-              setAwayIn(null);
-              el.scrollTop = el.scrollHeight;
-              if (hasMouse()) textareaRef.current?.focus({ preventScroll: true });
-            }}
-          >
-            <LuArrowDown size={20} aria-hidden="true" />
-          </button>
-        </div>
-      ) : null}
-      {inFound && !opening ? (
-        <div className="lunaOlder">
-          <span>{t("luna.olderPart")}</span>
-          <button
-            type="button"
-            onClick={() => {
-              stickToBottomRef.current = true;
-              showLatest();
-              // This button is gone now and would take the focus with it.
-              if (hasMouse()) textareaRef.current?.focus({ preventScroll: true });
-            }}
-          >
-            <LuArrowDown size={16} aria-hidden="true" />
-            {t("luna.toLatest")}
-          </button>
-        </div>
-      ) : null}
-      <LunaNotice notice={notice} onDone={clearNotice} />
-      {/* The direction decides on which side the character lives. */}
-      <LunaRunner key={`${dir}-${appearance}`} appearance={appearance} paused={paused} />
       {photoUrl ? (
         <div className="lunaPreview">
           <img src={photoUrl} alt="" />
@@ -802,6 +679,142 @@ function LunaThread({ paused, dir }) {
       </form>
     </>
   );
+
+  return (
+    <>
+      <div
+        className="lunaMessages"
+        ref={scrollerRef}
+        role="log"
+        aria-live="polite"
+        aria-label={t("luna.name")}
+        aria-busy={opening}
+        onLoadCapture={(event) => {
+          // A photo that arrives late must not push the last message out of sight.
+          const el = event.currentTarget;
+          if (showHighlighted()) return;
+          if (stickToBottomRef.current) el.scrollTop = el.scrollHeight;
+        }}
+        onScroll={(event) => {
+          const el = event.currentTarget;
+          if (liveTopRef.current != null) {
+            liveTopRef.current =
+              el.querySelector("[data-luna-live] .lunaBubble__md")?.getBoundingClientRect().top ?? null;
+          }
+          const nearEnd = el.scrollHeight - el.scrollTop - el.clientHeight < LUNA_STICK_THRESHOLD_PX;
+          stickToBottomRef.current = nearEnd;
+          setAwayIn(nearEnd ? null : (conversationId ?? ""));
+        }}
+      >
+        {opening || (showIntro && historyPending) ? (
+          <p className="lunaEmpty">{t("common.loading")}</p>
+        ) : showIntro ? (
+          <div className="lunaEmpty">
+            {greetingSrc ? (
+              <img className="lunaGreet" src={greetingSrc} alt="" />
+            ) : (
+              <LunaFigure
+                appearance={appearance}
+                className={greetOnce && !reduce ? "lunaGreet" : "lunaEmpty__figure"}
+                src={lunaFabAvatarSrc(appearance)}
+                width="72"
+                height="72"
+              />
+            )}
+            <p>{t("luna.emptyHello")}</p>
+            {onReadConsent ? null : (
+              <div className="lunaPrompts">
+                {prompts.map(([id, message]) => (
+                  <button key={id} type="button" onClick={() => void send(message)}>
+                    {t(`luna.prompts.${id}`)}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : (
+          messages.map((msg) => (
+            <div
+              key={msg.id}
+              data-luna-msg={msg.id}
+              className={`lunaTurn lunaTurn--${msg.role}${msg.failed ? " is-failed" : ""}${
+                highlightMessageId === msg.id ? " is-highlight" : ""
+              }`}
+            >
+              {msg.role === "assistant" ? (
+                <LunaSticker
+                  appearance={msg.appearance || appearance}
+                  stickerId={msg.stickerId}
+                  className="lunaSticker"
+                />
+              ) : null}
+              <LunaMessage msg={msg} onCopy={onCopy} />
+            </div>
+          ))
+        )}
+        <LunaLiveReply thinkSrc={thinkSrc} onGrow={onLiveGrow} />
+        {error && !opening ? (
+          <div className="lunaSystemError" role="alert" aria-live="polite">
+            <p className="lunaBubble lunaBubble--system">
+              {getApiErrorMessage(error, "luna.error")}
+              {errorMeta?.quotaRestored ? (
+                <span className="lunaSystemError__note">{t("luna.quotaRestored")}</span>
+              ) : null}
+            </p>
+            {canRetry ? (
+              <button
+                type="button"
+                className="lunaRetry"
+                disabled={sending}
+                onClick={() => void retry()}
+              >
+                {t("luna.retry")}
+              </button>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+      {awayIn === (conversationId ?? "") && !inFound && !opening && !showIntro ? (
+        <div className="lunaToEnd">
+          <button
+            type="button"
+            aria-label={t("luna.toLatest")}
+            title={t("luna.toLatest")}
+            onClick={() => {
+              const el = scrollerRef.current;
+              stickToBottomRef.current = true;
+              setAwayIn(null);
+              el.scrollTop = el.scrollHeight;
+              if (hasMouse()) textareaRef.current?.focus({ preventScroll: true });
+            }}
+          >
+            <LuArrowDown size={20} aria-hidden="true" />
+          </button>
+        </div>
+      ) : null}
+      {inFound && !opening ? (
+        <div className="lunaOlder">
+          <span>{t("luna.olderPart")}</span>
+          <button
+            type="button"
+            onClick={() => {
+              stickToBottomRef.current = true;
+              showLatest();
+              // This button is gone now and would take the focus with it.
+              if (hasMouse()) textareaRef.current?.focus({ preventScroll: true });
+            }}
+          >
+            <LuArrowDown size={16} aria-hidden="true" />
+            {t("luna.toLatest")}
+          </button>
+        </div>
+      ) : null}
+      <LunaNotice notice={notice} onDone={clearNotice} />
+      {/* The direction decides on which side the character lives. */}
+      <LunaRunner key={`${dir}-${appearance}`} appearance={appearance} paused={paused} />
+      {onReadConsent ? <LunaAiConsentBar onRead={onReadConsent} /> : composer}
+    </>
+  );
 }
 
 function LunaConfirm({ confirm, busy, onCancel, onConfirm }) {
@@ -920,6 +933,10 @@ function LunaPanel({ onClose }) {
   const clearConversation = useLunaStore((s) => s.clearConversation);
   const deleteConversation = useLunaStore((s) => s.deleteConversation);
   const [changing, setChanging] = useState(false);
+  const consentMissing = useLunaStore((s) => needsLunaAiConsent(s.aiConsent));
+  const noHistory = useLunaStore((s) => !s.messages.length);
+  /** null: not decided here yet. A new user reads the text at once, others see their history first. */
+  const [readingConsent, setReadingConsent] = useState(null);
   const menu = useLunaMenu({ dir, height: 420 });
   const menuBtnRef = menu.anchorRef;
   const [paused, setPaused] = useState(() => {
@@ -942,6 +959,12 @@ function LunaPanel({ onClose }) {
     } catch {
       /* ignore */
     }
+  };
+
+  const closeConsent = (reading) => {
+    setReadingConsent(reading);
+    // The pressed button is gone and would take the focus with it.
+    panelRef.current?.focus({ preventScroll: true });
   };
 
   const onConfirm = () => {
@@ -1014,8 +1037,20 @@ function LunaPanel({ onClose }) {
           />
         ) : assistantMode ? (
           <LunaAssistant appearance={appearance} />
+        ) : consentMissing && (readingConsent ?? noHistory) ? (
+          <LunaAiConsent
+            appearance={appearance}
+            onDecline={() => closeConsent(false)}
+            onAccepted={() => closeConsent(null)}
+          />
         ) : (
-          <LunaThread paused={paused} dir={dir} />
+          // Another key: without a consent the microphone is released, the draft stays in the store.
+          <LunaThread
+            key={consentMissing ? "read" : "write"}
+            paused={paused}
+            dir={dir}
+            onReadConsent={consentMissing ? () => setReadingConsent(true) : undefined}
+          />
         )}
         {sheet === "history" ? <LunaHistorySheet dir={dir} /> : null}
         {sheet === "searchAll" ? <LunaSearchAllSheet /> : null}

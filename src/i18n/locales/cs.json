@@ -1635,7 +1635,9 @@
     "CONTENT_ACTION_MFA_REQUIRED": "Akce s obsahem jsou dostupné jen v relaci s dvoufázovým ověřením. Zapněte jej nebo se znovu přihlaste s kódem.",
     "CONTENT_ACTION_AUDIT_REQUIRED": "Akce s obsahem nejsou dostupné, dokud je vypnutý záznam akcí administrátorů.",
     "CONTENT_ACTION_CONFLICT": "Stav obsahu nebo nahlášení se už změnil. Data byla obnovena: zkontrolujte je a případně akci zopakujte.",
-    "CONTENT_EVIDENCE_NOT_SECURED": "Trvalé smazání není možné, dokud nejsou důkazy zcela uloženy. Obsah lze skrýt."
+    "CONTENT_EVIDENCE_NOT_SECURED": "Trvalé smazání není možné, dokud nejsou důkazy zcela uloženy. Obsah lze skrýt.",
+    "LUNA_AI_CONSENT_REQUIRED": "Než Lunovi napíšete, udělte souhlas s předáním údajů společnosti OpenAI",
+    "LUNA_AI_CONSENT_OUTDATED": "Podmínky předávání údajů společnosti OpenAI se změnily. Přečtěte si je a rozhodněte se znovu"
   },
   "gifts": {
     "loadMore": "Načíst další",
@@ -3469,7 +3471,41 @@
       "content": "Plánuje a tvoří obsah společně s vámi",
       "privacy": "Chat funguje bez přístupu k vašemu profilu. Postavu můžete kdykoli změnit: konverzace i nastavení zůstanou."
     },
-    "textLimit": "Maximálně {{max}} znaků"
+    "textLimit": "Maximálně {{max}} znaků",
+    "aiConsent": {
+      "title": "Chat s Lunem a vaše údaje",
+      "lead": "Odpovědi Luna vytváří OpenAI, externí poskytovatel AI. Abyste mohli Lunovi psát, potřebujeme váš souhlas s předáním níže popsaných údajů společnosti OpenAI.",
+      "sentTitle": "Co se odesílá do OpenAI",
+      "sentMessages": "Vaše zpráva a několik posledních zpráv tohoto chatu, včetně dříve napsaných.",
+      "sentPhotos": "Fotky, které do chatu přidáte, včetně několika nedávných.",
+      "sentVoice": "Hlasová nahrávka, aby se převedla na text.",
+      "sentLanguage": "Jazyk aplikace.",
+      "whyTitle": "Proč",
+      "why": "Aby vám Lun mohl odpovídat, rozumět vašim fotkám a převádět hlas na text. Údaje se odesílají jen tehdy, když odešlete zprávu nebo hlasovou nahrávku.",
+      "notAdded": "LUNMEYO k požadavku nepřidává vaše jméno, e-mail ani identifikátor účtu. OpenAI ale obdrží vše, co sami napíšete, ukážete nebo řeknete. Neposílejte hesla, údaje o kartách ani jiné citlivé informace.",
+      "keepsTitle": "Co se děje s odeslanými údaji",
+      "keeps": "OpenAI může přijaté údaje po určitou dobu uchovávat podle vlastních podmínek. Údaje již odeslané do OpenAI odtud smazat nelze.",
+      "withdrawTitle": "Můžete si to rozmyslet",
+      "withdraw": "Souhlas můžete kdykoli odvolat: Nastavení → {{place}}.",
+      "stays": "Bez souhlasu Lun v chatu neodpoví, ale historie chatu a AI kredity zůstanou a zbytek LUNMEYO bude fungovat jako obvykle.",
+      "record": "Záznam o tom, kdy jste souhlas udělili nebo odvolali, se uchovává do smazání účtu.",
+      "separate": "Osobní asistent Luna má vlastní oprávnění.",
+      "policy": "Zásady ochrany osobních údajů",
+      "accept": "Souhlasím",
+      "decline": "Teď ne",
+      "outdated": "Podmínky předávání údajů se změnily. Přečtěte si je znovu a rozhodněte se. Do té doby se nové zprávy neodesílají.",
+      "bar": "Abyste mohli Lunovi psát, potřebujeme váš souhlas s předáním údajů společnosti OpenAI.",
+      "barAction": "Přečíst a rozhodnout",
+      "settingsTitle": "Chat s Lunem a OpenAI",
+      "on": "Souhlasili jste s tím, aby se zprávy, fotky a hlasové nahrávky z chatu s Lunem odesílaly do OpenAI.",
+      "off": "Souhlas není udělen: údaje z chatu s Lunem se do OpenAI neodesílají a Lun tam neodpovídá.",
+      "read": "Zobrazit podmínky",
+      "revoke": "Odvolat souhlas",
+      "revokeTitle": "Odvolat souhlas pro chat s Lunem?",
+      "revokeStops": "Nové zprávy, fotky a hlasové nahrávky se do OpenAI nebudou odesílat a Lun v chatu nebude odpovídat. Odpověď, kterou už píše, se dokončí.",
+      "revokeStays": "Historie chatu a AI kredity zůstanou.",
+      "revoked": "Souhlas byl odvolán."
+    }
   },
   "lunmeyo": {
     "tabs": {

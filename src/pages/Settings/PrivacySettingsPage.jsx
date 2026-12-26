@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
+import LunaChatConsentSettings from '../../components/Settings/LunaChatConsentSettings';
 import LunaConsentSettings from '../../components/Settings/LunaConsentSettings';
 import SettingsPageShell from '../../components/Settings/SettingsPageShell';
 import '../../components/Settings/SettingsPageShell.scss';
@@ -114,6 +115,7 @@ export default function PrivacySettingsPage() {
           />
         ))}
       </div>
+      <LunaChatConsentSettings />
       <LunaConsentSettings />
     </SettingsPageShell>
   );
