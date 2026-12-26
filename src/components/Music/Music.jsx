@@ -17,7 +17,6 @@ import MusicMyMusicPanel from './MusicMyMusicPanel';
 import MusicPlaylistsPanel from './MusicPlaylistsPanel';
 import MusicMyUploadsPanel from './MusicMyUploadsPanel';
 import { useMusicUploads } from '../../hooks/useMusicUploads';
-import { musicUploadApi } from '../../services/musicUploadApi';
 import MusicPlaylistDetailModal from './MusicPlaylistDetailModal';
 import MusicAddToPlaylistModal from './MusicAddToPlaylistModal';
 import MusicShareModal from './MusicShareModal';
@@ -31,6 +30,7 @@ export default function Music() {
   const { t } = useTranslation();
   const music = useMusicPage();
   const [uploadOpen, setUploadOpen] = useState(false);
+  const [editUpload, setEditUpload] = useState(null);
   const [isDesktop, setIsDesktop] = useState(() => window.innerWidth >= 1024);
   const [menuState, setMenuState] = useState({ open: false, track: null, rect: null });
   const [playlistDetail, setPlaylistDetail] = useState(null);
@@ -246,15 +246,9 @@ export default function Music() {
                 loading={uploads.loading}
                 onOpenUpload={() => setUploadOpen(true)}
                 onRefresh={(row) => void uploads.refreshOne(row.id)}
-                onDelete={async (row) => {
-                  await musicUploadApi.deleteUpload(row.id);
-                  uploads.removeLocal(row.id);
-                }}
-                onResubmit={async (row) => {
-                  await musicUploadApi.resubmit(row.id);
-                  await uploads.refreshOne(row.id);
-                }}
-                onEdit={() => setUploadOpen(true)}
+                onDelete={(row) => void uploads.deleteUpload(row.id)}
+                onResubmit={(row) => void uploads.resubmit(row.id)}
+                onEdit={setEditUpload}
               />
             ) : (
               <MusicEmptyState variant="uploadsDisabled" />
@@ -383,11 +377,16 @@ export default function Music() {
         onAction={handleMenuAction}
       />
 
-      {uploadOpen ? (
+      {uploadOpen || editUpload ? (
         <Suspense fallback={null}>
           <MusicUploadModal
-            isOpen={uploadOpen}
-            onClose={() => setUploadOpen(false)}
+            key={editUpload?.id ?? 'new'}
+            isOpen
+            edit={editUpload}
+            onClose={() => {
+              setUploadOpen(false);
+              setEditUpload(null);
+            }}
             onCompleted={() => void uploads.loadUploads()}
           />
         </Suspense>

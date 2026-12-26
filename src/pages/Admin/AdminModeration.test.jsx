@@ -11,6 +11,9 @@ const adminApi = vi.hoisted(() => ({
   actOnContentReport: vi.fn(),
   listMusicTracks: vi.fn(),
   moderateMusicTrack: vi.fn(),
+  getMusicTrackAudio: vi.fn(),
+  listMusicReports: vi.fn(),
+  updateMusicReportStatus: vi.fn(),
   listUsers: vi.fn(),
   getUsersStats: vi.fn(),
 }));
@@ -231,6 +234,8 @@ describe('Admin music moderation', () => {
     moderationStatus,
     rightsStatus: 'OWNED',
     owner: { username: 'taras' },
+    hasAudio: true,
+    updatedAt: '2026-12-26T10:00:00.000Z',
   });
 
   it('pages through the list with the server total', async () => {
@@ -272,7 +277,7 @@ describe('Admin music moderation', () => {
     await act(async () => {
       fireEvent.submit(dialog);
     });
-    expect(adminApi.moderateMusicTrack).toHaveBeenCalledWith('t1', 'BLOCK', 'copyright claim');
+    expect(adminApi.moderateMusicTrack).toHaveBeenCalledWith('t1', 'BLOCK', 'copyright claim', '2026-12-26T10:00:00.000Z');
   });
 
   it('approve needs no reason but is still confirmed', async () => {
@@ -287,7 +292,7 @@ describe('Admin music moderation', () => {
     await act(async () => {
       fireEvent.submit(dialog);
     });
-    expect(adminApi.moderateMusicTrack).toHaveBeenCalledWith('t1', 'APPROVE', undefined);
+    expect(adminApi.moderateMusicTrack).toHaveBeenCalledWith('t1', 'APPROVE', undefined, '2026-12-26T10:00:00.000Z');
   });
 
   it('a blocked track has no Block button', async () => {
@@ -295,6 +300,106 @@ describe('Admin music moderation', () => {
     render(<AdminMusicModerationPage />);
     expect(await screen.findByText('Track 1')).toBeTruthy();
     expect(screen.queryByText('admin.music.block')).toBeNull();
+    expect(screen.getByText('admin.music.approve')).toBeTruthy();
+  });
+
+  it('a draft without a file can be neither approved nor listened to', async () => {
+    adminApi.listMusicTracks.mockResolvedValue({
+      items: [{ ...track(1, 'UPLOADING'), hasAudio: false }],
+      total: 1,
+    });
+    render(<AdminMusicModerationPage />);
+    expect(await screen.findByText('Track 1')).toBeTruthy();
+    for (const key of ['approve', 'reject', 'block', 'listen']) {
+      expect(screen.queryByText(`admin.music.${key}`)).toBeNull();
+    }
+  });
+
+  it('listens before the decision through a link that expires; any other link is refused', async () => {
+    const url = 'https://api.cloudinary.com/v1_1/demo/video/download?expires_at=1798300000&api_key=1';
+    adminApi.listMusicTracks.mockResolvedValue({ items: [track(1)], total: 1 });
+    adminApi.getMusicTrackAudio
+      .mockResolvedValueOnce({ url: 'https://evil.example/a.mp3' })
+      .mockResolvedValueOnce({ url });
+    const { container } = render(<AdminMusicModerationPage />);
+    fireEvent.click(await screen.findByText('admin.music.listen'));
+    expect(await screen.findByText('admin.music.listenError')).toBeTruthy();
+    expect(container.querySelector('audio')).toBeNull();
+    fireEvent.click(screen.getByText('admin.music.listen'));
+    await waitFor(() => expect(container.querySelector('audio')?.getAttribute('src')).toBe(url));
+    fireEvent.click(screen.getByText('admin.music.stopListening'));
+    expect(container.querySelector('audio')).toBeNull();
+  });
+
+  it('a track changed meanwhile is shown again instead of being decided', async () => {
+    adminApi.listMusicTracks.mockResolvedValue({ items: [track(1)], total: 1 });
+    adminApi.moderateMusicTrack.mockRejectedValue({
+      response: { status: 409, data: { code: 'MUSIC_UPLOAD_STATE' } },
+    });
+    render(<AdminMusicModerationPage />);
+    fireEvent.click(await screen.findByText('admin.music.approve'));
+    await act(async () => fireEvent.submit(screen.getByRole('dialog')));
+    expect(toastMock.error).toHaveBeenCalledWith('admin.music.changed');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(adminApi.listMusicTracks).toHaveBeenCalledTimes(2);
+  });
+
+  describe('reports', () => {
+    const report = {
+      id: 'mr1',
+      reason: 'COPYRIGHT',
+      details: 'my song',
+      status: 'OPEN',
+      createdAt: '2026-12-26T09:00:00Z',
+      reporter: null,
+      contactEmail: 'owner@example.com',
+      track: track(7, 'APPROVED'),
+    };
+    const open = async (item = report) => {
+      adminApi.listMusicTracks.mockResolvedValue({ items: [], total: 0 });
+      adminApi.listMusicReports.mockResolvedValue({ items: [item], total: 1 });
+      render(<AdminMusicModerationPage />);
+      fireEvent.click(screen.getByText('admin.music.tabs.reports'));
+      return screen.findByTestId('music-report-mr1');
+    };
+
+    it('shows open reports and saves a status with a note', async () => {
+      const card = await open();
+      expect(adminApi.listMusicReports).toHaveBeenCalledWith({ status: 'OPEN', page: 1, limit: 20 });
+      expect(within(card).getByText('my song')).toBeTruthy();
+      adminApi.updateMusicReportStatus.mockResolvedValue({});
+      fireEvent.change(card.querySelector('textarea'), { target: { value: ' checked ' } });
+      await act(async () => fireEvent.click(within(card).getByText('admin.music.reports.dismiss')));
+      expect(adminApi.updateMusicReportStatus).toHaveBeenCalledWith('mr1', 'DISMISSED', 'checked');
+      expect(adminApi.moderateMusicTrack).not.toHaveBeenCalled();
+    });
+
+    it('blocks the reported track only with a reason and the version that was seen', async () => {
+      const card = await open();
+      adminApi.moderateMusicTrack.mockResolvedValue({});
+      fireEvent.click(within(card).getByText('admin.music.block'));
+      const dialog = screen.getByRole('dialog');
+      fireEvent.change(dialog.querySelector('textarea'), { target: { value: 'copyright' } });
+      await act(async () => fireEvent.submit(dialog));
+      expect(adminApi.moderateMusicTrack).toHaveBeenCalledWith('t7', 'BLOCK', 'copyright', '2026-12-26T10:00:00.000Z');
+    });
+
+    it('a conflict of interest leaves no buttons', async () => {
+      const card = await open({ ...report, conflictOfInterest: true });
+      expect(within(card).queryByText('admin.music.block')).toBeNull();
+      expect(within(card).queryByText('admin.music.reports.resolve')).toBeNull();
+      expect(within(card).getByTestId('admin-conflict-notice')).toBeTruthy();
+    });
+
+    it('a failed reload keeps the reports already shown', async () => {
+      await open();
+      adminApi.listMusicReports.mockRejectedValue({
+        response: { status: 503, data: { message: 'Unavailable' } },
+      });
+      fireEvent.click(screen.getByText('uiText.all'));
+      expect(await screen.findByRole('alert')).toBeTruthy();
+      expect(screen.getByTestId('music-report-mr1')).toBeTruthy();
+    });
   });
 });
 
