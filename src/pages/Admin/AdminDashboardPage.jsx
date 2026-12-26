@@ -76,6 +76,14 @@ export default function AdminDashboardPage() {
               <span>{t("uiText.message_reports_pending")}</span>
             </article>
             <article className="adminCard">
+              <strong>{overview?.postReports?.pending ?? 0}</strong>
+              <span>{t("uiText.post_reports_pending")}</span>
+            </article>
+            <article className="adminCard">
+              <strong>{overview?.commentReports?.pending ?? 0}</strong>
+              <span>{t("uiText.comment_reports_pending")}</span>
+            </article>
+            <article className="adminCard">
               <strong>{feedbackOverview?.new ?? 0}</strong>
               <span>{t("uiText.new_feedback")}</span>
             </article>

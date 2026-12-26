@@ -11,6 +11,9 @@ import CommentComposer from './CommentComposer';
 import CommentActionMenu from './CommentActionMenu';
 import CommentLikeButton from './CommentLikeButton';
 import LunmeyoRichText from '../Lunmeyo/LunmeyoRichText';
+import ReportContentModal from './ReportContentModal';
+import { getCommentBackendId } from '../../utils/mapApiPostToFeedItem';
+import { canReportComment } from '../../utils/postMenuPermissions';
 import './PostCommentsSection.scss';
 import './CommentActionMenu.scss';
 import './CommentLikeButton.scss';
@@ -53,6 +56,7 @@ function CommentBubble({
   const { t } = useTranslation();
   const [isEditing, setIsEditing] = useState(false);
   const [editDraft, setEditDraft] = useState(comment.content ?? '');
+  const [reportOpen, setReportOpen] = useState(false);
 
   const authorHandle = comment?.author
     ? getProfileRouteHandle(comment.author)
@@ -62,6 +66,7 @@ function CommentBubble({
     if (canOpenAuthor) profileNav.openProfile(comment.author);
   };
   const canManage = canManageComment(comment, currentUserId);
+  const canReport = !canManage && canReportComment(comment, currentUserId);
 
   const startEdit = () => {
     setEditDraft(comment.content ?? '');
@@ -122,6 +127,9 @@ function CommentBubble({
               }
             />
           )}
+          {canReport && (
+            <CommentActionMenu onReport={() => setReportOpen(true)} />
+          )}
         </div>
         {isEditing ? (
           <div className="postCommentsSection__editComposer">
@@ -177,6 +185,14 @@ function CommentBubble({
           />
         </div>
       )}
+      {canReport ? (
+        <ReportContentModal
+          isOpen={reportOpen}
+          kind="comment"
+          targetId={getCommentBackendId(comment)}
+          onClose={() => setReportOpen(false)}
+        />
+      ) : null}
     </>
   );
 }

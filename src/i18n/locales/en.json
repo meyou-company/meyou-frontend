@@ -65,7 +65,9 @@
     "stories_archive": "Stories archive",
     "active_and_expired_stories_from_your_profile": "Active and expired stories from your profile",
     "loading": "Loading...",
-    "no_archived_stories_yet": "No archived stories yet"
+    "no_archived_stories_yet": "No archived stories yet",
+    "post_reports_pending": "Post reports pending",
+    "comment_reports_pending": "Comment reports pending"
   },
   "adminAudit": {
     "usersPlaceholder": "Search, review, and moderate registered accounts.",
@@ -2455,7 +2457,8 @@
       "actionsAria": "Post actions",
       "edit": "Edit post",
       "removeFromFeed": "Remove from feed",
-      "delete": "Delete post"
+      "delete": "Delete post",
+      "report": "Report"
     },
     "share": {
       "title": "Share",
@@ -2557,6 +2560,37 @@
       "POST_IMAGE_GIF_TOO_LARGE": "Animated GIF must be 5 MB or less.",
       "POST_IMAGE_TOO_LARGE_OUTPUT": "Could not reduce the photo to 5 MB. Choose another photo.",
       "POST_IMAGE_OPTIMIZE_FAILED": "Could not prepare the photo. Try again or choose another one."
+    },
+    "report": {
+      "titlePost": "Report post",
+      "titleComment": "Report comment",
+      "reasonLabel": "Why are you reporting this?",
+      "detailsOptional": "Details (optional)",
+      "detailsRequired": "Describe the problem",
+      "detailsPlaceholder": "Tell us what is wrong…",
+      "detailsShort": "At least {{min}} characters",
+      "privacy": "The author will not know who reported it.",
+      "submit": "Send report",
+      "sending": "Sending…",
+      "success": "Thank you. Your report has been sent to the moderators.",
+      "reasons": {
+        "SPAM": "Spam",
+        "HARASSMENT": "Harassment or bullying",
+        "HATE_SPEECH": "Hate speech",
+        "VIOLENCE": "Violence or threats",
+        "SEXUAL_CONTENT": "Sexual content",
+        "SELF_HARM": "Self-harm or suicide",
+        "MISINFORMATION": "False information",
+        "INTELLECTUAL_PROPERTY": "Copyright or intellectual property",
+        "OTHER": "Something else"
+      },
+      "errors": {
+        "duplicate": "You have already reported this. It is being reviewed.",
+        "rateLimited": "You have reached the daily report limit. Try again later.",
+        "notFound": "This content is no longer available.",
+        "self": "You cannot report your own content.",
+        "generic": "Could not send the report. Check your connection and try again."
+      }
     }
   },
   "comments": {
@@ -2588,7 +2622,8 @@
     "menu": {
       "actionsAria": "Comment actions",
       "edit": "Edit",
-      "delete": "Delete"
+      "delete": "Delete",
+      "report": "Report"
     }
   },
   "search": {
@@ -2969,7 +3004,9 @@
       "tabs": {
         "users": "Users",
         "stories": "Stories",
-        "messages": "Messages"
+        "messages": "Messages",
+        "posts": "Posts",
+        "comments": "Comments"
       },
       "storiesTitle": "Story reports",
       "storiesSubtitle": "Only the reported story is shown.",
@@ -3011,7 +3048,9 @@
         "FOLLOWERS": "Followers",
         "FRIENDS": "Friends",
         "CLOSE_FRIENDS": "Close friends",
-        "ONLY_ME": "Only me"
+        "ONLY_ME": "Only me",
+        "VIP": "VIP subscribers",
+        "PRIVATE": "Only the author"
       },
       "expiresAt": "Visible until",
       "markReviewed": "Mark as reviewed",
@@ -3023,7 +3062,23 @@
       "loadError": "Could not load reports",
       "updated": "Report status updated",
       "details": "Report details",
-      "mediaLabel": "Media"
+      "mediaLabel": "Media",
+      "postsSubtitle": "Only the reported post is shown: its text, audience and media types. Media open through the evidence.",
+      "commentsSubtitle": "Only the reported comment or reply is shown, never the rest of the thread.",
+      "reporterDetails": "Reporter's description",
+      "mediaInEvidence": "media open through the evidence",
+      "flags": {
+        "repost": "Repost",
+        "edited": "Edited",
+        "music": "With music",
+        "reply": "Reply to a comment",
+        "comment": "Comment"
+      },
+      "history": {
+        "title": "Review history",
+        "empty": "No actions yet",
+        "loadError": "Could not load the history"
+      }
     },
     "conflict": {
       "label": "Another administrator needed",
@@ -3077,7 +3132,10 @@
         "EARLY_ACCESS_DELETED": "Early access request deleted",
         "BETA_INVITATION_CREATED": "Invitation created",
         "BETA_INVITATION_RESENT": "Invitation sent again",
-        "BETA_INVITATION_REVOKED": "Invitation revoked"
+        "BETA_INVITATION_REVOKED": "Invitation revoked",
+        "CONTENT_HIDDEN": "Content hidden",
+        "CONTENT_RESTORED": "Content restored",
+        "CONTENT_DELETED": "Content deleted"
       },
       "targets": {
         "USER": "User",
@@ -3088,7 +3146,11 @@
         "FEEDBACK": "Feedback",
         "EVIDENCE": "Evidence",
         "EARLY_ACCESS": "Early access request",
-        "BETA_INVITATION": "Invitation"
+        "BETA_INVITATION": "Invitation",
+        "POST_REPORT": "Post report",
+        "COMMENT_REPORT": "Comment report",
+        "POST": "Post",
+        "COMMENT": "Comment"
       }
     },
     "evidence": {
@@ -3156,6 +3218,13 @@
         "capped": "Period limited: no longer than 12 months after the evidence was saved.",
         "error": "Could not change the period.",
         "active": "A justified extension is active."
+      },
+      "facts": {
+        "title": "Facts at the time of the report",
+        "yes": "yes",
+        "no": "no",
+        "media": "Media files",
+        "location": "Location attached"
       }
     },
     "earlyAccess": {

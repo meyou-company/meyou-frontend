@@ -1909,7 +1909,8 @@
       "actionsAria": "Gönderi işlemleri",
       "edit": "Gönderiyi düzenle",
       "removeFromFeed": "Akıştan kaldır",
-      "delete": "Gönderiyi sil"
+      "delete": "Gönderiyi sil",
+      "report": "Şikâyet et"
     },
     "share": {
       "title": "Paylaş",
@@ -2011,6 +2012,37 @@
       "POST_IMAGE_GIF_TOO_LARGE": "Hareketli GIF en fazla 5 MB olabilir.",
       "POST_IMAGE_TOO_LARGE_OUTPUT": "Fotoğraf 5 MB'a küçültülemedi. Başka bir fotoğraf seçin.",
       "POST_IMAGE_OPTIMIZE_FAILED": "Fotoğraf hazırlanamadı. Tekrar deneyin veya başka bir fotoğraf seçin."
+    },
+    "report": {
+      "titlePost": "Gönderiyi şikâyet et",
+      "titleComment": "Yorumu şikâyet et",
+      "reasonLabel": "Neden şikâyet ediyorsunuz?",
+      "detailsOptional": "Ayrıntılar (isteğe bağlı)",
+      "detailsRequired": "Sorunu açıklayın",
+      "detailsPlaceholder": "Neyin yanlış olduğunu anlatın…",
+      "detailsShort": "En az {{min}} karakter",
+      "privacy": "Yazar, şikâyeti kimin gönderdiğini öğrenmeyecek.",
+      "submit": "Şikâyeti gönder",
+      "sending": "Gönderiliyor…",
+      "success": "Teşekkürler. Şikâyetiniz moderatörlere gönderildi.",
+      "reasons": {
+        "SPAM": "Spam veya istenmeyen içerik",
+        "HARASSMENT": "Taciz veya zorbalık",
+        "HATE_SPEECH": "Nefret söylemi",
+        "VIOLENCE": "Şiddet veya tehdit",
+        "SEXUAL_CONTENT": "Cinsel içerik",
+        "SELF_HARM": "Kendine zarar verme veya intihar",
+        "MISINFORMATION": "Yanlış bilgi",
+        "INTELLECTUAL_PROPERTY": "Telif hakkı veya fikrî mülkiyet",
+        "OTHER": "Başka bir şey"
+      },
+      "errors": {
+        "duplicate": "Bunu zaten şikâyet ettiniz. Şikâyet inceleniyor.",
+        "rateLimited": "Günlük şikâyet sınırına ulaştınız. Daha sonra tekrar deneyin.",
+        "notFound": "Bu içerik artık mevcut değil.",
+        "self": "Kendi içeriğinizi şikâyet edemezsiniz.",
+        "generic": "Şikâyet gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin."
+      }
     }
   },
   "comments": {
@@ -2042,7 +2074,8 @@
     "menu": {
       "actionsAria": "Yorum işlemleri",
       "edit": "Düzenle",
-      "delete": "Sil"
+      "delete": "Sil",
+      "report": "Şikâyet et"
     }
   },
   "search": {
@@ -2423,7 +2456,9 @@
       "tabs": {
         "users": "Kullanıcılar",
         "stories": "Hikâyeler",
-        "messages": "Mesajlar"
+        "messages": "Mesajlar",
+        "posts": "Gönderiler",
+        "comments": "Yorumlar"
       },
       "storiesTitle": "Hikâye şikâyetleri",
       "storiesSubtitle": "Yalnızca şikâyet edilen hikâye gösterilir.",
@@ -2465,7 +2500,9 @@
         "FOLLOWERS": "Takipçiler",
         "FRIENDS": "Arkadaşlar",
         "CLOSE_FRIENDS": "Yakın arkadaşlar",
-        "ONLY_ME": "Yalnızca ben"
+        "ONLY_ME": "Yalnızca ben",
+        "VIP": "VIP aboneler",
+        "PRIVATE": "Yalnızca yazar"
       },
       "expiresAt": "Görünür olduğu tarih",
       "markReviewed": "İncelendi olarak işaretle",
@@ -2477,7 +2514,23 @@
       "loadError": "Şikâyetler yüklenemedi",
       "updated": "Şikâyet durumu güncellendi",
       "details": "Şikâyet ayrıntıları",
-      "mediaLabel": "Medya"
+      "mediaLabel": "Medya",
+      "postsSubtitle": "Yalnızca şikâyet edilen gönderi gösterilir: metni, kitlesi ve medya türleri. Medya kanıtlar üzerinden açılır.",
+      "commentsSubtitle": "Yalnızca şikâyet edilen yorum veya yanıt gösterilir, tartışmanın geri kalanı asla gösterilmez.",
+      "reporterDetails": "Şikâyet edenin açıklaması",
+      "mediaInEvidence": "medya kanıtlar üzerinden açılır",
+      "flags": {
+        "repost": "Yeniden paylaşım",
+        "edited": "Düzenlendi",
+        "music": "Müzikli",
+        "reply": "Yoruma yanıt",
+        "comment": "Yorum"
+      },
+      "history": {
+        "title": "İnceleme geçmişi",
+        "empty": "Henüz işlem yok",
+        "loadError": "Geçmiş yüklenemedi"
+      }
     },
     "conflict": {
       "label": "Başka bir yönetici gerekli",
@@ -2531,7 +2584,10 @@
         "EARLY_ACCESS_DELETED": "Erken erişim başvurusu silindi",
         "BETA_INVITATION_CREATED": "Davet oluşturuldu",
         "BETA_INVITATION_RESENT": "Davet yeniden gönderildi",
-        "BETA_INVITATION_REVOKED": "Davet iptal edildi"
+        "BETA_INVITATION_REVOKED": "Davet iptal edildi",
+        "CONTENT_HIDDEN": "İçerik gizlendi",
+        "CONTENT_RESTORED": "İçerik geri yüklendi",
+        "CONTENT_DELETED": "İçerik silindi"
       },
       "targets": {
         "USER": "Kullanıcı",
@@ -2542,7 +2598,11 @@
         "FEEDBACK": "Geri bildirim",
         "EVIDENCE": "Kanıt",
         "EARLY_ACCESS": "Erken erişim başvurusu",
-        "BETA_INVITATION": "Davet"
+        "BETA_INVITATION": "Davet",
+        "POST_REPORT": "Gönderi şikâyeti",
+        "COMMENT_REPORT": "Yorum şikâyeti",
+        "POST": "Gönderi",
+        "COMMENT": "Yorum"
       }
     },
     "evidence": {
@@ -2610,6 +2670,13 @@
         "capped": "Süre sınırlandı: kanıtın kaydedilmesinden itibaren en fazla 12 ay.",
         "error": "Süre değiştirilemedi.",
         "active": "Gerekçeli uzatma etkin."
+      },
+      "facts": {
+        "title": "Şikâyet anındaki bilgiler",
+        "yes": "evet",
+        "no": "hayır",
+        "media": "Medya dosyaları",
+        "location": "Konum eklendi"
       }
     },
     "earlyAccess": {
@@ -3966,7 +4033,9 @@
     "active_and_expired_stories_from_your_profile": "Profilinizdeki aktif ve süresi dolmuş hikayeler",
     "loading": "Yükleniyor...",
     "no_archived_stories_yet": "Henüz arşivlenmiş hikaye yok",
-    "vip": "VIP"
+    "vip": "VIP",
+    "post_reports_pending": "Bekleyen gönderi şikâyetleri",
+    "comment_reports_pending": "Bekleyen yorum şikâyetleri"
   },
   "music": {
     "title": "Müzik",

@@ -15,7 +15,7 @@ import { ConflictBadge, ConflictNotice } from './AdminConflict';
 import { clickableRow } from '../../utils/clickableRow';
 import { useEscapeClose } from '../../hooks/useEscapeClose';
 
-const KINDS = ['users', 'stories', 'messages'];
+const KINDS = ['users', 'stories', 'messages', 'posts', 'comments'];
 
 const STATUS_FILTERS = [
   { id: 'ALL', label: 'All' },

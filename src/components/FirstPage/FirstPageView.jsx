@@ -839,6 +839,7 @@ function GlobalFeedPostCard({
         onEdit={() => feedActions.openEditPost(post)}
         onDeleteRequest={() => feedActions.requestDeletePost(post)}
         onRemoveFromFeedRequest={() => feedActions.requestDeletePost(post)}
+        reportPostId={menuPerms.canReport ? post.id : null}
         variant="firstPage"
       />
 

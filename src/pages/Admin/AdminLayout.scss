@@ -884,3 +884,42 @@
   background: #dcfce7;
   color: #166534;
 }
+
+/* Post / comment reports (FINAL-RELEASE-BLOCKERS-01B): the reporter's description and the review history. */
+.adminReportDetailsText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+
+.adminReportHistory {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(127, 127, 127, 0.25);
+}
+
+.adminReportHistory__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+
+  li {
+    display: grid;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(127, 127, 127, 0.08);
+  }
+
+  small {
+    opacity: 0.8;
+  }
+}
+
+.adminEvidenceFacts {
+  margin: 8px 0 0;
+  padding-inline-start: 18px;
+  font-size: 0.875rem;
+}

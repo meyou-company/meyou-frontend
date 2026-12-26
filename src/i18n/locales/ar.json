@@ -1855,7 +1855,8 @@
       "actionsAria": "إجراءات المنشور",
       "edit": "تعديل المنشور",
       "removeFromFeed": "إزالة من الخلاصة",
-      "delete": "حذف المنشور"
+      "delete": "حذف المنشور",
+      "report": "إبلاغ"
     },
     "share": {
       "title": "مشاركة",
@@ -1957,6 +1958,37 @@
       "POST_IMAGE_GIF_TOO_LARGE": "يجب ألا يتجاوز حجم صورة GIF المتحركة 5 ميغابايت.",
       "POST_IMAGE_TOO_LARGE_OUTPUT": "تعذّر تصغير الصورة إلى 5 ميغابايت. اختر صورة أخرى.",
       "POST_IMAGE_OPTIMIZE_FAILED": "تعذّر تجهيز الصورة. حاول مرة أخرى أو اختر صورة أخرى."
+    },
+    "report": {
+      "titlePost": "الإبلاغ عن المنشور",
+      "titleComment": "الإبلاغ عن التعليق",
+      "reasonLabel": "لماذا تبلّغ عن هذا؟",
+      "detailsOptional": "التفاصيل (اختياري)",
+      "detailsRequired": "صف المشكلة",
+      "detailsPlaceholder": "أخبرنا بما هو خطأ…",
+      "detailsShort": "{{min}} أحرف على الأقل",
+      "privacy": "لن يعرف الكاتب من أرسل البلاغ.",
+      "submit": "إرسال البلاغ",
+      "sending": "جارٍ الإرسال…",
+      "success": "شكرًا لك. تم إرسال بلاغك إلى المشرفين.",
+      "reasons": {
+        "SPAM": "رسائل مزعجة",
+        "HARASSMENT": "تحرش أو تنمّر",
+        "HATE_SPEECH": "خطاب كراهية",
+        "VIOLENCE": "عنف أو تهديد",
+        "SEXUAL_CONTENT": "محتوى جنسي",
+        "SELF_HARM": "إيذاء النفس أو الانتحار",
+        "MISINFORMATION": "معلومات كاذبة",
+        "INTELLECTUAL_PROPERTY": "حقوق النشر أو الملكية الفكرية",
+        "OTHER": "سبب آخر"
+      },
+      "errors": {
+        "duplicate": "لقد أبلغت عن هذا من قبل. البلاغ قيد المراجعة.",
+        "rateLimited": "لقد بلغت الحد اليومي للبلاغات. حاول لاحقًا.",
+        "notFound": "هذا المحتوى لم يعد متاحًا.",
+        "self": "لا يمكنك الإبلاغ عن محتواك.",
+        "generic": "تعذّر إرسال البلاغ. تحقّق من الاتصال وحاول مرة أخرى."
+      }
     }
   },
   "liveNotifications": {
@@ -2006,7 +2038,8 @@
     "menu": {
       "actionsAria": "إجراءات التعليق",
       "edit": "تعديل",
-      "delete": "حذف"
+      "delete": "حذف",
+      "report": "إبلاغ"
     }
   },
   "feedback": {
@@ -2242,7 +2275,9 @@
       "tabs": {
         "users": "المستخدمون",
         "stories": "القصص",
-        "messages": "الرسائل"
+        "messages": "الرسائل",
+        "posts": "المنشورات",
+        "comments": "التعليقات"
       },
       "storiesTitle": "بلاغات القصص",
       "storiesSubtitle": "تُعرض القصة المبلَّغ عنها فقط.",
@@ -2284,7 +2319,9 @@
         "FOLLOWERS": "المتابعون",
         "FRIENDS": "الأصدقاء",
         "CLOSE_FRIENDS": "الأصدقاء المقربون",
-        "ONLY_ME": "أنا فقط"
+        "ONLY_ME": "أنا فقط",
+        "VIP": "مشتركو VIP",
+        "PRIVATE": "الكاتب فقط"
       },
       "expiresAt": "مرئية حتى",
       "markReviewed": "وضع علامة تمت المراجعة",
@@ -2296,7 +2333,23 @@
       "loadError": "تعذّر تحميل البلاغات",
       "updated": "تم تحديث حالة البلاغ",
       "details": "تفاصيل البلاغ",
-      "mediaLabel": "الوسائط"
+      "mediaLabel": "الوسائط",
+      "postsSubtitle": "يُعرض المنشور المُبلَّغ عنه فقط: نصه وجمهوره وأنواع الوسائط. تُفتح الوسائط عبر الأدلة.",
+      "commentsSubtitle": "يُعرض التعليق أو الرد المُبلَّغ عنه فقط، ولا يُعرض باقي النقاش أبدًا.",
+      "reporterDetails": "وصف مقدّم البلاغ",
+      "mediaInEvidence": "تُفتح الوسائط عبر الأدلة",
+      "flags": {
+        "repost": "إعادة نشر",
+        "edited": "معدَّل",
+        "music": "مع موسيقى",
+        "reply": "رد على تعليق",
+        "comment": "تعليق"
+      },
+      "history": {
+        "title": "سجل المراجعة",
+        "empty": "لا توجد إجراءات بعد",
+        "loadError": "تعذّر تحميل السجل"
+      }
     },
     "conflict": {
       "label": "يلزم مشرف آخر",
@@ -2350,7 +2403,10 @@
         "EARLY_ACCESS_DELETED": "حُذف طلب وصول مبكر",
         "BETA_INVITATION_CREATED": "أُنشئت دعوة",
         "BETA_INVITATION_RESENT": "أُعيد إرسال الدعوة",
-        "BETA_INVITATION_REVOKED": "أُلغيت الدعوة"
+        "BETA_INVITATION_REVOKED": "أُلغيت الدعوة",
+        "CONTENT_HIDDEN": "تم إخفاء المحتوى",
+        "CONTENT_RESTORED": "تمت استعادة المحتوى",
+        "CONTENT_DELETED": "تم حذف المحتوى"
       },
       "targets": {
         "USER": "مستخدم",
@@ -2361,7 +2417,11 @@
         "FEEDBACK": "ملاحظة",
         "EVIDENCE": "دليل",
         "EARLY_ACCESS": "طلب وصول مبكر",
-        "BETA_INVITATION": "دعوة"
+        "BETA_INVITATION": "دعوة",
+        "POST_REPORT": "بلاغ عن منشور",
+        "COMMENT_REPORT": "بلاغ عن تعليق",
+        "POST": "منشور",
+        "COMMENT": "تعليق"
       }
     },
     "evidence": {
@@ -2429,6 +2489,13 @@
         "capped": "المدة محدودة: لا تتجاوز 12 شهرًا من حفظ الدليل.",
         "error": "تعذّر تغيير المدة.",
         "active": "يسري تمديد مبرَّر."
+      },
+      "facts": {
+        "title": "الوقائع وقت البلاغ",
+        "yes": "نعم",
+        "no": "لا",
+        "media": "ملفات الوسائط",
+        "location": "تمت إضافة الموقع"
       }
     },
     "earlyAccess": {
@@ -3369,7 +3436,9 @@
     "stories_archive": "أرشيف القصص",
     "active_and_expired_stories_from_your_profile": "القصص النشطة والمنتهية من ملفك الشخصي",
     "loading": "جارٍ التحميل...",
-    "no_archived_stories_yet": "لا قصص مؤرشفة بعد"
+    "no_archived_stories_yet": "لا قصص مؤرشفة بعد",
+    "post_reports_pending": "بلاغات المنشورات قيد الانتظار",
+    "comment_reports_pending": "بلاغات التعليقات قيد الانتظار"
   },
   "storyViewerUi": {
     "add": "إضافة",

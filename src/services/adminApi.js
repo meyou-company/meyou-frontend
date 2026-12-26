@@ -34,7 +34,9 @@ export const adminApi = {
     return data;
   },
 
-  /** Story / message report queues (`kind`: 'stories' | 'messages'). Only the reported item comes back. */
+  /**
+   * Content report queues (`kind`: 'stories' | 'messages' | 'posts' | 'comments'). Only the reported item comes back.
+   */
   async listContentReports(kind, { status, userId, page = 1, limit = 20 } = {}) {
     const { data } = await api.get(apiPath(`/admin/reports/${kind}`), {
       params: {
@@ -63,8 +65,8 @@ export const adminApi = {
   },
 
   /**
-   * Act on a reported story or message (STAGE-02 G): `action` HIDE | RESTORE | DELETE | DISMISS, `reason` 10–500
-   * characters, `hideDays` 1 | 3 | 7 | 30 or null (until restored) for HIDE. Returns the report as it is now.
+   * Act on a reported story, message, post or comment (STAGE-02 G, FINAL-RELEASE-BLOCKERS-01B): `action`
+   * HIDE | RESTORE | DELETE | DISMISS, `reason` 10–500 characters, `hideDays` 1 | 3 | 7 | 30 or null (until restored) for HIDE. Returns the report as it is now.
    */
   async actOnContentReport(kind, reportId, { action, reason, hideDays }) {
     const { data } = await api.post(

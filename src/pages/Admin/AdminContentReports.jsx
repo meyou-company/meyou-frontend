@@ -4,7 +4,14 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { adminApi } from '../../services/adminApi';
 import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
-import { formatDate, formatUserLabel, formatUserSubline, profilePath } from './adminUtils';
+import {
+  auditActorName,
+  auditChangesText,
+  formatDate,
+  formatUserLabel,
+  formatUserSubline,
+  profilePath,
+} from './adminUtils';
 import { ConflictBadge, ConflictNotice } from './AdminConflict';
 import AdminEvidence from './AdminEvidence';
 import AdminContentActions, { ModerationState } from './AdminContentActions';
@@ -13,6 +20,44 @@ import { useEscapeClose } from '../../hooks/useEscapeClose';
 
 const STATUS_FILTERS = ['ALL', 'PENDING', 'REVIEWED', 'DISMISSED'];
 const LIMIT = 20;
+
+/**
+ * What differs between the queues. Post and comment reports (FINAL-RELEASE-BLOCKERS-01B) carry a reason code plus
+ * the reporter's description, and their review history is read from the audit log (`audit`: report / content target).
+ */
+const KINDS = {
+  stories: { subtitle: 'admin.contentReports.storiesSubtitle' },
+  messages: { subtitle: 'admin.contentReports.messagesSubtitle' },
+  posts: {
+    subtitle: 'admin.contentReports.postsSubtitle',
+    reasonCode: true,
+    audit: { report: 'POST_REPORT', content: 'POST' },
+  },
+  comments: {
+    subtitle: 'admin.contentReports.commentsSubtitle',
+    reasonCode: true,
+    audit: { report: 'COMMENT_REPORT', content: 'COMMENT' },
+  },
+};
+const HISTORY_LIMIT = 50;
+
+function kindConfig(kind) {
+  return KINDS[kind] ?? KINDS.stories;
+}
+
+/** A reason code of a post / comment report is localized; story and message reports carry free text. */
+function reasonText(t, kind, reason) {
+  if (!reason) return '—';
+  return kindConfig(kind).reasonCode
+    ? t(`posts.report.reasons.${reason}`, { defaultValue: reason })
+    : reason;
+}
+
+/** A post / comment that is gone answers only `{ id, state }`: nothing else to show. */
+function isGone(kind, c) {
+  if (c.state === 'UNAVAILABLE') return true;
+  return Boolean(kindConfig(kind).reasonCode && c.state && c.state !== 'ACTIVE');
+}
 
 function StatusBadge({ status }) {
   const { t } = useTranslation();
@@ -26,15 +71,17 @@ function StatusBadge({ status }) {
 /** One line about the reported item: its state, then its text (never other messages of the chat). */
 /** Deleted by an admin (STAGE-02 G) is not «deleted by the author»: the API keeps `state` for older apps. */
 function stateLabel(t, c) {
-  if (c.moderation?.state === 'REMOVED') return t('admin.contentActions.state.REMOVED');
+  if (c.moderation?.state === 'REMOVED' || c.state === 'REMOVED') {
+    return t('admin.contentActions.state.REMOVED');
+  }
   return t(`admin.contentReports.state.${c.state}`, { defaultValue: c.state });
 }
 
-function ContentSummary({ report }) {
+function ContentSummary({ kind, report }) {
   const { t } = useTranslation();
   const c = report.content ?? {};
   const state = stateLabel(t, c);
-  if (c.state === 'UNAVAILABLE') return <em>{state}</em>;
+  if (isGone(kind, c)) return <em>{state}</em>;
   const text = c.text?.trim() ? c.text : null;
   return (
     <div className="adminUserCell">
@@ -47,13 +94,65 @@ function ContentSummary({ report }) {
   );
 }
 
+/** A post: its text, audience, media kinds (no links: media open through the evidence) and flags. */
+function PostDetails({ c, state }) {
+  const { t } = useTranslation();
+  const media = (c.media ?? []).map((m) =>
+    t(`admin.contentReports.mediaType.${m.kind}`, { defaultValue: m.kind })
+  );
+  const flags = [
+    c.isRepost ? t('admin.contentReports.flags.repost') : null,
+    c.edited ? t('admin.contentReports.flags.edited') : null,
+    c.hasMusic ? t('admin.contentReports.flags.music') : null,
+  ].filter(Boolean);
+  return (
+    <div className="adminReportContent" data-testid="report-content-post">
+      <strong>{state}</strong>
+      <p>{c.text?.trim() ? c.text : t('admin.contentReports.noText')}</p>
+      <small>
+        {t('admin.contentReports.visibility.label')}:{' '}
+        {t(`admin.contentReports.visibility.${c.visibility}`, { defaultValue: c.visibility })}
+      </small>
+      {media.length ? (
+        <small>
+          {t('admin.contentReports.mediaLabel')}: {media.join(', ')} ·{' '}
+          {t('admin.contentReports.mediaInEvidence')}
+        </small>
+      ) : null}
+      {flags.length ? <small>{flags.join(' · ')}</small> : null}
+      <small>
+        {t('uiText.date')}: {formatDate(c.createdAt)}
+      </small>
+    </div>
+  );
+}
+
+/** A comment or a reply: its text only, never the rest of the thread. */
+function CommentDetails({ c, state }) {
+  const { t } = useTranslation();
+  return (
+    <div className="adminReportContent" data-testid="report-content-comment">
+      <strong>{state}</strong>
+      <p>{c.text?.trim() ? c.text : t('admin.contentReports.noText')}</p>
+      <small>
+        {c.isReply ? t('admin.contentReports.flags.reply') : t('admin.contentReports.flags.comment')}
+      </small>
+      <small>
+        {t('uiText.date')}: {formatDate(c.createdAt)}
+      </small>
+    </div>
+  );
+}
+
 function ContentDetails({ kind, report }) {
   const { t } = useTranslation();
   const c = report.content ?? {};
   const state = stateLabel(t, c);
-  if (c.state === 'UNAVAILABLE') {
+  if (isGone(kind, c)) {
     return <div className="adminReportContent">{state}</div>;
   }
+  if (kind === 'posts') return <PostDetails c={c} state={state} />;
+  if (kind === 'comments') return <CommentDetails c={c} state={state} />;
   const media =
     kind === 'stories'
       ? [t(`admin.contentReports.mediaType.${c.mediaType}`, { defaultValue: c.mediaType })]
@@ -93,6 +192,83 @@ function ContentDetails({ kind, report }) {
         {t('uiText.date')}: {formatDate(c.createdAt)}
       </small>
     </div>
+  );
+}
+
+/**
+ * Review history of a post / comment report: the audit entries of the report itself and of the actions on its
+ * content (newest first). Read-only; the audit log stays the source of truth.
+ */
+function ReportHistory({ audit, report }) {
+  const { t } = useTranslation();
+  const [rows, setRows] = useState(null);
+  const [failed, setFailed] = useState(false);
+  const contentId = report.content?.id ?? null;
+  const moderationState = report.content?.moderation?.state ?? report.content?.state ?? null;
+
+  useEffect(() => {
+    let cancelled = false;
+    const targets = [
+      { targetType: audit.report, targetId: report.id },
+      ...(contentId ? [{ targetType: audit.content, targetId: contentId }] : []),
+    ];
+    (async () => {
+      try {
+        const pages = await Promise.all(
+          targets.map((q) => adminApi.listAuditLog({ ...q, page: 1, limit: HISTORY_LIMIT }))
+        );
+        if (cancelled) return;
+        const seen = new Set();
+        const merged = pages
+          .flatMap((p) => (Array.isArray(p?.items) ? p.items : []))
+          .filter((row) => (seen.has(row.id) ? false : seen.add(row.id)))
+          .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+        setRows(merged);
+        setFailed(false);
+      } catch {
+        // Keep the rows already shown: a failed load is not an empty history.
+        if (!cancelled) setFailed(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // Reload after a decision: the status or the content state changes.
+  }, [audit.report, audit.content, report.id, report.status, contentId, moderationState]);
+
+  return (
+    <section className="adminReportHistory" data-testid="report-history">
+      <h3>{t('admin.contentReports.history.title')}</h3>
+      {failed ? (
+        <p className="adminContentActions__hint" role="alert">
+          {t('admin.contentReports.history.loadError')}
+        </p>
+      ) : null}
+      {rows === null ? (
+        failed ? null : <p className="adminContentActions__hint">{t('common.loading')}</p>
+      ) : rows.length === 0 ? (
+        <p className="adminContentActions__hint">{t('admin.contentReports.history.empty')}</p>
+      ) : (
+        <ul className="adminReportHistory__list">
+          {rows.map((row) => {
+            const changes = auditChangesText(t, row);
+            return (
+              <li key={row.id} data-testid={`report-history-${row.id}`}>
+                <strong>
+                  {t(`admin.audit.actions.${row.action}`, { defaultValue: row.action })}
+                  {row.result === 'DENIED' ? ` · ${t('admin.audit.resultDenied')}` : ''}
+                </strong>
+                <small>
+                  {formatDate(row.createdAt)} · {auditActorName(row)}
+                  {changes ? ` · ${changes}` : ''}
+                </small>
+                {row.reason ? <small className="adminAudit__reason">{row.reason}</small> : null}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
   );
 }
 
@@ -165,8 +341,16 @@ function ContentReportModal({ kind, report, onClose, onUpdated, onStale }) {
           </div>
           <div className="adminDetailRow">
             <span>{t('uiText.reason')}</span>
-            <strong>{report.reason}</strong>
+            <strong>{reasonText(t, kind, report.reason)}</strong>
           </div>
+          {kindConfig(kind).reasonCode ? (
+            <div className="adminDetailRow">
+              <span>{t('admin.contentReports.reporterDetails')}</span>
+              <strong className="adminReportDetailsText">
+                {report.details?.trim() ? report.details : '—'}
+              </strong>
+            </div>
+          ) : null}
         </div>
 
         <h3>{t('admin.contentReports.content')}</h3>
@@ -183,6 +367,7 @@ function ContentReportModal({ kind, report, onClose, onUpdated, onStale }) {
             onStale={onStale}
           />
         ) : null}
+        {kindConfig(kind).audit ? <ReportHistory audit={kindConfig(kind).audit} report={report} /> : null}
 
         {confirmDismiss ? <p>{t('admin.contentReports.confirmDismiss')}</p> : null}
         <div className="adminModal__actions">
@@ -237,7 +422,7 @@ function ContentReportModal({ kind, report, onClose, onUpdated, onStale }) {
   );
 }
 
-/** Queue of story or message reports. `userId` keeps the filter of the user card (reporter or author). */
+/** Queue of story, message, post or comment reports. `userId` keeps the filter of the user card (reporter or author). */
 export default function AdminContentReports({ kind, userId }) {
   const { t } = useTranslation();
   const [status, setStatus] = useState('PENDING');
@@ -303,11 +488,7 @@ export default function AdminContentReports({ kind, userId }) {
 
   return (
     <>
-      <p>
-        {kind === 'stories'
-          ? t('admin.contentReports.storiesSubtitle')
-          : t('admin.contentReports.messagesSubtitle')}
-      </p>
+      <p>{t(kindConfig(kind).subtitle)}</p>
       <div className="adminToolbar">
         <div className="adminToolbar__filters">
           {STATUS_FILTERS.map((id) => (
@@ -363,9 +544,9 @@ export default function AdminContentReports({ kind, userId }) {
                       <small>{formatUserSubline(report.author)}</small>
                     </div>
                   </td>
-                  <td>{report.reason}</td>
+                  <td>{reasonText(t, kind, report.reason)}</td>
                   <td>
-                    <ContentSummary report={report} />
+                    <ContentSummary kind={kind} report={report} />
                   </td>
                 </tr>
               ))}

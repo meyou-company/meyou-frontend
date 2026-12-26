@@ -142,6 +142,43 @@ function MediaItem({ evidenceId, item }) {
   );
 }
 
+/**
+ * Facts saved with the evidence of a post or a comment (FINAL-RELEASE-BLOCKERS-01B): never the location itself,
+ * the original of a repost, likes or other comments.
+ */
+function EvidenceFacts({ contentType, facts }) {
+  const { t } = useTranslation();
+  if (!facts || (contentType !== 'POST' && contentType !== 'COMMENT')) return null;
+  const yes = t('admin.evidence.facts.yes');
+  const no = t('admin.evidence.facts.no');
+  const lines =
+    contentType === 'POST'
+      ? [
+          facts.visibility
+            ? `${t('admin.contentReports.visibility.label')}: ${t(
+                `admin.contentReports.visibility.${facts.visibility}`,
+                { defaultValue: facts.visibility },
+              )}`
+            : null,
+          `${t('admin.contentReports.flags.repost')}: ${facts.isRepost ? yes : no}`,
+          `${t('admin.contentReports.flags.edited')}: ${facts.edited ? yes : no}`,
+          Number.isFinite(facts.media) ? `${t('admin.evidence.facts.media')}: ${facts.media}` : null,
+          `${t('admin.contentReports.flags.music')}: ${facts.hasMusic ? yes : no}`,
+          `${t('admin.evidence.facts.location')}: ${facts.hasLocation ? yes : no}`,
+        ]
+      : [facts.isReply ? t('admin.contentReports.flags.reply') : t('admin.contentReports.flags.comment')];
+  return (
+    <>
+      <h4>{t('admin.evidence.facts.title')}</h4>
+      <ul className="adminEvidenceFacts" data-testid="evidence-facts">
+        {lines.filter(Boolean).map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 function HoldForm({ evidence, onSaved }) {
   const { t } = useTranslation();
   const [days, setDays] = useState(90);
@@ -323,6 +360,7 @@ export default function AdminEvidence({ summary, conflictOfInterest }) {
               ? evidence.text
               : t(`admin.evidence.textState.${evidence.textState}`)}
           </div>
+          <EvidenceFacts contentType={evidence.contentType} facts={evidence.facts} />
           {evidence.media.length ? (
             <>
               <h4>{t('admin.evidence.files')}</h4>

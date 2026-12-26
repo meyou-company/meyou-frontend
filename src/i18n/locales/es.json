@@ -1911,7 +1911,8 @@
       "actionsAria": "Acciones de la publicación",
       "edit": "Editar publicación",
       "removeFromFeed": "Quitar del feed",
-      "delete": "Eliminar publicación"
+      "delete": "Eliminar publicación",
+      "report": "Denunciar"
     },
     "share": {
       "title": "Compartir",
@@ -2013,6 +2014,37 @@
       "POST_IMAGE_GIF_TOO_LARGE": "El GIF animado debe pesar 5 MB o menos.",
       "POST_IMAGE_TOO_LARGE_OUTPUT": "No se pudo reducir la foto a 5 MB. Elige otra foto.",
       "POST_IMAGE_OPTIMIZE_FAILED": "No se pudo preparar la foto. Inténtalo de nuevo o elige otra."
+    },
+    "report": {
+      "titlePost": "Denunciar publicación",
+      "titleComment": "Denunciar comentario",
+      "reasonLabel": "¿Por qué lo denuncias?",
+      "detailsOptional": "Detalles (opcional)",
+      "detailsRequired": "Describe el problema",
+      "detailsPlaceholder": "Cuéntanos qué ocurre…",
+      "detailsShort": "Al menos {{min}} caracteres",
+      "privacy": "El autor no sabrá quién lo denunció.",
+      "submit": "Enviar denuncia",
+      "sending": "Enviando…",
+      "success": "Gracias. Tu denuncia se ha enviado a los moderadores.",
+      "reasons": {
+        "SPAM": "Spam o contenido no deseado",
+        "HARASSMENT": "Acoso o intimidación",
+        "HATE_SPEECH": "Discurso de odio",
+        "VIOLENCE": "Violencia o amenazas",
+        "SEXUAL_CONTENT": "Contenido sexual",
+        "SELF_HARM": "Autolesión o suicidio",
+        "MISINFORMATION": "Información falsa",
+        "INTELLECTUAL_PROPERTY": "Derechos de autor o propiedad intelectual",
+        "OTHER": "Otro motivo"
+      },
+      "errors": {
+        "duplicate": "Ya has denunciado este contenido. Se está revisando.",
+        "rateLimited": "Has alcanzado el límite diario de denuncias. Inténtalo más tarde.",
+        "notFound": "Este contenido ya no está disponible.",
+        "self": "No puedes denunciar tu propio contenido.",
+        "generic": "No se pudo enviar la denuncia. Revisa tu conexión e inténtalo de nuevo."
+      }
     }
   },
   "comments": {
@@ -2045,7 +2077,8 @@
     "menu": {
       "actionsAria": "Acciones del comentario",
       "edit": "Editar",
-      "delete": "Eliminar"
+      "delete": "Eliminar",
+      "report": "Denunciar"
     }
   },
   "search": {
@@ -2427,7 +2460,9 @@
       "tabs": {
         "users": "Usuarios",
         "stories": "Historias",
-        "messages": "Mensajes"
+        "messages": "Mensajes",
+        "posts": "Publicaciones",
+        "comments": "Comentarios"
       },
       "storiesTitle": "Denuncias de historias",
       "storiesSubtitle": "Solo se muestra la historia denunciada.",
@@ -2469,7 +2504,9 @@
         "FOLLOWERS": "Seguidores",
         "FRIENDS": "Amigos",
         "CLOSE_FRIENDS": "Amigos cercanos",
-        "ONLY_ME": "Solo yo"
+        "ONLY_ME": "Solo yo",
+        "VIP": "Suscriptores VIP",
+        "PRIVATE": "Solo el autor"
       },
       "expiresAt": "Visible hasta",
       "markReviewed": "Marcar como revisada",
@@ -2481,7 +2518,23 @@
       "loadError": "No se pudieron cargar las denuncias",
       "updated": "Estado de la denuncia actualizado",
       "details": "Detalles de la denuncia",
-      "mediaLabel": "Medios"
+      "mediaLabel": "Medios",
+      "postsSubtitle": "Solo se muestra la publicación denunciada: su texto, audiencia y tipos de medios. Los medios se abren a través de las pruebas.",
+      "commentsSubtitle": "Solo se muestra el comentario o la respuesta denunciados, nunca el resto de la conversación.",
+      "reporterDetails": "Descripción de quien denuncia",
+      "mediaInEvidence": "los medios se abren a través de las pruebas",
+      "flags": {
+        "repost": "Republicación",
+        "edited": "Editado",
+        "music": "Con música",
+        "reply": "Respuesta a un comentario",
+        "comment": "Comentario"
+      },
+      "history": {
+        "title": "Historial de revisión",
+        "empty": "Aún no hay acciones",
+        "loadError": "No se pudo cargar el historial"
+      }
     },
     "conflict": {
       "label": "Se necesita otro administrador",
@@ -2535,7 +2588,10 @@
         "EARLY_ACCESS_DELETED": "Solicitud de acceso anticipado eliminada",
         "BETA_INVITATION_CREATED": "Invitación creada",
         "BETA_INVITATION_RESENT": "Invitación reenviada",
-        "BETA_INVITATION_REVOKED": "Invitación revocada"
+        "BETA_INVITATION_REVOKED": "Invitación revocada",
+        "CONTENT_HIDDEN": "Contenido ocultado",
+        "CONTENT_RESTORED": "Contenido restaurado",
+        "CONTENT_DELETED": "Contenido eliminado"
       },
       "targets": {
         "USER": "Usuario",
@@ -2546,7 +2602,11 @@
         "FEEDBACK": "Comentario",
         "EVIDENCE": "Prueba",
         "EARLY_ACCESS": "Solicitud de acceso anticipado",
-        "BETA_INVITATION": "Invitación"
+        "BETA_INVITATION": "Invitación",
+        "POST_REPORT": "Denuncia de publicación",
+        "COMMENT_REPORT": "Denuncia de comentario",
+        "POST": "Publicación",
+        "COMMENT": "Comentario"
       }
     },
     "evidence": {
@@ -2614,6 +2674,13 @@
         "capped": "Plazo limitado: no más de 12 meses desde que se guardó la prueba.",
         "error": "No se pudo cambiar el plazo.",
         "active": "Hay una prórroga justificada vigente."
+      },
+      "facts": {
+        "title": "Datos en el momento de la denuncia",
+        "yes": "Sí",
+        "no": "No",
+        "media": "Archivos multimedia",
+        "location": "Ubicación añadida"
       }
     },
     "earlyAccess": {
@@ -3973,7 +4040,9 @@
     "active_and_expired_stories_from_your_profile": "Historias activas y caducadas de tu perfil",
     "loading": "Cargando...",
     "no_archived_stories_yet": "Aún no hay historias archivadas",
-    "vip": "VIP"
+    "vip": "VIP",
+    "post_reports_pending": "Denuncias de publicaciones pendientes",
+    "comment_reports_pending": "Denuncias de comentarios pendientes"
   },
   "music": {
     "title": "Música",

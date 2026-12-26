@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import './CommentActionMenu.scss';
 
-export default function CommentActionMenu({ onEdit, onDelete }) {
+/** ⋯ of a comment: edit / delete for its author, «Report» for everyone else. An item shows when its handler is given. */
+export default function CommentActionMenu({ onEdit, onDelete, onReport }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
@@ -45,28 +46,45 @@ export default function CommentActionMenu({ onEdit, onDelete }) {
       </button>
       {open && (
         <div className="commentMenuDropdown" role="menu" aria-label={menuAria}>
-          <button
-            type="button"
-            className="commentMenuItem"
-            role="menuitem"
-            onClick={() => {
-              setOpen(false);
-              onEdit?.();
-            }}
-          >
-            {t('comments.menu.edit')}
-          </button>
-          <button
-            type="button"
-            className="commentMenuItem commentMenuItem--danger"
-            role="menuitem"
-            onClick={() => {
-              setOpen(false);
-              onDelete?.();
-            }}
-          >
-            {t('comments.menu.delete')}
-          </button>
+          {onEdit ? (
+            <button
+              type="button"
+              className="commentMenuItem"
+              role="menuitem"
+              onClick={() => {
+                setOpen(false);
+                onEdit();
+              }}
+            >
+              {t('comments.menu.edit')}
+            </button>
+          ) : null}
+          {onDelete ? (
+            <button
+              type="button"
+              className="commentMenuItem commentMenuItem--danger"
+              role="menuitem"
+              onClick={() => {
+                setOpen(false);
+                onDelete();
+              }}
+            >
+              {t('comments.menu.delete')}
+            </button>
+          ) : null}
+          {onReport ? (
+            <button
+              type="button"
+              className="commentMenuItem"
+              role="menuitem"
+              onClick={() => {
+                setOpen(false);
+                onReport();
+              }}
+            >
+              {t('comments.menu.report')}
+            </button>
+          ) : null}
         </div>
       )}
     </div>

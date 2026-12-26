@@ -5,16 +5,20 @@ import { RepostHeaderIcon } from './RepostUi';
 import { formatRelativeTime } from '../../utils/formatPostTime';
 import { useCloudinaryImageSrc } from '../../hooks/useCloudinaryImageSrc';
 import { CLOUDINARY_DISPLAY_PROFILE } from '../../utils/cloudinaryDisplayProfiles';
+import ReportContentModal from './ReportContentModal';
 import './PostCardHeader.scss';
 
-function PostFeedActionMenu({
+/** ⋯ menu of a post card: the owner's actions, or «Report» on a post of someone else (never on one's own). */
+export function PostFeedActionMenu({
   canShowMenu,
   canEdit,
   canDelete,
   canRemoveFromFeed,
+  canReport = false,
   onEdit,
   onDelete,
   onRemoveFromFeed,
+  onReport,
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -38,7 +42,7 @@ function PostFeedActionMenu({
     };
   }, [open]);
 
-  if (!canShowMenu) return null;
+  if (!canShowMenu && !canReport) return null;
 
   const menuAria = t('posts.menu.actionsAria');
 
@@ -108,6 +112,22 @@ function PostFeedActionMenu({
               {t('posts.menu.delete')}
             </button>
           )}
+          {canReport && (
+            <button
+              type="button"
+              className="postFeedMenuItem"
+              role="menuitem"
+              onClick={() => {
+                setOpen(false);
+                onReport?.();
+              }}
+            >
+              <span className="postFeedMenuItem__icon" aria-hidden="true">
+                ⚠️
+              </span>
+              {t('posts.menu.report')}
+            </button>
+          )}
         </div>
       )}
     </div>
@@ -130,9 +150,12 @@ export default function PostCardHeader({
   onEdit,
   onDeleteRequest,
   onRemoveFromFeedRequest,
+  /** Id of the post this card stands for (a repost: the repost itself), when the viewer may report it. */
+  reportPostId = null,
   variant = 'profile',
 }) {
   const { t } = useTranslation();
+  const [reportOpen, setReportOpen] = useState(false);
   const { src: displayAvatarSrc, onError: onAvatarError } = useCloudinaryImageSrc(
     avatarSrc,
     CLOUDINARY_DISPLAY_PROFILE.AVATAR_SM,
@@ -192,6 +215,8 @@ export default function PostCardHeader({
           onEdit={onEdit}
           onDelete={onDeleteRequest}
           onRemoveFromFeed={onRemoveFromFeedRequest ?? onDeleteRequest}
+          canReport={Boolean(reportPostId)}
+          onReport={() => setReportOpen(true)}
         />
         {locationText ? (
           <div className="postCardHeader__location">
@@ -204,6 +229,14 @@ export default function PostCardHeader({
           </div>
         ) : null}
       </div>
+      {reportPostId ? (
+        <ReportContentModal
+          isOpen={reportOpen}
+          kind="post"
+          targetId={reportPostId}
+          onClose={() => setReportOpen(false)}
+        />
+      ) : null}
     </header>
   );
 }
