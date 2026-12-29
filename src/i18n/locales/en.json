@@ -4241,6 +4241,8 @@
       "checkingText": "This takes a few seconds.",
       "doneTitle": "Email confirmed",
       "doneText": "Your early access request is active. We will write when a place in the closed beta opens.",
+      "missingTitle": "Open the link from the email",
+      "missingText": "If you have already confirmed your email, all is well and there is nothing more to do. If not, open the link from the latest email again.",
       "invalidTitle": "The link is no longer valid",
       "invalidText": "The link has expired, a newer email replaced it, or the request was deleted.",
       "failedTitle": "Could not confirm",
@@ -4249,6 +4251,7 @@
     "manage": {
       "title": "Your early access request",
       "email": "Email:",
+      "missingText": "To see your request, open the link from the email again.",
       "newsOn": "LUNMEYO news: on.",
       "newsOff": "LUNMEYO news: off.",
       "withdraw": "Unsubscribe from news",

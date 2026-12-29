@@ -14,8 +14,11 @@ const INVALID = new Set(['EARLY_ACCESS_LINK_INVALID', 'VALIDATION_ERROR']);
 export default function EarlyAccessConfirmPage() {
   const { t } = useTranslation();
   const token = useHashToken('token');
-  /** checking | done | invalid | failed */
-  const [status, setStatus] = useState(token ? 'checking' : 'invalid');
+  /**
+   * checking | done | missing | invalid | failed
+   * missing: no token in the address, as after a reload or «Back» (useHashToken removes it), so the link may be fine.
+   */
+  const [status, setStatus] = useState(token ? 'checking' : 'missing');
   const [telegramUrl, setTelegramUrl] = useState(null);
 
   const confirm = useCallback(async (value, isCurrent = () => true) => {
@@ -67,6 +70,11 @@ export default function EarlyAccessConfirmPage() {
           {status === 'invalid' ? (
             <Link className="btn-gradient prelaunchForm__submit" to="/auth/register">
               {t('prelaunch.requestAccess')}
+            </Link>
+          ) : null}
+          {status === 'missing' ? (
+            <Link className="prelaunch__haveAccount" to="/">
+              {t('prelaunch.home')}
             </Link>
           ) : null}
           {status === 'done' ? (

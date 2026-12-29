@@ -4256,6 +4256,8 @@
       "checkingText": "Potrvá to pár sekund.",
       "doneTitle": "E-mail potvrzen",
       "doneText": "Tvá žádost o předběžný přístup je aktivní. Napíšeme, až se uvolní místo v uzavřeném testování.",
+      "missingTitle": "Otevři odkaz z e-mailu",
+      "missingText": "Pokud už je tvůj e-mail potvrzený, je vše v pořádku a nic dalšího dělat nemusíš. Pokud ne, otevři znovu odkaz z posledního e-mailu.",
       "invalidTitle": "Odkaz už neplatí",
       "invalidText": "Odkaz vypršel, nahradil ho novější e-mail nebo byla žádost smazána.",
       "failedTitle": "Potvrzení se nezdařilo",
@@ -4264,6 +4266,7 @@
     "manage": {
       "title": "Tvá žádost o předběžný přístup",
       "email": "E-mail:",
+      "missingText": "Chceš-li vidět svou žádost, otevři znovu odkaz z e-mailu.",
       "newsOn": "Novinky LUNMEYO: zapnuto.",
       "newsOff": "Novinky LUNMEYO: vypnuto.",
       "withdraw": "Odhlásit novinky",

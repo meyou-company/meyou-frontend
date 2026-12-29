@@ -4249,6 +4249,8 @@
       "checkingText": "Cela prend quelques secondes.",
       "doneTitle": "E-mail confirmé",
       "doneText": "Ta demande d’accès anticipé est active. Nous t’écrirons dès qu’une place se libère dans la bêta fermée.",
+      "missingTitle": "Ouvre le lien reçu par e-mail",
+      "missingText": "Si ton e-mail est déjà confirmé, tout va bien : tu n’as rien d’autre à faire. Sinon, ouvre à nouveau le lien du dernier e-mail.",
       "invalidTitle": "Le lien n’est plus valable",
       "invalidText": "Le lien a expiré, un e-mail plus récent l’a remplacé ou la demande a été supprimée.",
       "failedTitle": "Confirmation impossible",
@@ -4257,6 +4259,7 @@
     "manage": {
       "title": "Ta demande d’accès anticipé",
       "email": "E-mail :",
+      "missingText": "Pour voir ta demande, ouvre à nouveau le lien reçu par e-mail.",
       "newsOn": "Actualités LUNMEYO : activées.",
       "newsOff": "Actualités LUNMEYO : désactivées.",
       "withdraw": "Se désabonner des actualités",

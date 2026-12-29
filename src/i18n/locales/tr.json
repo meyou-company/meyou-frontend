@@ -4242,6 +4242,8 @@
       "checkingText": "Birkaç saniye sürer.",
       "doneTitle": "E-posta onaylandı",
       "doneText": "Erken erişim başvurun aktif. Kapalı testte yer açıldığında sana yazacağız.",
+      "missingTitle": "E-postadaki bağlantıyı aç",
+      "missingText": "E-postan zaten onaylandıysa her şey yolunda, başka bir şey yapmana gerek yok. Onaylanmadıysa son e-postadaki bağlantıyı yeniden aç.",
       "invalidTitle": "Bağlantı artık geçerli değil",
       "invalidText": "Bağlantının süresi doldu, yerine daha yeni bir e-posta geldi veya başvuru silindi.",
       "failedTitle": "Onaylanamadı",
@@ -4250,6 +4252,7 @@
     "manage": {
       "title": "Erken erişim başvurun",
       "email": "E-posta:",
+      "missingText": "Başvurunu görmek için e-postadaki bağlantıyı yeniden aç.",
       "newsOn": "LUNMEYO haberleri: açık.",
       "newsOff": "LUNMEYO haberleri: kapalı.",
       "withdraw": "Haberlerden çık",
