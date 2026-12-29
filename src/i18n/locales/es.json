@@ -4249,6 +4249,8 @@
       "checkingText": "Solo tardará unos segundos.",
       "doneTitle": "Correo confirmado",
       "doneText": "Tu solicitud de acceso anticipado está activa. Te escribiremos cuando haya una plaza en la beta cerrada.",
+      "missingTitle": "Abre el enlace del correo",
+      "missingText": "Si tu correo ya está confirmado, todo está bien y no tienes que hacer nada más. Si no, vuelve a abrir el enlace del último correo.",
       "invalidTitle": "El enlace ya no es válido",
       "invalidText": "El enlace ha caducado, un correo más reciente lo ha sustituido o la solicitud se ha eliminado.",
       "failedTitle": "No se pudo confirmar",
@@ -4257,6 +4259,7 @@
     "manage": {
       "title": "Tu solicitud de acceso anticipado",
       "email": "Correo:",
+      "missingText": "Para ver tu solicitud, vuelve a abrir el enlace del correo.",
       "newsOn": "Novedades de LUNMEYO: activadas.",
       "newsOff": "Novedades de LUNMEYO: desactivadas.",
       "withdraw": "Darse de baja de las novedades",

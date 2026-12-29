@@ -13,8 +13,8 @@ const INVALID = new Set(['EARLY_ACCESS_LINK_INVALID', 'VALIDATION_ERROR']);
 export default function EarlyAccessManagePage() {
   const { t } = useTranslation();
   const token = useHashToken('token');
-  /** checking | ready | deleted | invalid | failed */
-  const [status, setStatus] = useState(token ? 'checking' : 'invalid');
+  /** checking | ready | deleted | missing (no token: reload or «Back») | invalid | failed */
+  const [status, setStatus] = useState(token ? 'checking' : 'missing');
   const [request, setRequest] = useState(null);
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -68,6 +68,7 @@ export default function EarlyAccessManagePage() {
             {t(status === 'deleted' ? 'prelaunch.manage.deletedTitle' : 'prelaunch.manage.title')}
           </h1>
           {status === 'checking' ? <p>{t('common.loading')}</p> : null}
+          {status === 'missing' ? <p>{t('prelaunch.manage.missingText')}</p> : null}
           {status === 'invalid' ? <p>{t('prelaunch.confirm.invalidText')}</p> : null}
           {status === 'deleted' ? <p>{t('prelaunch.manage.deletedText')}</p> : null}
           {status === 'failed' ? (
