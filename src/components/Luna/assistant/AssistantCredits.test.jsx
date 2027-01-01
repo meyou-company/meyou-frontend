@@ -3,13 +3,16 @@ import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import LunaAssistant from "./LunaAssistant";
 import { lunaAssistantApi as api } from "../../../services/lunaAssistantApi";
+import { pricingApi } from "../../../services/pricingApi";
 import { useAuthStore } from "../../../zustand/useAuthStore";
 import { useLunaAssistantStore as assistant } from "../../../zustand/useLunaAssistantStore";
 import { useLunaCreationsStore as creations } from "../../../zustand/useLunaCreationsStore";
 import { useLunaCreditsStore as store } from "../../../zustand/useLunaCreditsStore";
+import { usePricingStore } from "../../../zustand/usePricingStore";
 import { LUNA_CONSENT_TEXT_VERSION } from "../../../utils/lunaAssistant";
 import { creditPrice, formatRenewal } from "../../../utils/lunaCredits";
 import en from "../../../i18n/locales/en.json";
+import { PRICING_ANSWER } from "../../../test/pricingFixture";
 
 const t = (key, options = {}) => {
   const text = key.split(".").reduce((node, part) => node?.[part], en);
@@ -20,6 +23,7 @@ vi.mock("react-i18next", async (original) => ({
   ...(await original()),
   useTranslation: () => ({ t, i18n: { language: "en" } }),
 }));
+vi.mock("../../../services/pricingApi", () => ({ pricingApi: { get: vi.fn() } }));
 vi.mock("../../../services/lunaAssistantApi", () => ({
   lunaAssistantApi: Object.fromEntries(
     ["getState", "getStats", "listReports", "latestReport", "createReport", "getReport", "createCreation", "listCreations",
@@ -77,6 +81,8 @@ beforeEach(() => {
   api.latestReport.mockResolvedValue({ report: null });
   api.getCredits.mockResolvedValue(credits());
   api.listCredits.mockResolvedValue({ items: [], nextCursor: null });
+  usePricingStore.setState({ pricing: null });
+  pricingApi.get.mockResolvedValue(PRICING_ANSWER);
 });
 
 it("finds the price by size and names none without prices", () => {
@@ -117,6 +123,21 @@ describe("credits screen", () => {
     expect(screen.getByText("Coming soon")).toBeTruthy();
     expect(screen.queryByRole("button", { name: /Starter|Buy/ })).toBeNull();
     expect(document.body.textContent).not.toMatch(/token/i);
+  });
+
+  it("shows Luna AI Free and Premium as the server prices them, without a way to buy", async () => {
+    await show("credits");
+    expect(screen.getByText("Luna AI Free").closest("li").textContent).toContain("Free");
+    const premium = screen.getByText("Luna AI Premium").closest("li");
+    expect(premium.textContent).toContain("€3.99 for 30 days");
+    expect(premium.closest("section").querySelector("button, a")).toBeNull();
+  });
+
+  it("names no price of Luna AI when the server has none", async () => {
+    pricingApi.get.mockRejectedValue(refusal({}, 404));
+    await show("credits");
+    expect(screen.queryByText("Luna AI Premium")).toBeNull();
+    expect(screen.getByText("Free and VIP")).toBeTruthy();
   });
 
   it("shows the failed attempts and why nothing can be created", async () => {

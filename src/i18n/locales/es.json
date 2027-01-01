@@ -476,6 +476,7 @@
       "infoBody": "El VIP es un acceso de pago adicional que el propietario del perfil puede activar en sus ajustes. Al activarlo, puede desbloquear mensajes privados y fotos y vídeos especiales.\n\nEste perfil aún no tiene el VIP activado. Puedes simplemente seguir el perfil.",
       "purchaseTitle": "Acceso VIP",
       "purchaseBody": "El propietario del perfil ha activado el VIP. Tras la compra tendrás chat privado y contenido VIP (fotos, vídeos).\n\nEl pago estará disponible pronto.",
+      "price": "Pago único: {{price}}",
       "gotIt": "Entendido",
       "activeStatus": "VIP activo",
       "chatLockedTitle": "Los mensajes están disponibles con VIP",
@@ -3392,6 +3393,9 @@
         "ACCRUALS": "Aún no se ha añadido nada."
       },
       "plans": "Free y VIP",
+      "aiFree": "Gratis",
+      "aiPeriod": "{{price}} por {{days}} días",
+      "aiUnavailable": "Luna AI Premium aún no está disponible.",
       "perMonth": "{{credits}} al mes",
       "currentPlan": "Tu plan",
       "upTo": "hasta {{size}} – {{credits}}",

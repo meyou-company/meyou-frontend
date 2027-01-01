@@ -1,6 +1,22 @@
 import { useEffect, useId } from 'react';
 import { useTranslation } from 'react-i18next';
+import { usePricing } from '../../../../hooks/usePricing';
+import { formatPrice } from '../../../../utils/lunaCredits';
 import './VipAccessInfoModal.scss';
+
+/** The price of the server, or nothing while it is not known. Nothing can be paid here. */
+function VipPrice() {
+  const { t, i18n } = useTranslation();
+  const pricing = usePricing();
+  if (!pricing) return null;
+  const price = formatPrice(i18n.language, { priceCents: pricing.vipCents, currency: pricing.currency });
+  // `dir`: otherwise the sign is torn off the amount in Arabic.
+  return (
+    <p className="vipAccessModal__price" dir="auto">
+      {t('profile.vipAccess.price', { price })}
+    </p>
+  );
+}
 
 /**
  * Informational / pre-payment VIP modal.
@@ -107,6 +123,7 @@ export default function VipAccessInfoModal({
         <p id={descId} className="vipAccessModal__body">
           {body}
         </p>
+        {variant === 'purchase' ? <VipPrice /> : null}
         <button
           type="button"
           className="vipAccessModal__btn"

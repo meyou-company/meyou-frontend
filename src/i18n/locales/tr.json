@@ -476,6 +476,7 @@
       "infoBody": "VIP, profil sahibinin ayarlarından açabileceği ek ücretli bir erişimdir. Açıldığında özel mesajlaşmanın yanı sıra özel fotoğraf ve videoların kilidini açabilir.\n\nBu profilde VIP henüz açık değil. Profili yalnızca takip edebilirsin.",
       "purchaseTitle": "VIP erişimi",
       "purchaseBody": "Profil sahibi VIP’yi açtı. Satın aldıktan sonra özel sohbete ve VIP içeriğe (fotoğraflar, videolar) erişirsin.\n\nÖdeme yakında kullanılabilir olacak.",
+      "price": "Tek seferlik ödeme: {{price}}",
       "gotIt": "Anladım",
       "activeStatus": "VIP etkin",
       "chatLockedTitle": "Mesajlar VIP ile kullanılabilir",
@@ -3388,6 +3389,9 @@
         "ACCRUALS": "Henüz bir şey eklenmedi."
       },
       "plans": "Free ve VIP",
+      "aiFree": "Ücretsiz",
+      "aiPeriod": "{{days}} gün için {{price}}",
+      "aiUnavailable": "Luna AI Premium henüz kullanılamıyor.",
       "perMonth": "Ayda {{credits}}",
       "currentPlan": "Planınız",
       "upTo": "en fazla {{size}} – {{credits}}",

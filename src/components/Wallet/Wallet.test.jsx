@@ -8,12 +8,15 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 
 const me = vi.hoisted(() => vi.fn());
 vi.mock("../../services/auth", () => ({ authApi: { me } }));
+const getPricing = vi.hoisted(() => vi.fn());
+vi.mock("../../services/pricingApi", () => ({ pricingApi: { get: getPricing } }));
 
 import { SUPPORTED_LOCALES } from "../../i18n/config";
 import { changeLanguage, i18n, initI18n } from "../../i18n";
+import { PRICING_ANSWER } from "../../test/pricingFixture";
 import { useAuthStore } from "../../zustand/useAuthStore";
+import { usePricingStore } from "../../zustand/usePricingStore";
 import Wallet from "./Wallet";
-import { formatTerm, VIP_TERMS } from "./walletTerms";
 
 const onGoBack = vi.fn();
 const onGoNotifications = vi.fn();
@@ -37,6 +40,8 @@ beforeEach(async () => {
   await changeLanguage("en");
   vi.clearAllMocks();
   me.mockImplementation(never);
+  getPricing.mockResolvedValue(PRICING_ANSWER);
+  usePricingStore.setState({ pricing: null });
   signIn({ id: "u-1", vipEnabled: true });
 });
 afterEach(() => {
@@ -45,13 +50,23 @@ afterEach(() => {
 });
 
 describe("VIP earnings", () => {
-  it("VIP on: statistics, the earning per new subscriber and the referral block", () => {
+  it("VIP on: statistics, the earning per new subscriber and the referral block", async () => {
     show();
     for (const key of ["subscribers", "payments", "earned", "perSubscriberTitle", "referralTitle"]) {
       expect(screen.getByText(w(key)), key).toBeTruthy();
     }
-    expect(screen.getByText("€1.99")).toBeTruthy();
+    expect(await screen.findByText("€1.99")).toBeTruthy();
     expect(screen.queryByText(w("vipEnable"))).toBeNull();
+  });
+
+  it("the earning comes only from the server: «—» without an answer", async () => {
+    getPricing.mockRejectedValue(new Error("Network Error"));
+    const { container } = show();
+    await act(async () => {});
+    const earn = container.querySelector(".wallet-earn");
+    expect(earn.textContent).toContain("—");
+    expect(earn.textContent).toContain("not available yet");
+    expect(earn.textContent).not.toMatch(/\d/);
   });
 
   it("VIP off: no earnings; the button opens the VIP switch", () => {
@@ -124,11 +139,12 @@ describe("no invented money", () => {
   });
 
   it("the division of a payment with the platform is nowhere", async () => {
-    expect(formatTerm("uk", VIP_TERMS.ownerCents)).toMatch(/^1,99\s€$/);
     for (const lng of SUPPORTED_LOCALES) {
       await changeLanguage(lng);
       const { container, unmount } = show();
-      expect(container.textContent, lng).not.toMatch(/2[.,]99|1[.,]00/);
+      await act(async () => {});
+      if (lng === "uk") expect(container.querySelector(".wallet-earn__value").textContent).toMatch(/^1,99\s€$/);
+      expect(container.textContent, lng).not.toMatch(/4[.,]99|2[.,]99|3[.,]00/);
       unmount();
     }
   });
