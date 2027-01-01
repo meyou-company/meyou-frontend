@@ -40,6 +40,7 @@ export default function RegisterForm({
     password: '',
     confirmPassword: '',
     acceptPolicy: false,
+    ageConfirmed: false,
   });
 
   const [touched, setTouched] = useState({
@@ -48,6 +49,7 @@ export default function RegisterForm({
     password: false,
     confirmPassword: false,
     acceptPolicy: false,
+    ageConfirmed: false,
   });
 
   const [focused, setFocused] = useState({
@@ -148,13 +150,15 @@ export default function RegisterForm({
       password: true,
       confirmPassword: true,
       acceptPolicy: true,
+      ageConfirmed: true,
     });
 
     const currentErrors = translateRegisterValidation(validateRegister(form), t);
     if (!isEmptyErrors(validateRegister(form))) {
-      setSubmitError(currentErrors.acceptPolicy || t('auth.register.errors.checkForm'));
-      // The message above already says the policy error.
-      reportErrors({ ...currentErrors, acceptPolicy: '' });
+      const checkboxErrors = [currentErrors.acceptPolicy, currentErrors.ageConfirmed].filter(Boolean);
+      setSubmitError(checkboxErrors.join('. ') || t('auth.register.errors.checkForm'));
+      // The message above already says the errors of the two checkboxes.
+      reportErrors({ ...currentErrors, acceptPolicy: '', ageConfirmed: '' });
       return;
     }
 
@@ -164,6 +168,7 @@ export default function RegisterForm({
       password: form.password,
       confirmPassword: form.confirmPassword,
       acceptedTerms: true,
+      ageConfirmed: true,
       language: (i18n.language || 'en').split('-')[0].toLowerCase(),
       ...(invitation ? { invitationToken: invitation.token } : {}),
     };
@@ -461,6 +466,21 @@ export default function RegisterForm({
             .
           </p>
         </div>
+
+        <label className={`authPolicy ${isFieldError('ageConfirmed') ? 'is-error' : ''}`}>
+          <input
+            className="authPolicy__checkbox"
+            type="checkbox"
+            name="ageConfirmed"
+            checked={form.ageConfirmed}
+            aria-required="true"
+            aria-invalid={isFieldError('ageConfirmed') || undefined}
+            aria-describedby={submitError ? 'register-submit-error' : undefined}
+            onChange={onChange}
+            onBlur={onBlur}
+          />
+          <span className="authPolicy__text">{t('profile.completeForm.ageConfirm')}</span>
+        </label>
 
         {submitError && (
           <div id="register-submit-error" className="auth__error" role="alert">

@@ -251,6 +251,7 @@
       "confirmMatch": "Las contraseñas coinciden",
       "confirmRequired": "Confirma tu contraseña",
       "acceptPolicy": "Debes aceptar las condiciones y la política de privacidad",
+      "ageConfirm": "Confirma que tienes al menos 18 años",
       "passwordRequirements": {
         "minLength": "Mínimo 8 caracteres",
         "maxLength": "Máximo 64 caracteres",
@@ -600,6 +601,12 @@
         "telegramRequired": "Proporcione un enlace de red social",
         "tiktokRequired": "Proporcione un enlace de red social"
       }
+    },
+    "ageConfirm": {
+      "title": "Confirmación 18+",
+      "lead": "LUNMEYO es para personas mayores de 18 años. Para continuar, confirma que tienes al menos 18 años. Solo tendrás que hacerlo una vez.",
+      "continue": "Continuar",
+      "error": "No se pudo guardar la confirmación. Inténtalo de nuevo."
     },
     "completeForm": {
       "title": "Perfil",

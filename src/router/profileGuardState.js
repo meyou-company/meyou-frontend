@@ -3,6 +3,11 @@ import {
   normalizePathname,
   OAUTH_CALLBACK_PATHS,
 } from '../constants/publicRoutes';
+import {
+  AGE_CONFIRMATION_PATH,
+  isOpenWithoutAgeConfirmation,
+  needsAgeConfirmation,
+} from '../utils/ageConfirmation';
 import { hasAcceptedTerms } from '../utils/authTerms';
 import { setPendingAppNavigation } from '../utils/pendingAppNavigation';
 
@@ -110,6 +115,19 @@ export function resolveProfileGuardState({
       phase: 'complete-profile',
       renderChildren: false,
       redirect: { to: PROFILE_COMPLETE_PATH, replace: true },
+    };
+  }
+
+  if (
+    needsAgeConfirmation(user) &&
+    !isPublicPage &&
+    !isOpenWithoutAgeConfirmation(normalizePathname(pathname))
+  ) {
+    setPendingAppNavigation(pathname);
+    return {
+      phase: 'confirm-age',
+      renderChildren: false,
+      redirect: { to: AGE_CONFIRMATION_PATH, replace: true },
     };
   }
 

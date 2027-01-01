@@ -251,6 +251,7 @@
       "confirmMatch": "Şifreler eşleşiyor",
       "confirmRequired": "Şifreni onayla",
       "acceptPolicy": "Koşulları ve gizlilik politikasını kabul etmelisin",
+      "ageConfirm": "En az 18 yaşında olduğunuzu onaylayın",
       "passwordRequirements": {
         "minLength": "En az 8 karakter",
         "maxLength": "En fazla 64 karakter",
@@ -600,6 +601,12 @@
         "telegramRequired": "Lütfen bir sosyal medya bağlantısı sağlayın",
         "tiktokRequired": "Lütfen bir sosyal medya bağlantısı sağlayın"
       }
+    },
+    "ageConfirm": {
+      "title": "18+ onayı",
+      "lead": "LUNMEYO 18 yaş ve üzeri kullanıcılar içindir. Devam etmek için en az 18 yaşında olduğunuzu onaylayın. Bunu yalnızca bir kez yapmanız gerekir.",
+      "continue": "Devam et",
+      "error": "Onay kaydedilemedi. Lütfen tekrar deneyin."
     },
     "completeForm": {
       "title": "Profil",

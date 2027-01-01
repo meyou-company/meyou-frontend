@@ -30,6 +30,10 @@ describe('complete profile validation i18n', () => {
       }
       assert.ok(data.profile?.completeForm?.ageConfirm?.includes('18'), `${code} checkbox`);
       assert.ok(data.errors?.AGE_CONFIRMATION_REQUIRED?.includes('18'), `${code} API error`);
+      assert.ok(data.auth?.validation?.ageConfirm?.includes('18'), `${code} registration error`);
+      for (const key of ['title', 'lead', 'continue', 'error']) {
+        assert.ok(data.profile?.ageConfirm?.[key]?.trim(), `${code}.profile.ageConfirm.${key}`);
+      }
     });
   }
 

@@ -5,6 +5,7 @@ import AppBottomNav from '../components/AppBottomNav/AppBottomNav';
 import RouterLoaderSync from '../components/RouterLoaderSync';
 import RouteChunkFallback from './RouteChunkFallback';
 import { useAuthStore } from '../zustand/useAuthStore';
+import { AGE_CONFIRMATION_PATH, needsAgeConfirmation } from '../utils/ageConfirmation';
 import ProfileGuard from './ProfileGuard';
 import DocumentHeadSync from '../seo/DocumentHeadSync';
 import * as LazyPages from './lazyPages';
@@ -112,7 +113,7 @@ function AppLayout() {
   const isLegalRoute = location.pathname.startsWith('/legal');
   const isFeatureRoute =
     location.pathname.startsWith('/features') || location.pathname === '/earn';
-  const hideBottomNavRoutes = new Set(['/users/profile/complete']);
+  const hideBottomNavRoutes = new Set(['/users/profile/complete', AGE_CONFIRMATION_PATH]);
   const isLanding = location.pathname === '/';
   const isAdminRoute = location.pathname.startsWith('/admin');
   const isLiveRoute = location.pathname.startsWith('/live');
@@ -130,6 +131,7 @@ function AppLayout() {
     !isAuthed ||
     !user ||
     !profileComplete ||
+    needsAgeConfirmation(user) ||
     isLanding;
   const showBottomNav = !shouldHideBottomNav;
 
@@ -174,6 +176,7 @@ function AppLayout() {
                 <Route path="/about" element={<LazyPages.AboutPage />} />
                 <Route path="/oops" element={<LazyPages.OopsPage />} />
                 <Route path="/users/profile/complete" element={<LazyPages.CompleteProfilePage />} />
+                <Route path={AGE_CONFIRMATION_PATH} element={<LazyPages.AgeConfirmationPage />} />
                 <Route path="/users/profile/edit" element={<LazyPages.EditProfilePage />} />
 
                 <Route path="/settings/account" element={<LazyPages.AccountSettingsPage />} />

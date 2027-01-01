@@ -10,6 +10,7 @@ import {
   normalizeLunaAppearance,
   prefersReducedMotion,
 } from "../../utils/lunaAssets";
+import { needsAgeConfirmation } from "../../utils/ageConfirmation";
 import { bindLunaTabSync } from "../../utils/lunaConversations";
 import { WidgetChunkErrorBoundary } from "../WidgetChunkErrorBoundary";
 import { lazyWidget } from "../../utils/lazyWidget";
@@ -34,7 +35,9 @@ function useShowLunaFab() {
     location.pathname === "/earn" ||
     location.pathname === "/users/profile/complete" ||
     location.pathname === "/";
-  return Boolean(isAuthed && user?.profileCompleted && !hideRoute);
+  return Boolean(
+    isAuthed && user?.profileCompleted && !needsAgeConfirmation(user) && !hideRoute,
+  );
 }
 
 function useChosenAppearance() {

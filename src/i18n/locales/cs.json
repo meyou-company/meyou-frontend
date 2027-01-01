@@ -251,6 +251,7 @@
       "confirmMatch": "Hesla se shodují",
       "confirmRequired": "Potvrďte heslo",
       "acceptPolicy": "Musíte přijmout podmínky a zásady ochrany soukromí",
+      "ageConfirm": "Potvrďte, že je vám alespoň 18 let",
       "passwordRequirements": {
         "minLength": "Minimálně 8 znaků",
         "maxLength": "Maximálně 64 znaků",
@@ -600,6 +601,12 @@
         "telegramRequired": "Uveďte prosím odkaz na sociální média",
         "tiktokRequired": "Uveďte prosím odkaz na sociální média"
       }
+    },
+    "ageConfirm": {
+      "title": "Potvrzení 18+",
+      "lead": "LUNMEYO je určeno uživatelům od 18 let. Chcete-li pokračovat, potvrďte, že je vám alespoň 18 let. Stačí to udělat jen jednou.",
+      "continue": "Pokračovat",
+      "error": "Potvrzení se nepodařilo uložit. Zkuste to znovu."
     },
     "completeForm": {
       "title": "Profil",
