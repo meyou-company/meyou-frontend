@@ -109,7 +109,8 @@ export function toEditProfilePayload(v) {
 
   return payload;
 }
-export function toCompleteProfilePayload(v) {
+/** `ageConfirmed` — the 18+ checkbox was shown and ticked; `false` is never sent (the backend refuses it). */
+export function toCompleteProfilePayload(v, { ageConfirmed = false } = {}) {
   const birthDate =
     v.birthDate && typeof v.birthDate === 'string' && v.birthDate.trim()
       ? v.birthDate.trim()
@@ -151,6 +152,10 @@ export function toCompleteProfilePayload(v) {
 
   if (v.username?.trim()) {
     payload.username = v.username.trim();
+  }
+
+  if (ageConfirmed === true) {
+    payload.ageConfirmed = true;
   }
 
   return payload;

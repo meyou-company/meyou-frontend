@@ -102,6 +102,7 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
 
   const [submitError, setSubmitError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [hasStoredBirthDate, setHasStoredBirthDate] = useState(false);
 
   // AUTH / USER
   const refreshMe = useAuthStore((s) => s.refreshMe);
@@ -134,6 +135,7 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
     maritalStatusOptions,
     locationApi,
     profileApi,
+    onProfileLoaded: (profile) => setHasStoredBirthDate(Boolean(profile.birthDate)),
   });
 
   // EFFECTS
@@ -560,7 +562,8 @@ export default function EditProfileForm({ onBack, onSave, initialSection }) {
               hasError={showError('birthDate')}
               placeholderText="DD.MM.YYYY"
               ariaLabel={t('profile.editForm.fields.birthDate')}
-              required
+              // Optional at onboarding; a stored date can be changed but the backend never clears it.
+              required={hasStoredBirthDate}
             />
             {showError('birthDate') && <div id="edit-birthDate-error" className="field__hint">{errors.birthDate}</div>}
           </div>

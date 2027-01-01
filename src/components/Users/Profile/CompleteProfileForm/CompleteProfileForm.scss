@@ -235,6 +235,27 @@
   margin-top: 8px;
 }
 
+.cp-age {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  font-size: 14px;
+  line-height: 1.4;
+
+  cursor: pointer;
+}
+
+.cp-age__checkbox {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+
+  accent-color: #7b5cff;
+  cursor: pointer;
+}
+
 .cp-username-suggestion {
   min-width: 0;
   min-height: 34px;

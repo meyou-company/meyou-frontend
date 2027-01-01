@@ -74,6 +74,8 @@ export default function BirthDateField({
   const handleInputChange = (event) => {
     const masked = applyBirthDateMaskChange(event.target.value, displayValue);
     setDisplayValue(masked);
+    // Enter submits without a blur: the form must see the typed date, or its 18+ check is skipped.
+    onChange?.(normalizeBirthDateInput(masked) ?? masked);
   };
 
   const handleInputBlur = () => {

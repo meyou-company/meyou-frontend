@@ -18,7 +18,11 @@ function req(values, errors, field, code) {
   }
 }
 
-function validateBirthDate(value, errors) {
+/** Backend `MIN_USER_AGE` / `MAX_USER_AGE` of `POST /users/profile/complete`, same limits as the mobile form. */
+const COMPLETE_BIRTH_DATE_RULES = { maxAge: 120, underAge: 'birthDateUnderAge', overAge: 'birthDateInvalid' };
+const EDIT_BIRTH_DATE_RULES = { maxAge: 100, underAge: 'birthDateAge', overAge: 'birthDateAge' };
+
+function validateBirthDate(value, errors, rules) {
   if (!value) return;
 
   const s = String(value).trim();
@@ -44,8 +48,12 @@ function validateBirthDate(value, errors) {
     age -= 1;
   }
 
-  if (age < 18 || age > 100) {
-    errors.birthDate = 'birthDateAge';
+  if (age < 0) {
+    errors.birthDate = 'birthDateInvalid';
+  } else if (age < 18) {
+    errors.birthDate = rules.underAge;
+  } else if (age > rules.maxAge) {
+    errors.birthDate = rules.overAge;
   }
 }
 
@@ -66,7 +74,7 @@ function applyPersonNameRules(value, errors, field, codes) {
   }
 }
 
-function applySharedRules(values, e) {
+function applySharedRules(values, e, birthDateRules) {
   applyPersonNameRules(values.firstName, e, 'firstName', {
     format: 'firstNameLettersOnly',
     min: 'firstNameMin',
@@ -125,35 +133,39 @@ function applySharedRules(values, e) {
     }
   }
 
-  validateBirthDate(values.birthDate, e);
+  validateBirthDate(values.birthDate, e, birthDateRules);
 
   return e;
 }
 
-export function validateCompleteProfile(values) {
+/** Fields the completion form requires: the backend contract and the mobile form (`REQUIRED_FIELDS`). */
+export const COMPLETE_REQUIRED_FIELDS = ['username', 'phone'];
+
+/**
+ * Profile completion: nickname and phone are required, plus the 18+ checkbox for an account without a stored
+ * confirmation. Every other field is optional and checked only when filled.
+ */
+export function validateCompleteProfile(
+  values,
+  { needsAgeConfirmation = false, ageConfirmed = false } = {},
+) {
   const e = {};
 
-  req(values, e, 'firstName', 'firstNameRequired');
-  req(values, e, 'lastName', 'lastNameRequired');
-  req(values, e, 'username', 'usernameRequired');
-  req(values, e, 'phone', 'phoneRequired');
+  for (const field of COMPLETE_REQUIRED_FIELDS) {
+    req(values, e, field, `${field}Required`);
+  }
 
-  req(values, e, 'nationality', 'nationalityRequired');
+  applySharedRules(values, e, COMPLETE_BIRTH_DATE_RULES);
 
-  req(values, e, 'country', 'countryRequired');
-  req(values, e, 'city', 'cityRequired');
+  if (needsAgeConfirmation && !ageConfirmed) {
+    e.ageConfirmed = 'ageConfirmRequired';
+  }
 
-  req(values, e, 'gender', 'genderRequired');
-  req(values, e, 'birthDate', 'birthDateRequired');
-
-  req(values, e, 'interests', 'interestsRequired');
-  req(values, e, 'hobbies', 'hobbiesRequired');
-
-  return applySharedRules(values, e);
+  return e;
 }
 
 export function validateEditProfile(values) {
-  return applySharedRules(values, {});
+  return applySharedRules(values, {}, EDIT_BIRTH_DATE_RULES);
 }
 
 export function translateValidationErrors(errorCodes, t) {
@@ -225,6 +237,25 @@ export function locationFieldErrorsFromApi(error) {
     if (cityMatch) {
       fieldErrors.city = cityMatch.code;
     }
+  }
+
+  return fieldErrors;
+}
+
+/** Completion form: location errors plus the server's birth date and 18+ refusals, each on its own field. */
+export function completeFieldErrorsFromApi(error) {
+  const fieldErrors = locationFieldErrorsFromApi(error);
+  const messages = collectApiMessages(error);
+  const code = (error?.response?.data ?? error?.data ?? error)?.code;
+
+  if (messages.some((message) => /BIRTH_DATE_UNDER_MIN_AGE/.test(message))) {
+    fieldErrors.birthDate = 'birthDateUnderAge';
+  } else if (messages.some((message) => /BIRTH_DATE_INVALID/.test(message))) {
+    fieldErrors.birthDate = 'birthDateInvalid';
+  }
+
+  if (code === 'AGE_CONFIRMATION_REQUIRED') {
+    fieldErrors.ageConfirmed = 'ageConfirmRequired';
   }
 
   return fieldErrors;
