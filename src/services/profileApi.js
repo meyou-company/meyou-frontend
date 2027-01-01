@@ -21,6 +21,12 @@ export const profileApi = {
     return data;
   },
 
+  /** One-time 18+ self-confirmation; idempotent, a stored one is kept. */
+  async confirmAge() {
+    const { data } = await api.patch("/users/me/age-confirmation", { ageConfirmed: true });
+    return data;
+  },
+
   async acceptTerms() {
     const { data } = await api.patch("/users/me/accept-terms", { acceptedTerms: true });
     return data;

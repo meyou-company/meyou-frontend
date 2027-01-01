@@ -251,6 +251,7 @@
       "confirmMatch": "Hesla se shodují",
       "confirmRequired": "Potvrďte heslo",
       "acceptPolicy": "Musíte přijmout podmínky a zásady ochrany soukromí",
+      "ageConfirm": "Potvrďte, že je vám alespoň 18 let",
       "passwordRequirements": {
         "minLength": "Minimálně 8 znaků",
         "maxLength": "Maximálně 64 znaků",
@@ -581,6 +582,8 @@
         "birthDateFormat": "Formát: RRRR-MM-DD",
         "birthDateInvalid": "Neplatné datum",
         "birthDateAge": "Věk musí být mezi 18 a 100 lety",
+        "birthDateUnderAge": "Musí vám být alespoň 18 let",
+        "ageConfirmRequired": "Potvrďte, že je vám alespoň 18 let",
         "firstNameLettersOnly": "Jméno může obsahovat písmena jakéhokoli jazyka, mezery, pomlčky a apostrofy",
         "firstNameMin": "Jméno musí mít alespoň 2 znaky",
         "firstNameMax": "Jméno je příliš dlouhé",
@@ -600,10 +603,17 @@
         "tiktokRequired": "Uveďte prosím odkaz na sociální média"
       }
     },
+    "ageConfirm": {
+      "title": "Potvrzení 18+",
+      "lead": "LUNMEYO je určeno uživatelům od 18 let. Chcete-li pokračovat, potvrďte, že je vám alespoň 18 let. Stačí to udělat jen jednou.",
+      "continue": "Pokračovat",
+      "error": "Potvrzení se nepodařilo uložit. Zkuste to znovu."
+    },
     "completeForm": {
       "title": "Profil",
       "addPhoto": "Přidat profilovou fotografii",
       "photoNote": "*profily s fotografií mají více zobrazení",
+      "ageConfirm": "Je mi 18 let nebo více",
       "save": "Uložit",
       "update": "Aktualizovat",
       "saving": "Ukládání…",
@@ -1485,6 +1495,7 @@
     "CITY_NAME_INVALID": "Zadejte platný název města",
     "CITY_NAME_TOO_LONG": "Název města je příliš dlouhý",
     "PERSON_NAME_INVALID": "Zadejte platné jméno",
+    "AGE_CONFIRMATION_REQUIRED": "Potvrďte, že je vám alespoň 18 let",
     "POST_FULL_TEXT_TOO_LONG": "Příspěvek může mít maximálně 5 000 znaků",
     "LUNA_MESSAGE_EMPTY": "Napiš Lunovi zprávu",
     "LUNA_MESSAGE_TOO_LONG": "Zpráva je příliš dlouhá",

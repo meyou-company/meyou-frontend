@@ -56,6 +56,10 @@ export const validateRegister = (form) => {
     errors.acceptPolicy = 'acceptPolicy';
   }
 
+  if (!form.ageConfirmed) {
+    errors.ageConfirmed = 'ageConfirm';
+  }
+
   return errors;
 };
 

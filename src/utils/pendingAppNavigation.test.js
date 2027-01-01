@@ -24,6 +24,14 @@ describe('pendingAppNavigation', () => {
     expect(isSafeInternalAppPath('/auth/login')).toBe(false);
   });
 
+  it('never returns to an onboarding step: saving there must lead into the app', () => {
+    for (const path of ['/users/profile/complete', '/users/profile/complete/?a=1', '/users/age-confirmation']) {
+      setPendingAppNavigation(path);
+      expect(consumePendingAppNavigation()).toBeNull();
+    }
+    expect(isSafeInternalAppPath('/users/profile/edit')).toBe(true);
+  });
+
   it('round-trips through sessionStorage', () => {
     setPendingAppNavigation('/stories/abc');
     expect(consumePendingAppNavigation()).toBe('/stories/abc');

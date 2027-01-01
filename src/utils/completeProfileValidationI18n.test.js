@@ -9,17 +9,11 @@ const localesDir = join(dirname(fileURLToPath(import.meta.url)), '../i18n/locale
 const locales = ['en', 'uk', 'ru', 'fr', 'es', 'cs', 'tr', 'ar'];
 
 const REQUIRED_COMPLETE_KEYS = [
-  'lastNameRequired',
-  'firstNameRequired',
-  'phoneRequired',
-  'nationalityRequired',
-  'countryRequired',
-  'cityRequired',
-  'genderRequired',
-  'birthDateRequired',
-  'interestsRequired',
-  'hobbiesRequired',
   'usernameRequired',
+  'phoneRequired',
+  'ageConfirmRequired',
+  'birthDateUnderAge',
+  'birthDateInvalid',
 ];
 
 function loadLocale(code) {
@@ -34,39 +28,22 @@ describe('complete profile validation i18n', () => {
         const value = data.profile?.editForm?.validation?.[key];
         assert.ok(typeof value === 'string' && value.trim(), `${code}.${key}`);
       }
+      assert.ok(data.profile?.completeForm?.ageConfirm?.includes('18'), `${code} checkbox`);
+      assert.ok(data.errors?.AGE_CONFIRMATION_REQUIRED?.includes('18'), `${code} API error`);
+      assert.ok(data.auth?.validation?.ageConfirm?.includes('18'), `${code} registration error`);
+      for (const key of ['title', 'lead', 'continue', 'error']) {
+        assert.ok(data.profile?.ageConfirm?.[key]?.trim(), `${code}.profile.ageConfirm.${key}`);
+      }
     });
   }
 
-  it('validateCompleteProfile flags interests and hobbies when empty', () => {
-    const errors = validateCompleteProfile({
-      firstName: '',
-      lastName: '',
-      username: '',
-      phone: '',
-      nationality: '',
-      country: '',
-      city: '',
-      gender: null,
-      birthDate: '',
-      interests: [],
-      hobbies: [],
+  it('translateValidationErrors resolves the required-field codes', () => {
+    const errorCodes = validateCompleteProfile({}, { needsAgeConfirmation: true });
+    const fakeT = (key) => `__${key.split('.').pop()}__`;
+    assert.deepEqual(translateValidationErrors(errorCodes, fakeT), {
+      username: '__usernameRequired__',
+      phone: '__phoneRequired__',
+      ageConfirmed: '__ageConfirmRequired__',
     });
-    assert.equal(errors.interests, 'interestsRequired');
-    assert.equal(errors.hobbies, 'hobbiesRequired');
-  });
-
-  it('translateValidationErrors resolves keys for every locale', () => {
-    const errorCodes = validateCompleteProfile({
-      firstName: '',
-      interests: [],
-      hobbies: [],
-    });
-    const fakeT = (key) => {
-      const suffix = key.split('.').pop();
-      return `__${suffix}__`;
-    };
-    const messages = translateValidationErrors(errorCodes, fakeT);
-    assert.equal(messages.interests, '__interestsRequired__');
-    assert.equal(messages.hobbies, '__hobbiesRequired__');
   });
 });

@@ -1,4 +1,9 @@
+import { AGE_CONFIRMATION_PATH } from './ageConfirmation';
+
 const STORAGE_KEY = 'lunmeyo_pending_app_nav';
+
+/** Steps before the app, never a place to return to: after saving, the person would stay on the same form. */
+const ONBOARDING_PATHS = ['/users/profile/complete', AGE_CONFIRMATION_PATH];
 
 /**
  * @param {string} path pathname + search (must be same-origin relative)
@@ -10,6 +15,7 @@ export function isSafeInternalAppPath(path) {
   if (path.includes('\\')) return false;
   const lowered = path.toLowerCase();
   if (lowered.startsWith('/auth/')) return false;
+  if (ONBOARDING_PATHS.includes(lowered.split(/[?#]/)[0].replace(/\/+$/, ''))) return false;
   return true;
 }
 

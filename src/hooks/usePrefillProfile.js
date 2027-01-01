@@ -8,6 +8,7 @@ export function usePrefillProfile({
   maritalStatusOptions,
   locationApi,
   profileApi,
+  onProfileLoaded,
 }) {
   useEffect(() => {
     let alive = true;
@@ -20,6 +21,7 @@ export function usePrefillProfile({
 
         const u = res.user;
         setProfileCompleted(Boolean(res.profileCompleted));
+        onProfileLoaded?.(u);
 
         const interestsSelected = Array.isArray(u.interests)
           ? interestOptions.filter((o) => u.interests.includes(o.value))

@@ -840,6 +840,7 @@
       "confirmMatch": "Passwords match",
       "confirmRequired": "Confirm your password",
       "acceptPolicy": "You must accept the terms and privacy policy",
+      "ageConfirm": "Confirm that you are at least 18 years old",
       "passwordRequirements": {
         "minLength": "At least 8 characters",
         "maxLength": "Maximum 64 characters",
@@ -1198,6 +1199,8 @@
         "birthDateFormat": "Format: YYYY-MM-DD",
         "birthDateInvalid": "Invalid date",
         "birthDateAge": "Age must be between 18 and 100",
+        "birthDateUnderAge": "You must be at least 18 years old",
+        "ageConfirmRequired": "Confirm that you are at least 18 years old",
         "firstNameLettersOnly": "First name can use letters from any language, plus spaces, hyphens, and apostrophes",
         "firstNameMin": "First name must be at least 2 characters",
         "firstNameMax": "First name is too long",
@@ -1217,10 +1220,17 @@
         "tiktokRequired": "Please provide a social media link"
       }
     },
+    "ageConfirm": {
+      "title": "18+ confirmation",
+      "lead": "LUNMEYO is for users aged 18 and over. To continue, please confirm that you are at least 18 years old. You only need to do this once.",
+      "continue": "Continue",
+      "error": "Could not save the confirmation. Please try again."
+    },
     "completeForm": {
       "title": "Profile",
       "addPhoto": "Add profile photo",
       "photoNote": "*profiles with photos get more views",
+      "ageConfirm": "I am 18 years of age or older",
       "save": "Save",
       "update": "Update",
       "saving": "Saving...",
@@ -2049,6 +2059,7 @@
     "CITY_NAME_INVALID": "Enter a valid city name",
     "CITY_NAME_TOO_LONG": "City name is too long",
     "PERSON_NAME_INVALID": "Enter a valid name",
+    "AGE_CONFIRMATION_REQUIRED": "Confirm that you are at least 18 years old",
     "POST_FULL_TEXT_TOO_LONG": "A post can be at most 5 000 characters",
     "LUNA_MESSAGE_EMPTY": "Enter a message for Lun",
     "LUNA_MESSAGE_TOO_LONG": "Message is too long",

@@ -22,9 +22,10 @@ import {
 import { useLocationSystem } from '../../../../hooks/useLocationSystem';
 
 import {
+  COMPLETE_REQUIRED_FIELDS,
   validateCompleteProfile,
   translateValidationErrors,
-  locationFieldErrorsFromApi,
+  completeFieldErrorsFromApi,
 } from '../../../../utils/validationProfile';
 import { normalizeForValidation, toCompleteProfilePayload } from '../../../../utils/profilePayload';
 import { cropImageToFile } from '../../../../utils/cropImageToFile';
@@ -92,11 +93,15 @@ export default function CompleteProfileForm({ onBack, onSave }) {
   });
 
   const [profileCompleted, setProfileCompleted] = useState(false);
+  const [storedAgeConfirmedAt, setStoredAgeConfirmedAt] = useState(null);
+  const [ageConfirmed, setAgeConfirmed] = useState(false);
 
   // AUTH / USER
   const refreshMe = useAuthStore((s) => s.refreshMe);
   const user = useAuthStore((s) => s.user);
   const backendAvatarUrl = user?.avatarUrl || '';
+  // Asked once: only an account without a stored 18+ confirmation sees the checkbox (same as mobile).
+  const needsAgeConfirmation = !(storedAgeConfirmedAt || user?.ageConfirmedAt);
 
   // AVATAR STATE
   const [cropSrc, setCropSrc] = useState('');
@@ -122,13 +127,19 @@ export default function CompleteProfileForm({ onBack, onSave }) {
     maritalStatusOptions,
     locationApi,
     profileApi,
+    onProfileLoaded: (profile) => setStoredAgeConfirmedAt(profile.ageConfirmedAt || null),
   });
 
   // EFFECTS
   useEffect(() => {
     const normalized = normalizeForValidation(values);
-    setErrors(translateValidationErrors(validateCompleteProfile(normalized), t));
-  }, [values, t]);
+    setErrors(
+      translateValidationErrors(
+        validateCompleteProfile(normalized, { needsAgeConfirmation, ageConfirmed }),
+        t,
+      ),
+    );
+  }, [values, needsAgeConfirmation, ageConfirmed, t]);
 
   useEffect(() => {
     const raw = String(values.username || '').trim();
@@ -279,6 +290,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
       city: true,
       gender: true,
       birthDate: true,
+      ageConfirmed: true,
     });
 
     const submitValues = applyBirthDateNormalization(values);
@@ -287,7 +299,10 @@ export default function CompleteProfileForm({ onBack, onSave }) {
     }
 
     const normalized = normalizeForValidation(submitValues);
-    const nextErrors = translateValidationErrors(validateCompleteProfile(normalized), t);
+    const nextErrors = translateValidationErrors(
+      validateCompleteProfile(normalized, { needsAgeConfirmation, ageConfirmed }),
+      t,
+    );
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length > 0) {
@@ -324,7 +339,9 @@ export default function CompleteProfileForm({ onBack, onSave }) {
 
     try {
       setIsSubmitting(true);
-      const payload = toCompleteProfilePayload(submitValues);
+      const payload = toCompleteProfilePayload(submitValues, {
+        ageConfirmed: needsAgeConfirmation && ageConfirmed,
+      });
       await onSave?.(payload);
       setProfileCompleted(true);
     } catch (err) {
@@ -338,21 +355,23 @@ export default function CompleteProfileForm({ onBack, onSave }) {
         /* ignore */
       }
       const isPhoneConflict = rawCode === 'CONFLICT' && Boolean(payloadPhone);
-      const locationCodes = locationFieldErrorsFromApi(err);
-      const locationMessages = translateValidationErrors(locationCodes, t);
-      if (Object.keys(locationCodes).length > 0) {
-        setErrors((prev) => ({ ...prev, ...locationMessages }));
+      const fieldCodes = completeFieldErrorsFromApi(err);
+      const fieldMessages = translateValidationErrors(fieldCodes, t);
+      if (Object.keys(fieldCodes).length > 0) {
+        setErrors((prev) => ({ ...prev, ...fieldMessages }));
         setTouched((prev) => ({
           ...prev,
-          ...Object.fromEntries(Object.keys(locationCodes).map((key) => [key, true])),
+          ...Object.fromEntries(Object.keys(fieldCodes).map((key) => [key, true])),
         }));
       }
       const code = isPhoneConflict ? 'PHONE_ALREADY_EXISTS' : rawCode;
       const msg = isPhoneConflict
         ? t('errors.PHONE_ALREADY_EXISTS')
-        : locationMessages.city ||
-          locationMessages.country ||
-          locationMessages.region ||
+        : fieldMessages.city ||
+          fieldMessages.country ||
+          fieldMessages.region ||
+          fieldMessages.birthDate ||
+          fieldMessages.ageConfirmed ||
           getApiErrorMessage(err) ||
           t('profile.completeForm.errors.saveError');
       let suggestions = getApiErrorSuggestions(err);
@@ -394,20 +413,7 @@ export default function CompleteProfileForm({ onBack, onSave }) {
   const showError = (key) =>
     Boolean((touched[key] || showAllValidationErrors) && errors[key]);
   const showStar = (key) => {
-    const requiredKeys = [
-      'lastName',
-      'firstName',
-      'username',
-      'phone',
-      'nationality',
-      'interests',
-      'hobbies',
-      'country',
-      'city',
-      'birthDate',
-      'gender',
-    ];
-    if (!requiredKeys.includes(key)) return false;
+    if (!COMPLETE_REQUIRED_FIELDS.includes(key)) return false;
 
     const v = values[key];
     const isEmpty =
@@ -424,9 +430,6 @@ export default function CompleteProfileForm({ onBack, onSave }) {
       return !v || onlyCountryCode;
     }
 
-    if (key === 'gender') {
-      if (values.gender !== 'MALE' && values.gender !== 'FEMALE') return true;
-    }
     if (touched[key] && errors[key]) return true;
     return false;
   };
@@ -557,7 +560,6 @@ export default function CompleteProfileForm({ onBack, onSave }) {
         {/* LAST NAME */}
         <div className="field field--lastName">
           <div className="field__wrap">
-            {showStar('lastName') && <span className="field__star">*</span>}
             <input
               className={`text-input ${showError('lastName') ? 'is-error' : ''}`}
               aria-label={t('profile.editForm.fields.lastName')}
@@ -566,7 +568,6 @@ export default function CompleteProfileForm({ onBack, onSave }) {
               value={values.lastName}
               onChange={(e) => setField('lastName', e.target.value)}
               onBlur={() => onBlur('lastName')}
-              required
             />
           </div>
           {showError('lastName') && <div id="complete-lastName-error" className="field__hint">{errors.lastName}</div>}
@@ -574,7 +575,6 @@ export default function CompleteProfileForm({ onBack, onSave }) {
         {/* NAME */}
         <div className="field field--firstName">
           <div className="field__wrap">
-            {showStar('firstName') && <span className="field__star">*</span>}
             <input
               className={`text-input ${showError('firstName') ? 'is-error' : ''}`}
               aria-label={t('profile.editForm.fields.firstName')}
@@ -583,7 +583,6 @@ export default function CompleteProfileForm({ onBack, onSave }) {
               value={values.firstName}
               onChange={(e) => setField('firstName', e.target.value)}
               onBlur={() => onBlur('firstName')}
-              required
             />
           </div>
           {showError('firstName') && <div id="complete-firstName-error" className="field__hint">{errors.firstName}</div>}
@@ -622,7 +621,6 @@ export default function CompleteProfileForm({ onBack, onSave }) {
             {/* Десктоп/планшет: текст "СТАТЬ" навпроти опцій (один ряд) */}
             <div className="field__genderWrap field__genderWrap--desktop">
               <label className="field__label field__label--row">
-                {showStar('gender') && <span className="field__star">*</span>}
                 {t('profile.editForm.fields.gender')}
               </label>
               <div className="field__genderGroup">
@@ -633,7 +631,6 @@ export default function CompleteProfileForm({ onBack, onSave }) {
                     className={`field__genderBtn ${values.gender === opt.value ? 'field__genderBtnActive' : ''}`}
                     onClick={() => setField('gender', opt.value)}
                     onBlur={() => onBlur('gender')}
-                    required
                   >
                     <span className="field__genderLabel">{opt.label}</span>
                     <span className="field__genderToggle" aria-hidden="true" />
@@ -651,7 +648,6 @@ export default function CompleteProfileForm({ onBack, onSave }) {
                   aria-expanded={genderPickerOpen}
                   aria-haspopup="listbox"
                 >
-                  {showStar('gender') && <span className="field__star">*</span>}
                   <span className="field__genderTriggerText">
                     <span
                       className={`field__genderTriggerValue ${!values.gender ? 'field__genderTriggerValue--placeholder' : ''}`}
@@ -687,7 +683,6 @@ export default function CompleteProfileForm({ onBack, onSave }) {
                         onBlur('gender');
                         setGenderPickerOpen(false);
                       }}
-                      required
                     >
                       {opt.label}
                     </button>
@@ -704,10 +699,8 @@ export default function CompleteProfileForm({ onBack, onSave }) {
               onChange={(val) => setField('birthDate', val)}
               onBlur={() => onBlur('birthDate')}
               hasError={showError('birthDate')}
-              showStar={showStar('birthDate')}
               placeholderText="DD.MM.YYYY"
               ariaLabel={t('profile.editForm.fields.birthDate')}
-              required
             />
             {showError('birthDate') && <div id="complete-birthDate-error" className="field__hint">{errors.birthDate}</div>}
           </div>
@@ -734,7 +727,6 @@ export default function CompleteProfileForm({ onBack, onSave }) {
         {/* NATIONALITY */}
         <div className="field field--nationality">
           <div className="field__wrap">
-            {showStar('nationality') && <span className="field__star">*</span>}
             <input
               className={`text-input ${showError('nationality') ? 'is-error' : ''}`}
               aria-label={t('profile.editForm.fields.nationality')}
@@ -743,7 +735,6 @@ export default function CompleteProfileForm({ onBack, onSave }) {
               value={values.nationality}
               onChange={(e) => setField('nationality', e.target.value)}
               onBlur={() => onBlur('nationality')}
-              required
             />
           </div>
           {showError('nationality') && <div id="complete-nationality-error" className="field__hint">{errors.nationality}</div>}
@@ -797,7 +788,6 @@ export default function CompleteProfileForm({ onBack, onSave }) {
           error={showError('interests') ? errors.interests : ''}
           maxItemsNote={t('profile.editForm.maxItemsNote', { max: 10 })}
           selectProps={selectCommonProps}
-          showStar={showStar('interests')}
         />
         {/* HOBBIES */}
         <MultiSelect
@@ -806,7 +796,6 @@ export default function CompleteProfileForm({ onBack, onSave }) {
           onChange={(val) => setField('hobbies', val)}
           options={hobbiesOptions}
           placeholder={t('profile.editForm.fields.hobbies')}
-          showStar={showStar('hobbies')}
           onBlur={() => onBlur('hobbies')}
           error={showError('hobbies') ? errors.hobbies : ''}
           maxItemsNote={t('profile.editForm.maxItemsNote', { max: 10 })}
@@ -816,12 +805,12 @@ export default function CompleteProfileForm({ onBack, onSave }) {
         <div className="grid-2">
           <div className="field field--country">
             <div className="field__wrap select-wrap">
-              {showStar('country') && <span className="field__star">*</span>}
               <Select
                 classNamePrefix="rs"
                 placeholder={t('profile.editForm.fields.country')}
                 aria-label={t('profile.editForm.fields.country')}
                 value={values.country}
+                isClearable
                 options={countries}
                 onChange={(opt) => {
                   setValues((prev) => ({
@@ -839,12 +828,12 @@ export default function CompleteProfileForm({ onBack, onSave }) {
 
           <div className="field field--city">
             <div className="field__wrap select-wrap">
-              {showStar('city') && <span className="field__star">*</span>}
               <Select
                 classNamePrefix="rs"
                 placeholder={t('profile.editForm.fields.city')}
                 aria-label={t('profile.editForm.fields.city')}
                 value={values.city}
+                isClearable
                 options={cities}
                 isDisabled={!values.country}
                 isLoading={citiesLoading}
@@ -856,6 +845,29 @@ export default function CompleteProfileForm({ onBack, onSave }) {
             {showError('city') && <div id="complete-city-error" className="field__hint">{errors.city}</div>}
           </div>
         </div>
+
+        {/* 18+ CONFIRMATION */}
+        {needsAgeConfirmation && (
+          <div className="field field--ageConfirmed">
+            <label className="cp-age">
+              <input
+                type="checkbox"
+                className="cp-age__checkbox"
+                name="ageConfirmed"
+                checked={ageConfirmed}
+                aria-required="true"
+                {...fieldErrorProps('complete-ageConfirmed-error', showError('ageConfirmed'))}
+                onChange={(e) => {
+                  setAgeConfirmed(e.target.checked);
+                  setSubmitError('');
+                  setSubmitErrorCode('');
+                }}
+              />
+              <span className="cp-age__text">{t('profile.completeForm.ageConfirm')}</span>
+            </label>
+            {showError('ageConfirmed') && <div id="complete-ageConfirmed-error" className="field__hint">{errors.ageConfirmed}</div>}
+          </div>
+        )}
 
         {submitError && <div className="auth__error">{submitError}</div>}
 

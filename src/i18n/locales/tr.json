@@ -251,6 +251,7 @@
       "confirmMatch": "Şifreler eşleşiyor",
       "confirmRequired": "Şifreni onayla",
       "acceptPolicy": "Koşulları ve gizlilik politikasını kabul etmelisin",
+      "ageConfirm": "En az 18 yaşında olduğunuzu onaylayın",
       "passwordRequirements": {
         "minLength": "En az 8 karakter",
         "maxLength": "En fazla 64 karakter",
@@ -581,6 +582,8 @@
         "birthDateFormat": "Biçim: YYYY-AA-GG",
         "birthDateInvalid": "Geçersiz tarih",
         "birthDateAge": "Yaş 18 ile 100 arasında olmalı",
+        "birthDateUnderAge": "En az 18 yaşında olmalısınız",
+        "ageConfirmRequired": "En az 18 yaşında olduğunuzu onaylayın",
         "firstNameLettersOnly": "Ad, herhangi bir dilin harflerini, boşluk, tire ve kesme işareti içerebilir",
         "firstNameMin": "Ad en az 2 karakter olmalı",
         "firstNameMax": "Ad çok uzun",
@@ -600,10 +603,17 @@
         "tiktokRequired": "Lütfen bir sosyal medya bağlantısı sağlayın"
       }
     },
+    "ageConfirm": {
+      "title": "18+ onayı",
+      "lead": "LUNMEYO 18 yaş ve üzeri kullanıcılar içindir. Devam etmek için en az 18 yaşında olduğunuzu onaylayın. Bunu yalnızca bir kez yapmanız gerekir.",
+      "continue": "Devam et",
+      "error": "Onay kaydedilemedi. Lütfen tekrar deneyin."
+    },
     "completeForm": {
       "title": "Profil",
       "addPhoto": "Profil fotoğrafı ekle",
       "photoNote": "*fotoğraflı profiller daha çok görüntülenir",
+      "ageConfirm": "18 yaşında veya daha büyüğüm",
       "save": "Kaydet",
       "update": "Güncelle",
       "saving": "Kaydediliyor…",
@@ -1485,6 +1495,7 @@
     "CITY_NAME_INVALID": "Geçerli bir şehir adı girin",
     "CITY_NAME_TOO_LONG": "Şehir adı çok uzun",
     "PERSON_NAME_INVALID": "Geçerli bir ad girin",
+    "AGE_CONFIRMATION_REQUIRED": "En az 18 yaşında olduğunuzu onaylayın",
     "POST_FULL_TEXT_TOO_LONG": "Gönderi en fazla 5 000 karakter olabilir",
     "LUNA_MESSAGE_EMPTY": "Lun için bir mesaj yaz",
     "LUNA_MESSAGE_TOO_LONG": "Mesaj çok uzun",

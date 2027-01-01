@@ -204,6 +204,10 @@ export const LegalDeleteAccountPage = lazyPage(
   () => import('../app/legal/delete-account/page'),
   { moduleId: 'page-legal-delete' },
 );
+export const AgeConfirmationPage = lazyPage(
+  () => import('../pages/Users/AgeConfirmation/AgeConfirmationPage'),
+  { moduleId: 'page-age-confirmation' },
+);
 export const LegalAcceptTermsPage = lazyPage(
   () => import('../app/legal/accept-terms/page'),
   { moduleId: 'page-legal-accept' },

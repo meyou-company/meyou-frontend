@@ -251,6 +251,7 @@
       "confirmMatch": "Las contraseñas coinciden",
       "confirmRequired": "Confirma tu contraseña",
       "acceptPolicy": "Debes aceptar las condiciones y la política de privacidad",
+      "ageConfirm": "Confirma que tienes al menos 18 años",
       "passwordRequirements": {
         "minLength": "Mínimo 8 caracteres",
         "maxLength": "Máximo 64 caracteres",
@@ -581,6 +582,8 @@
         "birthDateFormat": "Formato: AAAA-MM-DD",
         "birthDateInvalid": "Fecha no válida",
         "birthDateAge": "La edad debe estar entre 18 y 100 años",
+        "birthDateUnderAge": "Debes tener al menos 18 años",
+        "ageConfirmRequired": "Confirma que tienes al menos 18 años",
         "firstNameLettersOnly": "El nombre puede contener letras de cualquier idioma, espacios, guiones y apóstrofos",
         "firstNameMin": "El nombre debe tener al menos 2 caracteres",
         "firstNameMax": "El nombre es demasiado largo",
@@ -600,10 +603,17 @@
         "tiktokRequired": "Proporcione un enlace de red social"
       }
     },
+    "ageConfirm": {
+      "title": "Confirmación 18+",
+      "lead": "LUNMEYO es para personas mayores de 18 años. Para continuar, confirma que tienes al menos 18 años. Solo tendrás que hacerlo una vez.",
+      "continue": "Continuar",
+      "error": "No se pudo guardar la confirmación. Inténtalo de nuevo."
+    },
     "completeForm": {
       "title": "Perfil",
       "addPhoto": "Añadir foto de perfil",
       "photoNote": "*los perfiles con foto reciben más visitas",
+      "ageConfirm": "Tengo 18 años o más",
       "save": "Guardar",
       "update": "Actualizar",
       "saving": "Guardando…",
@@ -1485,6 +1495,7 @@
     "CITY_NAME_INVALID": "Introduce un nombre de ciudad válido",
     "CITY_NAME_TOO_LONG": "El nombre de la ciudad es demasiado largo",
     "PERSON_NAME_INVALID": "Introduce un nombre válido",
+    "AGE_CONFIRMATION_REQUIRED": "Confirma que tienes al menos 18 años",
     "POST_FULL_TEXT_TOO_LONG": "La publicación puede tener un máximo de 5 000 caracteres",
     "LUNA_MESSAGE_EMPTY": "Escribe un mensaje para Lun",
     "LUNA_MESSAGE_TOO_LONG": "El mensaje es demasiado largo",

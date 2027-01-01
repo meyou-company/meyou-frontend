@@ -251,6 +251,7 @@
       "confirmMatch": "Les mots de passe correspondent",
       "confirmRequired": "Confirmez votre mot de passe",
       "acceptPolicy": "Vous devez accepter les conditions et la politique de confidentialité",
+      "ageConfirm": "Confirmez que vous avez au moins 18 ans",
       "passwordRequirements": {
         "minLength": "Au moins 8 caractères",
         "maxLength": "64 caractères maximum",
@@ -581,6 +582,8 @@
         "birthDateFormat": "Format : AAAA-MM-JJ",
         "birthDateInvalid": "Date invalide",
         "birthDateAge": "L’âge doit être compris entre 18 et 100 ans",
+        "birthDateUnderAge": "Vous devez avoir au moins 18 ans",
+        "ageConfirmRequired": "Confirmez que vous avez au moins 18 ans",
         "firstNameLettersOnly": "Le prénom peut contenir des lettres de n’importe quelle langue, des espaces, des tirets et des apostrophes",
         "firstNameMin": "Le prénom doit contenir au moins 2 caractères",
         "firstNameMax": "Le prénom est trop long",
@@ -600,10 +603,17 @@
         "tiktokRequired": "Veuillez fournir un lien vers un réseau social"
       }
     },
+    "ageConfirm": {
+      "title": "Confirmation 18+",
+      "lead": "LUNMEYO est réservé aux personnes de 18 ans et plus. Pour continuer, confirmez que vous avez au moins 18 ans. Cette étape n'est demandée qu'une seule fois.",
+      "continue": "Continuer",
+      "error": "Impossible d'enregistrer la confirmation. Veuillez réessayer."
+    },
     "completeForm": {
       "title": "Profil",
       "addPhoto": "Ajouter une photo de profil",
       "photoNote": "*les profils avec photo sont plus consultés",
+      "ageConfirm": "J'ai 18 ans ou plus",
       "save": "Enregistrer",
       "update": "Mettre à jour",
       "saving": "Enregistrement…",
@@ -1485,6 +1495,7 @@
     "CITY_NAME_INVALID": "Saisissez un nom de ville valide",
     "CITY_NAME_TOO_LONG": "Le nom de la ville est trop long",
     "PERSON_NAME_INVALID": "Saisissez un nom valide",
+    "AGE_CONFIRMATION_REQUIRED": "Confirmez que vous avez au moins 18 ans",
     "POST_FULL_TEXT_TOO_LONG": "Une publication peut contenir 5 000 caractères au maximum",
     "LUNA_MESSAGE_EMPTY": "Saisis un message pour Lun",
     "LUNA_MESSAGE_TOO_LONG": "Le message est trop long",

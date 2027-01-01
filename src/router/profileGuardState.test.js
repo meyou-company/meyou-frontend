@@ -143,4 +143,31 @@ describe('isEmailVerifiedUser', () => {
     expect(isEmailVerifiedUser({ emailVerifiedAt: '2026-01-01' })).toBe(true);
     expect(isEmailVerifiedUser({})).toBe(false);
   });
+
+  describe('18+ confirmation', () => {
+    const guard = (pathname, user) =>
+      resolveProfileGuardState({
+        pathname,
+        isAuthLoading: false,
+        isAuthed: true,
+        user: { id: '1', isVerified: true, acceptedTerms: true, profileCompleted: true, ...user },
+      });
+
+    it('sends only a finished profile with an explicit null to the one-time screen', () => {
+      expect(guard('/messages', { ageConfirmedAt: null }).redirect?.to).toBe('/users/age-confirmation');
+      expect(guard('/messages', { ageConfirmedAt: '2026-01-01T00:00:00.000Z' }).phase).toBe('ready');
+      // An API that does not send the field blocks nobody.
+      expect(guard('/messages', {}).phase).toBe('ready');
+      // The completion form asks by itself.
+      expect(guard('/messages', { ageConfirmedAt: null, profileCompleted: false }).redirect?.to).toBe(
+        '/users/profile/complete',
+      );
+    });
+
+    it('keeps the screen, account deletion and legal pages open', () => {
+      for (const path of ['/users/age-confirmation', '/settings/security', '/settings/security/', '/legal/privacy']) {
+        expect(guard(path, { ageConfirmedAt: null }).phase).toBe('ready');
+      }
+    });
+  });
 });

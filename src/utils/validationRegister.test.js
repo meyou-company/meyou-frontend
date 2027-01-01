@@ -9,6 +9,7 @@ function registerForm(overrides = {}) {
     password: 'Secret123',
     confirmPassword: 'Secret123',
     acceptPolicy: true,
+    ageConfirmed: true,
     ...overrides,
   };
 }
@@ -73,5 +74,14 @@ describe('validateRegister firstName', () => {
       validateRegister(registerForm({ firstName: 'Anička1' })).firstName,
       'firstNameFormat',
     );
+  });
+});
+
+describe('validateRegister 18+ confirmation', () => {
+  it('is required, separately from the policy', () => {
+    assert.deepEqual(validateRegister(registerForm()), {});
+    for (const ageConfirmed of [false, undefined]) {
+      assert.deepEqual(validateRegister(registerForm({ ageConfirmed })), { ageConfirmed: 'ageConfirm' });
+    }
   });
 });
