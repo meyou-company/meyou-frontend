@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 
 const store = vi.hoisted(() => ({ user: null, refreshMe: vi.fn() }));
 const getProfileStatus = vi.hoisted(() => vi.fn());
@@ -41,7 +42,7 @@ async function open(Form, user = {}) {
     user: { id: 'u1', firstName: 'Anna', ...user },
   });
   const onSave = vi.fn().mockResolvedValue(undefined);
-  const view = render(<Form onSave={onSave} onBack={() => {}} />);
+  const view = render(<Form onSave={onSave} onBack={() => {}} />, { wrapper: MemoryRouter });
   await waitFor(() => expect(field('firstName').value).toBe('Anna'));
   const submit = () => fireEvent.submit(view.container.querySelector('form'));
   return { ...view, onSave, submit };
@@ -74,6 +75,13 @@ describe('CompleteProfileForm', () => {
       ageConfirmed: true,
     });
     expect(onSave.mock.calls[0][0].birthDate).toBeUndefined();
+  });
+
+  it('support, account deletion and logout are possible without finishing it', async () => {
+    await open(CompleteProfileForm);
+    for (const name of ['menu.support', 'Delete my account', 'menu.logout']) {
+      expect(screen.getByRole('button', { name }).disabled).toBe(false);
+    }
   });
 
   it('does not save without the 18+ checkbox', async () => {

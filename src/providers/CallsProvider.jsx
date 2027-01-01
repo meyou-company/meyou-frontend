@@ -17,6 +17,7 @@ import { getSessionAccessToken } from '../services/api';
 import { callsApi } from '../services/callsApi';
 import { connectSocket } from '../services/socket';
 import { getApiErrorMessage } from '../utils/getApiErrorMessage';
+import { canUseRealtime } from '../utils/ageConfirmation';
 import { clearSharedCallRoom } from '../utils/callRoomSessionLoader';
 import { useAuthStore } from '../zustand/useAuthStore';
 import { useCallsStore } from '../zustand/useCallsStore';
@@ -83,7 +84,7 @@ export function CallsProvider() {
   const canConnectSocket =
     !isAuthLoading &&
     isAuthed &&
-    Boolean(user) &&
+    canUseRealtime(user) &&
     Boolean(token) &&
     !isPublicPath(location.pathname);
 

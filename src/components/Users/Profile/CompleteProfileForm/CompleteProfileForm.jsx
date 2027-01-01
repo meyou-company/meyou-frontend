@@ -43,6 +43,7 @@ import BrandWordmark from '../../../BrandLogo/BrandWordmark';
 import ThemeToggleDark from '../../../../components/ThemeToggleDark/ThemeToggleDark';
 import AvatarCropModal from '../../../../components/AvatarCropModal/AvatarCropModal';
 import BirthDateField from '../BirthDateField/BirthDateField';
+import OnboardingLinks from '../../OnboardingLinks/OnboardingLinks';
 import MultiSelect from '../EditProfileForm/MultiSelect';
 
 import './CompleteProfileForm.scss';
@@ -874,6 +875,8 @@ export default function CompleteProfileForm({ onBack, onSave }) {
         <button className="btn-gradient btn-gradient--lg" disabled={isSubmitting}>
           {submitLabel}
         </button>
+
+        <OnboardingLinks disabled={isSubmitting} />
       </form>
       {/* CROP MODAL */}
       {isCropOpen && (

@@ -4,6 +4,7 @@ import {
   OAUTH_CALLBACK_PATHS,
 } from '../constants/publicRoutes';
 import {
+  ACCOUNT_DELETION_PATH,
   AGE_CONFIRMATION_PATH,
   isOpenWithoutAgeConfirmation,
   needsAgeConfirmation,
@@ -80,7 +81,7 @@ export function resolveProfileGuardState({
     return { phase: 'public-guest', renderChildren: true, redirect: null };
   }
 
-  if (pathname.startsWith('/admin')) {
+  if (pathname.startsWith('/admin') && user.ageConfirmedAt !== null) {
     return { phase: 'admin', renderChildren: true, redirect: null };
   }
 
@@ -109,6 +110,7 @@ export function resolveProfileGuardState({
     isVerified &&
     user.profileCompleted === false &&
     pathname !== PROFILE_COMPLETE_PATH &&
+    normalizePathname(pathname) !== ACCOUNT_DELETION_PATH &&
     !isPublicPage
   ) {
     return {

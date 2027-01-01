@@ -22,6 +22,7 @@ import {
   ensureMessageNotificationPermission,
   showMessageBrowserNotification,
 } from '../utils/messageBrowserNotification';
+import { canUseRealtime } from '../utils/ageConfirmation';
 import { i18n } from '../i18n';
 import { playMessageSound } from '../utils/messageSound';
 import { useAuthStore } from '../zustand/useAuthStore';
@@ -71,7 +72,7 @@ export function MessagesSocketProvider() {
   const canConnectSocket =
     !isAuthLoading &&
     isAuthed &&
-    Boolean(user) &&
+    canUseRealtime(user) &&
     Boolean(token) &&
     !isPublicPath(location.pathname);
 

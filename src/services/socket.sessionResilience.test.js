@@ -86,6 +86,25 @@ describe("socket session resilience", () => {
     expect(s.connect).toHaveBeenCalledTimes(3);
   });
 
+  it("refused until the 18+ confirmation → no re-auth, the app is told once", async () => {
+    const handler = vi.fn(async () => true);
+    unregister = setSocketReauthHandler(handler);
+    const told = vi.fn();
+    window.addEventListener("meyou:auth-age-confirmation-required", told);
+    const s = connectSocket(jwt("u1", 1));
+    s.connected = false;
+    s.emitLocal("auth.age_confirmation_required", {});
+    s.emitLocal("disconnect", "io server disconnect");
+    await flush();
+    expect(told).toHaveBeenCalledTimes(1);
+    expect(handler).not.toHaveBeenCalled();
+    // confirmed: the next disconnect is an ordinary one again
+    s.emitLocal("disconnect", "io server disconnect");
+    await flush();
+    expect(handler).toHaveBeenCalledTimes(1);
+    window.removeEventListener("meyou:auth-age-confirmation-required", told);
+  });
+
   it("failed re-auth (revoked session) → no reconnect", async () => {
     unregister = setSocketReauthHandler(async () => false);
     const s = connectSocket(jwt("u1", 1));

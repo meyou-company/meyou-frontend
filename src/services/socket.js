@@ -1,6 +1,11 @@
 import { io } from 'socket.io-client';
 
-import { getSessionAccessToken, resolvedApiBaseUrl } from './api';
+import { AGE_CONFIRMATION_REQUIRED_SOCKET_EVENT } from '../utils/ageConfirmation';
+import {
+  AUTH_AGE_CONFIRMATION_REQUIRED_EVENT,
+  getSessionAccessToken,
+  resolvedApiBaseUrl,
+} from './api';
 
 let socket = null;
 let socketToken = null;
@@ -126,10 +131,22 @@ export function connectSocket(token) {
     console.error('🔴 SOCKET ERROR', err?.message ?? err);
   });
 
+  // Refused until the 18+ confirmation: a new token would not help, so no re-auth; the providers reconnect
+  // when the confirmation is stored.
+  let ageRefused = false;
+  created.on(AGE_CONFIRMATION_REQUIRED_SOCKET_EVENT, () => {
+    ageRefused = true;
+    window.dispatchEvent(new CustomEvent(AUTH_AGE_CONFIRMATION_REQUIRED_EVENT));
+  });
+
   created.on('disconnect', (reason) => {
     console.log('⚪ SOCKET DISCONNECTED', reason);
     // Socket.IO does not reconnect after a server-side disconnect (expired/invalid token on the
     // handshake, revoked session). Refresh once and reconnect; a revoked session ends in logout there.
+    if (ageRefused) {
+      ageRefused = false;
+      return;
+    }
     if (reason === 'io server disconnect') {
       void reauthenticateAfterServerDisconnect(created);
     }

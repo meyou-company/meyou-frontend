@@ -8,6 +8,7 @@ import {
   dedupedSessionRefresh,
   withRefreshParallelRetry,
 } from "./sessionRefresh";
+import { AGE_CONFIRMATION_REQUIRED_CODE } from "../utils/ageConfirmation";
 import { dedupeAsync } from "../utils/dedupeAsync";
 import {
   clearStoredSessionId,
@@ -174,6 +175,8 @@ export function hasStoredAuthCredentials() {
 }
 
 export const AUTH_SESSION_CLEARED_EVENT = 'meyou:auth-session-cleared';
+/** The server refused a request or a socket: this account has no 18+ confirmation. */
+export const AUTH_AGE_CONFIRMATION_REQUIRED_EVENT = 'meyou:auth-age-confirmation-required';
 /** Refresh failed transiently (offline / 5xx / 503 / 429 / CSRF / 409): session kept, retry scheduled. */
 export const AUTH_REFRESH_DEFERRED_EVENT = 'meyou:auth-refresh-deferred';
 /** A refresh succeeded after one or more transient failures. */
@@ -358,6 +361,12 @@ api.interceptors.response.use(
       });
     }
     const original = err.config;
+
+    // Server gate of accounts without the 18+ confirmation: the auth store re-reads the account and the router
+    // opens the confirmation. Not a session problem: no refresh, no sign-out.
+    if (status === 403 && err.response?.data?.code === AGE_CONFIRMATION_REQUIRED_CODE) {
+      dispatchAuthEvent(AUTH_AGE_CONFIRMATION_REQUIRED_EVENT);
+    }
 
     if (original?.skipAuth || isRefreshEndpoint(original)) {
       return Promise.reject(err);

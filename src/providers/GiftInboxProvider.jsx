@@ -3,6 +3,7 @@ import { useLocation, useSearchParams } from 'react-router-dom';
 import { fetchPendingReceivedGifts } from '../services/giftsPagination';
 import { dedupeAsync } from '../utils/dedupeAsync';
 import { scheduleIdleWork } from '../utils/scheduleIdleWork';
+import { canUseRealtime } from '../utils/ageConfirmation';
 import { useAuthStore } from '../zustand/useAuthStore';
 import { useGiftInboxStore } from '../zustand/useGiftInboxStore';
 import GiftBoxOverlay from '../components/Gifts/GiftBoxOverlay';
@@ -24,7 +25,8 @@ export function GiftInboxProvider() {
   const [searchParams] = useSearchParams();
   const isAuthed = useAuthStore((s) => s.isAuthed);
   const isAuthLoading = useAuthStore((s) => s.isAuthLoading);
-  const userId = useAuthStore((s) => s.user?.id);
+  // Nothing is asked in the background until the 18+ confirmation is stored.
+  const userId = useAuthStore((s) => (canUseRealtime(s.user) ? s.user.id : undefined));
   const hydratePending = useGiftInboxStore((s) => s.hydratePending);
   const pruneOpened = useGiftInboxStore((s) => s.pruneOpened);
   const clear = useGiftInboxStore((s) => s.clear);

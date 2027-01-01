@@ -10,6 +10,7 @@ import {
   unwrapRealtimeNotificationEnvelope,
 } from '../services/notificationMapper';
 import { notificationText, notificationTitle } from '../utils/notificationText';
+import { canUseRealtime } from '../utils/ageConfirmation';
 import { connectSocket } from '../services/socket';
 import { getSessionAccessToken } from '../services/api';
 import { useAuthStore } from '../zustand/useAuthStore';
@@ -31,7 +32,7 @@ export function NotificationsSocketProvider() {
   const canConnectSocket =
     !isAuthLoading &&
     isAuthed &&
-    Boolean(user) &&
+    canUseRealtime(user) &&
     Boolean(token) &&
     !isPublicPath(location.pathname);
 

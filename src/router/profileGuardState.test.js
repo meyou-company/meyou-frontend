@@ -120,6 +120,28 @@ describe('resolveProfileGuardState', () => {
     expect(register.redirect).toBeNull();
   });
 
+  it('lets an unfinished account reach the page where it can be deleted, nothing else', () => {
+    const at = (pathname) =>
+      resolveProfileGuardState({
+        pathname,
+        isAuthLoading: false,
+        isAuthed: true,
+        user: { id: '1', isVerified: true, acceptedTermsAt: '2026-01-01', profileCompleted: false, ageConfirmedAt: null },
+      });
+    expect(at('/settings/security').renderChildren).toBe(true);
+    expect(at('/messages').redirect?.to).toBe('/users/profile/complete');
+  });
+
+  it('asks an admin without the confirmation too', () => {
+    const result = resolveProfileGuardState({
+      pathname: '/admin/users',
+      isAuthLoading: false,
+      isAuthed: true,
+      user: { id: '1', role: 'ADMIN', isVerified: true, acceptedTermsAt: '2026-01-01', acceptedPrivacyAt: '2026-01-01', profileCompleted: true, ageConfirmedAt: null },
+    });
+    expect(result.redirect?.to).toBe('/users/age-confirmation');
+  });
+
   it('keeps admin paths on profile checks without blocking', () => {
     const result = resolveProfileGuardState({
       pathname: '/admin/users',
