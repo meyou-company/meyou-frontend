@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import {
   AUTH_ACCESS_TOKEN_UPDATED_EVENT,
+  AUTH_AGE_CONFIRMATION_REQUIRED_EVENT,
   AUTH_REFRESH_DEFERRED_EVENT,
   AUTH_REFRESH_RECOVERED_EVENT,
   AUTH_SESSION_CLEARED_EVENT,
@@ -528,6 +529,19 @@ if (typeof window !== 'undefined') {
       cancelSessionRecovery();
       useAuthStore.setState({ isSessionRecovering: false });
     }
+  });
+
+  // The stored account looked confirmed (or the API did not send the field) but the server disagrees: read it again
+  // once; `ProfileGuard` then opens the confirmation. Already known as unconfirmed → nothing to ask.
+  let ageRecheck = null;
+  window.addEventListener(AUTH_AGE_CONFIRMATION_REQUIRED_EVENT, () => {
+    const { isAuthed, user, refreshMe } = useAuthStore.getState();
+    if (!isAuthed || user?.ageConfirmedAt === null || ageRecheck) return;
+    ageRecheck = refreshMe()
+      .catch(() => {})
+      .finally(() => {
+        ageRecheck = null;
+      });
   });
 
   const recoverNow = () => {

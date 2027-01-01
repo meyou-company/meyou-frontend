@@ -5,6 +5,7 @@ import { isPublicPath } from '../constants/publicRoutes';
 import { getSessionAccessToken } from '../services/api';
 import { connectSocket, getSocket } from '../services/socket';
 import { useAuthStore } from '../zustand/useAuthStore';
+import { canUseRealtime } from '../utils/ageConfirmation';
 import { usePresenceStore } from '../zustand/usePresenceStore';
 
 /** Must stay below server PRESENCE_HEARTBEAT_TTL_MS (60s). */
@@ -30,7 +31,7 @@ export function PresenceSocketProvider() {
   const canConnectSocket =
     !isAuthLoading &&
     isAuthed &&
-    Boolean(user) &&
+    canUseRealtime(user) &&
     Boolean(token) &&
     !isPublicPath(location.pathname);
 

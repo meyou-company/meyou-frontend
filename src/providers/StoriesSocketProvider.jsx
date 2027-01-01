@@ -12,6 +12,7 @@ import {
 import { getSessionAccessToken } from '../services/api';
 import { connectSocket } from '../services/socket';
 import { useAuthStore } from '../zustand/useAuthStore';
+import { canUseRealtime } from '../utils/ageConfirmation';
 
 export function StoriesSocketProvider() {
   const location = useLocation();
@@ -24,7 +25,7 @@ export function StoriesSocketProvider() {
   const canConnectSocket =
     !isAuthLoading &&
     isAuthed &&
-    Boolean(user) &&
+    canUseRealtime(user) &&
     Boolean(token) &&
     !isPublicPath(location.pathname);
 

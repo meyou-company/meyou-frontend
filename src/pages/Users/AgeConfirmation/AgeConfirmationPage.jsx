@@ -3,15 +3,14 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import BrandWordmark from '../../../components/BrandLogo/BrandWordmark';
+import OnboardingLinks from '../../../components/Users/OnboardingLinks/OnboardingLinks';
 import ThemeToggleDark from '../../../components/ThemeToggleDark/ThemeToggleDark';
 import { fieldErrorProps } from '../../../hooks/useFormErrors';
-import { getLegalUi } from '../../../i18n/legal';
 import { profileApi } from '../../../services/profileApi';
 import { needsAgeConfirmation } from '../../../utils/ageConfirmation';
 import { getApiErrorMessage } from '../../../utils/getApiErrorMessage';
 import { resolvePostAuthDestination } from '../../../utils/pendingAppNavigation';
 import { useAuthStore } from '../../../zustand/useAuthStore';
-import { useFeedbackStore } from '../../../zustand/useFeedbackStore';
 
 import '../../../components/Users/Profile/CompleteProfileForm/CompleteProfileForm.scss';
 import './AgeConfirmationPage.scss';
@@ -23,11 +22,9 @@ const ERROR_ID = 'age-confirmation-error';
  * `AgeConfirmScreen`. Without it the person can still write to support, delete the account or log out.
  */
 export default function AgeConfirmationPage() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
-  const logout = useAuthStore((s) => s.logout);
-  const openFeedback = useFeedbackStore((s) => s.open);
   const [checked, setChecked] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -57,16 +54,6 @@ export default function AgeConfirmationPage() {
     } finally {
       setBusy(false);
     }
-  };
-
-  const handleLogout = async () => {
-    setBusy(true);
-    try {
-      await logout();
-    } catch {
-      /* the local session is cleared anyway */
-    }
-    navigate('/auth/login', { replace: true });
   };
 
   return (
@@ -111,20 +98,7 @@ export default function AgeConfirmationPage() {
           {busy ? t('common.loading') : t('profile.ageConfirm.continue')}
         </button>
 
-        <div className="age-confirmation__links">
-          <button
-            type="button"
-            onClick={() => openFeedback({ view: 'compose', composeIntent: 'support' })}
-          >
-            {t('menu.support')}
-          </button>
-          <button type="button" onClick={() => navigate('/settings/security?manage=delete')}>
-            {getLegalUi(i18n.language).deleteAccountAction}
-          </button>
-          <button type="button" disabled={busy} onClick={handleLogout}>
-            {t('menu.logout')}
-          </button>
-        </div>
+        <OnboardingLinks disabled={busy} />
       </form>
     </div>
   );
