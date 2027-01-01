@@ -476,6 +476,7 @@
       "infoBody": "VIP je placený přístup navíc, který si majitel profilu může zapnout v nastavení. Po zapnutí může VIP odemknout soukromé zprávy a speciální fotografie a videa.\n\nTento profil zatím VIP nemá zapnuté. Profil můžete jednoduše sledovat.",
       "purchaseTitle": "VIP přístup",
       "purchaseBody": "Majitel profilu zapnul VIP. Po zakoupení získáte soukromý chat a VIP obsah (fotografie, videa).\n\nPlatba bude brzy k dispozici.",
+      "price": "Jednorázová platba: {{price}}",
       "gotIt": "Rozumím",
       "activeStatus": "VIP aktivní",
       "chatLockedTitle": "Zprávy jsou dostupné přes VIP",
@@ -3396,6 +3397,9 @@
         "ACCRUALS": "Zatím nebylo nic připsáno."
       },
       "plans": "Free a VIP",
+      "aiFree": "Zdarma",
+      "aiPeriod": "{{price}} na {{days}} dní",
+      "aiUnavailable": "Luna AI Premium zatím není k dispozici.",
       "perMonth": "{{credits}} měsíčně",
       "currentPlan": "Váš tarif",
       "upTo": "do {{size}} – {{credits}}",

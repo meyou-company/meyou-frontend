@@ -147,7 +147,9 @@ describe('Admin reports: Stories and messages', () => {
     adminApi.actOnContentReport.mockResolvedValue(hidden);
     renderReports('/admin/reports?kind=stories');
 
-    fireEvent.click(await screen.findByText('story caption'));
+    const row = await screen.findByText('story caption');
+    // `act`: an opened report resets the chosen action in an effect, which must be over before the choice.
+    await act(async () => fireEvent.click(row));
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).queryByText('admin.contentReports.dismiss')).toBeNull();
     fireEvent.click(within(dialog).getByText('admin.contentActions.action.HIDE'));

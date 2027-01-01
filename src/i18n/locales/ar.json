@@ -459,6 +459,7 @@
       "infoBody": "VIP هو وصول مدفوع إضافي يمكن لمالك الملف الشخصي تفعيله في إعداداته. بعد التفعيل، يمكن لـ VIP فتح المراسلة الخاصة وصور وفيديو خاصة.\n\nلم يُفعَّل VIP لهذا الملف الشخصي بعد. يمكنك ببساطة متابعة الملف الشخصي.",
       "purchaseTitle": "وصول VIP",
       "purchaseBody": "فعّل مالك الملف الشخصي VIP. بعد الشراء ستحصل على دردشة خاصة ومحتوى VIP (صور، فيديو).\n\nستتوفر الدفعات قريباً.",
+      "price": "دفعة واحدة: {{price}}",
       "gotIt": "فهمت",
       "activeStatus": "VIP نشط",
       "chatLockedTitle": "الرسائل متاحة عبر VIP",
@@ -3207,6 +3208,9 @@
         "ACCRUALS": "لم يُضف شيء بعد."
       },
       "plans": "Free و VIP",
+      "aiFree": "مجانًا",
+      "aiPeriod": "{{price}} لمدة {{days}} يومًا",
+      "aiUnavailable": "‏Luna AI Premium غير متاح بعد.",
       "perMonth": "{{credits}} شهريًا",
       "currentPlan": "باقتك",
       "upTo": "حتى {{size}} – {{credits}}",

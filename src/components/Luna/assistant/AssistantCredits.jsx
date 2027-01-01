@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCredits } from "../../../hooks/useLunaCredits";
+import { usePricing } from "../../../hooks/usePricing";
 import { useLunaCreditsStore } from "../../../zustand/useLunaCreditsStore";
 import { formatChange, formatCount, formatDateTime, known } from "../../../utils/lunaAssistant";
 import {
@@ -64,6 +65,33 @@ function Plans() {
           );
         })}
       </ul>
+    </section>
+  );
+}
+
+/** Prices of Luna AI, as the server says. Only information: it cannot be bought, and nobody has Premium yet. */
+function AiPlans() {
+  const { t, i18n } = useTranslation();
+  const pricing = usePricing();
+  if (!pricing) return null;
+  const { currency, lunaFreeCents, lunaPremiumCents, lunaPremiumDays } = pricing;
+  const price = (priceCents) => formatPrice(i18n.language, { priceCents, currency });
+  return (
+    <section className="lunaAs__card">
+      <h3>Luna AI</h3>
+      <ul className="lunaAs__facts">
+        <li>
+          <span>Luna AI Free</span>
+          <strong>{lunaFreeCents ? price(lunaFreeCents) : t(`${K}.aiFree`)}</strong>
+        </li>
+        <li>
+          <span>Luna AI Premium</span>
+          <strong dir="auto">
+            {t(`${K}.aiPeriod`, { price: price(lunaPremiumCents), days: formatCount(i18n.language, lunaPremiumDays) })}
+          </strong>
+        </li>
+      </ul>
+      <p className="lunaAs__muted">{t(`${K}.aiUnavailable`)}</p>
     </section>
   );
 }
@@ -232,6 +260,7 @@ export default function AssistantCredits() {
           </section>
           <Prices />
           <Plans />
+          <AiPlans />
           <FailedAttempts />
           <Budget />
           <Packages />

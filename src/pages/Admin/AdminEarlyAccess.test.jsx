@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const adminApi = vi.hoisted(() =>
@@ -98,7 +98,8 @@ describe('AdminEarlyAccessPage', () => {
         { applicationId: 'expired', outcome: 'NOT_DELIVERED' },
       ],
     });
-    render(<AdminEarlyAccessPage />);
+    // `act`: a loaded list clears the selection in an effect, which must be over before the first tick.
+    await act(async () => render(<AdminEarlyAccessPage />));
     await screen.findByText('ready@example.test');
     const button = screen.getByTestId('early-access-invite');
     expect(button.disabled).toBe(true);

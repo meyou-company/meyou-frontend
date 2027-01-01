@@ -1039,6 +1039,7 @@
       "infoBody": "VIP is an extra paid access that the profile owner can enable in their settings. Once enabled, VIP can unlock private messaging, special photos and videos.\n\nVIP is not enabled for this profile yet. You can simply follow the profile.",
       "purchaseTitle": "VIP access",
       "purchaseBody": "The profile owner has enabled VIP. After purchase you will get private chat and VIP content (photos, videos).\n\nPayment will be available soon.",
+      "price": "One-time payment: {{price}}",
       "gotIt": "Got it",
       "activeStatus": "VIP active",
       "chatLockedTitle": "Messages are available via VIP",
@@ -3951,6 +3952,9 @@
         "ACCRUALS": "Nothing has been added yet."
       },
       "plans": "Free and VIP",
+      "aiFree": "Free",
+      "aiPeriod": "{{price}} for {{days}} days",
+      "aiUnavailable": "Luna AI Premium is not available yet.",
       "perMonth": "{{credits}} per month",
       "currentPlan": "Your plan",
       "upTo": "up to {{size}} – {{credits}}",

@@ -4,8 +4,9 @@ import { LuChevronRight, LuCrown } from "react-icons/lu";
 import { Link } from "react-router-dom";
 import profileIcons from "../../constants/profileIcons";
 import { useOwnVipEnabled } from "../../hooks/useOwnVipEnabled";
+import { usePricing } from "../../hooks/usePricing";
 import { getApiErrorMessage } from "../../utils/getApiErrorMessage";
-import { formatTerm, VIP_TERMS } from "./walletTerms";
+import { formatPrice } from "../../utils/lunaCredits";
 import "./Wallet.scss";
 
 const RULES = ["rulesOnce", "rulesNoRefund", "rulesNoRemove", "rulesModeration"];
@@ -124,15 +125,30 @@ function Earnings() {
   );
 }
 
-/** What the profile owner earns from one new paying VIP subscriber (a term, not a balance). */
+/**
+ * What the profile owner earns from one new paying VIP subscriber (a term of the server, not a balance). The price of VIP
+ * is not named here: how a payment is divided is not shown to users.
+ */
 function PerSubscriber() {
   const { t, i18n } = useTranslation();
+  const pricing = usePricing();
   return (
     <div className="wallet-earn">
       <div className="wallet-earn__head">
         <div className="wallet-earn__copy">
           <h3 className="wallet__strong">{t("walletPage.perSubscriberTitle")}</h3>
-          <bdi className="wallet-earn__value">{formatTerm(i18n.language, VIP_TERMS.ownerCents)}</bdi>
+          {pricing ? (
+            <bdi className="wallet-earn__value">
+              {formatPrice(i18n.language, { priceCents: pricing.rewardCents, currency: pricing.currency })}
+            </bdi>
+          ) : (
+            <>
+              <span className="wallet-earn__value" aria-hidden="true">
+                —
+              </span>
+              <span className="wallet__srOnly">{t("walletPage.unknown")}</span>
+            </>
+          )}
         </div>
         <span className="wallet-earn__icon" aria-hidden="true">
           <LuCrown />
