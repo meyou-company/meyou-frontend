@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import RegisterForm from '../../../components/Auth/Register/RegisterForm';
 import PrelaunchScreen from '../../../components/Prelaunch/PrelaunchScreen';
 import PrelaunchShell from '../../../components/Prelaunch/PrelaunchShell';
 import { useHashToken } from '../../../hooks/useHashToken';
 import { prelaunchApi } from '../../../services/prelaunchApi';
+import { rememberReferral } from '../../../utils/referral';
 import { getApiErrorCode } from '../../../utils/getApiErrorMessage';
 
 /** The link stays valid while the person reads the terms and comes back; gone with the tab. Never stored. */
@@ -52,9 +53,12 @@ async function resolveView(token) {
 export default function RegisterPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { search } = useLocation();
   const hashToken = useHashToken('invite');
   const [view, setView] = useState({ name: 'loading' });
   const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => rememberReferral(search), [search]);
 
   useEffect(() => {
     if (hashToken) rememberedInvitation = hashToken;

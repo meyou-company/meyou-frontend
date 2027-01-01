@@ -29,6 +29,7 @@ import { GiftInboxProvider } from '../providers/GiftInboxProvider';
 import { resolveProfileUsername } from '../utils/profileUsername';
 import GlobalMusicProvider from '../providers/GlobalMusicProvider';
 import { useMusicPlayerStore } from '../zustand/useMusicPlayerStore';
+import { useReferralClaim } from '../hooks/useReferralClaim';
 
 function LegacyPostShareRedirect() {
   const { postId } = useParams();
@@ -100,6 +101,7 @@ function GlobalBurgerMenu() {
 
 function AppLayout() {
   const location = useLocation();
+  useReferralClaim();
 
   const user = useAuthStore((s) => s.user);
   const isAuthed = useAuthStore((s) => s.isAuthed);
@@ -193,6 +195,7 @@ function AppLayout() {
                   <Route path="reports" element={<LazyPages.AdminReportsPage />} />
                   <Route path="users" element={<LazyPages.AdminUsersPage />} />
                   <Route path="music" element={<LazyPages.AdminMusicModerationPage />} />
+                  <Route path="finance" element={<LazyPages.AdminFinancePage />} />
                   <Route path="audit" element={<LazyPages.AdminAuditLogPage />} />
                   <Route path="early-access" element={<LazyPages.AdminEarlyAccessPage />} />
                 </Route>
