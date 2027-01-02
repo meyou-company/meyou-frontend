@@ -13,7 +13,7 @@ import {
   FEEDBACK_VIOLATION_TYPE,
   isViolationTypeRejected,
 } from '../../constants/feedbackCompose';
-import { FEEDBACK_TYPES, useFeedbackStore } from '../../zustand/useFeedbackStore';
+import { FEEDBACK_TYPES, VIP_APPEAL_TYPE, useFeedbackStore } from '../../zustand/useFeedbackStore';
 import { useFeedbackScreenshotUrl } from '../../hooks/useFeedbackScreenshotUrl';
 import './FeedbackWidget.scss';
 
@@ -458,7 +458,7 @@ function MineList({ titleId, items, loading, onBack, onOpen, t }) {
       ) : (
         <ul className="feedbackMineList">
           {items.map((item) => {
-            const meta = typeMeta(item.type, FEEDBACK_TYPES);
+            const meta = typeMeta(item.type, [...FEEDBACK_TYPES, VIP_APPEAL_TYPE]);
             return (
               <li key={item.id}>
                 <button
@@ -512,7 +512,7 @@ function MineDetail({ titleId, detail, loading, currentUserId, onBack, t }) {
     );
   }
 
-  const meta = typeMeta(detail.type, FEEDBACK_TYPES);
+  const meta = typeMeta(detail.type, [...FEEDBACK_TYPES, VIP_APPEAL_TYPE]);
   return (
     <div>
       <div className="feedbackModal__topRow">

@@ -1101,7 +1101,12 @@
       "moderationMessageHidden": "Yönetim mesajınızı gizledi. Neden: {{reason}}",
       "moderationMessageHiddenUntil": "Yönetim mesajınızı {{until}} tarihine kadar gizledi. Neden: {{reason}}",
       "moderationMessageRestored": "Yönetim mesajınızı geri yükledi. Neden: {{reason}}",
-      "moderationMessageRemoved": "Yönetim kuralları ihlal ettiği için mesajınızı sildi. Neden: {{reason}}"
+      "moderationMessageRemoved": "Yönetim kuralları ihlal ettiği için mesajınızı sildi. Neden: {{reason}}",
+      "moderationVipSuspended": "“{{profile}}” profiline VIP erişiminiz {{until}} tarihine kadar askıya alındı. Neden: {{reason}} Karara itiraz edebilirsiniz.",
+      "moderationVipRestored": "“{{profile}}” profiline VIP erişiminiz geri açıldı. Neden: {{reason}}",
+      "moderationVipResumed": "“{{profile}}” profiline VIP erişiminizin askıya alınma süresi sona erdi.",
+      "moderationVipEnded": "“{{profile}}” profiline VIP erişiminiz yönetim tarafından sonlandırıldı. Neden: {{reason}} Karara itiraz edebilirsiniz.",
+      "moderationVipPurchaseAllowed": "“{{profile}}” profiline VIP erişimini yeniden satın alabilirsiniz. Neden: {{reason}}"
     },
     "items": {
       "follow": {
@@ -1158,14 +1163,16 @@
         "changePassword": "Şifreyi değiştir",
         "privacy": "Gizlilik",
         "vipAccess": "VIP erişimi",
-        "security": "Güvenlik"
+        "security": "Güvenlik",
+        "vipSubscriptions": "VIP aboneliklerim"
       },
       "itemDesc": {
         "language": "Uygulama ve bildirim dili",
         "changePassword": "Giriş şifreni güncelle",
         "privacy": "Profilini ve etkinliğini kimler görebilir",
         "vipAccess": "Aboneler için ücretli erişim",
-        "security": "Şifre, oturumlar ve hesap koruması"
+        "security": "Şifre, oturumlar ve hesap koruması",
+        "vipSubscriptions": "Profillere ücretli erişim, yönetim kararları ve itirazlar"
       }
     },
     "changePassword": {
@@ -1658,7 +1665,11 @@
     "WALLET_PAYOUT_TERMS_CHANGED": "Ücret değişti. Tutarı yeniden kontrol edin.",
     "WALLET_PAYOUT_NOT_FOUND": "Ödeme bulunamadı.",
     "WALLET_PAYOUT_STATE": "Bu ödemenin durumu zaten değişti; işlem yapılmadı.",
-    "FINANCE_AUDIT_REQUIRED": "Mali işlem yapılmadı: yönetici işlem günlüğü kapalı."
+    "FINANCE_AUDIT_REQUIRED": "Mali işlem yapılmadı: yönetici işlem günlüğü kapalı.",
+    "VIP_ACCESS_RESTRICTED": "Yönetim bu profile VIP erişimini kısıtladı. Şu anda satın alınamaz.",
+    "VIP_ACCESS_NOT_FOUND": "VIP erişimi bulunamadı",
+    "VIP_ACCESS_STATE": "Erişim durumu değişti. Sayfayı yenileyin.",
+    "VIP_APPEAL_UNAVAILABLE": "Bu karara şimdi itiraz edilemez: bir itiraz zaten inceleniyor ya da karar yok."
   },
   "gifts": {
     "loadMore": "Daha fazla yükle",
@@ -2354,7 +2365,8 @@
       "bug": "Hata buldum",
       "unclear": "Bir şey belirsizdi",
       "review": "Yorum bırakmak istiyorum",
-      "violation": "Kurallar / güvenlik"
+      "violation": "Kurallar / güvenlik",
+      "vipAppeal": "VIP erişimi itirazı"
     },
     "detailsLabel": "Daha fazla anlatın...",
     "detailsPlaceholder": "Daha fazla anlatın...",
@@ -2417,7 +2429,8 @@
       "music": "Müzik",
       "audit": "İşlem günlüğü",
       "earlyAccess": "Erken erişim",
-      "finance": "Finans"
+      "finance": "Finans",
+      "vipAccess": "VIP erişimi"
     },
     "feedback": {
       "title": "Öneriler / Feedback",
@@ -2747,7 +2760,11 @@
         "CONTENT_RESTORED": "İçerik geri yüklendi",
         "CONTENT_DELETED": "İçerik silindi",
         "WALLET_ADJUSTED": "Cüzdan düzeltildi",
-        "PAYOUT_REJECTED": "Ödeme reddedildi"
+        "PAYOUT_REJECTED": "Ödeme reddedildi",
+        "VIP_ACCESS_SUSPENDED": "VIP erişimi askıya alındı",
+        "VIP_ACCESS_RESTORED": "VIP erişimi geri açıldı",
+        "VIP_ACCESS_ENDED": "VIP erişimi sonlandırıldı",
+        "VIP_PURCHASE_ALLOWED": "Yeni VIP satın almaya izin verildi"
       },
       "targets": {
         "USER": "Kullanıcı",
@@ -2765,7 +2782,8 @@
         "COMMENT": "Yorum",
         "LUNA_MESSAGE_REPORT": "Lun yanıtı şikâyeti",
         "WALLET": "Cüzdan",
-        "WALLET_PAYOUT": "Ödeme"
+        "WALLET_PAYOUT": "Ödeme",
+        "VIP_ACCESS": "VIP erişimi"
       }
     },
     "evidence": {
@@ -3029,6 +3047,42 @@
       "adjustSubmit": "Düzeltmeyi kaydet",
       "adjustDone": "Düzeltme kaydedildi.",
       "adjustInvalid": "Tam ID, sıfırdan farklı bir tutar ve gerekçe (en az 3 karakter) girin."
+    },
+    "vipAccess": {
+      "title": "VIP erişimi",
+      "subtitle": "Abonelerin ücretli erişimi. Kararlar parayı otomatik olarak iade etmez.",
+      "filter": {
+        "ALL": "Tümü",
+        "ACTIVE": "Etkin",
+        "SUSPENDED": "Askıda",
+        "ENDED": "Sonlandırılan",
+        "APPEALS": "İtirazlar"
+      },
+      "empty": "Kayıt yok",
+      "subscriber": "Abone",
+      "owner": "Profil sahibi",
+      "decision": "Karar",
+      "end": {
+        "UNSUBSCRIBED": "Abone ayrıldı",
+        "REFUNDED": "İade edildi",
+        "CHARGEBACK": "Ters ibraz"
+      },
+      "appealOpen": "Bekleyen itiraz",
+      "action": {
+        "SUSPEND": "Askıya al",
+        "EXTEND": "Süreyi değiştir",
+        "RESTORE": "Geri aç",
+        "END": "Kalıcı olarak sonlandır",
+        "ALLOW_PURCHASE": "Yeni satın almaya izin ver"
+      },
+      "days": "Kaç gün için",
+      "daysHint": "Azami süre henüz onaylanmadı. Bu süreden sonra erişim kendiliğinden geri gelir.",
+      "reason": "Neden",
+      "reasonHint": "Abone bu nedeni görecek. Kimin şikâyet ettiğini belirtmeyin.",
+      "confirm": "Onayla",
+      "done": "Karar kaydedildi, abone bilgilendirildi",
+      "open": "VIP erişimini aç",
+      "showAll": "Tümünü göster"
     }
   },
   "lunaAssistant": {
@@ -4439,5 +4493,31 @@
       "deletedTitle": "Başvuru silindi",
       "deletedText": "Bu başvurunun verilerini sildik. Fikrini değiştirirsen yenisini gönder."
     }
+  },
+  "vipSubscriptions": {
+    "title": "VIP aboneliklerim",
+    "subtitle": "Profillere ücretli erişim, yönetim kararları ve itirazlar",
+    "empty": "VIP aboneliğiniz yok",
+    "since": "Başlangıç: {{date}}",
+    "state": {
+      "ACTIVE": "Etkin",
+      "SUSPENDED": "Askıda",
+      "ENDED": "Yönetim tarafından sonlandırıldı"
+    },
+    "until": "{{date}} tarihine kadar. Yeni bir karar olmazsa erişim ardından kendiliğinden geri gelir.",
+    "reason": "Neden: {{reason}}",
+    "contactRestricted": "Profil sahibi sizinle iletişimi kısıtladı. Ücretini ödediğiniz VIP erişiminiz sürüyor: VIP ve herkese açık fotoğrafları, videoları ve gönderileri görüntüleyebilirsiniz.",
+    "ownerUnavailable": "Profil şu anda kullanılamıyor",
+    "open": "Profili aç",
+    "manage": "VIP erişimim",
+    "unsubscribeConfirm": "“{{name}}” aboneliğinden çıkılsın mı? VIP erişiminiz sona erer. Yeniden almak için yeni bir ödeme gerekir.",
+    "unsubscribed": "Abonelikten çıktınız",
+    "appeal": "Karara itiraz et",
+    "appealLabel": "Karar neden yeniden incelenmeli?",
+    "appealSend": "Gönder",
+    "appealSent": "İtiraz gönderildi. Yanıt bildirimlerinize gelecek.",
+    "appealOpen": "İtirazınız inceleniyor",
+    "purchaseAllowed": "VIP erişimini yeniden satın alabilirsiniz.",
+    "blockHint": "Bu kişi profilinize VIP erişimi için ödeme yaptıysa VIP ve herkese açık gönderilerinizi görmeye devam eder, ancak yazamaz, arayamaz, yorum yapamaz veya tepki veremez. İhlalleri yönetime şikâyet edin."
   }
 }

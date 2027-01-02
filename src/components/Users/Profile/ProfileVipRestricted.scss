@@ -1,0 +1,60 @@
+.profileVipRestricted {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    h1,
+    p {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    h1 {
+      font-size: clamp(1.25rem, 5vw, 1.75rem);
+    }
+  }
+
+  &__avatar {
+    flex-shrink: 0;
+    width: clamp(84px, 24vw, 132px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__note {
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px solid #b05cff;
+    border-radius: 14px;
+    line-height: 1.45;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    a,
+    button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 18px;
+      border: 1px solid #b05cff;
+      border-radius: 40px;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  }
+}

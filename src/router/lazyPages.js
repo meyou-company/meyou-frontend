@@ -108,6 +108,10 @@ export const AdminFinancePage = lazyPage(
   () => import('../pages/Admin/AdminFinancePage'),
   { moduleId: 'page-admin-finance' },
 );
+export const AdminVipAccessPage = lazyPage(
+  () => import('../pages/Admin/AdminVipAccessPage'),
+  { moduleId: 'page-admin-vip-access' },
+);
 export const AdminEarlyAccessPage = lazyPage(
   () => import('../pages/Admin/AdminEarlyAccessPage'),
   { moduleId: 'page-admin-early-access' },
@@ -191,6 +195,10 @@ export const BlockedUsersPage = lazyPage(
 export const VipAccessSettingsPage = lazyPage(
   () => import('../pages/Settings/VipAccessSettingsPage'),
   { moduleId: 'page-settings-vip' },
+);
+export const VipSubscriptionsPage = lazyPage(
+  () => import('../pages/Settings/VipSubscriptionsPage'),
+  { moduleId: 'page-settings-vip-subscriptions' },
 );
 export const LegalPrivacyPage = lazyPage(
   () => import('../app/legal/privacy/page'),

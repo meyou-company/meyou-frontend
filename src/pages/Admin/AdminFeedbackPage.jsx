@@ -6,6 +6,7 @@ import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import {
   FEEDBACK_STATUSES,
   FEEDBACK_TYPES,
+  VIP_APPEAL_TYPE,
 } from '../../zustand/useFeedbackStore';
 import {
   formatDate,
@@ -20,8 +21,10 @@ import { useEscapeClose } from '../../hooks/useEscapeClose';
 
 const STATUS_FILTERS = [{ id: 'ALL', labelKey: 'admin.feedback.filters.all' }, ...FEEDBACK_STATUSES];
 
+const TYPES = [...FEEDBACK_TYPES, VIP_APPEAL_TYPE];
+
 function typeMeta(typeId) {
-  return FEEDBACK_TYPES.find((item) => item.id === typeId) || FEEDBACK_TYPES[0];
+  return TYPES.find((item) => item.id === typeId) || TYPES[0];
 }
 
 function statusKey(status) {
@@ -190,6 +193,15 @@ function FeedbackDetailModal({ item, onClose, onUpdated }) {
           >
             {t('admin.feedback.viewProfile')}
           </button>
+          {item.vipAccessId ? (
+            <button
+              type="button"
+              className="adminBtn"
+              onClick={() => navigate(`/admin/vip-access?id=${encodeURIComponent(item.vipAccessId)}`)}
+            >
+              {t('admin.vipAccess.open')}
+            </button>
+          ) : null}
           <button
             type="button"
             className="adminBtn"
@@ -327,7 +339,7 @@ export default function AdminFeedbackPage() {
           >
             {t('admin.feedback.filters.allTypes')}
           </button>
-          {FEEDBACK_TYPES.map((item) => (
+          {TYPES.map((item) => (
             <button
               key={item.id}
               type="button"

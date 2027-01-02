@@ -16,6 +16,7 @@ const NAV_ITEMS = [
   { to: '/admin/early-access', labelKey: 'admin.nav.earlyAccess' },
   { to: '/admin/music', labelKey: 'admin.nav.music' },
   { to: '/admin/finance', labelKey: 'admin.nav.finance' },
+  { to: '/admin/vip-access', labelKey: 'admin.nav.vipAccess' },
   { to: '/admin/audit', labelKey: 'admin.nav.audit' },
 ];
 

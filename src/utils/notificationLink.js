@@ -27,6 +27,9 @@ export function notificationLink(item) {
     case 'gifts':
       return '/my-gifts';
 
+    case 'vipAccess':
+      return '/settings/vip-subscriptions';
+
     case 'feedback':
       return target.feedbackId
         ? `/first-page?feedback=${segment(target.feedbackId)}`

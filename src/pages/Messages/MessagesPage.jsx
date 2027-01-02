@@ -1995,7 +1995,12 @@ export default function MessagesPage() {
 
         if (actionId === 'block') {
           if (!peerUserId) return;
-          const ok = window.confirm(t('messenger.chatMenu.blockConfirm'));
+          const ok = window.confirm(
+            [
+              t('messenger.chatMenu.blockConfirm'),
+              ...(useAuthStore.getState().user?.vipEnabled ? [t('vipSubscriptions.blockHint')] : []),
+            ].join('\n\n'),
+          );
           if (!ok) return;
           await usersApi.blockUser(peerUserId);
           setConversations((prev) =>

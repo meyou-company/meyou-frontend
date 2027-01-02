@@ -1,0 +1,68 @@
+.vip-subscriptions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+
+    & + & {
+      border-top: 1px solid var(--settings-border-soft);
+    }
+  }
+
+  .blocked-users-page__username {
+    white-space: normal;
+  }
+
+  a.blocked-users-page__unblock {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  &__note {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--settings-text-secondary);
+    overflow-wrap: anywhere;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__appeal {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--settings-text);
+    }
+
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid var(--settings-border);
+      border-radius: 12px;
+      background: var(--settings-surface);
+      color: var(--settings-text);
+      font: inherit;
+      font-size: 1rem;
+      resize: vertical;
+    }
+  }
+}

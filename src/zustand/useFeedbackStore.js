@@ -9,6 +9,13 @@ export const FEEDBACK_TYPES = [
   { id: 'VIOLATION', emoji: '⚠️', labelKey: 'feedback.types.violation' },
 ];
 
+/** Sent only from «My VIP subscriptions», so it is not among the types a person can choose. */
+export const VIP_APPEAL_TYPE = {
+  id: 'VIP_APPEAL',
+  emoji: '⚖️',
+  labelKey: 'feedback.types.vipAppeal',
+};
+
 export const FEEDBACK_STATUSES = [
   { id: 'NEW', labelKey: 'feedback.status.new' },
   { id: 'IN_PROGRESS', labelKey: 'feedback.status.inProgress' },

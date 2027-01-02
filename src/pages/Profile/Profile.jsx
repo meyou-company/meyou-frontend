@@ -9,6 +9,7 @@ import ProfileVisitorPublic from "../../components/Users/Profile/ProfileVisitorP
 import ProfileVisitorSubscribed from "../../components/Users/Profile/ProfileVisitorSubscribed/ProfileVisitorSubscribed";
 import ProfileVisitorVip from "../../components/Users/Profile/ProfileVisitorVip/ProfileVisitorVip";
 import { applyPublicAudienceFields } from "../../components/Users/Profile/ProfileInfoPanel/profileInfoHelpers";
+import ProfileVipRestricted from "../../components/Users/Profile/ProfileVipRestricted";
 import VipAccessInfoModal from "../../components/Users/Profile/VipAccessInfoModal/VipAccessInfoModal";
 import ReportUserModal from "../../components/Users/Profile/ReportUserModal";
 import DeletePostConfirmDialog from "../../components/PostFeed/DeletePostConfirmDialog";
@@ -432,10 +433,16 @@ export default function Profile() {
   }, [profileUser?.username, navigate]);
   /** Якщо немає друзів — кнопка «Знайти друзів» веде на пошук */
   const onFindFriends = useCallback(() => navigate("/search"), [navigate]);
+  const vipState = profileUser?.vipAccess?.state;
   const onAddToVip = useCallback(() => {
+    // Already paid for, but stopped by the administration: the reason and the appeal, not another payment.
+    if (vipState === "SUSPENDED" || vipState === "ENDED") {
+      navigate("/settings/vip-subscriptions");
+      return;
+    }
     // Payment not wired yet — informational / pre-payment modal only.
     setVipPurchaseModalOpen(true);
-  }, []);
+  }, [navigate, vipState]);
   const onMyGifts = useCallback(() => navigate("/my-gifts"), [navigate]);
   const onGifts = useCallback(() => {
     if (!profileUser?.id) return;
@@ -619,6 +626,15 @@ export default function Profile() {
         />
       );
     }
+    if (profileUser.vipAccess?.contactRestricted) {
+      return (
+        <ProfileVipRestricted
+          user={profileUser}
+          loadSecondary={secondaryReady}
+          onReport={onReport}
+        />
+      );
+    }
     if (isVipMember) {
       return (
         <ProfileVisitorVip
@@ -727,7 +743,10 @@ export default function Profile() {
         <DeletePostConfirmDialog
           isOpen
           title={t('messenger.chatMenu.blockConfirm')}
-          description={profileUser.username ? `@${profileUser.username.replace(/^@/, '')}` : ''}
+          description={[
+            profileUser.username ? `@${profileUser.username.replace(/^@/, '')}` : '',
+            user?.vipEnabled ? t('vipSubscriptions.blockHint') : '',
+          ].filter(Boolean).join('. ')}
           confirmLabel={t(blockSubmitting ? 'common.loading' : 'profile.visitor.block')}
           cancelLabel={t('common.cancel')}
           confirming={blockSubmitting}

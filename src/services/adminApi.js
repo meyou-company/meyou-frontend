@@ -332,6 +332,19 @@ export const adminApi = {
     return data;
   },
 
+  async listVipAccess(params) {
+    const { data } = await api.get(apiPath('/admin/vip-access'), { params });
+    return data;
+  },
+
+  async decideVipAccess(id, decision) {
+    const { data } = await api.post(
+      apiPath(`/admin/vip-access/${encodeURIComponent(id)}/actions`),
+      decision,
+    );
+    return data;
+  },
+
   async rejectPayout(id, reason) {
     const { data } = await api.post(
       apiPath(`/admin/finance/payouts/${encodeURIComponent(id)}/reject`),
