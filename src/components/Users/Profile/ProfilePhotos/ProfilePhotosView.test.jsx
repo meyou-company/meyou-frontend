@@ -16,6 +16,10 @@ vi.mock("../../../../services/postsApi", () => ({
     deletePost: vi.fn(),
   },
 }));
+vi.mock("../../../../services/vipContentApi", async (original) => ({
+  ...(await original()),
+  vipContentApi: { setItems: vi.fn() },
+}));
 vi.mock("../../../../services/auth", () => ({
   authApi: { uploadAvatar: vi.fn(), deleteAvatar: vi.fn() },
 }));
@@ -39,6 +43,7 @@ import { toast } from "sonner";
 import { authApi } from "../../../../services/auth";
 import { uploadPostImage } from "../../../../services/postImageUploadApi";
 import { postsApi } from "../../../../services/postsApi";
+import { vipContentApi } from "../../../../services/vipContentApi";
 import ProfilePhotosView from "./ProfilePhotosView";
 
 const user = { id: "me", username: "anna", avatarUrl: "https://x/avatar.jpg", vipEnabled: true };
@@ -108,7 +113,7 @@ describe("ProfilePhotosView", () => {
     expect(URL.revokeObjectURL).not.toHaveBeenCalled();
     uploadPostImage.mockResolvedValueOnce("https://x/1.jpg").mockResolvedValueOnce("https://x/2.jpg");
     postsApi.create.mockImplementation(async (body) => ({ ...post("new"), ...body }));
-    fireEvent.click(screen.getByLabelText("profile.photos.visibilityVip"));
+    fireEvent.click(screen.getByLabelText("vipContent.audience.VIP"));
     fireEvent.click(screen.getByRole("button", { name: "posts.create.publish" }));
     await waitFor(() => expect(tiles()).toHaveLength(4));
     expect(postsApi.create.mock.calls[0][0]).toMatchObject({
@@ -160,11 +165,17 @@ describe("ProfilePhotosView", () => {
 
   it("switches VIP visibility and shows the badge", async () => {
     await show();
-    postsApi.update.mockResolvedValue(post("p1", { visibility: "VIP" }));
+    vipContentApi.setItems.mockResolvedValue({});
+    postsApi.getById.mockResolvedValue(
+      post("p1", { media: [{ id: "m1", url: "https://x/p1.jpg", type: "IMAGE", order: 0, vipOnly: true }] }),
+    );
     openMenu(1);
-    fireEvent.click(screen.getByRole("menuitem", { name: "profile.photos.makeVipOnly" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "vipContent.makeVip" }));
     await waitFor(() => expect(screen.getByText("uiText.vip")).toBeTruthy());
-    expect(postsApi.update).toHaveBeenCalledWith("p1", { visibility: "VIP" });
+    // Only this photo is closed, not its post; the owner learns what closing cannot undo.
+    expect(vipContentApi.setItems).toHaveBeenCalledWith("photos", { close: ["p1"] });
+    expect(postsApi.update).not.toHaveBeenCalled();
+    expect(toast.success).toHaveBeenCalledWith("vipContent.nowVip", { description: "vipContent.exposedOne" });
   });
 
   it("turns photos in the viewer, the profile photo first, and closes it with Escape", async () => {
@@ -179,6 +190,20 @@ describe("ProfilePhotosView", () => {
     expect(within(viewer).getByText("profile.photos.makeProfile")).toBeTruthy();
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("shows a visitor locks that do not open, and only open photos in the viewer", async () => {
+    postsApi.listByAuthorPage.mockResolvedValue(
+      page([
+        post("p1", { media: [{ id: "m1", type: "IMAGE", url: null, locked: true, order: 0 }] }),
+        post("p2"),
+      ]),
+    );
+    await show({ isOwner: false });
+    expect(postsApi.listByAuthorPage.mock.calls[0][1]).toMatchObject({ view: "photos" });
+    expect(screen.getByText("vipContent.locked.photo")).toBeTruthy();
+    fireEvent.click(screen.getAllByRole("button", { name: "profile.viewPhotoFull" })[1]);
+    expect(screen.getByRole("dialog").textContent).toContain("2 / 2");
   });
 
   it("gives a visitor sharing only", async () => {

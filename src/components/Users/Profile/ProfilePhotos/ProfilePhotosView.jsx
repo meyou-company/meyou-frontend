@@ -15,6 +15,7 @@ import { authApi } from "../../../../services/auth";
 import { conversationsApi } from "../../../../services/conversationsApi";
 import { uploadPostImage } from "../../../../services/postImageUploadApi";
 import { postsApi } from "../../../../services/postsApi";
+import { audiencePayload, vipContentApi } from "../../../../services/vipContentApi";
 import { AVATAR_OUTPUT_SIZE, cropImageToFile } from "../../../../utils/cropImageToFile";
 import { getApiErrorMessage } from "../../../../utils/getApiErrorMessage";
 import { mapApiPostToFeedItem } from "../../../../utils/mapApiPostToFeedItem";
@@ -32,6 +33,7 @@ import {
 } from "../../../../utils/postImageOptimize";
 import { isPostFullTextTooLong } from "../../../../utils/postText";
 import { getOwnerVipEnabled } from "../../../../utils/profileVipUi";
+import VipLock from "../../../VipLock/VipLock";
 import PhotoActionsMenu from "./PhotoActionsMenu";
 import PhotoCard from "./PhotoCard";
 import PhotoCropModal from "./PhotoCropModal";
@@ -102,7 +104,7 @@ export default function ProfilePhotosView({ user, onBack, refreshMe, isOwner = t
   const [draft, setDraft] = useState(NO_PHOTOS);
   const [composerOpen, setComposerOpen] = useState(false);
   const [postText, setPostText] = useState("");
-  const [uploadVisibility, setUploadVisibility] = useState("PUBLIC");
+  const [uploadVisibility, setUploadVisibility] = useState("DEFAULT");
   const [publishing, setPublishing] = useState(null);
 
   const unavailable = list.status === "blocked" || list.status === "notFound";
@@ -110,7 +112,10 @@ export default function ProfilePhotosView({ user, onBack, refreshMe, isOwner = t
   const avatarUrl = unavailable || profileAvatar === hiddenAvatarUrl ? "" : profileAvatar;
   const avatar = useMemo(() => avatarPhoto(avatarUrl), [avatarUrl]);
   // The viewer shows the profile photo first.
-  const photos = useMemo(() => (avatar ? [avatar, ...list.photos] : list.photos), [avatar, list.photos]);
+  const photos = useMemo(() => {
+    const open = list.photos.filter((photo) => !photo.locked);
+    return avatar ? [avatar, ...open] : open;
+  }, [avatar, list.photos]);
   const ownerVipEnabled = getOwnerVipEnabled(user);
   const authorName =
     [user?.firstName, user?.lastName].filter(Boolean).join(" ").trim() ||
@@ -121,8 +126,8 @@ export default function ProfilePhotosView({ user, onBack, refreshMe, isOwner = t
   const columns = columnsFor(width);
   const side = width / columns;
   const months = useMemo(
-    () => photoMonths(list.photos, columns, i18n.language, avatar ? 1 : 0),
-    [avatar, columns, i18n.language, list.photos],
+    () => photoMonths(list.photos, columns, i18n.language),
+    [columns, i18n.language, list.photos],
   );
 
   /* ── Viewer ── */
@@ -176,7 +181,7 @@ export default function ProfilePhotosView({ user, onBack, refreshMe, isOwner = t
     revokePreviews(draft);
     setDraft(NO_PHOTOS);
     setPostText("");
-    setUploadVisibility("PUBLIC");
+    setUploadVisibility("DEFAULT");
     setComposerOpen(false);
   };
 
@@ -208,13 +213,15 @@ export default function ProfilePhotosView({ user, onBack, refreshMe, isOwner = t
       const post = {
         fullText: postText.trim() || "\u200B",
         media,
-        visibility: ownerVipEnabled && uploadVisibility === "VIP" ? "VIP" : "PUBLIC",
+        ...audiencePayload(ownerVipEnabled ? uploadVisibility : "DEFAULT"),
       };
       const created = await createPostOnce(userId, post, {
         snapshot,
         create: () => postsApi.create(post),
       });
-      toast.success(t("posts.toast.published"));
+      toast.success(t("posts.toast.published"), {
+        description: created?.media?.some((item) => item.vipOnly) ? t("vipContent.publishedVip") : undefined,
+      });
       resetComposer();
       const fresh = photosOfPost(created);
       if (fresh.length && list.status === "ready") update((current) => [...fresh, ...current]);
@@ -235,12 +242,12 @@ export default function ProfilePhotosView({ user, onBack, refreshMe, isOwner = t
   };
 
   /** One operation at a time; the page changes only after the server has confirmed it. */
-  const perform = async (operation, { success, failure }) => {
+  const perform = async (operation, { success, description, failure }) => {
     if (busy) return;
     setBusy(true);
     try {
       await operation();
-      toast.success(t(success));
+      toast.success(t(success), { description: description && t(description) });
     } catch (err) {
       console.error("[profile photos] operation failed", err);
       toast.error(getPostMediaErrorMessage(err, t) || getApiErrorMessage(err, failure));
@@ -297,10 +304,14 @@ export default function ProfilePhotosView({ user, onBack, refreshMe, isOwner = t
   const toggleVisibility = (photo) =>
     perform(
       async () => {
-        const visibility = photo.visibility === "VIP" ? "PUBLIC" : "VIP";
-        applyPost(photo, await postsApi.update(photo.postId, { visibility }));
+        await vipContentApi.setItems("photos", { [photo.vip ? "open" : "close"]: [photo.mediaId] });
+        applyPost(photo, await postsApi.getById(photo.postId));
       },
-      { success: "profile.photos.visibilityUpdated", failure: "profile.photos.updateError" },
+      {
+        success: photo.vip ? "vipContent.nowPublic" : "vipContent.nowVip",
+        description: photo.vip ? undefined : "vipContent.exposedOne",
+        failure: "profile.photos.updateError",
+      },
     );
 
   const handleDownload = async (photo) => {
@@ -316,8 +327,8 @@ export default function ProfilePhotosView({ user, onBack, refreshMe, isOwner = t
   };
 
   const actionsFor = (photo) => {
+    if (photo.postLocked) return [];
     const ofPost = photo.type === "post";
-    const isVip = photo.visibility === "VIP";
     return [
       isOwner && {
         id: "edit",
@@ -343,10 +354,9 @@ export default function ProfilePhotosView({ user, onBack, refreshMe, isOwner = t
         icon: profileIcons.profileBlack,
         run: () => setCrop({ photo, purpose: "avatar" }),
       },
-      isOwner && ofPost && ownerVipEnabled && (isVip || photo.visibility === "PUBLIC") && {
+      isOwner && ofPost && (photo.vip || (ownerVipEnabled && ["PUBLIC", "VIP"].includes(photo.post.visibility))) && {
         id: "visibility",
-        label: isVip ? t("profile.photos.makePublic") : t("profile.photos.makeVipOnly"),
-        hint: photo.post.media?.length > 1 ? t("profile.photos.visibilityWholePost") : undefined,
+        label: t(photo.vip ? "vipContent.makePublic" : "vipContent.makeVip"),
         icon: profileIcons.lockBlack,
         run: () => toggleVisibility(photo),
       },
@@ -394,17 +404,21 @@ export default function ProfilePhotosView({ user, onBack, refreshMe, isOwner = t
       : t("profile.photos.deleteDescription");
   };
 
-  const tile = ({ photo, index }, big) => (
+  const tile = ({ photo }, big) => photo.locked ? (
+    <div key={photo.id} className={`photoCard${big ? " photoCard--big" : ""}`}>
+      <VipLock tile label={t("vipContent.locked.photo")} />
+    </div>
+  ) : (
     <PhotoCard
       key={photo.id}
       photo={photo}
-      index={index}
+      index={photos.indexOf(photo)}
       big={big}
       side={big ? side * 2 : side}
-      vip={ownerVipEnabled && photo.visibility === "VIP"}
+      vip={photo.vip}
       menuOpen={menu?.photo.id === photo.id}
       onOpen={openViewer}
-      onMenu={openMenu}
+      onMenu={photo.postLocked ? undefined : openMenu}
     />
   );
 

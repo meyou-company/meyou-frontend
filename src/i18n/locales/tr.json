@@ -476,7 +476,7 @@
       "infoTitle": "VIP erişimi",
       "infoBody": "VIP, profil sahibinin ayarlarından açabileceği ek ücretli bir erişimdir. Açıldığında özel mesajlaşmanın yanı sıra özel fotoğraf ve videoların kilidini açabilir.\n\nBu profilde VIP henüz açık değil. Profili yalnızca takip edebilirsin.",
       "purchaseTitle": "VIP erişimi",
-      "purchaseBody": "Profil sahibi VIP’yi açtı. Satın aldıktan sonra özel sohbete ve VIP içeriğe (fotoğraflar, videolar) erişirsin.\n\nÖdeme yakında kullanılabilir olacak.",
+      "purchaseBody": "Profil sahibi VIP’yi açtı. Satın aldıktan sonra şunlara erişirsin:\n• özel mesajlar, sesli ve görüntülü aramalar;\n• Stories yanıtları;\n• yalnızca VIP gönderileri, fotoğrafları ve videoları.\n\nÖdeme yakında kullanılabilir olacak.",
       "price": "Tek seferlik ödeme: {{price}}",
       "gotIt": "Anladım",
       "activeStatus": "VIP etkin",
@@ -1193,27 +1193,8 @@
     "privacy": {
       "title": "Gizlilik",
       "subtitle": "Bilgilerini kimlerin görebileceğini belirle",
-      "saved": "Ayarlar kaydedildi",
-      "saveError": "Ayarlar kaydedilemedi",
-      "loading": "Yükleniyor…",
-      "items": {
-        "profilePublic": {
-          "title": "Herkese açık profil",
-          "desc": "Diğer kullanıcılar profilini görüntüleyebilir"
-        },
-        "showOnline": {
-          "title": "Çevrimiçi durumu",
-          "desc": "Çevrimiçi olduğunda göster"
-        },
-        "allowMessages": {
-          "title": "Mesajlar",
-          "desc": "Takip etmediğin kişilerden mesajlara izin ver"
-        },
-        "searchVisible": {
-          "title": "Arama",
-          "desc": "Profili arama sonuçlarında göster"
-        }
-      }
+      "soonTitle": "Yakında",
+      "soonBody": "Profil, çevrimiçi durumu, mesajlar ve arama görünürlüğü sonraki güncellemelerde ayarlanabilecek."
     },
     "vipAccess": {
       "title": "VIP erişimi",
@@ -1670,7 +1651,11 @@
     "VIP_ACCESS_NOT_FOUND": "VIP erişimi bulunamadı",
     "VIP_MEDIA_UNAVAILABLE": "VIP dosyası korunamadı. Biraz sonra yeniden yayınlamayı deneyin.",
     "VIP_ACCESS_STATE": "Erişim durumu değişti. Sayfayı yenileyin.",
-    "VIP_APPEAL_UNAVAILABLE": "Bu karara şimdi itiraz edilemez: bir itiraz zaten inceleniyor ya da karar yok."
+    "VIP_APPEAL_UNAVAILABLE": "Bu karara şimdi itiraz edilemez: bir itiraz zaten inceleniyor ya da karar yok.",
+    "VIP_CONTENT_LIMIT_REACHED": "Belirlediğiniz en yüksek sayıda içerik zaten açık. Başka birini kapatın veya VIP erişimi ayarlarında sayıyı artırın.",
+    "VIP_CONTENT_LIMIT_REQUIRED": "1 ile 200 arasında bir sayı girin.",
+    "VIP_CONTENT_ITEM_NOT_FOUND": "İçerik bulunamadı. Sayfayı yenileyin.",
+    "VIP_NOT_ENABLED": "Önce profilinize VIP erişimini açın."
   },
   "gifts": {
     "loadMore": "Daha fazla yükle",
@@ -4520,5 +4505,78 @@
     "appealOpen": "İtirazınız inceleniyor",
     "purchaseAllowed": "VIP erişimini yeniden satın alabilirsiniz.",
     "blockHint": "Bu kişi profilinize VIP erişimi için ödeme yaptıysa VIP ve herkese açık gönderilerinizi görmeye devam eder, ancak yazamaz, arayamaz, yorum yapamaz veya tepki veremez. İhlalleri yönetime şikâyet edin."
+  },
+  "vipContent": {
+    "title": "VIP olmayanlar ne görür",
+    "subtitle": "Gönderiler, fotoğraflar ve videolar için ayrı ayrı seçin. Mesajlar, aramalar ve Stories yanıtları yalnızca VIP için kalır.",
+    "kind": {
+      "posts": "Gönderiler",
+      "photos": "Fotoğraflar",
+      "videos": "Videolar"
+    },
+    "open": "Açık: {{open}} / {{total}}",
+    "mode": {
+      "ALL": "Hepsi açık",
+      "NONE": "Hepsi kapalı",
+      "LIMIT": "Yalnızca belirli sayıda",
+      "SELECTED": "Yalnızca seçilenler"
+    },
+    "hint": {
+      "UNSET": "Şu anda her içerik, yayınlarken seçtiğiniz görünürlüğe sahip.",
+      "ALL": "Yeni içerikler de herkese açık olacak.",
+      "NONE": "Yeni içerikleri de yalnızca VIP görecek.",
+      "LIMIT": "En fazla {{limit}}. Neyin açılacağını siz seçersiniz. Yeni içerikler siz açana kadar kapalı kalır.",
+      "SELECTED": "Neyin açılacağını siz seçersiniz. Yeni içerikler siz açana kadar kapalı kalır."
+    },
+    "about": {
+      "posts": "Gönderilerdeki fotoğraf ve videoların aşağıda kendi ayarları var.",
+      "photos": "Kapalı bir gönderinin açık fotoğrafı yalnızca “Fotoğraflar” bölümünde, gönderi metni olmadan görünür.",
+      "videos": "Kapalı bir gönderideki video da onunla birlikte kapalıdır."
+    },
+    "vipOff": "VIP erişimi kapalı. Kapalı içerikler kapalı kalır, ancak onları açabilirsiniz.",
+    "choose": "İçerik seç",
+    "exposed": "Daha önce açık olan kapalı içerikler: {{count}}. LUNMEYO artık bunları göstermiyor, ancak dosyanın doğrudan adresini kaydeden biri onu hâlâ açabilir. Bir dosyayı güvenilir şekilde kapatmak için içeriği silin ve yalnızca VIP için yeniden yükleyin.",
+    "exposedOne": "Dosya daha önce açıktı: doğrudan adresini kaydeden biri onu hâlâ açabilir. Güvenilir koruma için içeriği silin ve yalnızca VIP için yeniden yükleyin.",
+    "confirm": {
+      "ALL": {
+        "title": "Hepsi açılsın mı?",
+        "body": "Bu bölümdeki tüm kapalı içerikleri herkes görebilecek."
+      },
+      "NONE": {
+        "title": "Hepsi kapatılsın mı?",
+        "body": "Bu bölümün içeriklerini yalnızca siz ve VIP aboneleriniz görecek."
+      },
+      "yes": "Onayla"
+    },
+    "saved": "Ayarlar kaydedildi",
+    "loadError": "Ayarlar yüklenemedi",
+    "picker": {
+      "limit": "Kaç içerik açılsın",
+      "selected": "Seçilen: {{count}}",
+      "selectedOf": "Seçilen: {{count}} / {{limit}}",
+      "tooMany": "Çok fazla seçildi. Bazılarını kaldırın veya sayıyı artırın.",
+      "clear": "Tüm seçimi kaldır",
+      "empty": "Burada henüz bir şey yok",
+      "more": "Daha fazla göster",
+      "closedByPost": "Gönderiyle birlikte kapalı",
+      "noText": "Metin yok"
+    },
+    "audience": {
+      "DEFAULT": "VIP ayarlarıma göre",
+      "PUBLIC": "Herkes",
+      "VIP": "Yalnızca VIP"
+    },
+    "publishedVip": "Bunu yalnızca siz ve VIP aboneleriniz görecek.",
+    "makePublic": "Herkese aç",
+    "makeVip": "Yalnızca VIP yap",
+    "nowPublic": "Artık herkes görebilir",
+    "nowVip": "Artık yalnızca VIP görebilir",
+    "locked": {
+      "post": "Yalnızca VIP gönderisi",
+      "photo": "Yalnızca VIP fotoğrafı",
+      "video": "Yalnızca VIP videosu",
+      "media": "Yalnızca VIP fotoğraf ve videoları: {{count}}"
+    },
+    "term": "Erişim, bu profili takip ettiğiniz sürece geçerlidir. Takibi bırakırsanız VIP erişimi sona erer ve yenisi için yeni ödeme gerekir."
   }
 }

@@ -267,6 +267,37 @@
   left: 8px;
 }
 
+.video-card__vip {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 17px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+
+  img {
+    width: 15px;
+    height: 15px;
+    filter: brightness(0) invert(1);
+  }
+
+  &.is-vip {
+    background: #6b3fd4;
+  }
+}
+
 .video-card__saveIcon {
   width: 15px;
   height: 15px;

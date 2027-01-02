@@ -34,6 +34,7 @@ export default function ProfilePostsFeed({
   onViewProfileAvatar,
   sectionClassName = 'feed',
   readOnly = false,
+  onGetVip,
 }) {
   const { t } = useTranslation();
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
@@ -154,7 +155,7 @@ export default function ProfilePostsFeed({
             : titleName;
           const headerAvatar =
             (repost && post.author?.avatarUrl) || displayAvatar;
-          const menuPerms = readOnly
+          const menuPerms = readOnly || post.accessLocked
             ? {
                 canShowMenu: false,
                 canEdit: false,
@@ -188,6 +189,7 @@ export default function ProfilePostsFeed({
               onDeleteRequest={() => feedActions.requestDeletePost(post)}
               onRemoveFromFeedRequest={() => feedActions.requestDeletePost(post)}
               reportPostId={menuPerms.canReport ? post.id : null}
+              vipAction={feedActions.vipActionOf?.(post)}
               variant="profile"
             />
 
@@ -195,12 +197,13 @@ export default function ProfilePostsFeed({
               post={post}
               postId={post.id}
               prioritizeFeedMedia={feedIndex === 0}
+              onGetVip={onGetVip}
               onOpenLightbox={(images, index) =>
                 openPostImageViewer(images, index, post, !repost && menuPerms.canEdit)
               }
             />
 
-            {!readOnly ? (
+            {!readOnly && !post.accessLocked ? (
             <div className="postActions">
               <button
                 className={`postActionBtn ${post.viewerState?.isLiked ? 'postActionBtn--active postActionBtn--liked' : ''}`}

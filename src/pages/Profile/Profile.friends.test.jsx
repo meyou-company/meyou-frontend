@@ -20,7 +20,6 @@ vi.mock('../../components/Users/Profile/ProfileHome/ProfileHeader', () => ({ def
 vi.mock('../../components/Users/Profile/ProfileHome/ProfileHome', () => ({ default: () => null }));
 vi.mock('../../components/Users/Profile/ProfileVisitorPublic/ProfileVisitorPublic', () => view('public', 'onSubscribe'));
 vi.mock('../../components/Users/Profile/ProfileVisitorSubscribed/ProfileVisitorSubscribed', () => view('subscribed', 'onUnsubscribe'));
-vi.mock('../../components/Users/Profile/ProfileVisitorVip/ProfileVisitorVip', () => ({ default: () => null }));
 vi.mock('../../components/Users/Profile/VipAccessInfoModal/VipAccessInfoModal', () => ({ default: () => null }));
 vi.mock('../../components/Users/Profile/ReportUserModal', () => ({ default: () => null }));
 vi.mock('../../components/PostFeed/DeletePostConfirmDialog', () => ({ default: () => null }));

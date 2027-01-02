@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import SettingsPageShell from '../../components/Settings/SettingsPageShell';
+import VipContentSettings from '../../components/Settings/VipContentSettings';
 import { profileApi } from '../../services/profileApi';
 import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import { getOwnerVipEnabled } from '../../utils/profileVipUi';
@@ -83,6 +84,7 @@ export default function VipAccessSettingsPage() {
       <div className="settings-card">
         <VipAccessToggle value={vipEnabled} onToggle={toggle} disabled={saving} />
       </div>
+      <VipContentSettings vipEnabled={getOwnerVipEnabled(user)} />
     </SettingsPageShell>
   );
 }

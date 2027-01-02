@@ -1,4 +1,5 @@
 import { api, apiPath } from "./api";
+import { withoutUnknownField } from "./vipContentApi";
 
 function extractList(payload) {
   if (!payload) return [];
@@ -44,7 +45,7 @@ export const videosApi = {
   },
 
   async create(payload) {
-    const { data } = await api.post(apiPath("/videos"), payload);
+    const { data } = await withoutUnknownField(payload, "openToAll", (body) => api.post(apiPath("/videos"), body));
     return data;
   },
 

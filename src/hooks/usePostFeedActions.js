@@ -12,6 +12,7 @@ import {
 } from '../utils/mapApiPostToFeedItem';
 import { clearPostLikeOverride, persistPostLike } from '../utils/postLikePersistence';
 import {
+  isPostOwner,
   getDeleteTargetPostId,
   getOriginalPostIdFromRepost,
   isMyRepost,
@@ -22,7 +23,9 @@ import {
   applyCommentLikeToggle,
   mergeCommentLikeResponse,
 } from '../utils/mergeCommentLikeResponse';
-import { getCommentBackendId, stringifyCommentId } from '../utils/mapApiPostToFeedItem';
+import { getCommentBackendId, mapApiPostToFeedItem, stringifyCommentId } from '../utils/mapApiPostToFeedItem';
+import { getOwnerVipEnabled } from '../utils/profileVipUi';
+import { useAuthStore } from '../zustand/useAuthStore';
 import {
   FIRST_PAGE_FEED_CACHE_KEY,
   listFeedCacheKeys,
@@ -119,6 +122,7 @@ export function usePostFeedActions(
   /** Який пост має відкриту секцію коментарів (toggle по іконці comments). */
   const [commentsOpenPostId, setCommentsOpenPostId] = useState(null);
   const [commentDraft, setCommentDraft] = useState('');
+  const ownerVipEnabled = useAuthStore((s) => getOwnerVipEnabled(s.user));
   const [replyOpenCommentId, setReplyOpenCommentId] = useState(null);
   const [replyDraft, setReplyDraft] = useState('');
   const [sharePost, setSharePost] = useState(null);
@@ -702,6 +706,30 @@ export function usePostFeedActions(
     [editingPost, patchPost, currentUserId, readOnly]
   );
 
+  /** «Open to everyone» / «VIP only» of my own post; null where there is nothing to change. */
+  const vipActionOf = (post) => {
+    const isVip = post?.visibility === 'VIP';
+    if (readOnly || !isPostOwner(post, currentUserId)) return null;
+    if (!isVip && !(ownerVipEnabled && post.visibility === 'PUBLIC')) return null;
+    return {
+      label: i18n.t(isVip ? 'vipContent.makePublic' : 'vipContent.makeVip'),
+      run: () =>
+        run(`vip-${post.id}`, async () => {
+          try {
+            const saved = mapApiPostToFeedItem(
+              await postsApi.update(post.id, { visibility: isVip ? 'PUBLIC' : 'VIP' }),
+            );
+            patchPost(post.id, (p) => ({ ...p, visibility: saved.visibility, media: saved.media }));
+            toast.success(i18n.t(isVip ? 'vipContent.nowPublic' : 'vipContent.nowVip'), {
+              description: !isVip && post.media?.length ? i18n.t('vipContent.exposedOne') : undefined,
+            });
+          } catch (e) {
+            toast.error(getApiErrorMessage(e, 'posts.toast.updateFailed'));
+          }
+        }),
+    };
+  };
+
   const onSave = useCallback(
     (post) => {
       if (readOnly) return;
@@ -811,6 +839,7 @@ export function usePostFeedActions(
     editingPost,
     isSavingEditPost,
     onSave,
+    vipActionOf,
     sharePost,
     openSharePost,
     closeSharePost,

@@ -9,6 +9,7 @@ import { getPostTextPreview, shouldExpandPostText } from '../../utils/postText';
 import { clipLunmeyoSafe } from '../../utils/lunmeyoToken';
 import LunmeyoRichText from '../Lunmeyo/LunmeyoRichText';
 import PostFeedMusicEmbed from './PostFeedMusicEmbed';
+import VipLock from '../VipLock/VipLock';
 import './PostFeedBody.scss';
 import './RepostUi.scss';
 
@@ -51,8 +52,16 @@ export default function PostFeedBody({
   postId,
   onOpenLightbox,
   prioritizeFeedMedia = false,
+  onGetVip,
 }) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
+  if (post.accessLocked) return <VipLock label={t('vipContent.locked.post')} onGetVip={onGetVip} />;
+  const vipFiles = post.media?.filter((m) => m.vipOnly).length;
+  let vipNote = null;
+  if (post.visibility === 'VIP') vipNote = t('vipContent.audience.VIP');
+  else if (vipFiles) vipNote = t('vipContent.locked.media', { count: vipFiles });
+  const badge = vipNote ? <span className="vipOnlyBadge" dir="auto">{vipNote}</span> : null;
   if (isRepostCard(post)) {
     const original = post.originalPost;
     const originalPath = `/post/${encodeURIComponent(String(post.originalPostId))}`;
@@ -60,6 +69,7 @@ export default function PostFeedBody({
 
     return (
       <div className="postShare">
+        {badge}
         <RepostEmbedLabel author={post.author} />
         <PostExpandableText text={post?.text} className="postText postShare__comment" />
         <div
@@ -91,6 +101,7 @@ export default function PostFeedBody({
             prioritizeMainImage={prioritizeFeedMedia}
             narrowMainTile
           />
+          {original?.lockedMedia ? <VipLock label={t('vipContent.locked.media', { count: original.lockedMedia })} /> : null}
         </div>
       </div>
     );
@@ -98,6 +109,7 @@ export default function PostFeedBody({
 
   return (
     <>
+      {badge}
       <PostExpandableText text={resolveFeedPostText(post)} />
       {post.musicEmbed ? <PostFeedMusicEmbed embed={post.musicEmbed} /> : null}
       <PostFeedMedia
@@ -106,6 +118,9 @@ export default function PostFeedBody({
         onOpenLightbox={onOpenLightbox}
         prioritizeMainImage={prioritizeFeedMedia}
       />
+      {post.lockedMedia ? (
+        <VipLock label={t('vipContent.locked.media', { count: post.lockedMedia })} onGetVip={onGetVip} />
+      ) : null}
     </>
   );
 }

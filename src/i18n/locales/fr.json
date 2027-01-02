@@ -476,7 +476,7 @@
       "infoTitle": "Accès VIP",
       "infoBody": "Le VIP est un accès payant supplémentaire que le propriétaire du profil peut activer dans ses paramètres. Une fois activé, il peut débloquer la messagerie privée ainsi que des photos et vidéos spéciales.\n\nLe VIP n’est pas encore activé pour ce profil. Vous pouvez simplement suivre ce profil.",
       "purchaseTitle": "Accès VIP",
-      "purchaseBody": "Le propriétaire du profil a activé le VIP. Après l’achat, vous aurez accès au chat privé et au contenu VIP (photos, vidéos).\n\nLe paiement sera bientôt disponible.",
+      "purchaseBody": "Le propriétaire du profil a activé le VIP. Après l’achat, vous aurez :\n• les messages privés, les appels audio et vidéo ;\n• les réponses aux Stories ;\n• les publications, photos et vidéos réservées au VIP.\n\nLe paiement sera bientôt disponible.",
       "price": "Paiement unique : {{price}}",
       "gotIt": "Compris",
       "activeStatus": "VIP actif",
@@ -1193,27 +1193,8 @@
     "privacy": {
       "title": "Confidentialité",
       "subtitle": "Contrôlez qui peut voir vos informations",
-      "saved": "Paramètres enregistrés",
-      "saveError": "Impossible d’enregistrer les paramètres",
-      "loading": "Chargement…",
-      "items": {
-        "profilePublic": {
-          "title": "Profil public",
-          "desc": "Les autres utilisateurs peuvent voir votre profil"
-        },
-        "showOnline": {
-          "title": "Statut en ligne",
-          "desc": "Afficher quand vous êtes en ligne"
-        },
-        "allowMessages": {
-          "title": "Messages",
-          "desc": "Autoriser les messages des personnes que vous ne suivez pas"
-        },
-        "searchVisible": {
-          "title": "Recherche",
-          "desc": "Afficher le profil dans les résultats de recherche"
-        }
-      }
+      "soonTitle": "Bientôt",
+      "soonBody": "La visibilité du profil, du statut en ligne, des messages et de la recherche pourra être réglée dans les prochaines mises à jour."
     },
     "vipAccess": {
       "title": "Accès VIP",
@@ -1670,7 +1651,11 @@
     "VIP_ACCESS_NOT_FOUND": "Accès VIP introuvable",
     "VIP_MEDIA_UNAVAILABLE": "Le fichier VIP n’a pas pu être protégé. Réessayez de publier un peu plus tard.",
     "VIP_ACCESS_STATE": "L’accès a déjà changé. Actualisez la page.",
-    "VIP_APPEAL_UNAVAILABLE": "Cette décision ne peut pas être contestée maintenant : un recours est déjà en cours, ou il n’y a pas de décision."
+    "VIP_APPEAL_UNAVAILABLE": "Cette décision ne peut pas être contestée maintenant : un recours est déjà en cours, ou il n’y a pas de décision.",
+    "VIP_CONTENT_LIMIT_REACHED": "Le nombre maximal que vous avez fixé est déjà ouvert. Fermez un autre élément ou augmentez le nombre dans les réglages de l’accès VIP.",
+    "VIP_CONTENT_LIMIT_REQUIRED": "Indiquez un nombre de 1 à 200.",
+    "VIP_CONTENT_ITEM_NOT_FOUND": "Élément introuvable. Actualisez la page.",
+    "VIP_NOT_ENABLED": "Activez d’abord l’accès VIP à votre profil."
   },
   "gifts": {
     "loadMore": "Afficher plus",
@@ -4527,5 +4512,78 @@
     "appealOpen": "Votre recours est en cours d’examen",
     "purchaseAllowed": "Vous pouvez de nouveau acheter l’accès VIP.",
     "blockHint": "Si cette personne a payé l’accès VIP à votre profil, elle verra toujours vos publications VIP et publiques, mais ne pourra ni écrire, ni appeler, ni commenter, ni réagir. Signalez toute infraction à l’administration."
+  },
+  "vipContent": {
+    "title": "Ce que voient les personnes sans VIP",
+    "subtitle": "Choisissez séparément pour les publications, les photos et les vidéos. Les messages, les appels et les réponses aux Stories restent réservés au VIP.",
+    "kind": {
+      "posts": "Publications",
+      "photos": "Photos",
+      "videos": "Vidéos"
+    },
+    "open": "Ouverts : {{open}} sur {{total}}",
+    "mode": {
+      "ALL": "Tout est ouvert",
+      "NONE": "Tout est fermé",
+      "LIMIT": "Seulement un certain nombre",
+      "SELECTED": "Seulement la sélection"
+    },
+    "hint": {
+      "UNSET": "Pour l’instant, chaque élément garde la visibilité choisie lors de sa publication.",
+      "ALL": "Les nouveaux éléments seront aussi ouverts à tous.",
+      "NONE": "Les nouveaux éléments seront aussi réservés au VIP.",
+      "LIMIT": "Pas plus de {{limit}}. Vous choisissez ce que vous ouvrez. Les nouveaux éléments restent fermés jusqu’à ce que vous les ouvriez.",
+      "SELECTED": "Vous choisissez ce que vous ouvrez. Les nouveaux éléments restent fermés jusqu’à ce que vous les ouvriez."
+    },
+    "about": {
+      "posts": "Les photos et vidéos des publications ont leurs propres réglages ci-dessous.",
+      "photos": "Une photo ouverte d’une publication fermée n’est visible que dans « Photos », sans le texte de la publication.",
+      "videos": "Une vidéo dans une publication fermée est fermée avec elle."
+    },
+    "vipOff": "L’accès VIP est désactivé. Les éléments fermés le restent, mais vous pouvez les ouvrir.",
+    "choose": "Choisir les éléments",
+    "exposed": "Éléments fermés qui étaient ouverts auparavant : {{count}}. LUNMEYO ne les affiche plus, mais toute personne ayant gardé l’adresse directe d’un fichier peut encore l’ouvrir. Pour fermer un fichier de façon fiable, supprimez l’élément et importez-le à nouveau pour le VIP uniquement.",
+    "exposedOne": "Le fichier était ouvert auparavant : toute personne ayant gardé son adresse directe peut encore l’ouvrir. Pour le protéger de façon fiable, supprimez l’élément et importez-le à nouveau pour le VIP uniquement.",
+    "confirm": {
+      "ALL": {
+        "title": "Tout ouvrir ?",
+        "body": "Tout le monde pourra voir tous les éléments fermés de cette section."
+      },
+      "NONE": {
+        "title": "Tout fermer ?",
+        "body": "Seuls vous et vos abonnés VIP verrez les éléments de cette section."
+      },
+      "yes": "Confirmer"
+    },
+    "saved": "Réglages enregistrés",
+    "loadError": "Impossible de charger les réglages",
+    "picker": {
+      "limit": "Nombre d’éléments à ouvrir",
+      "selected": "Sélection : {{count}}",
+      "selectedOf": "Sélection : {{count}} sur {{limit}}",
+      "tooMany": "Trop d’éléments sélectionnés. Retirez-en ou augmentez le nombre.",
+      "clear": "Tout désélectionner",
+      "empty": "Rien ici pour l’instant",
+      "more": "Afficher plus",
+      "closedByPost": "Fermé avec la publication",
+      "noText": "Sans texte"
+    },
+    "audience": {
+      "DEFAULT": "Selon mes réglages VIP",
+      "PUBLIC": "Tout le monde",
+      "VIP": "VIP uniquement"
+    },
+    "publishedVip": "Seuls vous et vos abonnés VIP le verrez.",
+    "makePublic": "Ouvrir à tous",
+    "makeVip": "Réserver au VIP",
+    "nowPublic": "Tout le monde peut le voir",
+    "nowVip": "Seuls les VIP peuvent le voir",
+    "locked": {
+      "post": "Publication réservée au VIP",
+      "photo": "Photo réservée au VIP",
+      "video": "Vidéo réservée au VIP",
+      "media": "Photos et vidéos réservées au VIP : {{count}}"
+    },
+    "term": "L’accès dure tant que vous suivez ce profil. Si vous vous désabonnez, l’accès VIP prend fin et un nouvel accès nécessite un nouveau paiement."
   }
 }

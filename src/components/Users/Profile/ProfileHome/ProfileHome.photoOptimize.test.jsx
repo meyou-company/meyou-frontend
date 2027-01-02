@@ -208,7 +208,7 @@ describe('ProfileHome create post — photo optimisation', () => {
       { url: 'https://cdn/a.jpg', type: 'IMAGE', order: 0 },
       { url: 'https://cdn/b.webp', type: 'IMAGE', order: 1 },
     ]);
-    expect(toastSuccess).toHaveBeenCalledWith('posts.toast.published');
+    expect(toastSuccess).toHaveBeenCalledWith('posts.toast.published', { description: undefined });
   });
 
   it('photos over 15 MB are refused on selection', () => {
@@ -327,7 +327,7 @@ describe('ProfileHome create post — lost response after POST /posts (duplicate
     });
 
     fireEvent.click(publishButton());
-    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith('posts.toast.published'));
+    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith('posts.toast.published', { description: undefined }));
     expect(createPost).toHaveBeenCalledTimes(1);
     expect(toastError).not.toHaveBeenCalled();
     expect(document.querySelector('.createPostModal')).toBeNull();
@@ -347,7 +347,7 @@ describe('ProfileHome create post — lost response after POST /posts (duplicate
 
     lookupOffline = false;
     fireEvent.click(publishButton());
-    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith('posts.toast.published'));
+    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith('posts.toast.published', { description: undefined }));
     expect(createPost).toHaveBeenCalledTimes(1);
     expect(uploadPostMedia).toHaveBeenCalledTimes(1);
   });
@@ -360,7 +360,7 @@ describe('ProfileHome create post — lost response after POST /posts (duplicate
     await waitFor(() => expect(toastError).toHaveBeenCalledTimes(1));
 
     fireEvent.click(publishButton());
-    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith('posts.toast.published'));
+    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith('posts.toast.published', { description: undefined }));
     expect(createPost).toHaveBeenCalledTimes(2);
   });
 
@@ -384,7 +384,7 @@ describe('ProfileHome create post — lost response after POST /posts (duplicate
     expect(toastSuccess).not.toHaveBeenCalled(); // the earlier identical post is not mistaken for this one
 
     fireEvent.click(publishButton());
-    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith('posts.toast.published'));
+    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith('posts.toast.published', { description: undefined }));
     expect(createPost).toHaveBeenCalledTimes(2);
   });
 

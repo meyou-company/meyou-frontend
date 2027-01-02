@@ -7,7 +7,6 @@ import ProfileHeader from "../../components/Users/Profile/ProfileHome/ProfileHea
 import ProfileHome from "../../components/Users/Profile/ProfileHome/ProfileHome";
 import ProfileVisitorPublic from "../../components/Users/Profile/ProfileVisitorPublic/ProfileVisitorPublic";
 import ProfileVisitorSubscribed from "../../components/Users/Profile/ProfileVisitorSubscribed/ProfileVisitorSubscribed";
-import ProfileVisitorVip from "../../components/Users/Profile/ProfileVisitorVip/ProfileVisitorVip";
 import { applyPublicAudienceFields } from "../../components/Users/Profile/ProfileInfoPanel/profileInfoHelpers";
 import ProfileVipRestricted from "../../components/Users/Profile/ProfileVipRestricted";
 import VipAccessInfoModal from "../../components/Users/Profile/VipAccessInfoModal/VipAccessInfoModal";
@@ -21,7 +20,7 @@ import { conversationsApi } from "../../services/conversationsApi";
 import { getApiErrorMessage } from "../../utils/getApiErrorMessage";
 import { getFriendsFromUser, getFriendsCountNumber } from "../../utils/profileFriends";
 import { normalizeConnectionCounts } from "../../utils/connectionTabs";
-import { getViewerIsVipMember, getMessengerWriteDenial } from "../../utils/profileVipUi";
+import { getOwnerVipEnabled, getViewerIsVipMember, getMessengerWriteDenial } from "../../utils/profileVipUi";
 import { usePresenceStore } from "../../zustand/usePresenceStore";
 import {
   findActiveLiveStreamForUser,
@@ -104,6 +103,7 @@ const normalizeProfile = (u) => {
     subscriptionStatus: u.subscriptionStatus
       ? {
         isSubscribed: u.subscriptionStatus.isSubscribed === true,
+        isVipMember: u.subscriptionStatus.isVipMember === true,
         isBlocked: u.subscriptionStatus.isBlocked === true,
       }
       : undefined,
@@ -343,7 +343,7 @@ export default function Profile() {
     try {
       if (isSubscribed) {
         await subscriptionsApi.unsubscribe(profileUser.id);
-        updateFetchedUser((prev) => prev ? { ...prev, subscriptionStatus: { ...prev.subscriptionStatus, isSubscribed: false } } : null);
+        updateFetchedUser((prev) => prev ? { ...prev, subscriptionStatus: { ...prev.subscriptionStatus, isSubscribed: false, isVipMember: false } } : null);
       } else {
         await subscriptionsApi.subscribe(profileUser.id);
         updateFetchedUser((prev) => prev ? { ...prev, subscriptionStatus: { ...prev.subscriptionStatus, isSubscribed: true } } : null);
@@ -443,6 +443,13 @@ export default function Profile() {
     // Payment not wired yet — informational / pre-payment modal only.
     setVipPurchaseModalOpen(true);
   }, [navigate, vipState]);
+  /** «Add to VIP» of the search: the offer opens once the profile is known, and only without access. */
+  const openVip = location.state?.openVip === true && Boolean(profileUser);
+  useEffect(() => {
+    if (!openVip) return;
+    navigate(location.pathname, { replace: true, state: null });
+    if (!isOwnProfile && getOwnerVipEnabled(profileUser) && !getViewerIsVipMember(profileUser)) onAddToVip();
+  }, [openVip, isOwnProfile, location.pathname, navigate, onAddToVip, profileUser]);
   const onMyGifts = useCallback(() => navigate("/my-gifts"), [navigate]);
   const onGifts = useCallback(() => {
     if (!profileUser?.id) return;
@@ -575,12 +582,11 @@ export default function Profile() {
 
   if (!profileUser) return null;
 
-  // 4 стани профілю: owner | public | subscribed/friend | vip member
+  // 3 стани профілю: owner | public | subscribed/friend (VIP-підписник бачить той самий вигляд без замків)
   // Guest preview forces the public (non-friend) visitor layout.
   const isOwner = isOwnProfile && !isGuestPreview;
-  const isVipMember = !isGuestPreview && getViewerIsVipMember(profileUser);
   const isFriendOrSubscribed =
-    !isOwner && !isGuestPreview && isSubscribed && !isVipMember;
+    !isOwner && !isGuestPreview && (isSubscribed || getViewerIsVipMember(profileUser));
 
   const renderProfileContent = () => {
     if (isGuestPreview && guestPreviewUser) {
@@ -632,24 +638,6 @@ export default function Profile() {
           user={profileUser}
           loadSecondary={secondaryReady}
           onReport={onReport}
-        />
-      );
-    }
-    if (isVipMember) {
-      return (
-        <ProfileVisitorVip
-          user={profileUser}
-          activeLiveStream={activeProfileLiveStream}
-          onOpenLive={onOpenLive}
-          onUnsubscribe={handleSubscribe}
-          onVipChat={onWriteMessage}
-          onWriteMessage={onWriteMessage}
-          onGifts={onGifts}
-          onReport={onReport}
-          onBlock={onBlock}
-          onShowMoreFriends={onShowMoreFriendFriends}
-          onOpenUser={onOpenUser}
-          followingList={profileUser?.friends}
         />
       );
     }

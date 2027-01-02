@@ -8,7 +8,7 @@ import { authApi } from '../../services/auth';
 import { subscriptionsApi } from '../../services/subscriptionsApi';
 
 import { getProfileRouteHandle } from '../../utils/profileFriendNav';
-import { isUserVip } from '../../utils/isUserVip';
+import { getOwnerVipEnabled } from '../../utils/profileVipUi';
 import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 import { useUserSearch } from '../../hooks/useUserSearch';
 import { useAuthStore } from '../../zustand/useAuthStore';
@@ -546,7 +546,8 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
                           className="onlineStatus--onAvatar explore-content__cardOnlineDot"
                         />
 
-                        {isUserVip(user) && (
+                        {/* The same meaning as the VIP filter: VIP access to this profile is on. */}
+                        {getOwnerVipEnabled(user) && (
                           <span className="explore-content__vipBadge" aria-hidden="true">
                             {t("uiText.vip")}
                           </span>
@@ -590,9 +591,19 @@ export default function ExploreContent({ onBack, onOpenProfile }) {
                               ? t('explore.unsubscribe')
                               : t('explore.subscribe')}
                         </button>
-                        <button type="button" className="explore-content__btnSecondary">
-                          {t('explore.addToVip')}
-                        </button>
+                        {getOwnerVipEnabled(user) && (
+                          <button
+                            type="button"
+                            className="explore-content__btnSecondary"
+                            onClick={() => {
+                              const handle = getProfileRouteHandle(user);
+                              // The profile knows whether I already have access there.
+                              if (handle) navigate(`/profile/${handle}`, { state: { openVip: true } });
+                            }}
+                          >
+                            {t('explore.addToVip')}
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>

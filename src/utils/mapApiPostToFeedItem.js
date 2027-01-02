@@ -177,7 +177,15 @@ export function mapApiPostToFeedItem(p) {
         const order = Number.isFinite(m?.order) ? Number(m.order) : idx;
         // A protected VIP video comes with its picture; of other videos the picture is made from their address.
         const thumbnailUrl = typeof m?.thumbnailUrl === 'string' ? m.thumbnailUrl : '';
-        return url ? { url, type, order, ...(thumbnailUrl ? { thumbnailUrl } : {}) } : null;
+        if (!url) return null;
+        return {
+          ...(m.id ? { id: m.id } : {}),
+          url,
+          type,
+          order,
+          ...(thumbnailUrl ? { thumbnailUrl } : {}),
+          ...(m.vipOnly === true ? { vipOnly: true } : {}),
+        };
       })
       .filter(Boolean)
       .sort((a, b) => a.order - b.order);
@@ -212,6 +220,10 @@ export function mapApiPostToFeedItem(p) {
     authorId: authorId != null ? String(authorId) : null,
     /** Absent when the API did not say it: then the post is treated as not public. */
     visibility: p.visibility ?? null,
+    /** VIP content I have no access to: the server sent no text and no files. */
+    accessLocked: p.accessLocked === true,
+    /** Files of an open post that only VIP may see. */
+    lockedMedia: Array.isArray(p.media) ? p.media.filter((m) => m?.locked === true).length : 0,
     text: resolveFeedPostText(p),
     isRepost,
     originalPostId: originalPostId != null ? String(originalPostId) : null,

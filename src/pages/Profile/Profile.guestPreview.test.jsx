@@ -14,7 +14,6 @@ vi.mock('../../components/Users/Profile/ProfileHome/ProfileHeader', () => ({ def
 vi.mock('../../components/Users/Profile/ProfileHome/ProfileHome', () => ({ default: ({ user }) => <div data-testid="owner">{user.id}</div> }));
 vi.mock('../../components/Users/Profile/ProfileVisitorPublic/ProfileVisitorPublic', () => ({ default: ({ user, guestPreview }) => <div data-testid="public" data-guest={String(guestPreview)}>{user.id}:{user.friends?.[0]?.id}</div> }));
 vi.mock('../../components/Users/Profile/ProfileVisitorSubscribed/ProfileVisitorSubscribed', () => ({ default: ({ user }) => <div data-testid="subscribed">{user.id}</div> }));
-vi.mock('../../components/Users/Profile/ProfileVisitorVip/ProfileVisitorVip', () => ({ default: () => null }));
 vi.mock('../../components/Users/Profile/VipAccessInfoModal/VipAccessInfoModal', () => ({ default: () => null }));
 vi.mock('../../components/Users/Profile/ReportUserModal', () => ({ default: () => null }));
 vi.mock('../../components/PostFeed/DeletePostConfirmDialog', () => ({ default: () => null }));

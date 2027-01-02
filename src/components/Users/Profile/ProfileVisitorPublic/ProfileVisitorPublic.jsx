@@ -31,6 +31,13 @@ import { useAuthStore } from '../../../../zustand/useAuthStore';
 import '../ProfileHome/ProfileHome.scss';
 import './ProfileVisitorPublic.scss';
 
+/** My own VIP content in «view as a guest»: the same locks a guest gets from the server. */
+function asGuestSees(post) {
+  if (post.visibility === 'VIP') return { ...post, accessLocked: true };
+  const media = post.media.filter((item) => !item.vipOnly);
+  return { ...post, media, lockedMedia: post.media.length - media.length };
+}
+
 /**
  * Public (non-subscribed) visitor profile view.
  * Renders: visitor top section, tabs, subscribe/block/report/add-to-vip actions, friends preview, feed.
@@ -56,7 +63,7 @@ export default function ProfileVisitorPublic({
   const { t } = useTranslation();
   const navigate = useNavigate();
   const currentUserId = useAuthStore((state) => state.user?.id || state.user?._id || null);
-  const visitorTabs = useProfileTabs({ withLocks: true, user });
+  const visitorTabs = useProfileTabs();
   const [visitorTab, setVisitorTab] = useState('');
   const [viewImageUrl, setViewImageUrl] = useState(null);
   const touchAvatarUx = useTouchAvatarUx();
@@ -232,16 +239,8 @@ export default function ProfileVisitorPublic({
   const vipUi = useMemo(() => getVipButtonUi({ isSubscribed: false, user }), [user]);
 
   const handleVipClick = () => {
-    if (vipUi.mode === 'purchase') {
-      onAddToVip?.();
-      return;
-    }
-    if (guestPreview) {
-      // Still informational for "view as guest" — no payment / no toast.
-      setVipModalOpen(true);
-      return;
-    }
-    setVipModalOpen(true);
+    if (vipUi.mode === 'purchase' && !guestPreview) onAddToVip?.();
+    else setVipModalOpen(true);
   };
 
   return (
@@ -514,19 +513,10 @@ export default function ProfileVisitorPublic({
               type="button"
               role="tab"
               aria-selected={visitorTab === tab.id}
-              aria-disabled={tab.locked}
-              className={`ph-visitor-tabs__tab${visitorTab === tab.id ? ' is-active' : ''}${tab.locked ? ' is-locked' : ''}`}
-              onClick={() => !tab.locked && openVisitorTab(tab.id)}
+              className={`ph-visitor-tabs__tab${visitorTab === tab.id ? ' is-active' : ''}`}
+              onClick={() => openVisitorTab(tab.id)}
             >
               <span>{tab.label}</span>
-              {tab.locked && (
-                <img
-                  src={profileIcons.lockBlack}
-                  alt=""
-                  className="ph-visitor-tabs__lock"
-                  aria-hidden
-                />
-              )}
             </button>
           ))}
         </section>
@@ -613,7 +603,7 @@ export default function ProfileVisitorPublic({
         </section>
 
         <ProfilePostsFeed
-          feedPosts={feedPosts}
+          feedPosts={guestPreview ? feedPosts.map(asGuestSees) : feedPosts}
           feedLoading={feedLoading}
           feedError={feedError}
           feedActions={feedActions}
@@ -621,6 +611,7 @@ export default function ProfileVisitorPublic({
           titleName={titleName}
           onViewProfileAvatar={() => setViewImageUrl(displayAvatar)}
           readOnly={guestPreview}
+          onGetVip={handleVipClick}
         />
       </div>
 
@@ -678,7 +669,7 @@ export default function ProfileVisitorPublic({
       <VipAccessInfoModal
         isOpen={vipModalOpen}
         onClose={() => setVipModalOpen(false)}
-        variant="info"
+        variant={vipUi.mode === 'purchase' ? 'purchase' : 'info'}
       />
     </div>
   );

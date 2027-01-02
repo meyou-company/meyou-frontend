@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { videosApi } from "../../services/videosApi";
+import { audiencePayload } from "../../services/vipContentApi";
+import AudiencePicker from "../AudiencePicker/AudiencePicker";
 import {
   generateVideoThumbnailFromFile,
   getVideoDurationSeconds,
@@ -37,7 +39,7 @@ export default function VideoUploadModal({ isOpen, onClose, onCreated }) {
   const [thumbnailPreviewUrl, setThumbnailPreviewUrl] = useState("");
   const [isPublishing, setIsPublishing] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(null);
-  const [visibility, setVisibility] = useState("PUBLIC");
+  const [visibility, setVisibility] = useState("DEFAULT");
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -81,7 +83,7 @@ export default function VideoUploadModal({ isOpen, onClose, onCreated }) {
     setThumbnailPreviewUrl("");
     setIsPublishing(false);
     setUploadProgress(null);
-    setVisibility("PUBLIC");
+    setVisibility("DEFAULT");
   };
 
   const handleClose = () => {
@@ -210,15 +212,13 @@ export default function VideoUploadModal({ isOpen, onClose, onCreated }) {
         if (trimmedLocation) payload.location = trimmedLocation;
       }
 
-      if (ownerVipEnabled && visibility === "VIP") {
-        payload.visibility = "VIP";
-      } else {
-        payload.visibility = "PUBLIC";
-      }
+      Object.assign(payload, audiencePayload(ownerVipEnabled ? visibility : "DEFAULT"));
 
       const created = await videosApi.create(payload);
 
-      toast.success(t("videoUi.added"));
+      toast.success(t("videoUi.added"), {
+        description: created?.visibility === "VIP" ? t("vipContent.publishedVip") : undefined,
+      });
       onCreated?.(created);
       handleClose();
     } catch (err) {
@@ -317,35 +317,12 @@ export default function VideoUploadModal({ isOpen, onClose, onCreated }) {
           </div>
 
           {ownerVipEnabled ? (
-            <fieldset className="videoUploadModal__visibility" disabled={isPublishing}>
-              <legend className="videoUploadModal__visibilityLegend">
-                {t("profile.photos.visibilityLabel")}
-              </legend>
-              <label className="videoUploadModal__visibilityOption">
-                <input
-                  type="radio"
-                  name="video-visibility"
-                  value="PUBLIC"
-                  checked={visibility === "PUBLIC"}
-                  onChange={() => setVisibility("PUBLIC")}
-                />
-                <span>
-                  {t("profile.photos.visibilityPublic")}
-                </span>
-              </label>
-              <label className="videoUploadModal__visibilityOption">
-                <input
-                  type="radio"
-                  name="video-visibility"
-                  value="VIP"
-                  checked={visibility === "VIP"}
-                  onChange={() => setVisibility("VIP")}
-                />
-                <span>
-                  {t("profile.photos.visibilityVip")}
-                </span>
-              </label>
-            </fieldset>
+            <AudiencePicker
+              block="videoUploadModal"
+              value={visibility}
+              disabled={isPublishing}
+              onChange={setVisibility}
+            />
           ) : null}
 
           <div className="videoUploadModal__field">

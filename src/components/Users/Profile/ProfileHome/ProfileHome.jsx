@@ -12,6 +12,7 @@ import { getApiErrorCode, getApiErrorMessage } from "../../../../utils/getApiErr
 import { isPostFullTextTooLong } from "../../../../utils/postText";
 import { authApi } from "../../../../services/auth";
 import { postsApi } from "../../../../services/postsApi";
+import { audiencePayload } from "../../../../services/vipContentApi";
 import { createPostOnce, snapshotMyPostIds } from "../../../../utils/postCreateRecovery";
 import { storiesApi } from "../../../../services/storiesApi";
 import {
@@ -106,6 +107,7 @@ export default function ProfileHome({
   const postVideoMediaInputRef = useRef(null);
 
   const [newPostText, setNewPostText] = useState("");
+  const [postAudience, setPostAudience] = useState("DEFAULT");
   const [postLocation, setPostLocation] = useState("");
   const [isDetectingLocation, setIsDetectingLocation] = useState(false);
   const [postMediaFiles, setPostMediaFiles] = useState([]);
@@ -479,7 +481,7 @@ export default function ProfileHome({
         fullText: trimmedText || "\u200B",
         media,
         location: locationName || undefined,
-        visibility: "PUBLIC",
+        ...audiencePayload(user?.vipEnabled ? postAudience : "DEFAULT"),
       };
       // Duplicate guard after a lost response (best effort, not idempotency): postCreateRecovery.js.
       const created = profileUserId
@@ -519,7 +521,10 @@ export default function ProfileHome({
         }
       }
 
-      toast.success(t('posts.toast.published'));
+      toast.success(t('posts.toast.published'), {
+        description: created?.visibility === "VIP" ? t('vipContent.publishedVip') : undefined,
+      });
+      setPostAudience("DEFAULT");
       setNewPostText("");
       setPostLocation("");
       postMediaFiles.forEach((f) => {
@@ -1075,6 +1080,9 @@ export default function ProfileHome({
             (Boolean(newPostText.trim()) || postMediaFiles.length > 0) &&
             !isPostFullTextTooLong(newPostText)
           }
+          showVisibilityPicker={user?.vipEnabled === true}
+          visibility={postAudience}
+          onVisibilityChange={setPostAudience}
         />
       )}
 

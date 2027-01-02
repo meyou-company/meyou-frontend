@@ -123,7 +123,12 @@ export default function VipAccessInfoModal({
         <p id={descId} className="vipAccessModal__body">
           {body}
         </p>
-        {variant === 'purchase' ? <VipPrice /> : null}
+        {variant === 'purchase' ? (
+          <>
+            <VipPrice />
+            <p className="vipAccessModal__body vipAccessModal__body--secondary">{t('vipContent.term')}</p>
+          </>
+        ) : null}
         <button
           type="button"
           className="vipAccessModal__btn"

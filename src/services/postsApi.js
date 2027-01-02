@@ -1,4 +1,5 @@
 import { api, apiPath } from './api';
+import { withoutUnknownField } from './vipContentApi';
 import { conversationsApi } from './conversationsApi';
 import { buildPostShareUrl } from '../utils/postShareUrl';
 import { i18n } from '../i18n';
@@ -173,10 +174,10 @@ export const postsApi = {
   },
 
   /** One page of an author's posts (newest first). Errors are not hidden: 403 / 404 mean the profile is unavailable. */
-  async listByAuthorPage(authorId, { page = 1, limit = 20 } = {}) {
-    const { data } = await api.get(`/posts/users/${encodeURIComponent(authorId)}/posts`, {
-      params: { page, limit },
-    });
+  async listByAuthorPage(authorId, { page = 1, limit = 20, view } = {}) {
+    const { data } = await withoutUnknownField({ page, limit, view }, 'view', (params) =>
+      api.get(`/posts/users/${encodeURIComponent(authorId)}/posts`, { params }),
+    );
     const items = extractPostsList(data);
     const total = Number(data?.total ?? data?.meta?.total);
     return { items, hasMore: Number.isFinite(total) ? page * limit < total : items.length >= limit };
@@ -224,16 +225,17 @@ export const postsApi = {
     return data;
   },
 
-  async create({ fullText, media = [], location, originalPostId, visibility = 'PUBLIC' }) {
+  async create({ fullText, media = [], location, originalPostId, visibility = 'PUBLIC', openToAll }) {
     const payload = {
       fullText: fullText?.trim() || '',
       media: Array.isArray(media) ? media : [],
       location: location || undefined,
       originalPostId: originalPostId || undefined,
       visibility,
+      openToAll,
     };
 
-    const { data } = await api.post('/posts', payload);
+    const { data } = await withoutUnknownField(payload, 'openToAll', (body) => api.post('/posts', body));
     return data;
   },
 

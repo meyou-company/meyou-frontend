@@ -95,7 +95,7 @@ export function getVipButtonUi({ isSubscribed, user }) {
     };
   }
 
-  if (!isSubscribed) {
+  if (!isSubscribed && !vipEnabled) {
     return {
       vipEnabled,
       isVipMember: false,

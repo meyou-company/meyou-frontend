@@ -19,6 +19,8 @@ export function PostFeedActionMenu({
   onDelete,
   onRemoveFromFeed,
   onReport,
+  /** { label, run } — who may see my post. */
+  vipAction = null,
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -78,6 +80,22 @@ export function PostFeedActionMenu({
                 ✏️
               </span>
               {t('posts.menu.edit')}
+            </button>
+          )}
+          {vipAction && (
+            <button
+              type="button"
+              className="postFeedMenuItem"
+              role="menuitem"
+              onClick={() => {
+                setOpen(false);
+                vipAction.run();
+              }}
+            >
+              <span className="postFeedMenuItem__icon" aria-hidden="true">
+                🔒
+              </span>
+              {vipAction.label}
             </button>
           )}
           {canRemoveFromFeed && (
@@ -152,6 +170,7 @@ export default function PostCardHeader({
   onRemoveFromFeedRequest,
   /** Id of the post this card stands for (a repost: the repost itself), when the viewer may report it. */
   reportPostId = null,
+  vipAction = null,
   variant = 'profile',
 }) {
   const { t } = useTranslation();
@@ -217,6 +236,7 @@ export default function PostCardHeader({
           onRemoveFromFeed={onRemoveFromFeedRequest ?? onDeleteRequest}
           canReport={Boolean(reportPostId)}
           onReport={() => setReportOpen(true)}
+          vipAction={vipAction}
         />
         {locationText ? (
           <div className="postCardHeader__location">

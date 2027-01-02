@@ -50,7 +50,7 @@ export function useProfilePhotos(userId) {
         const fresh = [];
         let hasMore = true;
         for (let i = 0; i < MAX_PAGES_PER_LOAD && hasMore && !fresh.length; i += 1) {
-          const res = await postsApi.listByAuthorPage(userId, { page, limit: PAGE_SIZE });
+          const res = await postsApi.listByAuthorPage(userId, { page, limit: PAGE_SIZE, view: "photos" });
           if (!live()) return;
           fresh.push(...res.items.flatMap(photosOfPost));
           hasMore = res.hasMore;

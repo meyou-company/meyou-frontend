@@ -50,6 +50,9 @@ export function mapApiVideoToCard(video) {
     comments: formatVideoCount(video.commentsCount),
 
     videoUrl: video.videoUrl,
+    visibility: video.visibility ?? null,
+    /** VIP only, and I have no access: no address, title or picture came. */
+    locked: video.accessLocked === true,
 
     title: video.title || '',
     description: video.description || '',

@@ -1039,7 +1039,7 @@
       "infoTitle": "VIP access",
       "infoBody": "VIP is an extra paid access that the profile owner can enable in their settings. Once enabled, VIP can unlock private messaging, special photos and videos.\n\nVIP is not enabled for this profile yet. You can simply follow the profile.",
       "purchaseTitle": "VIP access",
-      "purchaseBody": "The profile owner has enabled VIP. After purchase you will get private chat and VIP content (photos, videos).\n\nPayment will be available soon.",
+      "purchaseBody": "The profile owner has enabled VIP. After purchase you will get:\n• private messages, audio and video calls;\n• replies to Stories;\n• VIP-only posts, photos and videos.\n\nPayment will be available soon.",
       "price": "One-time payment: {{price}}",
       "gotIt": "Got it",
       "activeStatus": "VIP active",
@@ -1756,27 +1756,8 @@
     "privacy": {
       "title": "Privacy",
       "subtitle": "Control who can see your information",
-      "saved": "Settings saved",
-      "saveError": "Could not save settings",
-      "loading": "Loading…",
-      "items": {
-        "profilePublic": {
-          "title": "Public profile",
-          "desc": "Other users can view your profile"
-        },
-        "showOnline": {
-          "title": "Online status",
-          "desc": "Show when you are online"
-        },
-        "allowMessages": {
-          "title": "Messages",
-          "desc": "Allow messages from people you do not follow"
-        },
-        "searchVisible": {
-          "title": "Search",
-          "desc": "Show profile in search results"
-        }
-      }
+      "soonTitle": "Coming soon",
+      "soonBody": "You will be able to set the visibility of your profile, online status, messages and search in future updates."
     },
     "vipAccess": {
       "title": "VIP access",
@@ -2233,7 +2214,11 @@
     "VIP_ACCESS_NOT_FOUND": "VIP access not found",
     "VIP_MEDIA_UNAVAILABLE": "The VIP file could not be protected. Try publishing again a little later.",
     "VIP_ACCESS_STATE": "The access has already changed. Refresh the page.",
-    "VIP_APPEAL_UNAVAILABLE": "This decision cannot be appealed now: an appeal is already being reviewed, or there is no decision."
+    "VIP_APPEAL_UNAVAILABLE": "This decision cannot be appealed now: an appeal is already being reviewed, or there is no decision.",
+    "VIP_CONTENT_LIMIT_REACHED": "You have already opened the maximum number you set. Close another item or raise the number in the VIP access settings.",
+    "VIP_CONTENT_LIMIT_REQUIRED": "Enter a number from 1 to 200.",
+    "VIP_CONTENT_ITEM_NOT_FOUND": "The item was not found. Refresh the page.",
+    "VIP_NOT_ENABLED": "First turn on VIP access to your profile."
   },
   "gifts": {
     "title": "Gifts",
@@ -4519,5 +4504,78 @@
     "appealOpen": "Your appeal is being reviewed",
     "purchaseAllowed": "You can buy VIP access again.",
     "blockHint": "If this person paid for VIP access to your profile, they will still see your VIP and public posts, but cannot write, call, comment or react. Report a violation to the administration."
+  },
+  "vipContent": {
+    "title": "What people without VIP see",
+    "subtitle": "Choose separately for posts, photos and videos. Messages, calls and replies to Stories stay VIP only.",
+    "kind": {
+      "posts": "Posts",
+      "photos": "Photos",
+      "videos": "Videos"
+    },
+    "open": "Open: {{open}} of {{total}}",
+    "mode": {
+      "ALL": "Everything open",
+      "NONE": "Everything closed",
+      "LIMIT": "Only a certain number",
+      "SELECTED": "Only selected"
+    },
+    "hint": {
+      "UNSET": "Now every item has the visibility you chose when publishing it.",
+      "ALL": "New items will also be open to everyone.",
+      "NONE": "New items will also be VIP only.",
+      "LIMIT": "No more than {{limit}}. You choose what to open. New items stay closed until you open them.",
+      "SELECTED": "You choose what to open. New items stay closed until you open them."
+    },
+    "about": {
+      "posts": "Photos and videos inside posts have their own settings below.",
+      "photos": "An open photo of a closed post is seen only in “Photos”, without the text of the post.",
+      "videos": "A video inside a closed post is closed together with it."
+    },
+    "vipOff": "VIP access is off. Closed items stay closed, but you can open them.",
+    "choose": "Choose items",
+    "exposed": "Closed items that used to be open: {{count}}. LUNMEYO no longer shows them, but anyone who saved the direct address of a file may still open it. To close a file reliably, delete the item and upload it again as VIP only.",
+    "exposedOne": "The file used to be open: anyone who saved its direct address may still open it. To protect it reliably, delete the item and upload it again as VIP only.",
+    "confirm": {
+      "ALL": {
+        "title": "Open everything?",
+        "body": "Everyone will be able to see all closed items of this section."
+      },
+      "NONE": {
+        "title": "Close everything?",
+        "body": "Only you and your VIP subscribers will see the items of this section."
+      },
+      "yes": "Confirm"
+    },
+    "saved": "Settings saved",
+    "loadError": "Could not load the settings",
+    "picker": {
+      "limit": "How many items to open",
+      "selected": "Selected: {{count}}",
+      "selectedOf": "Selected: {{count}} of {{limit}}",
+      "tooMany": "Too many are selected. Deselect some or raise the number.",
+      "clear": "Deselect all",
+      "empty": "Nothing here yet",
+      "more": "Show more",
+      "closedByPost": "Closed together with the post",
+      "noText": "No text"
+    },
+    "audience": {
+      "DEFAULT": "By my VIP settings",
+      "PUBLIC": "Everyone",
+      "VIP": "VIP only"
+    },
+    "publishedVip": "Only you and your VIP subscribers will see it.",
+    "makePublic": "Open to everyone",
+    "makeVip": "Make VIP only",
+    "nowPublic": "Everyone can see it now",
+    "nowVip": "Only VIP can see it now",
+    "locked": {
+      "post": "This post is VIP only",
+      "photo": "VIP-only photo",
+      "video": "VIP-only video",
+      "media": "Photos and videos for VIP only: {{count}}"
+    },
+    "term": "Access lasts while you follow this profile. If you unfollow, VIP access ends, and a new one needs a new payment."
   }
 }

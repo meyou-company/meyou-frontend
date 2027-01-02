@@ -5,6 +5,7 @@ import { mapApiPostToFeedItem } from "../utils/mapApiPostToFeedItem";
 import { getApiErrorMessage } from "../utils/getApiErrorMessage";
 import { applyPersistedLikes } from "../utils/postLikePersistence";
 import { sortPostsByNewest } from "../utils/repostFeed";
+import { hasVipOnly } from "../utils/feedCache";
 import { dedupeAsync } from "../utils/dedupeAsync";
 import { useAuthStore } from "../zustand/useAuthStore";
 import { usePostFeedActions } from "./usePostFeedActions";
@@ -27,6 +28,7 @@ const cacheable = (posts, authorId, viewerId) =>
     : posts.filter(
         (post) =>
           post?.visibility === "PUBLIC" &&
+          !hasVipOnly(post) &&
           (!post.originalPost || post.originalPost.visibility === "PUBLIC")
       );
 

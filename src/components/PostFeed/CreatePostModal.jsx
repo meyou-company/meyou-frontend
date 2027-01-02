@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import profileIcons from "../../constants/profileIcons";
+import AudiencePicker from "../AudiencePicker/AudiencePicker";
 import EmojiPickerButton from "../EmojiPicker/EmojiPickerButton";
 import LunmeyoDraftChips from "../Lunmeyo/LunmeyoDraftChips";
 import {
@@ -95,7 +96,7 @@ export default function CreatePostModal({
   onClose,
   canPublish = false,
   showVisibilityPicker = false,
-  visibility = "PUBLIC",
+  visibility = "DEFAULT",
   onVisibilityChange,
 }) {
   const { t } = useTranslation();
@@ -265,31 +266,12 @@ export default function CreatePostModal({
           </div>
 
           {showVisibilityPicker ? (
-            <fieldset className="createPostModal__visibility" disabled={isPublishing}>
-              <legend className="createPostModal__visibilityLegend">
-                {t('profile.photos.visibilityLabel')}
-              </legend>
-              <label className="createPostModal__visibilityOption">
-                <input
-                  type="radio"
-                  name="post-visibility"
-                  value="PUBLIC"
-                  checked={visibility === "PUBLIC"}
-                  onChange={() => onVisibilityChange?.("PUBLIC")}
-                />
-                <span>{t('profile.photos.visibilityPublic')}</span>
-              </label>
-              <label className="createPostModal__visibilityOption">
-                <input
-                  type="radio"
-                  name="post-visibility"
-                  value="VIP"
-                  checked={visibility === "VIP"}
-                  onChange={() => onVisibilityChange?.("VIP")}
-                />
-                <span>{t('profile.photos.visibilityVip')}</span>
-              </label>
-            </fieldset>
+            <AudiencePicker
+              block="createPostModal"
+              value={visibility}
+              disabled={isPublishing}
+              onChange={onVisibilityChange}
+            />
           ) : null}
 
           <input

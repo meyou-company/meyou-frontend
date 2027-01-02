@@ -58,10 +58,18 @@ export function readFirstPageFeedCache(viewerId) {
   }
 }
 
+/** VIP content of someone else can be closed to me at any moment: it is not kept in this browser. */
+export const hasVipOnly = (post) =>
+  [post, post?.originalPost].some(
+    (p) => p?.visibility === 'VIP' || (p?.media ?? []).some((m) => m?.vipOnly),
+  );
+
 export function writeFirstPageFeedCache(posts, viewerId) {
   if (typeof window === 'undefined') return;
   try {
-    const valid = filterValidFeedPosts(posts);
+    const valid = filterValidFeedPosts(posts).filter(
+      (post) => !hasVipOnly(post) || String(post.authorId ?? post.author?.id) === String(viewerId),
+    );
     if (!valid.length) {
       window.localStorage.removeItem(FIRST_PAGE_FEED_CACHE_KEY);
       return;

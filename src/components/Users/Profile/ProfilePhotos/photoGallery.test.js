@@ -49,12 +49,29 @@ describe("photoMonths", () => {
 });
 
 describe("photosOfPost", () => {
-  it("takes photos only: no videos, reposts, locked or hidden media", () => {
+  it("takes photos only: no videos, reposts or media without an address", () => {
     const media = [image("a", 0), { url: "v", type: "VIDEO", order: 1 }, { url: null, order: 2 }];
     expect(photosOfPost(post({ media })).map((p) => p.url)).toEqual(["a"]);
     expect(photosOfPost(post({ media, originalPostId: "x" }))).toEqual([]);
-    expect(photosOfPost(post({ media, accessLocked: true }))).toEqual([]);
     expect(photosOfPost(post({ imageUrl: "old" })).map((p) => p.url)).toEqual(["old"]);
+  });
+
+  it("shows closed photos as locks in their places, without an address", () => {
+    const media = [
+      { id: "m1", type: "IMAGE", url: null, locked: true, order: 0 },
+      { ...image("a", 1), id: "m2", vipOnly: true },
+      { id: "m3", type: "VIDEO", url: null, locked: true, order: 2 },
+    ];
+    const list = photosOfPost(post({ media }));
+    expect(list.map((p) => [Boolean(p.locked), p.url, p.mediaId, p.vip])).toEqual([
+      [true, undefined, undefined, undefined],
+      [false, "a", "m2", true],
+    ]);
+  });
+
+  it("keeps an open photo of a closed post, marked as such", () => {
+    const [photo] = photosOfPost(post({ accessLocked: true, visibility: "VIP", media: [{ ...image("a", 0), id: "m1" }] }));
+    expect(photo).toMatchObject({ url: "a", postLocked: true });
   });
 
   it("gives the same photo added twice different ids", () => {

@@ -7,25 +7,41 @@ const PLAIN_BETWEEN = 3;
 /** Columns by the width of the gallery itself (phone / tablet / desktop), the same steps as in the mobile app. */
 export const columnsFor = (width) => (width < 600 ? 3 : width < 900 ? 4 : 5);
 
-/** The photos a post adds to its author's gallery; reposts, locked items and videos add none. */
+/**
+ * The photos a post adds to its author's gallery; reposts and videos add none. A photo I have no access to is a lock
+ * without an address; an open photo of a closed post has no text, likes or link of its own (`postLocked`).
+ */
 export function photosOfPost(post) {
   const mapped = mapApiPostToFeedItem(post);
-  if (!mapped?.id || mapped.isRepost || post.accessLocked) return [];
+  if (!mapped?.id || mapped.isRepost) return [];
+  const base = {
+    type: "post",
+    postId: mapped.id,
+    post,
+    postLocked: mapped.accessLocked,
+    createdAt: mapped.createdAt,
+  };
+  const locked = (post.media ?? []).flatMap((item, at) =>
+    item?.locked && item.type === "IMAGE"
+      ? { ...base, id: `${mapped.id}:locked:${item.id ?? at}`, locked: true, order: item.order ?? at }
+      : [],
+  );
   const seen = new Map();
-  return mapped.media.flatMap((item) => {
+  const open = mapped.media.flatMap((item) => {
     if (item.type !== "IMAGE") return [];
     const copy = seen.get(item.url) ?? 0;
     seen.set(item.url, copy + 1);
     return {
+      ...base,
       id: `${mapped.id}:${item.url}${copy ? `:${copy}` : ""}`,
-      type: "post",
       url: item.url,
-      postId: mapped.id,
-      post,
-      visibility: String(post.visibility || "PUBLIC").toUpperCase(),
-      createdAt: mapped.createdAt,
+      order: item.order,
+      // The single picture of an old post has the id of the post.
+      mediaId: item.id ?? mapped.id,
+      vip: item.vipOnly === true,
     };
   });
+  return [...open, ...locked].sort((a, b) => a.order - b.order);
 }
 
 export const avatarPhoto = (url) => (url ? { id: "avatar", type: "avatar", url } : null);

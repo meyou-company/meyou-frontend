@@ -12,6 +12,8 @@ import DeletePostConfirmDialog from '../PostFeed/DeletePostConfirmDialog';
 import VideoCardThumbnail from './VideoCardThumbnail';
 import VideoPlayerModal from './VideoPlayerModal';
 import VideoUploadModal from './VideoUploadModal';
+import VipLock from '../VipLock/VipLock';
+import { getOwnerVipEnabled } from '../../utils/profileVipUi';
 import './Video.scss';
 import Header from '../Navigation/Header';
 
@@ -65,6 +67,7 @@ const Video = () => {
   const [selectedVideo, setSelectedVideo] = useState(null);
   const [saveLoadingId, setSaveLoadingId] = useState(null);
   const [likeLoadingId, setLikeLoadingId] = useState(null);
+  const [vipLoadingId, setVipLoadingId] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [isDeletingVideo, setIsDeletingVideo] = useState(false);
   const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 1024);
@@ -161,7 +164,9 @@ const Video = () => {
     return () => clearTimeout(timer);
   }, [activeTab, authorId, searchQuery, showAll, isAuthed, refreshKey]);
 
-  const displayedVideos = useMemo(() => (showAll ? videos : videos.slice(0, 5)), [videos, showAll]);
+  const shownVideos = useMemo(() => (showAll ? videos : videos.slice(0, 5)), [videos, showAll]);
+  /** What the player goes through: locked videos have nothing to play. */
+  const displayedVideos = useMemo(() => shownVideos.filter((video) => !video.locked), [shownVideos]);
 
   useEffect(() => {
     if (!selectedVideo?.id) return;
@@ -346,6 +351,34 @@ const Video = () => {
     [isAuthed, currentUser?.id]
   );
 
+  const canChangeVip = (video) =>
+    isOwnVideo(video) &&
+    (video.visibility === 'VIP' || (video.visibility === 'PUBLIC' && getOwnerVipEnabled(currentUser)));
+
+  const handleToggleVip = async (e, video) => {
+    e.stopPropagation();
+    const makePublic = video.visibility === 'VIP';
+    setVipLoadingId(video.id);
+    try {
+      const saved = await videosApi.update(video.id, { visibility: makePublic ? 'PUBLIC' : 'VIP' });
+      const [card] = mapApiVideosToCards([saved]);
+      setVideos((prev) =>
+        prev.map((item) =>
+          item.id === video.id
+            ? { ...item, visibility: card.visibility, videoUrl: card.videoUrl, thumbnailUrl: card.thumbnailUrl }
+            : item
+        )
+      );
+      toast.success(t(makePublic ? 'vipContent.nowPublic' : 'vipContent.nowVip'), {
+        description: makePublic ? undefined : t('vipContent.exposedOne'),
+      });
+    } catch (err) {
+      toast.error(getApiErrorMessage(err));
+    } finally {
+      setVipLoadingId(null);
+    }
+  };
+
   const requestDeleteVideo = (e, video) => {
     e?.stopPropagation?.();
 
@@ -508,13 +541,22 @@ const Video = () => {
 
         {!loading && error && <p className="video__status video__status--error">{error}</p>}
 
-        {!loading && !error && displayedVideos.length === 0 && (
+        {!loading && !error && shownVideos.length === 0 && (
           <p className="video__status video__status--empty">{t("videoUi.empty")}</p>
         )}
 
-        {!loading && !error && displayedVideos.length > 0 && (
+        {!loading && !error && shownVideos.length > 0 && (
           <div className="video__grid">
-            {displayedVideos.map((video) => (
+            {shownVideos.map((video) => video.locked ? (
+              <div key={video.id} className="video-card">
+                <div className="video-card__media">
+                  <VipLock tile label={t('vipContent.locked.video')} />
+                </div>
+                <div className="video-card__info">
+                  <p className="video-card__name">{video.name}</p>
+                </div>
+              </div>
+            ) : (
               <div
                 key={video.id}
                 className="video-card"
@@ -549,6 +591,20 @@ const Video = () => {
                           alt=""
                           className="video-card__deleteIcon"
                         />
+                      </button>
+                    )}
+
+                    {canChangeVip(video) && (
+                      <button
+                        type="button"
+                        className={`video-card__vip${video.visibility === 'VIP' ? ' is-vip' : ''}`}
+                        onClick={(e) => handleToggleVip(e, video)}
+                        disabled={vipLoadingId === video.id}
+                        aria-label={t(video.visibility === 'VIP' ? 'vipContent.makePublic' : 'vipContent.makeVip')}
+                        title={t(video.visibility === 'VIP' ? 'vipContent.makePublic' : 'vipContent.makeVip')}
+                      >
+                        <img src={profileIcons.lockBlack} alt="" />
+                        {video.visibility === 'VIP' ? <span>{t('uiText.vip')}</span> : null}
                       </button>
                     )}
 

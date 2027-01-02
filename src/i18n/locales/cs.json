@@ -476,7 +476,7 @@
       "infoTitle": "VIP přístup",
       "infoBody": "VIP je placený přístup navíc, který si majitel profilu může zapnout v nastavení. Po zapnutí může VIP odemknout soukromé zprávy a speciální fotografie a videa.\n\nTento profil zatím VIP nemá zapnuté. Profil můžete jednoduše sledovat.",
       "purchaseTitle": "VIP přístup",
-      "purchaseBody": "Majitel profilu zapnul VIP. Po zakoupení získáte soukromý chat a VIP obsah (fotografie, videa).\n\nPlatba bude brzy k dispozici.",
+      "purchaseBody": "Majitel profilu zapnul VIP. Po zakoupení získáte:\n• soukromé zprávy, hlasové a video hovory;\n• odpovědi na Stories;\n• příspěvky, fotky a videa jen pro VIP.\n\nPlatba bude brzy k dispozici.",
       "price": "Jednorázová platba: {{price}}",
       "gotIt": "Rozumím",
       "activeStatus": "VIP aktivní",
@@ -1193,27 +1193,8 @@
     "privacy": {
       "title": "Soukromí",
       "subtitle": "Určete, kdo uvidí vaše údaje",
-      "saved": "Nastavení bylo uloženo",
-      "saveError": "Nastavení se nepodařilo uložit",
-      "loading": "Načítání…",
-      "items": {
-        "profilePublic": {
-          "title": "Veřejný profil",
-          "desc": "Ostatní uživatelé mohou zobrazit váš profil"
-        },
-        "showOnline": {
-          "title": "Stav online",
-          "desc": "Zobrazovat, kdy jste online"
-        },
-        "allowMessages": {
-          "title": "Zprávy",
-          "desc": "Povolit zprávy od lidí, které nesledujete"
-        },
-        "searchVisible": {
-          "title": "Vyhledávání",
-          "desc": "Zobrazovat profil ve výsledcích vyhledávání"
-        }
-      }
+      "soonTitle": "Již brzy",
+      "soonBody": "Viditelnost profilu, stavu online, zpráv a vyhledávání bude možné nastavit v příštích aktualizacích."
     },
     "vipAccess": {
       "title": "VIP přístup",
@@ -1670,7 +1651,11 @@
     "VIP_ACCESS_NOT_FOUND": "VIP přístup nenalezen",
     "VIP_MEDIA_UNAVAILABLE": "VIP soubor se nepodařilo ochránit. Zkuste ho zveřejnit o něco později.",
     "VIP_ACCESS_STATE": "Stav přístupu se už změnil. Obnovte stránku.",
-    "VIP_APPEAL_UNAVAILABLE": "Proti rozhodnutí se teď nelze odvolat: odvolání se už posuzuje, nebo žádné rozhodnutí není."
+    "VIP_APPEAL_UNAVAILABLE": "Proti rozhodnutí se teď nelze odvolat: odvolání se už posuzuje, nebo žádné rozhodnutí není.",
+    "VIP_CONTENT_LIMIT_REACHED": "Už máte otevřený nejvyšší počet, který jste nastavili. Zavřete jinou položku, nebo zvyšte počet v nastavení VIP přístupu.",
+    "VIP_CONTENT_LIMIT_REQUIRED": "Zadejte počet od 1 do 200.",
+    "VIP_CONTENT_ITEM_NOT_FOUND": "Položka nebyla nalezena. Obnovte stránku.",
+    "VIP_NOT_ENABLED": "Nejprve zapněte VIP přístup ke svému profilu."
   },
   "gifts": {
     "loadMore": "Načíst další",
@@ -4534,5 +4519,78 @@
     "appealOpen": "Vaše odvolání se posuzuje",
     "purchaseAllowed": "VIP přístup si můžete znovu pořídit.",
     "blockHint": "Pokud tento člověk zaplatil VIP přístup k vašemu profilu, dál uvidí vaše VIP a veřejné příspěvky, ale nebude moci psát, volat, komentovat ani reagovat. Porušení pravidel nahlaste administraci."
+  },
+  "vipContent": {
+    "title": "Co vidí lidé bez VIP",
+    "subtitle": "Vyberte zvlášť pro příspěvky, fotky a videa. Zprávy, hovory a odpovědi na Stories zůstávají jen pro VIP.",
+    "kind": {
+      "posts": "Příspěvky",
+      "photos": "Fotky",
+      "videos": "Videa"
+    },
+    "open": "Otevřeno: {{open}} z {{total}}",
+    "mode": {
+      "ALL": "Vše otevřené",
+      "NONE": "Vše zavřené",
+      "LIMIT": "Jen určitý počet",
+      "SELECTED": "Jen vybrané"
+    },
+    "hint": {
+      "UNSET": "Nyní má každá položka viditelnost, kterou jste zvolili při zveřejnění.",
+      "ALL": "Nové položky budou také otevřené pro všechny.",
+      "NONE": "Nové položky také uvidí jen VIP.",
+      "LIMIT": "Nejvýše {{limit}}. Sami vybíráte, co otevřít. Nové položky zůstanou zavřené, dokud je neotevřete.",
+      "SELECTED": "Sami vybíráte, co otevřít. Nové položky zůstanou zavřené, dokud je neotevřete."
+    },
+    "about": {
+      "posts": "Fotky a videa v příspěvcích mají vlastní nastavení níže.",
+      "photos": "Otevřená fotka ze zavřeného příspěvku je vidět jen v sekci „Fotky“, bez textu příspěvku.",
+      "videos": "Video v zavřeném příspěvku je zavřené spolu s ním."
+    },
+    "vipOff": "VIP přístup je vypnutý. Zavřené položky zůstávají zavřené, ale můžete je otevřít.",
+    "choose": "Vybrat položky",
+    "exposed": "Zavřené položky, které byly dříve otevřené: {{count}}. LUNMEYO je už nezobrazuje, ale kdo si uložil přímou adresu souboru, může ho stále otevřít. Chcete-li soubor spolehlivě zavřít, položku smažte a nahrajte ji znovu jen pro VIP.",
+    "exposedOne": "Soubor byl dříve otevřený: kdo si uložil jeho přímou adresu, může ho stále otevřít. Pro spolehlivou ochranu položku smažte a nahrajte ji znovu jen pro VIP.",
+    "confirm": {
+      "ALL": {
+        "title": "Otevřít vše?",
+        "body": "Všechny zavřené položky této sekce uvidí všichni."
+      },
+      "NONE": {
+        "title": "Zavřít vše?",
+        "body": "Položky této sekce uvidíte jen vy a vaši VIP odběratelé."
+      },
+      "yes": "Potvrdit"
+    },
+    "saved": "Nastavení uloženo",
+    "loadError": "Nastavení se nepodařilo načíst",
+    "picker": {
+      "limit": "Kolik položek otevřít",
+      "selected": "Vybráno: {{count}}",
+      "selectedOf": "Vybráno: {{count}} z {{limit}}",
+      "tooMany": "Vybráno příliš mnoho. Některé zrušte, nebo zvyšte počet.",
+      "clear": "Zrušit celý výběr",
+      "empty": "Zatím tu nic není",
+      "more": "Zobrazit další",
+      "closedByPost": "Zavřeno spolu s příspěvkem",
+      "noText": "Bez textu"
+    },
+    "audience": {
+      "DEFAULT": "Podle mého nastavení VIP",
+      "PUBLIC": "Všichni",
+      "VIP": "Pouze VIP"
+    },
+    "publishedVip": "Uvidíte to jen vy a vaši VIP odběratelé.",
+    "makePublic": "Otevřít pro všechny",
+    "makeVip": "Jen pro VIP",
+    "nowPublic": "Nyní to vidí všichni",
+    "nowVip": "Nyní to vidí jen VIP",
+    "locked": {
+      "post": "Příspěvek jen pro VIP",
+      "photo": "Fotka jen pro VIP",
+      "video": "Video jen pro VIP",
+      "media": "Fotky a videa jen pro VIP: {{count}}"
+    },
+    "term": "Přístup platí, dokud tento profil sledujete. Když sledování zrušíte, VIP přístup skončí a nový vyžaduje novou platbu."
   }
 }

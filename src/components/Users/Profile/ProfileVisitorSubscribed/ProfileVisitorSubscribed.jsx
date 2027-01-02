@@ -54,7 +54,7 @@ export default function ProfileVisitorSubscribed({
   const { t } = useTranslation();
   const navigate = useNavigate();
   const currentUserId = useAuthStore((state) => state.user?.id || state.user?._id || null);
-  const tabs = useProfileTabs({ includeUnsubscribe: true, withLocks: true, user });
+  const tabs = useProfileTabs({ includeUnsubscribe: true });
   const [activeTab, setActiveTab] = useState('delete');
   const [viewImageUrl, setViewImageUrl] = useState(null);
   const touchAvatarUx = useTouchAvatarUx();
@@ -476,29 +476,18 @@ export default function ProfileVisitorSubscribed({
             type="button"
             role="tab"
             aria-selected={activeTab === tab.id}
-            aria-disabled={tab.locked}
             className={[
               'pvs-actions__tab',
               activeTab === tab.id ? 'is-active' : '',
               tab.id === 'delete' ? 'pvs-actions__tab--delete' : '',
-              tab.locked ? 'is-locked' : '',
             ]
               .filter(Boolean)
               .join(' ')}
             onClick={() =>
-              tab.id === 'delete' ? onTabClick('delete') : !tab.locked && onTabClick(tab.id)
+              onTabClick(tab.id)
             }
           >
             <span className="pvs-actions__tabText">{tab.label}</span>
-
-            {tab.locked && (
-              <img
-                src={profileIcons.lockBlack}
-                alt=""
-                className="pvs-actions__tabLock"
-                aria-hidden="true"
-              />
-            )}
           </button>
         ))}
       </div>
@@ -512,25 +501,15 @@ export default function ProfileVisitorSubscribed({
               type="button"
               role="tab"
               aria-selected={activeTab === tab.id}
-              aria-disabled={tab.locked}
               className={[
                 'pvs-actions__tab',
                 activeTab === tab.id ? 'is-active' : '',
-                tab.locked ? 'is-locked' : '',
               ]
                 .filter(Boolean)
                 .join(' ')}
-              onClick={() => !tab.locked && onTabClick(tab.id)}
+              onClick={() => onTabClick(tab.id)}
             >
               <span className="pvs-actions__tabText">{tab.label}</span>
-              {tab.locked && (
-                <img
-                  src={profileIcons.lockBlack}
-                  alt=""
-                  className="pvs-actions__tabLock"
-                  aria-hidden="true"
-                />
-              )}
             </button>
           ))}
       </div>
@@ -632,6 +611,7 @@ export default function ProfileVisitorSubscribed({
         displayAvatar={displayAvatar}
         titleName={feedTitleName}
         onViewProfileAvatar={() => onViewPhoto?.(displayAvatar)}
+        onGetVip={handleVipClick}
       />
 
       {/* ===== IMAGE VIEWER ===== */}

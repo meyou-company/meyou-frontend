@@ -15,7 +15,6 @@ vi.mock('../../components/Users/Profile/ProfileHome/ProfileHeader', () => ({ def
 vi.mock('../../components/Users/Profile/ProfileHome/ProfileHome', () => ({ default: () => null }));
 vi.mock('../../components/Users/Profile/ProfileVisitorPublic/ProfileVisitorPublic', () => ({ default: ({ onAddToVip }) => <button onClick={onAddToVip}>buy</button> }));
 vi.mock('../../components/Users/Profile/ProfileVisitorSubscribed/ProfileVisitorSubscribed', () => ({ default: () => null }));
-vi.mock('../../components/Users/Profile/ProfileVisitorVip/ProfileVisitorVip', () => ({ default: () => null }));
 vi.mock('../../components/Users/Profile/VipAccessInfoModal/VipAccessInfoModal', () => ({ default: ({ isOpen, variant }) => (isOpen ? <div>{variant}</div> : null) }));
 vi.mock('../../components/Users/Profile/ReportUserModal', () => ({ default: () => null }));
 
