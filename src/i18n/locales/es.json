@@ -1668,6 +1668,7 @@
     "FINANCE_AUDIT_REQUIRED": "No se realizó la acción financiera: el registro de administradores está desactivado.",
     "VIP_ACCESS_RESTRICTED": "La administración ha restringido el acceso VIP a este perfil. Ahora no se puede comprar.",
     "VIP_ACCESS_NOT_FOUND": "Acceso VIP no encontrado",
+    "VIP_MEDIA_UNAVAILABLE": "No se pudo proteger el archivo VIP. Intenta publicarlo de nuevo un poco más tarde.",
     "VIP_ACCESS_STATE": "El acceso ya ha cambiado. Actualiza la página.",
     "VIP_APPEAL_UNAVAILABLE": "Ahora no se puede apelar: ya hay una apelación en revisión o no hay ninguna decisión."
   },

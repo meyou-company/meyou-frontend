@@ -1668,6 +1668,7 @@
     "FINANCE_AUDIT_REQUIRED": "Finanční akce nebyla provedena: protokol administrátorů je vypnutý.",
     "VIP_ACCESS_RESTRICTED": "Administrace omezila VIP přístup k tomuto profilu. Teď ho nelze pořídit.",
     "VIP_ACCESS_NOT_FOUND": "VIP přístup nenalezen",
+    "VIP_MEDIA_UNAVAILABLE": "VIP soubor se nepodařilo ochránit. Zkuste ho zveřejnit o něco později.",
     "VIP_ACCESS_STATE": "Stav přístupu se už změnil. Obnovte stránku.",
     "VIP_APPEAL_UNAVAILABLE": "Proti rozhodnutí se teď nelze odvolat: odvolání se už posuzuje, nebo žádné rozhodnutí není."
   },

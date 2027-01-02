@@ -1,3 +1,5 @@
+import { freshMediaUrl } from "./vipMediaLink";
+
 export const DEFAULT_VIDEO_THUMBNAIL = "/foon2.png";
 
 export function isDefaultVideoThumbnail(url) {
@@ -193,8 +195,8 @@ export function captureVideoFrameThumbnail(videoUrl, seekSeconds = 1) {
 
 export async function resolveVideoCardThumbnail(thumbnailUrl, videoUrl) {
   for (const candidate of getVideoThumbnailCandidates(thumbnailUrl, videoUrl)) {
-    const loaded = await canLoadImageUrl(candidate);
-    if (loaded) return candidate;
+    const url = await freshMediaUrl(candidate);
+    if (await canLoadImageUrl(url)) return url;
   }
 
   if (videoUrl) {

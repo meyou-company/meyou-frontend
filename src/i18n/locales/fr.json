@@ -1668,6 +1668,7 @@
     "FINANCE_AUDIT_REQUIRED": "Action financière non effectuée : le journal des administrateurs est désactivé.",
     "VIP_ACCESS_RESTRICTED": "L’administration a limité l’accès VIP à ce profil. Il ne peut pas être acheté pour le moment.",
     "VIP_ACCESS_NOT_FOUND": "Accès VIP introuvable",
+    "VIP_MEDIA_UNAVAILABLE": "Le fichier VIP n’a pas pu être protégé. Réessayez de publier un peu plus tard.",
     "VIP_ACCESS_STATE": "L’accès a déjà changé. Actualisez la page.",
     "VIP_APPEAL_UNAVAILABLE": "Cette décision ne peut pas être contestée maintenant : un recours est déjà en cours, ou il n’y a pas de décision."
   },

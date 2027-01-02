@@ -2231,6 +2231,7 @@
     "FINANCE_AUDIT_REQUIRED": "The financial action was not done: the admin action log is off.",
     "VIP_ACCESS_RESTRICTED": "The administration has restricted VIP access to this profile. It cannot be bought now.",
     "VIP_ACCESS_NOT_FOUND": "VIP access not found",
+    "VIP_MEDIA_UNAVAILABLE": "The VIP file could not be protected. Try publishing again a little later.",
     "VIP_ACCESS_STATE": "The access has already changed. Refresh the page.",
     "VIP_APPEAL_UNAVAILABLE": "This decision cannot be appealed now: an appeal is already being reviewed, or there is no decision."
   },

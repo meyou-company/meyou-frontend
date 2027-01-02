@@ -286,7 +286,7 @@ export default function VideoPlayerModal({
             )}
           </div>
 
-          {onToggleLike && (
+          {onToggleLike && video.canLike !== false && (
             <button
               type="button"
               className={`videoPlayerModal__action ${video.isLikedByMe ? 'active' : ''}`}
