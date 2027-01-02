@@ -594,17 +594,19 @@ const Video = () => {
                   </div>
 
                   <div className="video-card__stats">
-                    <button
-                      type="button"
-                      className={`video-card__like ${video.isLikedByMe ? 'active' : ''}`}
-                      onClick={(e) => handleToggleLike(e, video)}
-                      disabled={likeLoadingId === video.id}
-                      aria-label={video.isLikedByMe ? t("videoUi.unlike") : t("videoUi.like")}
-                      aria-pressed={video.isLikedByMe}
-                    >
-                      <img className="video-card__likeIcon" src={profileIcons.heartVideo} alt="" />
-                      <span className="video-card__likeCount">{video.likes}</span>
-                    </button>
+                    {video.canLike === false ? null : (
+                      <button
+                        type="button"
+                        className={`video-card__like ${video.isLikedByMe ? 'active' : ''}`}
+                        onClick={(e) => handleToggleLike(e, video)}
+                        disabled={likeLoadingId === video.id}
+                        aria-label={video.isLikedByMe ? t("videoUi.unlike") : t("videoUi.like")}
+                        aria-pressed={video.isLikedByMe}
+                      >
+                        <img className="video-card__likeIcon" src={profileIcons.heartVideo} alt="" />
+                        <span className="video-card__likeCount">{video.likes}</span>
+                      </button>
+                    )}
                     <span className="video__statsWrapper">
                       <img
                         className="video__statsIcon video__statsIcon--views"

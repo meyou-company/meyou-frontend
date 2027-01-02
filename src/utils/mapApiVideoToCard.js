@@ -56,6 +56,8 @@ export function mapApiVideoToCard(video) {
 
     isLikedByMe: Boolean(video.isLikedByMe),
     isSavedByMe: Boolean(video.isSavedByMe),
+    // The author blocked me, my paid VIP access remains: the server refuses likes.
+    canLike: video.interactionRestricted !== true,
 
     raw: video,
   };

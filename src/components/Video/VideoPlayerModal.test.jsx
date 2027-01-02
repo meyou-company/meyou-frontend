@@ -121,4 +121,12 @@ describe('VideoPlayerModal action rail', () => {
     expect(player.style.getPropertyValue('--video-ratio')).toBe(String(640 / 360));
     expect(player.dataset.fit).toBe('contain');
   });
+
+  it('offers no like where the server refuses it (blocked by the author, paid VIP access remains)', () => {
+    renderModal();
+    expect(screen.getByLabelText('videoUi.like')).toBeTruthy();
+    document.body.innerHTML = '';
+    renderModal({ video: { ...video, canLike: false } });
+    expect(screen.queryByLabelText('videoUi.like')).toBeNull();
+  });
 });

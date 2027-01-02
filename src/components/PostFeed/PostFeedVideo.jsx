@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useCloudinaryImageSrc } from '../../hooks/useCloudinaryImageSrc';
 import { CLOUDINARY_DISPLAY_PROFILE } from '../../utils/cloudinaryDisplayProfiles';
 import { resolveFeedVideoPosterUrl } from '../../utils/videoThumbnail';
+import { freshMediaUrl } from '../../utils/vipMediaLink';
 import { useMediaSoundElement } from '../../music/useMediaSoundElement';
 
 /**
@@ -28,6 +29,7 @@ export default function PostFeedVideo({
 
   const { src: posterSrc } = useCloudinaryImageSrc(posterCanonical, profile);
 
+  const [poster, setPoster] = useState(null);
   const [posterReady, setPosterReady] = useState(false);
   const [posterFailed, setPosterFailed] = useState(false);
 
@@ -39,12 +41,16 @@ export default function PostFeedVideo({
     let alive = true;
     const img = new Image();
     img.onload = () => {
-      if (alive) setPosterReady(true);
+      if (!alive) return;
+      setPoster(img.src);
+      setPosterReady(true);
     };
     img.onerror = () => {
       if (alive) setPosterFailed(true);
     };
-    img.src = posterSrc;
+    void freshMediaUrl(posterSrc).then((url) => {
+      if (alive) img.src = url;
+    });
 
     return () => {
       alive = false;
@@ -52,7 +58,7 @@ export default function PostFeedVideo({
   }, [posterSrc]);
 
   const effectivePoster =
-    posterFailed || !posterSrc || !posterReady ? undefined : posterSrc;
+    posterFailed || !posterSrc || !posterReady ? undefined : poster;
 
   const canDeferVideo = prioritize && Boolean(effectivePoster);
   const preload = canDeferVideo ? 'none' : 'metadata';

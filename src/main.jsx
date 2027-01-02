@@ -8,10 +8,12 @@ import App from "./App.jsx";
 import { DEFAULT_LOCALE, readStoredLocale } from "./i18n/config";
 import { initI18n } from "./i18n";
 import { initClientMonitoring } from "./monitoring/sentry.js";
+import { installVipMediaRenewal } from "./utils/vipMediaLink";
 import { useThemeStore } from "./zustand/useThemeStore";
 
 useThemeStore.getState().initTheme();
 initClientMonitoring();
+installVipMediaRenewal();
 
 async function bootstrap() {
   const stored = readStoredLocale();

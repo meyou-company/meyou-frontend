@@ -1668,6 +1668,7 @@
     "FINANCE_AUDIT_REQUIRED": "Mali işlem yapılmadı: yönetici işlem günlüğü kapalı.",
     "VIP_ACCESS_RESTRICTED": "Yönetim bu profile VIP erişimini kısıtladı. Şu anda satın alınamaz.",
     "VIP_ACCESS_NOT_FOUND": "VIP erişimi bulunamadı",
+    "VIP_MEDIA_UNAVAILABLE": "VIP dosyası korunamadı. Biraz sonra yeniden yayınlamayı deneyin.",
     "VIP_ACCESS_STATE": "Erişim durumu değişti. Sayfayı yenileyin.",
     "VIP_APPEAL_UNAVAILABLE": "Bu karara şimdi itiraz edilemez: bir itiraz zaten inceleniyor ya da karar yok."
   },

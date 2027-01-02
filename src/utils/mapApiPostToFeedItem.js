@@ -175,7 +175,9 @@ export function mapApiPostToFeedItem(p) {
         const typeRaw = String(m?.type || '').toUpperCase();
         const type = typeRaw === 'VIDEO' ? 'VIDEO' : 'IMAGE';
         const order = Number.isFinite(m?.order) ? Number(m.order) : idx;
-        return url ? { url, type, order } : null;
+        // A protected VIP video comes with its picture; of other videos the picture is made from their address.
+        const thumbnailUrl = typeof m?.thumbnailUrl === 'string' ? m.thumbnailUrl : '';
+        return url ? { url, type, order, ...(thumbnailUrl ? { thumbnailUrl } : {}) } : null;
       })
       .filter(Boolean)
       .sort((a, b) => a.order - b.order);
