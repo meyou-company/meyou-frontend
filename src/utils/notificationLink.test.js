@@ -30,6 +30,10 @@ it.each([
     '/first-page?feedback=f',
   ],
   [{ type: 'SYSTEM', actor: null }, null],
+  [
+    { type: 'SYSTEM', actor: null, metadata: { moderation: 'vip_ended', vipAccessId: 'a' } },
+    '/settings/vip-subscriptions',
+  ],
 ])('%j → %s', (n, expected) => {
   expect(link(n)).toBe(expected);
   expect(String(link(n))).not.toContain('undefined');

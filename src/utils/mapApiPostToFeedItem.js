@@ -208,6 +208,8 @@ export function mapApiPostToFeedItem(p) {
   return {
     id: p.id,
     authorId: authorId != null ? String(authorId) : null,
+    /** Absent when the API did not say it: then the post is treated as not public. */
+    visibility: p.visibility ?? null,
     text: resolveFeedPostText(p),
     isRepost,
     originalPostId: originalPostId != null ? String(originalPostId) : null,

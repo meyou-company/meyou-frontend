@@ -18,6 +18,19 @@ async function loadProfileItems(postsAuthorId) {
 }
 
 /**
+ * What may stay in this browser: my own posts and public ones. VIP and followers-only posts of someone else can be closed to
+ * me at any moment (left, blocked, ended by the administration), and only the server knows.
+ */
+const cacheable = (posts, authorId, viewerId) =>
+  String(authorId) === String(viewerId ?? "")
+    ? posts
+    : posts.filter(
+        (post) =>
+          post?.visibility === "PUBLIC" &&
+          (!post.originalPost || post.originalPost.visibility === "PUBLIC")
+      );
+
+/**
  * Завантаження стрічки постів автора (GET /posts/users/:id/posts) + кеш у localStorage.
  * `enabled: false` — пропустити fetch (для відкладеного завантаження на профілі).
  */
@@ -70,7 +83,12 @@ export function useProfileAuthorFeed(postsAuthorId, { enabled = true, readOnly =
       if (!raw) return;
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        const postsOnly = parsed.filter((item) => item?.kind !== "liveReplay");
+        const postsOnly = cacheable(
+          parsed.filter((item) => item?.kind !== "liveReplay"),
+          postsAuthorId,
+          currentUserId
+        );
+        if (!postsOnly.length) return;
         setFeedPostsState(postsOnly);
         setFeedTotal((prev) =>
           typeof prev === "number" && prev >= postsOnly.length ? prev : postsOnly.length
@@ -81,17 +99,19 @@ export function useProfileAuthorFeed(postsAuthorId, { enabled = true, readOnly =
     } catch {
       // ignore invalid cache
     }
-  }, [feedCacheKey]);
+  }, [feedCacheKey, postsAuthorId, currentUserId]);
 
   useEffect(() => {
     if (!feedCacheKey || typeof window === "undefined") return;
     if (!feedPosts.length) return;
     try {
-      window.localStorage.setItem(feedCacheKey, JSON.stringify(feedPosts));
+      const kept = cacheable(feedPosts, postsAuthorId, currentUserId);
+      if (kept.length) window.localStorage.setItem(feedCacheKey, JSON.stringify(kept));
+      else window.localStorage.removeItem(feedCacheKey);
     } catch {
       // ignore storage errors
     }
-  }, [feedCacheKey, feedPosts]);
+  }, [feedCacheKey, feedPosts, postsAuthorId, currentUserId]);
 
   useEffect(() => {
     let cancelled = false;

@@ -183,6 +183,7 @@ function AppLayout() {
 
                 <Route path="/settings/account" element={<LazyPages.AccountSettingsPage />} />
                 <Route path="/settings/vip-access" element={<LazyPages.VipAccessSettingsPage />} />
+                <Route path="/settings/vip-subscriptions" element={<LazyPages.VipSubscriptionsPage />} />
                 <Route path="/settings/change-password" element={<LazyPages.ChangePasswordPage />} />
                 <Route path="/settings/privacy" element={<LazyPages.PrivacySettingsPage />} />
                 <Route path="/settings/security" element={<LazyPages.SecuritySettingsPage />} />
@@ -196,6 +197,7 @@ function AppLayout() {
                   <Route path="users" element={<LazyPages.AdminUsersPage />} />
                   <Route path="music" element={<LazyPages.AdminMusicModerationPage />} />
                   <Route path="finance" element={<LazyPages.AdminFinancePage />} />
+                  <Route path="vip-access" element={<LazyPages.AdminVipAccessPage />} />
                   <Route path="audit" element={<LazyPages.AdminAuditLogPage />} />
                   <Route path="early-access" element={<LazyPages.AdminEarlyAccessPage />} />
                 </Route>

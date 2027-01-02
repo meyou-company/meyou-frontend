@@ -80,6 +80,11 @@ export default function AccountSettingsPage() {
           onClick={() => navigate('/settings/vip-access')}
         />
         <SettingsNavRow
+          label={t('settings.account.items.vipSubscriptions')}
+          desc={t('settings.account.itemDesc.vipSubscriptions')}
+          onClick={() => navigate('/settings/vip-subscriptions')}
+        />
+        <SettingsNavRow
           label={t('settings.account.items.security')}
           desc={t('settings.account.itemDesc.security')}
           onClick={() => navigate('/settings/security')}

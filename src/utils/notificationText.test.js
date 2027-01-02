@@ -81,6 +81,22 @@ describe.each(SUPPORTED_LOCALES)('every messageKey of the contract in %s', (loca
     expect(s).not.toContain(UNTIL);
   });
 
+  it('decisions about paid VIP access: whose profile, the reason, the end of a suspension', () => {
+    const params = { reason: 'Погрози', until: UNTIL, profile: 'Ana Lee' };
+    const seen = new Set();
+    for (const kind of ['Suspended', 'Restored', 'Resumed', 'Ended', 'PurchaseAllowed']) {
+      const key = `moderationVip${kind}`;
+      const s = text(system(key, params));
+      expect(s, key).toContain('Ana Lee');
+      expect(s.includes('Погрози'), key).toBe(kind !== 'Resumed');
+      expect(s, key).not.toMatch(/Серверный|\{\{|notifications\./);
+      expect(title(system(key, params))).toBeTruthy();
+      expect(text(system(key, { ...params, profile: undefined }))).toBe('Серверный текст');
+      seen.add(s);
+    }
+    expect(seen.size).toBe(5);
+  });
+
   it('content actions (STAGE-02 G): own text per action and content, the reason, the date of a temporary hide', () => {
     const reason = 'Погрози';
     const keys = [

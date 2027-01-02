@@ -97,6 +97,7 @@ export function mapNotification(n) {
         ? {
             ...(metadata.message ? { reason: metadata.message } : {}),
             ...(metadata.until ? { until: metadata.until } : {}),
+            ...(metadata.profile ? { profile: metadata.profile } : {}),
           }
         : {}),
       ...n.messageParams,
@@ -207,6 +208,9 @@ function buildTarget(n, post, metadata, actor) {
         type: 'feedback',
         feedbackId: metadata.feedbackId,
       };
+
+    case 'SYSTEM':
+      return { type: metadata.vipAccessId ? 'vipAccess' : 'notifications' };
 
     case 'GROUP_CALL_STARTED':
       return {

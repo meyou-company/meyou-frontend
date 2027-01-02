@@ -1084,7 +1084,12 @@
       "moderationMessageHidden": "أخفت الإدارة رسالتك. السبب: {{reason}}",
       "moderationMessageHiddenUntil": "أخفت الإدارة رسالتك حتى {{until}}. السبب: {{reason}}",
       "moderationMessageRestored": "أعادت الإدارة رسالتك. السبب: {{reason}}",
-      "moderationMessageRemoved": "حذفت الإدارة رسالتك لمخالفتها القواعد. السبب: {{reason}}"
+      "moderationMessageRemoved": "حذفت الإدارة رسالتك لمخالفتها القواعد. السبب: {{reason}}",
+      "moderationVipSuspended": "تم تعليق وصول VIP الخاص بك إلى الملف الشخصي «{{profile}}» حتى {{until}}. السبب: {{reason}} يمكنك الاعتراض على القرار.",
+      "moderationVipRestored": "تمت استعادة وصول VIP الخاص بك إلى الملف الشخصي «{{profile}}». السبب: {{reason}}",
+      "moderationVipResumed": "انتهى تعليق وصول VIP الخاص بك إلى الملف الشخصي «{{profile}}».",
+      "moderationVipEnded": "أنهت الإدارة وصول VIP الخاص بك إلى الملف الشخصي «{{profile}}». السبب: {{reason}} يمكنك الاعتراض على القرار.",
+      "moderationVipPurchaseAllowed": "يمكنك شراء وصول VIP إلى الملف الشخصي «{{profile}}» من جديد. السبب: {{reason}}"
     },
     "items": {
       "follow": {
@@ -1141,14 +1146,16 @@
         "changePassword": "تغيير كلمة المرور",
         "privacy": "الخصوصية",
         "vipAccess": "وصول VIP",
-        "security": "الأمان"
+        "security": "الأمان",
+        "vipSubscriptions": "اشتراكات VIP الخاصة بي"
       },
       "itemDesc": {
         "language": "لغة التطبيق والإشعارات",
         "changePassword": "تحديث كلمة مرور تسجيل الدخول",
         "privacy": "من يمكنه رؤية ملفك الشخصي ونشاطك",
         "vipAccess": "وصول مدفوع للمشتركين",
-        "security": "كلمة المرور والجلسات وحماية الحساب"
+        "security": "كلمة المرور والجلسات وحماية الحساب",
+        "vipSubscriptions": "الوصول المدفوع إلى الملفات الشخصية وقرارات الإدارة والاعتراضات"
       }
     },
     "changePassword": {
@@ -1627,7 +1634,11 @@
     "WALLET_PAYOUT_TERMS_CHANGED": "تغيّرت الرسوم. تحقق من المبلغ مجددًا.",
     "WALLET_PAYOUT_NOT_FOUND": "لم يتم العثور على عملية السحب.",
     "WALLET_PAYOUT_STATE": "تغيّرت حالة هذا السحب بالفعل؛ لم يُنفذ الإجراء.",
-    "FINANCE_AUDIT_REQUIRED": "لم يُنفذ الإجراء المالي: سجل إجراءات المشرفين متوقف."
+    "FINANCE_AUDIT_REQUIRED": "لم يُنفذ الإجراء المالي: سجل إجراءات المشرفين متوقف.",
+    "VIP_ACCESS_RESTRICTED": "قيّدت الإدارة وصول VIP إلى هذا الملف الشخصي. لا يمكن شراؤه الآن.",
+    "VIP_ACCESS_NOT_FOUND": "لم يتم العثور على وصول VIP",
+    "VIP_ACCESS_STATE": "تغيّرت حالة الوصول بالفعل. حدّث الصفحة.",
+    "VIP_APPEAL_UNAVAILABLE": "لا يمكن الاعتراض الآن: هناك اعتراض قيد المراجعة أو لا يوجد قرار."
   },
   "gifts": {
     "title": "الهدايا",
@@ -2078,7 +2089,8 @@
       "bug": "وجدت خطأ",
       "unclear": "شيء ما كان غير واضح",
       "review": "أريد ترك تقييم",
-      "violation": "السياسة / الأمان"
+      "violation": "السياسة / الأمان",
+      "vipAppeal": "اعتراض بشأن وصول VIP"
     },
     "detailsLabel": "أخبرونا بالمزيد...",
     "detailsPlaceholder": "أخبرونا بالمزيد...",
@@ -2141,7 +2153,8 @@
       "music": "الموسيقى",
       "audit": "سجل الإجراءات",
       "earlyAccess": "الوصول المبكر",
-      "finance": "المالية"
+      "finance": "المالية",
+      "vipAccess": "وصول VIP"
     },
     "feedback": {
       "title": "الاقتراحات / Feedback",
@@ -2471,7 +2484,11 @@
         "CONTENT_RESTORED": "تمت استعادة المحتوى",
         "CONTENT_DELETED": "تم حذف المحتوى",
         "WALLET_ADJUSTED": "تعديل المحفظة",
-        "PAYOUT_REJECTED": "رُفض السحب"
+        "PAYOUT_REJECTED": "رُفض السحب",
+        "VIP_ACCESS_SUSPENDED": "تعليق وصول VIP",
+        "VIP_ACCESS_RESTORED": "استعادة وصول VIP",
+        "VIP_ACCESS_ENDED": "إنهاء وصول VIP",
+        "VIP_PURCHASE_ALLOWED": "السماح بشراء VIP جديد"
       },
       "targets": {
         "USER": "مستخدم",
@@ -2489,7 +2506,8 @@
         "COMMENT": "تعليق",
         "LUNA_MESSAGE_REPORT": "بلاغ عن إجابة لون",
         "WALLET": "المحفظة",
-        "WALLET_PAYOUT": "السحب"
+        "WALLET_PAYOUT": "السحب",
+        "VIP_ACCESS": "وصول VIP"
       }
     },
     "evidence": {
@@ -2753,6 +2771,42 @@
       "adjustSubmit": "تسجيل التعديل",
       "adjustDone": "تم تسجيل التعديل.",
       "adjustInvalid": "أدخل معرّفًا كاملًا ومبلغًا غير صفري وسببًا (3 أحرف على الأقل)."
+    },
+    "vipAccess": {
+      "title": "وصول VIP",
+      "subtitle": "الوصول المدفوع للمشتركين. القرارات لا تعيد الأموال تلقائيًا.",
+      "filter": {
+        "ALL": "الكل",
+        "ACTIVE": "نشطة",
+        "SUSPENDED": "معلّقة",
+        "ENDED": "منتهية",
+        "APPEALS": "الاعتراضات"
+      },
+      "empty": "لا توجد سجلات",
+      "subscriber": "المشترك",
+      "owner": "صاحب الملف الشخصي",
+      "decision": "القرار",
+      "end": {
+        "UNSUBSCRIBED": "غادر المشترك",
+        "REFUNDED": "تم رد المبلغ",
+        "CHARGEBACK": "استرداد عبر البنك"
+      },
+      "appealOpen": "اعتراض قيد الانتظار",
+      "action": {
+        "SUSPEND": "تعليق",
+        "EXTEND": "تغيير المدة",
+        "RESTORE": "استعادة",
+        "END": "إنهاء نهائي",
+        "ALLOW_PURCHASE": "السماح بشراء جديد"
+      },
+      "days": "لعدد كم من الأيام",
+      "daysHint": "لم تُعتمد مدة قصوى بعد. بعد ذلك يعود الوصول تلقائيًا.",
+      "reason": "السبب",
+      "reasonHint": "سيرى المشترك هذا السبب. لا تذكر من قدّم الشكوى.",
+      "confirm": "تأكيد",
+      "done": "سُجّل القرار وأُبلغ المشترك",
+      "open": "فتح وصول VIP",
+      "showAll": "عرض الكل"
     }
   },
   "lunaAssistant": {
@@ -4467,5 +4521,31 @@
       "deletedTitle": "تم حذف الطلب",
       "deletedText": "حذفنا بيانات هذا الطلب. إذا غيّرت رأيك، فأرسل طلبًا جديدًا."
     }
+  },
+  "vipSubscriptions": {
+    "title": "اشتراكات VIP الخاصة بي",
+    "subtitle": "الوصول المدفوع إلى الملفات الشخصية وقرارات الإدارة والاعتراضات",
+    "empty": "ليست لديك اشتراكات VIP",
+    "since": "منذ {{date}}",
+    "state": {
+      "ACTIVE": "نشط",
+      "SUSPENDED": "معلّق",
+      "ENDED": "أنهته الإدارة"
+    },
+    "until": "حتى {{date}}. بعد ذلك يعود الوصول تلقائيًا ما لم يصدر قرار جديد.",
+    "reason": "السبب: {{reason}}",
+    "contactRestricted": "قيّد صاحب الملف الشخصي التواصل معك. يبقى وصول VIP المدفوع ساريًا: يمكنك مشاهدة الصور ومقاطع الفيديو والمنشورات العامة ومنشورات VIP.",
+    "ownerUnavailable": "الملف الشخصي غير متاح الآن",
+    "open": "فتح الملف الشخصي",
+    "manage": "وصول VIP الخاص بي",
+    "unsubscribeConfirm": "هل تريد إلغاء الاشتراك في «{{name}}»؟ سينتهي وصول VIP. للحصول عليه مجددًا ستحتاج إلى دفعة جديدة.",
+    "unsubscribed": "تم إلغاء الاشتراك",
+    "appeal": "الاعتراض على القرار",
+    "appealLabel": "لماذا ينبغي إعادة النظر في القرار؟",
+    "appealSend": "إرسال",
+    "appealSent": "تم إرسال الاعتراض. سيصلك الرد في الإشعارات.",
+    "appealOpen": "اعتراضك قيد المراجعة",
+    "purchaseAllowed": "يمكنك شراء وصول VIP من جديد.",
+    "blockHint": "إذا دفع هذا الشخص مقابل وصول VIP إلى ملفك الشخصي، فسيظل يرى منشوراتك العامة ومنشورات VIP، لكنه لن يستطيع المراسلة أو الاتصال أو التعليق أو التفاعل. أبلغ الإدارة عن أي مخالفة."
   }
 }

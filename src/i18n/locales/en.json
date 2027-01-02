@@ -1664,7 +1664,12 @@
       "moderationMessageHidden": "The administration hid your message. Reason: {{reason}}",
       "moderationMessageHiddenUntil": "The administration hid your message until {{until}}. Reason: {{reason}}",
       "moderationMessageRestored": "The administration restored your message. Reason: {{reason}}",
-      "moderationMessageRemoved": "The administration deleted your message for breaking the rules. Reason: {{reason}}"
+      "moderationMessageRemoved": "The administration deleted your message for breaking the rules. Reason: {{reason}}",
+      "moderationVipSuspended": "Your VIP access to “{{profile}}” is suspended until {{until}}. Reason: {{reason}} You can appeal this decision.",
+      "moderationVipRestored": "Your VIP access to “{{profile}}” has been restored. Reason: {{reason}}",
+      "moderationVipResumed": "The suspension of your VIP access to “{{profile}}” is over.",
+      "moderationVipEnded": "Your VIP access to “{{profile}}” was ended by the administration. Reason: {{reason}} You can appeal this decision.",
+      "moderationVipPurchaseAllowed": "You can buy VIP access to “{{profile}}” again. Reason: {{reason}}"
     },
     "items": {
       "follow": {
@@ -1721,14 +1726,16 @@
         "changePassword": "Change password",
         "privacy": "Privacy",
         "vipAccess": "VIP access",
-        "security": "Security"
+        "security": "Security",
+        "vipSubscriptions": "My VIP subscriptions"
       },
       "itemDesc": {
         "language": "App and notification language",
         "changePassword": "Update your sign-in password",
         "privacy": "Who can see your profile and activity",
         "vipAccess": "Paid access for subscribers",
-        "security": "Password, sessions and account protection"
+        "security": "Password, sessions and account protection",
+        "vipSubscriptions": "Paid access to profiles, decisions of the administration and appeals"
       }
     },
     "changePassword": {
@@ -2221,7 +2228,11 @@
     "WALLET_PAYOUT_TERMS_CHANGED": "The fee has changed. Check the amount again.",
     "WALLET_PAYOUT_NOT_FOUND": "The payout was not found.",
     "WALLET_PAYOUT_STATE": "The status of this payout has already changed; nothing was done.",
-    "FINANCE_AUDIT_REQUIRED": "The financial action was not done: the admin action log is off."
+    "FINANCE_AUDIT_REQUIRED": "The financial action was not done: the admin action log is off.",
+    "VIP_ACCESS_RESTRICTED": "The administration has restricted VIP access to this profile. It cannot be bought now.",
+    "VIP_ACCESS_NOT_FOUND": "VIP access not found",
+    "VIP_ACCESS_STATE": "The access has already changed. Refresh the page.",
+    "VIP_APPEAL_UNAVAILABLE": "This decision cannot be appealed now: an appeal is already being reviewed, or there is no decision."
   },
   "gifts": {
     "title": "Gifts",
@@ -2917,7 +2928,8 @@
       "bug": "I found a bug",
       "unclear": "Something was unclear",
       "review": "I want to leave a review",
-      "violation": "Policy / safety report"
+      "violation": "Policy / safety report",
+      "vipAppeal": "Appeal about VIP access"
     },
     "detailsLabel": "Tell us more...",
     "detailsPlaceholder": "Tell us more...",
@@ -2980,7 +2992,8 @@
       "music": "Music",
       "audit": "Action log",
       "earlyAccess": "Early Access",
-      "finance": "Finance"
+      "finance": "Finance",
+      "vipAccess": "VIP access"
     },
     "music": {
       "title": "Music moderation",
@@ -3310,7 +3323,11 @@
         "CONTENT_RESTORED": "Content restored",
         "CONTENT_DELETED": "Content deleted",
         "WALLET_ADJUSTED": "Wallet adjusted",
-        "PAYOUT_REJECTED": "Payout rejected"
+        "PAYOUT_REJECTED": "Payout rejected",
+        "VIP_ACCESS_SUSPENDED": "VIP access suspended",
+        "VIP_ACCESS_RESTORED": "VIP access restored",
+        "VIP_ACCESS_ENDED": "VIP access ended",
+        "VIP_PURCHASE_ALLOWED": "New VIP purchase allowed"
       },
       "targets": {
         "USER": "User",
@@ -3328,7 +3345,8 @@
         "COMMENT": "Comment",
         "LUNA_MESSAGE_REPORT": "Report on an answer of Lun",
         "WALLET": "Wallet",
-        "WALLET_PAYOUT": "Payout"
+        "WALLET_PAYOUT": "Payout",
+        "VIP_ACCESS": "VIP access"
       }
     },
     "evidence": {
@@ -3592,6 +3610,42 @@
       "adjustSubmit": "Record the adjustment",
       "adjustDone": "The adjustment was recorded.",
       "adjustInvalid": "Enter a full ID, an amount other than zero and a reason (3 characters or more)."
+    },
+    "vipAccess": {
+      "title": "VIP access",
+      "subtitle": "Paid access of subscribers. Decisions never refund money automatically.",
+      "filter": {
+        "ALL": "All",
+        "ACTIVE": "Active",
+        "SUSPENDED": "Suspended",
+        "ENDED": "Ended",
+        "APPEALS": "Appeals"
+      },
+      "empty": "Nothing here",
+      "subscriber": "Subscriber",
+      "owner": "Profile owner",
+      "decision": "Decision",
+      "end": {
+        "UNSUBSCRIBED": "Subscriber left",
+        "REFUNDED": "Refunded",
+        "CHARGEBACK": "Chargeback"
+      },
+      "appealOpen": "Appeal waiting",
+      "action": {
+        "SUSPEND": "Suspend",
+        "EXTEND": "Change the end",
+        "RESTORE": "Restore",
+        "END": "End for good",
+        "ALLOW_PURCHASE": "Allow a new purchase"
+      },
+      "days": "For how many days",
+      "daysHint": "No maximum has been approved yet. After this time access comes back by itself.",
+      "reason": "Reason",
+      "reasonHint": "The subscriber will see this reason. Do not name who complained.",
+      "confirm": "Confirm",
+      "done": "Decision recorded, subscriber notified",
+      "open": "Open VIP access",
+      "showAll": "Show all"
     }
   },
   "lunaAssistant": {
@@ -4438,5 +4492,31 @@
       "deletedTitle": "Request deleted",
       "deletedText": "We deleted the data of this request. If you change your mind, just send a new one."
     }
+  },
+  "vipSubscriptions": {
+    "title": "My VIP subscriptions",
+    "subtitle": "Paid access to profiles, decisions of the administration and appeals",
+    "empty": "You have no VIP subscriptions",
+    "since": "Since {{date}}",
+    "state": {
+      "ACTIVE": "Active",
+      "SUSPENDED": "Suspended",
+      "ENDED": "Ended by the administration"
+    },
+    "until": "Until {{date}}. Then access comes back by itself unless there is a new decision.",
+    "reason": "Reason: {{reason}}",
+    "contactRestricted": "The profile owner has restricted contact with you. Your paid VIP access remains: you can still view VIP and public photos, videos and posts.",
+    "ownerUnavailable": "Profile unavailable now",
+    "open": "Open profile",
+    "manage": "My VIP access",
+    "unsubscribeConfirm": "Unsubscribe from “{{name}}”? Your VIP access will end. Getting it again will need a new payment.",
+    "unsubscribed": "You have unsubscribed",
+    "appeal": "Appeal the decision",
+    "appealLabel": "Why should the decision be reviewed?",
+    "appealSend": "Send",
+    "appealSent": "Appeal sent. The answer will arrive in your notifications.",
+    "appealOpen": "Your appeal is being reviewed",
+    "purchaseAllowed": "You can buy VIP access again.",
+    "blockHint": "If this person paid for VIP access to your profile, they will still see your VIP and public posts, but cannot write, call, comment or react. Report a violation to the administration."
   }
 }

@@ -1101,7 +1101,12 @@
       "moderationMessageHidden": "Administrace skryla vaši zprávu. Důvod: {{reason}}",
       "moderationMessageHiddenUntil": "Administrace skryla vaši zprávu do {{until}}. Důvod: {{reason}}",
       "moderationMessageRestored": "Administrace obnovila vaši zprávu. Důvod: {{reason}}",
-      "moderationMessageRemoved": "Administrace smazala vaši zprávu za porušení pravidel. Důvod: {{reason}}"
+      "moderationMessageRemoved": "Administrace smazala vaši zprávu za porušení pravidel. Důvod: {{reason}}",
+      "moderationVipSuspended": "Váš VIP přístup k profilu „{{profile}}“ je pozastaven do {{until}}. Důvod: {{reason}} Proti rozhodnutí se můžete odvolat.",
+      "moderationVipRestored": "Váš VIP přístup k profilu „{{profile}}“ byl obnoven. Důvod: {{reason}}",
+      "moderationVipResumed": "Pozastavení vašeho VIP přístupu k profilu „{{profile}}“ skončilo.",
+      "moderationVipEnded": "Váš VIP přístup k profilu „{{profile}}“ ukončila administrace. Důvod: {{reason}} Proti rozhodnutí se můžete odvolat.",
+      "moderationVipPurchaseAllowed": "VIP přístup k profilu „{{profile}}“ si můžete znovu pořídit. Důvod: {{reason}}"
     },
     "items": {
       "follow": {
@@ -1158,14 +1163,16 @@
         "changePassword": "Změnit heslo",
         "privacy": "Soukromí",
         "vipAccess": "VIP přístup",
-        "security": "Zabezpečení"
+        "security": "Zabezpečení",
+        "vipSubscriptions": "Moje VIP předplatná"
       },
       "itemDesc": {
         "language": "Jazyk aplikace a oznámení",
         "changePassword": "Aktualizujte heslo pro přihlášení",
         "privacy": "Kdo vidí váš profil a aktivitu",
         "vipAccess": "Placený přístup pro odběratele",
-        "security": "Heslo, relace a ochrana účtu"
+        "security": "Heslo, relace a ochrana účtu",
+        "vipSubscriptions": "Zaplacený přístup k profilům, rozhodnutí administrace a odvolání"
       }
     },
     "changePassword": {
@@ -1658,7 +1665,11 @@
     "WALLET_PAYOUT_TERMS_CHANGED": "Poplatek se změnil. Zkontrolujte částku znovu.",
     "WALLET_PAYOUT_NOT_FOUND": "Výplata nebyla nalezena.",
     "WALLET_PAYOUT_STATE": "Stav této výplaty se už změnil; akce nebyla provedena.",
-    "FINANCE_AUDIT_REQUIRED": "Finanční akce nebyla provedena: protokol administrátorů je vypnutý."
+    "FINANCE_AUDIT_REQUIRED": "Finanční akce nebyla provedena: protokol administrátorů je vypnutý.",
+    "VIP_ACCESS_RESTRICTED": "Administrace omezila VIP přístup k tomuto profilu. Teď ho nelze pořídit.",
+    "VIP_ACCESS_NOT_FOUND": "VIP přístup nenalezen",
+    "VIP_ACCESS_STATE": "Stav přístupu se už změnil. Obnovte stránku.",
+    "VIP_APPEAL_UNAVAILABLE": "Proti rozhodnutí se teď nelze odvolat: odvolání se už posuzuje, nebo žádné rozhodnutí není."
   },
   "gifts": {
     "loadMore": "Načíst další",
@@ -2362,7 +2373,8 @@
       "bug": "Našel/našla jsem chybu",
       "unclear": "Něco bylo nejasné",
       "review": "Chci zanechat recenzi",
-      "violation": "Pravidla / bezpečnost"
+      "violation": "Pravidla / bezpečnost",
+      "vipAppeal": "Odvolání k VIP přístupu"
     },
     "detailsLabel": "Řekněte nám víc...",
     "detailsPlaceholder": "Řekněte nám víc...",
@@ -2425,7 +2437,8 @@
       "music": "Hudba",
       "audit": "Protokol akcí",
       "earlyAccess": "Předběžný přístup",
-      "finance": "Finance"
+      "finance": "Finance",
+      "vipAccess": "VIP přístup"
     },
     "feedback": {
       "title": "Návrhy / Feedback",
@@ -2755,7 +2768,11 @@
         "CONTENT_RESTORED": "Obsah obnoven",
         "CONTENT_DELETED": "Obsah smazán",
         "WALLET_ADJUSTED": "Úprava peněženky",
-        "PAYOUT_REJECTED": "Výplata zamítnuta"
+        "PAYOUT_REJECTED": "Výplata zamítnuta",
+        "VIP_ACCESS_SUSPENDED": "VIP přístup pozastaven",
+        "VIP_ACCESS_RESTORED": "VIP přístup obnoven",
+        "VIP_ACCESS_ENDED": "VIP přístup ukončen",
+        "VIP_PURCHASE_ALLOWED": "Povolen nový VIP nákup"
       },
       "targets": {
         "USER": "Uživatel",
@@ -2773,7 +2790,8 @@
         "COMMENT": "Komentář",
         "LUNA_MESSAGE_REPORT": "Nahlášení Lunovy odpovědi",
         "WALLET": "Peněženka",
-        "WALLET_PAYOUT": "Výplata"
+        "WALLET_PAYOUT": "Výplata",
+        "VIP_ACCESS": "VIP přístup"
       }
     },
     "evidence": {
@@ -3037,6 +3055,42 @@
       "adjustSubmit": "Zapsat úpravu",
       "adjustDone": "Úprava byla zapsána.",
       "adjustInvalid": "Zadejte celé ID, nenulovou částku a důvod (aspoň 3 znaky)."
+    },
+    "vipAccess": {
+      "title": "VIP přístup",
+      "subtitle": "Zaplacený přístup odběratelů. Rozhodnutí nikdy automaticky nevracejí peníze.",
+      "filter": {
+        "ALL": "Vše",
+        "ACTIVE": "Aktivní",
+        "SUSPENDED": "Pozastavené",
+        "ENDED": "Ukončené",
+        "APPEALS": "Odvolání"
+      },
+      "empty": "Žádné záznamy",
+      "subscriber": "Odběratel",
+      "owner": "Majitel profilu",
+      "decision": "Rozhodnutí",
+      "end": {
+        "UNSUBSCRIBED": "Odběratel odešel",
+        "REFUNDED": "Vráceny peníze",
+        "CHARGEBACK": "Platba reklamována v bance"
+      },
+      "appealOpen": "Čeká odvolání",
+      "action": {
+        "SUSPEND": "Pozastavit",
+        "EXTEND": "Změnit dobu",
+        "RESTORE": "Obnovit",
+        "END": "Ukončit natrvalo",
+        "ALLOW_PURCHASE": "Povolit nový nákup"
+      },
+      "days": "Na kolik dní",
+      "daysHint": "Maximální doba zatím není schválena. Poté se přístup sám obnoví.",
+      "reason": "Důvod",
+      "reasonHint": "Odběratel tento důvod uvidí. Neuvádějte, kdo si stěžoval.",
+      "confirm": "Potvrdit",
+      "done": "Rozhodnutí zaznamenáno, odběratel informován",
+      "open": "Otevřít VIP přístup",
+      "showAll": "Zobrazit vše"
     }
   },
   "lunaAssistant": {
@@ -4453,5 +4507,31 @@
       "deletedTitle": "Žádost smazána",
       "deletedText": "Údaje z této žádosti jsme smazali. Když si to rozmyslíš, pošli novou."
     }
+  },
+  "vipSubscriptions": {
+    "title": "Moje VIP předplatná",
+    "subtitle": "Zaplacený přístup k profilům, rozhodnutí administrace a odvolání",
+    "empty": "Nemáte žádná VIP předplatná",
+    "since": "Od {{date}}",
+    "state": {
+      "ACTIVE": "Aktivní",
+      "SUSPENDED": "Pozastaveno",
+      "ENDED": "Ukončeno administrací"
+    },
+    "until": "Do {{date}}. Poté se přístup sám obnoví, pokud nepadne nové rozhodnutí.",
+    "reason": "Důvod: {{reason}}",
+    "contactRestricted": "Majitel profilu s vámi omezil kontakt. Váš zaplacený VIP přístup zůstává: VIP a veřejné fotky, videa a příspěvky si můžete dál prohlížet.",
+    "ownerUnavailable": "Profil teď není dostupný",
+    "open": "Otevřít profil",
+    "manage": "Můj VIP přístup",
+    "unsubscribeConfirm": "Zrušit odběr „{{name}}“? VIP přístup skončí. K jeho opětovnému získání bude potřeba nová platba.",
+    "unsubscribed": "Odběr byl zrušen",
+    "appeal": "Odvolat se proti rozhodnutí",
+    "appealLabel": "Proč by se rozhodnutí mělo přezkoumat?",
+    "appealSend": "Odeslat",
+    "appealSent": "Odvolání odesláno. Odpověď přijde do oznámení.",
+    "appealOpen": "Vaše odvolání se posuzuje",
+    "purchaseAllowed": "VIP přístup si můžete znovu pořídit.",
+    "blockHint": "Pokud tento člověk zaplatil VIP přístup k vašemu profilu, dál uvidí vaše VIP a veřejné příspěvky, ale nebude moci psát, volat, komentovat ani reagovat. Porušení pravidel nahlaste administraci."
   }
 }
