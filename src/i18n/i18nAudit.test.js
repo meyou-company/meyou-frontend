@@ -104,7 +104,8 @@ describe('translations load through i18next for all 8 locales', () => {
  */
 // Reviewed list (VIP, Email, brands, language names, genres, cognates). Before this fix
 // (origin/main e9d262e): cs 913, fr 960, es 915, tr 901, ru 147, uk 35, ar 23.
-const MAX_IDENTICAL_TO_ENGLISH = { uk: 29, ru: 30, ar: 23, cs: 73, fr: 133, es: 73, tr: 60 };
+// Wallet: payment channels (Web, Apple, Google Play), Czech "Finance" and "Chargeback", French "Date".
+const MAX_IDENTICAL_TO_ENGLISH = { uk: 32, ru: 33, ar: 25, cs: 79, fr: 137, es: 76, tr: 63 };
 const NEUTRAL = /^[^a-zA-Z]*$/; // numbers, emoji, punctuation, pure {{placeholders}}
 
 describe('no new English text in translations', () => {

@@ -104,6 +104,10 @@ export const AdminAuditLogPage = lazyPage(
   () => import('../pages/Admin/AdminAuditLogPage'),
   { moduleId: 'page-admin-audit' },
 );
+export const AdminFinancePage = lazyPage(
+  () => import('../pages/Admin/AdminFinancePage'),
+  { moduleId: 'page-admin-finance' },
+);
 export const AdminEarlyAccessPage = lazyPage(
   () => import('../pages/Admin/AdminEarlyAccessPage'),
   { moduleId: 'page-admin-early-access' },

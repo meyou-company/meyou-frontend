@@ -315,4 +315,33 @@ export const adminApi = {
     );
     return data;
   },
+
+  // VIP finance (docs/WALLET.md of the backend).
+  async getFinance(params) {
+    const { data } = await api.get(apiPath('/admin/finance'), { params });
+    return data;
+  },
+
+  async listVipPurchases(params) {
+    const { data } = await api.get(apiPath('/admin/finance/purchases'), { params });
+    return data;
+  },
+
+  async listPayouts(params) {
+    const { data } = await api.get(apiPath('/admin/finance/payouts'), { params });
+    return data;
+  },
+
+  async rejectPayout(id, reason) {
+    const { data } = await api.post(
+      apiPath(`/admin/finance/payouts/${encodeURIComponent(id)}/reject`),
+      { reason },
+    );
+    return data;
+  },
+
+  async adjustWallet(body) {
+    const { data } = await api.post(apiPath('/admin/finance/adjustments'), body);
+    return data;
+  },
 };
