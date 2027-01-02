@@ -1,5 +1,6 @@
 import { useEffect, useId } from 'react';
 import { useTranslation } from 'react-i18next';
+import { getLocaleDirection } from '../../../../i18n/config';
 import { usePricing } from '../../../../hooks/usePricing';
 import { formatPrice } from '../../../../utils/lunaCredits';
 import './VipAccessInfoModal.scss';
@@ -31,7 +32,8 @@ export default function VipAccessInfoModal({
   variant = 'info',
   onGetVip,
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const dir = getLocaleDirection(i18n.language);
   const titleId = useId();
   const descId = useId();
 
@@ -56,6 +58,7 @@ export default function VipAccessInfoModal({
         <div
           className="vipAccessModal"
           role="dialog"
+          dir={dir}
           aria-modal="true"
           aria-labelledby={titleId}
           aria-describedby={descId}
@@ -112,6 +115,7 @@ export default function VipAccessInfoModal({
       <div
         className="vipAccessModal"
         role="dialog"
+        dir={dir}
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descId}

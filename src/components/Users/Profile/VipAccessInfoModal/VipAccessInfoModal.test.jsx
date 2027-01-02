@@ -50,3 +50,14 @@ it("no price while it is unknown, and none where VIP is off or the chat is locke
   render(<VipAccessInfoModal isOpen={false} variant="purchase" />);
   expect(pricingApi.get).not.toHaveBeenCalled();
 });
+
+it("the window is read right to left in Arabic only", async () => {
+  for (const [lng, dir] of [["ar", "rtl"], ["uk", "ltr"]]) {
+    await changeLanguage(lng);
+    for (const variant of ["purchase", "chatLocked"]) {
+      const view = await show({ variant });
+      expect(screen.getByRole("dialog").getAttribute("dir")).toBe(dir);
+      view.unmount();
+    }
+  }
+});
